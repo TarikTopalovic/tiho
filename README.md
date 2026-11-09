@@ -1,32 +1,23 @@
-# React + TypeScript + Vite
+# Tiho
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A hidden help website for people suffering domestic violence in Bosnia and Herzegovina.
+CS412 Web Application Development project (Tarik, Eman, Hanan). TypeScript + React + Vite, no backend.
 
-Currently, two official plugins are available:
+## How it works
+- **Cover:** to anyone looking, it is an ordinary site. Each visit shows a different one: a recipe blog, a pizzeria menu or a shoe-and-accessories boutique.
+- **Secret door:** type `kamilica` into the cover's search box and press Enter. The help opens. The URL, tab title and icon stay the cover's, and nothing goes into the browser history.
+- **Help:** tap-to-call emergency and SOS lines (122, 124, 1265, 1264, SOS Red Line Sarajevo), safe houses, free legal aid, a safety-plan checklist (not saved anywhere) and basic rights. Available in Bosnian, English and Arabic (RTL).
+- **Encrypted diary:** notes and photos kept as evidence. They are encrypted in the browser with AES-256-GCM, using a key derived from the user's PIN (PBKDF2-SHA256, 600k iterations), and stored only in IndexedDB on the device. A wrong PIN cannot decrypt anything, and a forgotten PIN cannot be recovered. Photos keep their original bytes (EXIF date) as evidence. "Report (PDF)" prints all entries for a lawyer or the police.
+- **Hide everything:** the red Exit button or the Esc key go back to a fresh cover and lock the diary. So do switching to another app or tab, and 5 minutes of inactivity.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Run
+```
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # static site in dist/, host anywhere (HTTPS needed for WebCrypto)
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Notes
+- The help contacts were checked on the organisations' own pages on 9 Nov 2026 (`src/i18n.ts`). Re-check them before any public launch.
+- Cover photos come from Wikimedia Commons (CC licences). Authors and licences are in `src/credits.json` and shown in each cover's footer.
+- The secret word is one fixed word, meant to be passed on by NGOs (`src/covers.ts`).
