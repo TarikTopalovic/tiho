@@ -8,15 +8,14 @@ import { LANGS, T, type Lang } from './i18n'
 const IDLE_MS = 5 * 60_000
 
 export default function App() {
-  const [cover, setCover] = useState(pickCover)
+  const [cover, setCover] = useState(() => pickCover(location.hash))
   const [view, setView] = useState<'cover' | 'help' | 'diary'>('cover')
   const [lang, setLang] = useState<Lang>('bs') // memory only: nothing on the device says a language was picked
   const [key, setKey] = useState<CryptoKey | null>(null)
   const picking = useRef(false)
 
-  // Tab title + icon always belong to the cover, also while the help is open.
+  // The tab icon always belongs to the cover (the cover sets the title), also while the help is open.
   useEffect(() => {
-    document.title = cover.title
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><text y="52" font-size="52">${cover.icon}</text></svg>`
     document.querySelector<HTMLLinkElement>('link[rel=icon]')!.href = 'data:image/svg+xml,' + encodeURIComponent(svg)
   }, [cover])
@@ -37,16 +36,17 @@ export default function App() {
     // Switching apps or tabs hides everything, except while the photo picker / camera is open.
     const onHide = () => { if (!document.hidden) picking.current = false; else if (!picking.current) exit() }
     const onFocus = () => { picking.current = false }
+    addEventListener('popstate', exit) // the Back button also hides everything
     addEventListener('keydown', onKey); addEventListener('pointerdown', poke)
     document.addEventListener('visibilitychange', onHide); addEventListener('focus', onFocus)
     return () => {
-      removeEventListener('focus', onFocus)
+      removeEventListener('focus', onFocus); removeEventListener('popstate', exit)
       clearTimeout(idle); removeEventListener('keydown', onKey); removeEventListener('pointerdown', poke)
       document.removeEventListener('visibilitychange', onHide)
     }
   }, [view, exit])
 
-  if (view === 'cover') return <Cover c={cover} onSecret={() => { setView('help'); scrollTo(0, 0) }} />
+  if (view === 'cover') return <Cover key={cover.id} c={cover} onSecret={() => { setView('help'); scrollTo(0, 0) }} />
 
   const t = T[lang]
   return (

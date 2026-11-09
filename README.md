@@ -4,7 +4,7 @@ A hidden help website for people suffering domestic violence in Bosnia and Herze
 CS412 Web Application Development project (Tarik, Eman, Hanan). TypeScript + React + Vite, no backend.
 
 ## How it works
-- **Cover:** to anyone looking, it is an ordinary site. Each visit shows a different one: a recipe blog, a pizzeria menu or a shoe-and-accessories boutique.
+- **Cover:** to anyone looking, it is an ordinary site. Each visit shows a different one: a recipe blog with full recipes, a pizzeria with a menu, sizes and a cart, or a shoe-and-accessories boutique with product pages, sizes, sale prices and a cart. Every link works and every page has its own address (`#/recept/zeljanica`), tab title and Back button. Reloading a deep link keeps the same site. Checkout shows a normal "online orders temporarily off" notice.
 - **Secret door:** type `kamilica` into the cover's search box and press Enter. The help opens. The URL, tab title and icon stay the cover's, and nothing goes into the browser history.
 - **Help:** tap-to-call emergency and SOS lines (122, 124, 1265, 1264, SOS Red Line Sarajevo), safe houses, free legal aid, a safety-plan checklist (not saved anywhere) and basic rights. Available in Bosnian, English and Arabic (RTL).
 - **Encrypted diary:** notes and photos kept as evidence. They are encrypted in the browser with AES-256-GCM, using a key derived from the user's PIN (PBKDF2-SHA256, 600k iterations), and stored only in IndexedDB on the device. A wrong PIN cannot decrypt anything, and a forgotten PIN cannot be recovered. Photos keep their original bytes (EXIF date) as evidence. "Report (PDF)" prints all entries for a lawyer or the police.

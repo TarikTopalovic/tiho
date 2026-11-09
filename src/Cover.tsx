@@ -1,76 +1,240 @@
-import { useState } from 'react'
-import { SECRET, credits, type Cover as C } from './covers'
+import { useEffect, useState } from 'react'
+import { COVERS, SECRET, credits, type Cover as C, type Item } from './covers'
+
+// A small, real-looking site: every link goes somewhere and every page has its own address (#/...),
+// title and Back button, the way a normal recipe blog or web shop behaves.
+type Route = { p: 'home' | 'about' | 'photos' | 'cart' } | { p: 'cat' | 'item' | 'search'; v: string }
+const PATH = { cat: 'kategorija', search: 'pretraga', about: 'o-nama', photos: 'fotografije', cart: 'korpa' }
+
+function parse(hash: string): Route {
+  const [, a = '', ...rest] = hash.replace(/^#/, '').split('/')
+  const v = decodeURIComponent(rest.join('/'))
+  if (a === PATH.cat && v) return { p: 'cat', v }
+  if (COVERS.some((c) => c.path === a) && v) return { p: 'item', v }
+  if (a === PATH.search) return { p: 'search', v }
+  if (a === PATH.about) return { p: 'about' }
+  if (a === PATH.photos) return { p: 'photos' }
+  if (a === PATH.cart) return { p: 'cart' }
+  return { p: 'home' }
+}
 
 const norm = (s: string) => s.trim().toLowerCase()
+const money = (n: number) => n.toFixed(2).replace('.', ',') + ' KM'
+const plural = (n: number, [one, few, many]: [string, string, string]) =>
+  `${n} ${n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many}`
+const words = (i: Item) => [i.name, i.desc, i.cat, i.intro, ...(i.sections ?? []).flatMap((s) => s.items)].join(' ').toLowerCase()
+
+type Line = { key: string; item: Item; opt?: string; unit: number; qty: number }
 
 export default function Cover({ c, onSecret }: { c: C; onSecret: () => void }) {
+  const [route, setRoute] = useState(() => parse(location.hash))
   const [q, setQ] = useState('')
-  const [toast, setToast] = useState('')
-  const [credit, setCredit] = useState(false)
-  const shown = c.items.filter((i) => (i.name + ' ' + i.desc).toLowerCase().includes(norm(q)))
-  const say = () => { setToast(c.toast); setTimeout(() => setToast(''), 2400) }
+  const [cart, setCart] = useState<Line[]>([])
+  const link = (r: Route) => '#/' + (r.p === 'home' ? '' : r.p === 'item' ? `${c.path}/${encodeURIComponent(r.v)}` : PATH[r.p] + ('v' in r ? '/' + encodeURIComponent(r.v) : ''))
+  const find = (slug: string) => c.items.find((i) => i.slug === slug)
+
+  useEffect(() => {
+    const on = () => { setRoute(parse(location.hash)); scrollTo(0, 0) }
+    addEventListener('hashchange', on)
+    return () => removeEventListener('hashchange', on)
+  }, [])
+
+  const item = route.p === 'item' ? find(route.v) : undefined
+  const page = route.p === 'cat' ? route.v : item?.name ?? (route.p === 'about' ? c.about.title : route.p === 'cart' ? 'Korpa' : route.p === 'photos' ? 'Fotografije' : route.p === 'search' ? `Pretraga: ${route.v}` : '')
+  useEffect(() => { document.title = page ? `${page} – ${c.brand}` : c.title }, [page, c])
 
   function submit(e: React.FormEvent) {
     e.preventDefault()
-    if (norm(q) === SECRET) { setQ(''); onSecret() } // the only door into Tiho
+    if (norm(q) === SECRET) { setQ(''); onSecret(); return } // the only door into Tiho; it leaves no history entry
+    if (q.trim()) location.hash = link({ p: 'search', v: q.trim() })
   }
+
+  function add(i: Item, opt?: { name: string; add?: number }) {
+    const key = i.slug + '|' + (opt?.name ?? '')
+    setCart((cs) => cs.some((l) => l.key === key)
+      ? cs.map((l) => (l.key === key ? { ...l, qty: l.qty + 1 } : l))
+      : [...cs, { key, item: i, opt: opt?.name, unit: (i.price ?? 0) + (opt?.add ?? 0), qty: 1 }])
+  }
+  const count = cart.reduce((n, l) => n + l.qty, 0)
+
+  // plain render helpers (not components), so typing in the search doesn't remount the grid
+  const card = (i: Item) => (
+    <a className="cv-card" key={i.slug} href={link({ p: 'item', v: i.slug })}>
+      <span className="cv-card-img"><img src={`/img/${i.img}.jpg`} alt={i.name} loading="lazy" />{i.badge && <span className="cv-badge">{i.badge}</span>}</span>
+      <span className="cv-card-body">
+        <span className="cv-card-name">{i.name}</span>
+        {i.price != null
+          ? <span className="cv-price">{money(i.price)}{i.old && <s>{money(i.old)}</s>}</span>
+          : <span className="cv-card-meta">{i.meta} · ★ {i.rating?.toFixed(1).replace('.', ',')}</span>}
+        <span className="cv-card-desc">{i.desc}</span>
+      </span>
+    </a>
+  )
+  const grid = (items: Item[]) => <div className="cv-grid">{items.map(card)}</div>
+  const crumbs = (trail: [string, string?][]) => (
+    <nav className="cv-crumbs" aria-label="Putanja">
+      <a href="#/">Početna</a>
+      {trail.map(([t, h]) => <span key={t}><span aria-hidden="true">/</span>{h ? <a href={h}>{t}</a> : <span>{t}</span>}</span>)}
+    </nav>
+  )
+
+  let body: React.ReactNode
+  if (route.p === 'item' && item) body = <ItemPage key={item.slug} i={item} c={c} add={add} crumbs={crumbs([[item.cat, link({ p: 'cat', v: item.cat })], [item.name]])}
+    related={grid([...c.items.filter((x) => x.cat === item.cat && x !== item), ...c.items.filter((x) => x.cat !== item.cat)].slice(0, 4))} />
+  else if (route.p === 'cat' || route.p === 'search') {
+    const list = route.p === 'cat' ? c.items.filter((i) => i.cat === route.v) : c.items.filter((i) => words(i).includes(norm(route.v)))
+    body = (
+      <section className="cv-section">
+        {crumbs([[route.p === 'cat' ? route.v : 'Pretraga']])}
+        <div className="cv-title-row">
+          <h1>{route.p === 'cat' ? route.v : `Rezultati za „${route.v}”`}</h1>
+          <span className="cv-count">{plural(list.length, c.unit)}</span>
+        </div>
+        {list.length ? grid(list) : <p className="cv-none">Nema rezultata. Probaj drugu riječ ili pogledaj <a href="#/">sve {c.unit[2]}</a>.</p>}
+      </section>
+    )
+  } else if (route.p === 'about') body = (
+    <section className="cv-section cv-prose">{crumbs([[c.about.title]])}<h1>{c.about.title}</h1>{c.about.text.map((t) => <p key={t}>{t}</p>)}</section>
+  )
+  else if (route.p === 'photos') body = (
+    <section className="cv-section cv-prose">
+      {crumbs([['Fotografije']])}<h1>Fotografije</h1>
+      <p>Fotografije su s Wikimedia Commons, pod slobodnim licencama.</p>
+      <ul className="cv-credits">{c.items.map((i) => { const k = credits[i.img]; return <li key={i.slug}><a href={k.url} rel="noreferrer noopener" target="_blank">{i.name}</a><span>{k.author} · {k.license}</span></li> })}</ul>
+    </section>
+  )
+  else if (route.p === 'cart' && c.shop) body = <CartPage c={c} cart={cart} setCart={setCart} crumbs={crumbs([['Korpa']])} />
+  else body = (
+    <>
+      <a className="cv-hero" href={link({ p: 'item', v: c.heroSlug })}>
+        <img src={`/img/${find(c.heroSlug)!.img}.jpg`} alt="" />
+        <span className="cv-hero-text">
+          <span className="cv-kicker">{c.kicker}</span>
+          <span className="cv-h1">{c.hero}</span>
+          <span className="cv-lead">{c.heroText}</span>
+          <span className="cv-cta">{c.cta}</span>
+        </span>
+      </a>
+      {c.perks && <ul className="cv-perks">{c.perks.map((p) => <li key={p}>✓ {p}</li>)}</ul>}
+      <section className="cv-section"><h2>{c.section}</h2>{grid(c.items)}</section>
+      {c.list && (
+        <section className="cv-section">
+          <h2>{c.list.title}</h2>
+          <ul className="cv-list">{c.list.rows.map(([a, b]) => <li key={a}><span>{a}</span><b>{b}</b></li>)}</ul>
+        </section>
+      )}
+      <section className="cv-about"><h2>{c.about.title}</h2><p>{c.about.text[0]}</p><a href={link({ p: 'about' })}>Pročitaj više</a></section>
+    </>
+  )
 
   return (
     <div className={`cover c-${c.id}`}>
+      {c.strip && <div className="cv-strip">{c.strip}</div>}
       <header className="cv-head">
         <div className="cv-bar">
-          <span className="cv-brand">{c.brand}</span>
+          <a className="cv-brand" href="#/">{c.brand}</a>
           <span className="cv-tag">{c.tagline}</span>
+          {c.shop && (
+            <a className="cv-cart" href={link({ p: 'cart' })} aria-label={`Korpa, ${count}`}>
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" d="M5 8h14l-1.2 11H6.2zM9 8a3 3 0 0 1 6 0" /></svg>
+              {count > 0 && <span className="cv-dot">{count}</span>}
+            </a>
+          )}
         </div>
-        <nav className="cv-nav">{c.nav.map((n) => <button key={n} type="button" onClick={say}>{n}</button>)}</nav>
+        <nav className="cv-nav">
+          {c.cats.map((n) => <a key={n} href={link({ p: 'cat', v: n })} className={route.p === 'cat' && route.v === n ? 'on' : ''}>{n}</a>)}
+          <a href={link({ p: 'about' })} className={route.p === 'about' ? 'on' : ''}>O nama</a>
+        </nav>
         <form className="cv-search" role="search" onSubmit={submit}>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={c.search} aria-label={c.search} autoComplete="off" />
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={c.search} aria-label={c.search} autoComplete="off" enterKeyHint="search" />
           <button type="submit" aria-label="Traži">
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m20 20-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
           </button>
         </form>
       </header>
 
-      <main className="cv-main">
-        {!q && (
-          <section className="cv-hero">
-            <img src={`/img/${c.items[0].img}.jpg`} alt="" />
-            <div className="cv-hero-text">
-              <span className="cv-kicker">{c.kicker}</span>
-              <h1>{c.hero}</h1>
-              <p>{c.heroText}</p>
-              <button type="button" className="cv-cta" onClick={say}>{c.cta}</button>
-            </div>
-          </section>
-        )}
-        <section className="cv-section">
-          <h2>{q ? `Rezultati za „${q}”` : c.section}</h2>
-          {shown.length === 0 && <p className="cv-none">Nema rezultata. Probaj drugu riječ.</p>}
-          <div className="cv-grid">
-            {shown.map((i) => (
-              <button type="button" className="cv-card" key={i.img} onClick={say}>
-                <img src={`/img/${i.img}.jpg`} alt={i.name} loading="lazy" />
-                <span className="cv-card-body">
-                  <span className="cv-card-name">{i.name}</span>
-                  <span className="cv-card-meta">{i.meta}</span>
-                  <span className="cv-card-desc">{i.desc}</span>
-                </span>
-              </button>
-            ))}
-          </div>
-        </section>
-      </main>
+      <main className="cv-main">{body}</main>
 
       <footer className="cv-foot">
+        <div className="cv-foot-cols">
+          <div><b>{c.brand}</b><span>{c.tagline}</span></div>
+          <div><b>Kategorije</b>{c.cats.map((n) => <a key={n} href={link({ p: 'cat', v: n })}>{n}</a>)}</div>
+          <div><b>Informacije</b><a href={link({ p: 'about' })}>O nama</a><a href={link({ p: 'photos' })}>Fotografije</a></div>
+        </div>
         <span>{c.footer}</span>
-        <button type="button" onClick={() => setCredit(!credit)}>Fotografije: Wikimedia Commons</button>
-        {credit && (
-          <ul className="cv-credits">
-            {c.items.map((i) => { const k = credits[i.img]; return <li key={i.img}><a href={k.url} rel="noreferrer noopener" target="_blank">{i.name}</a>: {k.author}, {k.license}</li> })}
-          </ul>
-        )}
       </footer>
-      {toast && <div className="cv-toast" role="status">{toast}</div>}
     </div>
+  )
+}
+
+function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item, o?: { name: string; add?: number }) => void; crumbs: React.ReactNode; related: React.ReactNode }) {
+  const [opt, setOpt] = useState(0)
+  const [added, setAdded] = useState(false)
+  const o = i.options?.values[opt]
+  return (
+    <article className="cv-section">
+      {crumbs}
+      <div className="cv-item">
+        <img className="cv-item-img" src={`/img/${i.img}.jpg`} alt={i.name} />
+        <div className="cv-item-info">
+          {i.badge && <span className="cv-chip">{i.badge}</span>}
+          <h1>{i.name}</h1>
+          {i.by && <p className="cv-byline">★ {i.rating!.toFixed(1).replace('.', ',')} ({i.reviews} ocjena) · {i.by} · {i.date}</p>}
+          {i.price != null && <p className="cv-price big">{money(i.price + (o?.add ?? 0))}{i.old && <s>{money(i.old)}</s>}</p>}
+          {i.intro && <p className="cv-lead">{i.intro}</p>}
+          {i.facts && <dl className="cv-facts">{i.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+          {i.options && (
+            <fieldset className="cv-opts">
+              <legend>{i.options.label}</legend>
+              <div>{i.options.values.map((v, n) => <button type="button" key={v.name} className={n === opt ? 'on' : ''} aria-pressed={n === opt} onClick={() => setOpt(n)}>{v.name}</button>)}</div>
+            </fieldset>
+          )}
+          {c.shop && (
+            <div className="cv-buy">
+              <button type="button" className="cv-cta" onClick={() => { add(i, o); setAdded(true) }}>{c.shop.add}</button>
+              {added && <a href="#/korpa">✓ {c.shop.added}. Pogledaj korpu</a>}
+            </div>
+          )}
+        </div>
+      </div>
+      {i.sections?.map((s) => {
+        const L = s.ordered ? 'ol' : 'ul'
+        return <section key={s.title} className="cv-block"><h2>{s.title}</h2><L className={s.ordered ? 'cv-steps' : 'cv-bullets'}>{s.items.map((x) => <li key={x}>{x}</li>)}</L></section>
+      })}
+      {i.tip && <aside className="cv-tip"><b>Savjet</b><p>{i.tip}</p></aside>}
+      <section className="cv-section"><h2>{c.shop ? 'Možda vam se svidi' : 'Probajte i ovo'}</h2>{related}</section>
+    </article>
+  )
+}
+
+function CartPage({ c, cart, setCart, crumbs }: { c: C; cart: Line[]; setCart: React.Dispatch<React.SetStateAction<Line[]>>; crumbs: React.ReactNode }) {
+  const [tried, setTried] = useState(false)
+  const qty = (key: string, d: number) => setCart((cs) => cs.map((l) => (l.key === key ? { ...l, qty: l.qty + d } : l)).filter((l) => l.qty > 0))
+  const total = cart.reduce((s, l) => s + l.unit * l.qty, 0)
+  return (
+    <section className="cv-section">
+      {crumbs}
+      <h1>Korpa</h1>
+      {!cart.length ? <p className="cv-none">Korpa je prazna. <a href="#/">Nastavi kupovinu</a></p> : (
+        <>
+          <ul className="cv-lines">
+            {cart.map((l) => (
+              <li key={l.key}>
+                <img src={`/img/${l.item.img}.jpg`} alt="" />
+                <span className="cv-line-info"><b>{l.item.name}</b>{l.opt && <span>{l.opt}</span>}<span>{money(l.unit)}</span></span>
+                <span className="cv-qty">
+                  <button type="button" aria-label="Manje" onClick={() => qty(l.key, -1)}>−</button>
+                  <span>{l.qty}</span>
+                  <button type="button" aria-label="Više" onClick={() => qty(l.key, 1)}>+</button>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="cv-total"><span>Ukupno</span><b>{money(total)}</b></p>
+          <button type="button" className="cv-cta wide" onClick={() => setTried(true)}>Naruči</button>
+          {tried && <p className="cv-notice" role="status">{c.shop!.closed}</p>}
+        </>
+      )}
+    </section>
   )
 }

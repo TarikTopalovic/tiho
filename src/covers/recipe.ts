@@ -1,0 +1,172 @@
+import type { Cover } from '.'
+
+export const recipe: Cover = {
+  id: 'recipe', path: 'recept', title: 'Domaća kuhinja – recepti kao kod nane', icon: '🥧', brand: 'Domaća kuhinja', tagline: 'Recepti kao kod nane',
+  cats: ['Pite', 'Glavna jela', 'Peciva', 'Kolači'], unit: ['recept', 'recepta', 'recepata'],
+  kicker: 'Recept sedmice', hero: 'Zeljanica kao nekad', heroSlug: 'zeljanica', cta: 'Pogledaj recept',
+  heroText: 'Tanke jufke, svježi sir i mladi špinat. Korak po korak, s naninim trikom za hrskave rubove.',
+  section: 'Najnoviji recepti', search: 'Traži recept ili sastojak…',
+  items: [
+    {
+      slug: 'zeljanica', img: 'zeljanica', name: 'Zeljanica', cat: 'Pite', meta: '75 min · Srednje', by: 'Nana Hajra', date: '2. 11. 2026.', rating: 4.9, reviews: 132,
+      desc: 'Pita sa špinatom i svježim sirom, savijena u puž.',
+      intro: 'Zeljanica kakvu je nana pravila nedjeljom: mekana iznutra, hrskava po rubovima. Umjesto špinata možeš staviti i blitvu.',
+      facts: [['Priprema', '75 min'], ['Porcije', '6'], ['Težina', 'Srednje']],
+      sections: [
+        { title: 'Sastojci', items: ['500 g kora za pitu', '500 g špinata ili blitve', '400 g svježeg kravljeg sira', '2 jaja', '150 ml kisele pavlake', '1 kašika griza', '100 ml ulja', '1 kašičica soli', '200 ml mineralne vode za zalijevanje'] },
+        { title: 'Priprema', ordered: true, items: [
+          'Špinat operi, odstrani tvrde peteljke i sitno nasjeckaj. Posoli, ostavi 10 minuta pa dobro iscijedi rukama.',
+          'U zdjeli pomiješaj špinat, sir, jaja, pavlaku i griz.',
+          'Rernu zagrij na 220 °C, a okruglu tepsiju namaži uljem.',
+          'Uzmi dvije kore, poprskaj ih uljem, rasporedi fil duž ruba i uvij u rolat. Rolat savij u puž u sredini tepsije.',
+          'Ponavljaj s ostalim korama i nastavljaj puž dok ne potrošiš fil.',
+          'Odozgo premaži uljem i peci 35–40 minuta, dok ne porumeni.',
+          'Vruću pitu poprskaj mineralnom vodom, pokrij čistom krpom i ostavi 10 minuta da omekša.',
+        ] },
+      ],
+      tip: 'Kašika griza u filu upije višak vode iz špinata, pa dno ostaje suho, a rubovi hrskavi.',
+    },
+    {
+      slug: 'burek', img: 'burek', name: 'Burek sa mesom', cat: 'Pite', meta: '90 min · Srednje', by: 'Amra K.', date: '28. 10. 2026.', rating: 4.8, reviews: 214,
+      desc: 'Razvučene jufke, mljevena junetina i crveni luk.',
+      intro: 'Pravi burek je samo s mesom i lukom, sve ostalo su pite. Ovaj recept radi i s kupovnim korama.',
+      facts: [['Priprema', '90 min'], ['Porcije', '6'], ['Težina', 'Srednje']],
+      sections: [
+        { title: 'Sastojci', items: ['500 g kora za pitu', '600 g mljevene junetine', '2 glavice crvenog luka', '1 kašičica soli', '½ kašičice bibera', '100 ml ulja', '100 ml vode'] },
+        { title: 'Priprema', ordered: true, items: [
+          'Luk sitno nasjeckaj i pomiješaj s mesom, solju i biberom. Ostavi da odstoji 15 minuta.',
+          'Rernu zagrij na 220 °C i namaži tepsiju uljem.',
+          'Dvije kore poprskaj uljem, uzduž ruba stavi tanku traku mesa i uvij u rolat.',
+          'Rolate slaži u tepsiju u obliku puža.',
+          'Premaži uljem i peci 40 minuta.',
+          'Vrući burek poprskaj vodom i pokrij krpom na 10 minuta.',
+        ] },
+      ],
+      tip: 'Meso ne prži unaprijed: sirovo meso pusti sok u kore i burek ostane sočan.',
+    },
+    {
+      slug: 'somun', img: 'cevapi', name: 'Domaći somun', cat: 'Peciva', meta: '2 h · Lako', by: 'Selma', date: '21. 10. 2026.', rating: 4.7, reviews: 96,
+      desc: 'Mekan somun s pečenim mrežastim vrhom, kao iz ćevabdžinice.',
+      intro: 'Uz ćevape, uz čorbu ili samo s kajmakom. Tijesto je mekano i ljepljivo, i tako treba biti.',
+      facts: [['Priprema', '2 h'], ['Komada', '4'], ['Težina', 'Lako']],
+      sections: [
+        { title: 'Sastojci', items: ['500 g brašna T-400', '7 g suhog kvasca', '1 kašičica šećera', '1 kašičica soli', '350 ml mlake vode', '1 jaje za premazivanje', 'čurekot (crni kim) za posipanje'] },
+        { title: 'Priprema', ordered: true, items: [
+          'Kvasac i šećer razmuti u malo mlake vode i ostavi 10 minuta da se zapjeni.',
+          'Dodaj brašno, so i ostatak vode pa zamijesi mekano tijesto.',
+          'Pokrij i ostavi na toplom sat vremena da se udvostruči.',
+          'Podijeli na četiri dijela i rukama razvuci krugove debljine prsta. Pusti ih da odmore 20 minuta.',
+          'Ivicom dlana utisni mrežu kockica na vrhu, premaži jajetom i pospi čurekotom.',
+          'Peci na 250 °C 10–12 minuta, pa somune odmah pokrij krpom.',
+        ] },
+      ],
+    },
+    {
+      slug: 'sarma', img: 'sarma', name: 'Sarma u kiselom kupusu', cat: 'Glavna jela', meta: '3 h · Srednje', by: 'Nana Hajra', date: '14. 10. 2026.', rating: 4.9, reviews: 178,
+      desc: 'Kiseli kupus, riža i meso, krčkano polahko u loncu.',
+      intro: 'Zimsko jelo koje je sutradan još bolje. Kuhaj je polahko, nikad na jakoj vatri.',
+      facts: [['Priprema', '3 h'], ['Porcije', '8'], ['Težina', 'Srednje']],
+      sections: [
+        { title: 'Sastojci', items: ['1 glavica kiselog kupusa (oko 20 listova)', '600 g mljevene junetine', '100 g riže', '1 glavica luka', '1 kašika aleve paprike', 'so i biber', '200 g suhog mesa', '2 kašike ulja'] },
+        { title: 'Priprema', ordered: true, items: [
+          'Listove kupusa odvoji, a ako su preslani, potopi ih na sat vremena u hladnu vodu.',
+          'Luk sitno nasjeckaj i pomiješaj s mesom, opranom rižom, paprikom, solju i biberom.',
+          'Na svaki list stavi kašiku fila, uvij i krajeve ugurni prstom.',
+          'Dno lonca obloži sitnim kupusom, složi sarme i između njih suho meso.',
+          'Prelij vodom da ih prekrije, poklopi tanjirom i kuhaj na laganoj vatri 2,5 sata.',
+        ] },
+      ],
+      tip: 'Tanjir preko sarmi drži ih na mjestu da se ne odmotaju dok krčkaju.',
+    },
+    {
+      slug: 'sogan-dolma', img: 'dolma', name: 'Sogan dolma', cat: 'Glavna jela', meta: '2 h · Zahtjevno', by: 'Merima iz Tuzle', date: '7. 10. 2026.', rating: 4.8, reviews: 64,
+      desc: 'Punjeni luk s mesom i rižom, preliven kiselim mlijekom.',
+      intro: 'Sarajevsko jelo za posebne prilike. Traži strpljenja, ali se isplati.',
+      facts: [['Priprema', '2 h'], ['Porcije', '6'], ['Težina', 'Zahtjevno']],
+      sections: [
+        { title: 'Sastojci', items: ['10 srednjih glavica crvenog luka', '400 g mljevene junetine', '80 g riže', '1 kašičica aleve paprike', 'so i biber', '2 kašike paradajz pirea', '400 ml kiselog mlijeka', '1 kašika brašna'] },
+        { title: 'Priprema', ordered: true, items: [
+          'Luk oljušti, odsijeci vrh i kuhaj u slanoj vodi 10 minuta.',
+          'Ohlađeni luk pažljivo razdvoji na slojeve.',
+          'Pomiješaj meso, rižu, papriku, so i biber.',
+          'Svaki sloj luka napuni filom i zatvori ga.',
+          'Dolme složi u šerpu, zalij vodom s paradajz pireom i kuhaj 45 minuta.',
+          'Kiselo mlijeko izmiješaj s brašnom i prelij preko toplih dolmi pred služenje.',
+        ] },
+      ],
+    },
+    {
+      slug: 'posna-sarma', img: 'japrak', name: 'Posna sarma', cat: 'Glavna jela', meta: '80 min · Lako', by: 'Amra K.', date: '30. 9. 2026.', rating: 4.6, reviews: 41,
+      desc: 'Sarmice s rižom i povrćem, bez mesa.',
+      intro: 'Lagana verzija sarme, odlična i hladna, sutradan.',
+      facts: [['Priprema', '80 min'], ['Porcije', '6'], ['Težina', 'Lako']],
+      sections: [
+        { title: 'Sastojci', items: ['1 glavica kiselog kupusa', '200 g riže', '2 glavice luka', '2 mrkve', '1 kašika aleve paprike', '3 kašike ulja', 'so, biber, peršun'] },
+        { title: 'Priprema', ordered: true, items: [
+          'Na ulju prodinstaj luk i naribanu mrkvu.',
+          'Dodaj rižu, papriku i začine pa miješaj dvije minute.',
+          'Fil zamotaj u listove kupusa.',
+          'Složi u šerpu, nalij vodom i kuhaj 50 minuta na laganoj vatri.',
+          'Pospi sjeckanim peršunom pred služenje.',
+        ] },
+      ],
+    },
+    {
+      slug: 'tufahije', img: 'tufahije', name: 'Tufahije', cat: 'Kolači', meta: '60 min · Lako', by: 'Selma', date: '23. 9. 2026.', rating: 4.9, reviews: 155,
+      desc: 'Kuhane jabuke punjene orasima, sa šlagom.',
+      intro: 'Najdraži bosanski desert. Biraj čvrste, kisele jabuke da se ne raspadnu u agdi.',
+      facts: [['Priprema', '60 min'], ['Porcije', '6'], ['Težina', 'Lako']],
+      sections: [
+        { title: 'Sastojci', items: ['6 čvrstih kiselih jabuka', '500 g šećera', '1 l vode', '1 limun', '150 g mljevenih oraha', '2 kašike šećera za fil', '200 ml slatke pavlake', '6 višanja iz kompota'] },
+        { title: 'Priprema', ordered: true, items: [
+          'Jabuke oguli i izdubi im sredinu, a kore sačuvaj.',
+          'Vodu, šećer, limun i kore kuhaj 5 minuta da dobiješ agdu.',
+          'Jabuke kuhaj u agdi 10–12 minuta, dok ne omekšaju a ostanu cijele.',
+          'Orahe pomiješaj sa šećerom i kašikom agde pa napuni ohlađene jabuke.',
+          'Prelij s malo agde, ukrasi šlagom i višnjom.',
+        ] },
+      ],
+      tip: 'Jabuke okreni jednom dok se kuhaju, da obje strane budu jednako mekane.',
+    },
+    {
+      slug: 'baklava', img: 'baklava', name: 'Baklava s orasima', cat: 'Kolači', meta: '2 h · Zahtjevno', by: 'Nana Hajra', date: '16. 9. 2026.', rating: 5.0, reviews: 241,
+      desc: 'Tanke kore, orasi i agda. Za Bajram i svaki drugi dan.',
+      intro: 'Pravilo je jednostavno: jedno vruće, drugo hladno. Hladna agda ide na vruću baklavu.',
+      facts: [['Priprema', '2 h'], ['Komada', '30'], ['Težina', 'Zahtjevno']],
+      sections: [
+        { title: 'Sastojci', items: ['500 g tankih kora za baklavu', '400 g mljevenih oraha', '250 g maslaca', 'Za agdu: 600 g šećera, 500 ml vode, ½ limuna, 1 vanilin šećer'] },
+        { title: 'Priprema', ordered: true, items: [
+          'Prvo skuhaj agdu: šećer, vodu i limun kuhaj 10 minuta pa ostavi da se ohladi.',
+          'Otopi maslac i premaži tepsiju.',
+          'Slaži kore premazane maslacem, a na svaku treću pospi orahe.',
+          'Zadnjih pet kora stavi bez oraha.',
+          'Oštrim nožem izreži rombove do dna, pa peci na 170 °C oko sat vremena.',
+          'Ohlađenu agdu prelij po vrućoj baklavi i ostavi da upije preko noći.',
+        ] },
+      ],
+    },
+    {
+      slug: 'hurmasice', img: 'hurmasice', name: 'Hurmašice', cat: 'Kolači', meta: '50 min · Lako', by: 'Merima iz Tuzle', date: '9. 9. 2026.', rating: 4.8, reviews: 119,
+      desc: 'Mekani kolači natopljeni agdom, s orahom na vrhu.',
+      intro: 'Brze, sigurne i uvijek ih nestane prve. Šaru napraviš na sitnom rendetu.',
+      facts: [['Priprema', '50 min'], ['Komada', '30'], ['Težina', 'Lako']],
+      sections: [
+        { title: 'Sastojci', items: ['250 g maslaca', '2 jaja', '100 g šećera', '1 prašak za pecivo', '1 vanilin šećer', 'oko 500 g brašna', '50 g oraha za ukras', 'Za agdu: 500 g šećera, 400 ml vode, ½ limuna'] },
+        { title: 'Priprema', ordered: true, items: [
+          'Skuhaj agdu i ostavi da se ohladi.',
+          'Umuti maslac, jaja i šećer, dodaj prašak i vanilin šećer.',
+          'Postepeno dodaj brašno dok ne dobiješ mekano tijesto.',
+          'Oblikuj izdužene kolačiće, pritisni ih o rende da dobiju šaru i utisni pola oraha.',
+          'Peci na 180 °C 20–25 minuta.',
+          'Hladnu agdu prelij po vrućim hurmašicama.',
+        ] },
+      ],
+    },
+  ],
+  perks: ['Svi recepti isprobani u našoj kuhinji', 'Novi recept svake sedmice', 'Recepte šalju i čitaoci'],
+  about: { title: 'O nama', text: [
+    'Domaća kuhinja je počela kao sveska s naninim receptima. Danas skupljamo recepte iz cijele Bosne i Hercegovine, od pita i čorbi do kolača za Bajram.',
+    'Svaki recept prvo skuhamo sami i zapišemo ga onako kako bismo ga objasnili prijateljici: jednostavno i bez preskakanja koraka.',
+  ] },
+  footer: '© 2026 Domaća kuhinja. Sva prava zadržana.',
+}
