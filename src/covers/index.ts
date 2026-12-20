@@ -7,12 +7,17 @@ import { recipe } from './recipe'
 
 export type Section = { title: string; items: string[]; ordered?: boolean }
 export type Item = {
-  slug: string; img: keyof typeof credits; name: string; cat: string; desc: string
+  slug: string; img?: keyof typeof credits; name: string; cat: string; desc: string
   meta?: string                                     // recipe: "75 min · Srednje"
   price?: number; old?: number; badge?: string      // shops
   options?: { label: string; values: { name: string; add?: number }[] }
   facts?: [string, string][]; intro?: string; sections?: Section[]; tip?: string
   by?: string; date?: string; rating?: number; reviews?: number
+  // No photo: a drawn icon takes its place (covers/Icons.tsx). The rest marks the pages that are more than text:
+  icon?: string                                     // name in covers/Icons.tsx
+  city?: number                                     // weather: index in covers/forecast.ts CITIES; the page shows the forecast
+  puzzle?: { words: string[]; size: number; seed: number } // word search: the page shows the playable grid
+  sign?: number                                     // horoscope: 0 = Ovan; the page adds this week's text
 }
 export type Cover = {
   id: string; path: string; title: string; icon: string; brand: string; tagline: string; strip?: string
