@@ -24,6 +24,7 @@ const OTHER_ENGINES = new Set(['320x568', '375x667', '932x430', '568x320', '768x
 const COVERS: [string, string][] = [['recept', 'Domaća kuhinja'], ['jelo', 'Pizzeria Bašta'], ['proizvod', 'LANA'], ['grad', 'Vremenar'],
   ['znak', 'Nebeski krug'], ['osmosmjerka', 'Slovolov'], ['clanak', 'Dvanaesti igrač']]
 const SHOTS = process.env.SWEEP_SHOTS
+test.use({ serviceWorkers: 'block' }) // page.route cannot see what a service worker fetches (WebKit), and no test may reach the real weather service
 
 const forecast = Array.from({ length: 10 }, () => ({
   current: { temperature_2m: 3.4, weather_code: 3 },

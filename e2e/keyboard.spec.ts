@@ -6,7 +6,7 @@ import { door } from './tenant.ts'
 
 // WebKit is left out on purpose: Safari's default is not to Tab onto buttons and links (Option+Tab does), so there is nothing
 // of the app to test there. The app uses native buttons and links, so it follows whatever the browser is set to.
-test.beforeEach(({}, info) => test.skip(!['chromium', 'firefox'].includes(info.project.name), 'keyboard in Chromium and Firefox'))
+test.beforeEach(({ isMobile, browserName }) => test.skip(isMobile || browserName === 'webkit', 'keyboard in desktop Chromium and Firefox'))
 
 /** The focused element, as the person sees it: its box, and whether a focus ring (outline or shadow, own or its label's) is drawn. */
 const focused = (page: Page) => page.evaluate(() => {
