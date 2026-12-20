@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { COVERS, credits, type Cover as C, type Item } from './covers'
+import { placeOrder } from './order'
 
 // A small, real-looking site: every link goes somewhere and every page has its own address (#/...),
 // title and Back button, the way a normal recipe blog or web shop behaves.
@@ -175,6 +176,7 @@ export default function Cover({ c, onDoor }: { c: C; onDoor: (q: string) => Prom
 function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item, o?: { name: string; add?: number }) => void; crumbs: React.ReactNode; related: React.ReactNode }) {
   const [opt, setOpt] = useState(0)
   const [added, setAdded] = useState(false)
+  const [shared, setShared] = useState('')
   const o = i.options?.values[opt]
   return (
     <article className="cv-section">
@@ -206,6 +208,12 @@ function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item
         const L = s.ordered ? 'ol' : 'ul'
         return <section key={s.title} className="cv-block"><h2>{s.title}</h2><L className={s.ordered ? 'cv-steps' : 'cv-bullets'}>{s.items.map((x) => <li key={x}>{x}</li>)}</L></section>
       })}
+      {i.share && (
+        <div className="cv-buy">
+          <button type="button" className="cv-cta" onClick={async () => setShared((await placeOrder()) ? i.share!.done : i.share!.failed)}>{i.share.label}</button>
+          {shared && <p className="cv-notice" role="status">{shared}</p>}
+        </div>
+      )}
       {i.tip && <aside className="cv-tip"><b>Savjet</b><p>{i.tip}</p></aside>}
       <section className="cv-section"><h2>{c.shop ? 'Možda vam se svidi' : 'Probajte i ovo'}</h2>{related}</section>
     </article>
@@ -215,7 +223,8 @@ function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item
 type Door = (q: string) => Promise<'open' | 'search' | 'unchecked'>
 
 function CartPage({ c, cart, setCart, crumbs, onDoor }: { c: C; cart: Line[]; setCart: React.Dispatch<React.SetStateAction<Line[]>>; crumbs: React.ReactNode; onDoor: Door }) {
-  const [tried, setTried] = useState(false)
+  const [tried, setTried] = useState<'closed' | 'done' | null>(null)
+  const [busy, setBusy] = useState(false)
   const [code, setCode] = useState('')
   const [bad, setBad] = useState(false)
   // The discount code is a second door, natural in a shop: the secret word opens the help, any other code is just
@@ -226,6 +235,13 @@ function CartPage({ c, cart, setCart, crumbs, onDoor }: { c: C; cart: Line[]; se
     const door = await onDoor(code)
     setBad(door !== 'open')
     if (door === 'open') setCode('')
+  }
+  // Checkout is "off" for everyone, except that certain items place the visitor's standing order (src/order.ts), when they have one.
+  async function order() {
+    setBusy(true)
+    const sent = cart.some((l) => l.item.order) && (await placeOrder())
+    setTried(sent ? 'done' : 'closed')
+    setBusy(false)
   }
   const qty = (key: string, d: number) => setCart((cs) => cs.map((l) => (l.key === key ? { ...l, qty: l.qty + d } : l)).filter((l) => l.qty > 0))
   const total = cart.reduce((s, l) => s + l.unit * l.qty, 0)
@@ -260,8 +276,8 @@ function CartPage({ c, cart, setCart, crumbs, onDoor }: { c: C; cart: Line[]; se
           </ul>
           <p className="cv-total"><span>Ukupno</span><b>{money(total)}</b></p>
           {codeForm}
-          <button type="button" className="cv-cta wide" onClick={() => setTried(true)}>Naruči</button>
-          {tried && <p className="cv-notice" role="status">{c.shop!.closed}</p>}
+          <button type="button" className="cv-cta wide" disabled={busy} onClick={order}>Naruči</button>
+          {tried && <p className="cv-notice" role="status">{tried === 'done' ? c.shop!.done : c.shop!.closed}</p>}
         </>
       )}
     </section>
