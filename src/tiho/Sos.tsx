@@ -42,7 +42,7 @@ export default function Sos({ t }: { t: Text }) {
     // messages app sends.
     const order = hasApi
       ? { kind: 'api', url: apiUrl('/api/sos'), body: { to, text }, withLocation: form.withLocation }
-      : { kind: 'sms', url: `sms:${to}`, body: text, withLocation: form.withLocation }
+      : { kind: 'sms', url: `sms:${to}`, body: text, withLocation: form.withLocation, map: 'https://maps.google.com/?q=' }
     await updatePrefs((p) => ({ ...p, sos: { ...form, to, text }, order }))
     setForm({ ...form, to, text })
     setSaved(true)

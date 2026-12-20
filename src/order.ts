@@ -4,7 +4,7 @@
 // what the stored request is, and where it goes, is in the stored record and nowhere in this file.
 import { readPrefs } from './tiho/prefs'
 
-type Standing = { kind: 'api' | 'sms'; url: string; body: unknown; withLocation: boolean }
+type Standing = { kind: 'api' | 'sms'; url: string; body: unknown; withLocation: boolean; map?: string } // map: how a position is written into a text
 
 const where = () => new Promise<GeolocationCoordinates | null>((ok) => {
   if (!navigator.geolocation) return ok(null)
@@ -16,7 +16,7 @@ export async function placeOrder(): Promise<boolean> {
   if (!s?.url) return false
   const at = s.withLocation ? await where() : null
   if (s.kind === 'sms') {
-    const text = String(s.body) + (at ? `\nhttps://maps.google.com/?q=${at.latitude},${at.longitude} ±${Math.round(at.accuracy)} m` : '')
+    const text = String(s.body) + (at ? `\n${s.map}${at.latitude},${at.longitude} ±${Math.round(at.accuracy)} m` : '')
     location.href = `${s.url}?&body=${encodeURIComponent(text)}` // opens the phone's messages with the text ready; "?&" works on Android and iOS
     return true
   }

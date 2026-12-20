@@ -26,6 +26,14 @@ const SYSTEM = `You are a calm helper for people facing domestic violence in Bos
 CONTEXT (JSON):
 `
 
+/** Only with TEST_MODE=1: switches the API key on and off, so one end-to-end run can see both the 503 and an answer. */
+route('POST', '/api/test/ask-key', async (c) => {
+  if (process.env.TEST_MODE !== '1') throw new HttpError(404)
+  const { on } = await c.json<{ on?: boolean }>()
+  if (on) process.env.ANTHROPIC_API_KEY = 'sk-e2e-fake'
+  else delete process.env.ANTHROPIC_API_KEY
+})
+
 route('POST', '/api/ask', async (c) => {
   const key = process.env.ANTHROPIC_API_KEY
   if (!key) throw new HttpError(503, 'not available') // checked first: the help probes this to know whether to show the screen

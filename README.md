@@ -10,6 +10,9 @@ CS412 Web Application Development project (Tarik, Eman, Hanan). TypeScript + Rea
 - **Encrypted diary:** notes and photos kept as evidence. They are encrypted in the browser with AES-256-GCM, using a key derived from the user's PIN (PBKDF2-SHA256, 600k iterations), and stored only in IndexedDB on the device. A wrong PIN cannot decrypt anything, and a forgotten PIN cannot be recovered. Photos keep their original bytes (EXIF date) as evidence. "Report (PDF)" prints all entries for a lawyer or the police.
 - **Hide everything:** the red Exit button or the Esc key go back to a fresh cover and lock the diary. So do switching to another app or tab, and 5 minutes of inactivity.
 
+## Server (optional)
+A small Node server (`server/`, see `server/README.md`) adds, only when the help is built with its address (`TIHO_API`): a silent SOS and check-in timer that texts a trusted person (also triggered from the cover: order "Pizza Mama", "Poklon bon 20 KM", or share the chamomile-tea recipe), end-to-end encrypted chat with counselors, an AI helper, NGO-maintained phone numbers (`/admin/`), time-stamps for diary entries and a cloud backup of the diary whose key is split 2-of-3. Without a server every one of these screens is hidden and nothing else changes.
+
 ## Run
 ```
 npm install

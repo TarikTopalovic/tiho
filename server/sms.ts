@@ -7,9 +7,12 @@ export const mask = (n: string) => n.slice(0, 5) + '…' + n.slice(-2)
 
 /** Only with TEST_MODE=1 (the end-to-end tests): the last text "sent" by the console provider. Never set otherwise. */
 let last: { line: string; text: string } | undefined
-route('GET', '/api/test/last-sms', () => {
+const lastTo = new Map<string, { line: string; text: string }>()
+/** The last text, or with ?to=<full number> the last one sent to that number (so parallel tests do not see each other's). */
+route('GET', '/api/test/last-sms', (c) => {
   if (process.env.TEST_MODE !== '1') throw new HttpError(404)
-  return last ?? { line: '', text: '' }
+  const to = c.url.searchParams.get('to')
+  return (to ? lastTo.get(to) : last) ?? { line: '', text: '' }
 })
 
 const env = (k: string) => process.env[k] ?? ''
@@ -36,7 +39,7 @@ export async function send(to: string, text: string) {
     case 'console': {
       const line = `sms to ${mask(to)}`
       console.log(line)
-      if (process.env.TEST_MODE === '1') last = { line, text }
+      if (process.env.TEST_MODE === '1') { last = { line, text }; lastTo.set(to, last) }
       return
     }
     default: throw new Error('unknown SMS_PROVIDER')

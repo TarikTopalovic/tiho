@@ -5,17 +5,37 @@ import { defineConfig, devices } from '@playwright/test'
 // A fake microphone for the voice-note test (Chromium and Firefox; WebKit has none, see e2e/diary.spec.ts).
 const FAKE_MIC = ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream']
 
+const SERVER = 'http://localhost:8887'
+const PASSWORD = 'e2e-only-password-1' // a made-up password for two throw-away accounts in a throw-away database
+
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
   retries: process.env.CI ? 1 : 0,
-  use: { baseURL: 'http://localhost:4173', trace: 'retain-on-failure' },
-  webServer: {
-    command: 'npm run build && npx vite preview --port 4173 --strictPort',
-    url: 'http://localhost:4173',
-    reuseExistingServer: !process.env.CI,
-    timeout: 180_000,
-  },
+  use: { baseURL: 'http://localhost:4273', trace: 'retain-on-failure' },
+  webServer: [
+    {
+      // The cover and the help, built with the server's address inside the help, and the admin pages the server serves.
+      command: 'npm run build && npm run build:admin && npx vite preview --port 4273 --strictPort',
+      url: 'http://localhost:4273',
+      reuseExistingServer: !process.env.CI,
+      timeout: 240_000,
+      env: { TIHO_API: SERVER },
+    },
+    {
+      // The real server, on a fresh database, with two accounts, SMS to the console, and the fakes below as the outside world.
+      command: `rm -f test-results/e2e.db* && mkdir -p test-results && printf '${PASSWORD}\\n' | node server/cli.ts create-user admin@e2e.test admin Tiho && printf '${PASSWORD}\\n' | node server/cli.ts create-user ngo@e2e.test ngo "Organizacija A" && node server/index.ts`,
+      url: `${SERVER}/api/health`,
+      reuseExistingServer: !process.env.CI,
+      timeout: 60_000,
+      env: {
+        PORT: '8887', DB_PATH: 'test-results/e2e.db', TEST_MODE: '1', SMS_PROVIDER: 'console', PUBLIC_URL: SERVER,
+        ALLOWED_ORIGINS: 'http://localhost:4273', LIMIT_SCALE: '1000', SOS_DAILY_CAP: '100000', ASK_DAILY_CAP: '100000',
+        TSA_URL: 'http://localhost:8892/tsr', ANTHROPIC_BASE_URL: 'http://localhost:8891',
+      },
+    },
+    { command: 'node e2e/fakes.ts', url: 'http://localhost:8892', reuseExistingServer: !process.env.CI, timeout: 30_000 },
+  ],
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'], launchOptions: { args: FAKE_MIC } } },
     { name: 'firefox', use: { ...devices['Desktop Firefox'], launchOptions: { firefoxUserPrefs: { 'media.navigator.streams.fake': true, 'media.navigator.permission.disabled': true } } } },

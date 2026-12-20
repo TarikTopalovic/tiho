@@ -47,11 +47,12 @@ export const periodic = () => jobs
 // ponytail: in-memory rate limits, fine for one server process; move them to the database if it ever runs on several.
 const hits = new Map<string, number[]>()
 export const resetLimits = () => hits.clear() // for tests
-/** Allows `max` calls per `windowMs` for `key` (e.g. 'sos:' + ip), else throws 429. */
+/** Allows `max` calls per `windowMs` for `key` (e.g. 'sos:' + ip), else throws 429. LIMIT_SCALE multiplies every limit: only
+ *  the end-to-end tests set it, because all their browsers share one address. */
 export function limit(key: string, max: number, windowMs: number) {
   const now = Date.now()
   const recent = (hits.get(key) ?? []).filter((t) => now - t < windowMs)
-  if (recent.length >= max) throw new HttpError(429, 'too many requests')
+  if (recent.length >= max * Number(process.env.LIMIT_SCALE || 1)) throw new HttpError(429, 'too many requests')
   recent.push(now)
   hits.set(key, recent)
 }

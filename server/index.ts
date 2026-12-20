@@ -1,7 +1,9 @@
 // Tiho's server: a separate service on its own domain, never linked from the cover. The help (inside the encrypted
 // bundle) talks to it, and NGOs use its /admin pages. It keeps as little as it can and never logs what people write.
 // Run: node server/index.ts (Node 24 runs TypeScript directly). Settings come from the environment: server/README.md.
+import { mkdirSync } from 'node:fs'
 import { createServer, type IncomingMessage, type Server } from 'node:http'
+import { dirname } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { HttpError, pendingMigrations, periodic, route, routes } from './core.ts'
 
@@ -27,6 +29,7 @@ async function readJson(req: IncomingMessage, max: number) {
 
 /** Opens the database and runs the schema steps that have not run yet (also used by the command-line tool). */
 export function openDb(dbPath: string) {
+  if (dbPath !== ':memory:') mkdirSync(dirname(dbPath), { recursive: true })
   const db = new DatabaseSync(dbPath)
   db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; CREATE TABLE IF NOT EXISTS _migrations (n INTEGER PRIMARY KEY)')
   pendingMigrations().forEach((sql, n) => {
