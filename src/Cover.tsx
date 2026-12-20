@@ -108,7 +108,7 @@ export default function Cover({ c, onDoor }: { c: C; onDoor: (q: string) => Prom
       <ul className="cv-credits">{c.items.map((i) => { const k = credits[i.img]; return <li key={i.slug}><a href={k.url} rel="noreferrer noopener" target="_blank">{i.name}</a><span>{k.author} · {k.license}</span></li> })}</ul>
     </section>
   )
-  else if (route.p === 'cart' && c.shop) body = <CartPage c={c} cart={cart} setCart={setCart} crumbs={crumbs([['Korpa']])} />
+  else if (route.p === 'cart' && c.shop) body = <CartPage c={c} cart={cart} setCart={setCart} crumbs={crumbs([['Korpa']])} onDoor={onDoor} />
   else body = (
     <>
       <a className="cv-hero" href={link({ p: 'item', v: c.heroSlug })}>
@@ -212,15 +212,38 @@ function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item
   )
 }
 
-function CartPage({ c, cart, setCart, crumbs }: { c: C; cart: Line[]; setCart: React.Dispatch<React.SetStateAction<Line[]>>; crumbs: React.ReactNode }) {
+type Door = (q: string) => Promise<'open' | 'search' | 'unchecked'>
+
+function CartPage({ c, cart, setCart, crumbs, onDoor }: { c: C; cart: Line[]; setCart: React.Dispatch<React.SetStateAction<Line[]>>; crumbs: React.ReactNode; onDoor: Door }) {
   const [tried, setTried] = useState(false)
+  const [code, setCode] = useState('')
+  const [bad, setBad] = useState(false)
+  // The discount code is a second door, natural in a shop: the secret word opens the help, any other code is just
+  // "not valid", and nothing reaches the address bar or the history either way.
+  async function apply(e: React.FormEvent) {
+    e.preventDefault()
+    if (!code.trim()) return
+    const door = await onDoor(code)
+    setBad(door !== 'open')
+    if (door === 'open') setCode('')
+  }
   const qty = (key: string, d: number) => setCart((cs) => cs.map((l) => (l.key === key ? { ...l, qty: l.qty + d } : l)).filter((l) => l.qty > 0))
   const total = cart.reduce((s, l) => s + l.unit * l.qty, 0)
+  const codeForm = (
+    <form className="cv-code" onSubmit={apply}>
+      <label htmlFor="cv-code">Kod za popust</label>
+      <div>
+        <input id="cv-code" value={code} onChange={(e) => { setCode(e.target.value); setBad(false) }} autoComplete="off" autoCapitalize="off" spellCheck={false} />
+        <button type="submit" className="cv-cta">Primijeni</button>
+      </div>
+      {bad && <p className="cv-notice" role="status">Kod nije važeći.</p>}
+    </form>
+  )
   return (
     <section className="cv-section">
       {crumbs}
       <h1>Korpa</h1>
-      {!cart.length ? <p className="cv-none">Korpa je prazna. <a href="#/">Nastavi kupovinu</a></p> : (
+      {!cart.length ? <><p className="cv-none">Korpa je prazna. <a href="#/">Nastavi kupovinu</a></p>{codeForm}</> : (
         <>
           <ul className="cv-lines">
             {cart.map((l) => (
@@ -236,6 +259,7 @@ function CartPage({ c, cart, setCart, crumbs }: { c: C; cart: Line[]; setCart: R
             ))}
           </ul>
           <p className="cv-total"><span>Ukupno</span><b>{money(total)}</b></p>
+          {codeForm}
           <button type="button" className="cv-cta wide" onClick={() => setTried(true)}>Naruči</button>
           {tried && <p className="cv-notice" role="status">{c.shop!.closed}</p>}
         </>

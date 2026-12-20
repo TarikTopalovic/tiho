@@ -50,6 +50,7 @@ for (const [name, act] of ways) {
 test('when the help file cannot load, the word never reaches the address bar, the title or the history', async ({ page }) => {
   await page.route('**/*.bin', (r) => r.abort())
   await page.goto('/')
+  await expect(page).not.toHaveTitle('Recepti') // index.html's placeholder, until the cover sets its own title
   const title = await page.title()
   const length = await page.evaluate(() => history.length)
   await search(page, door)
@@ -67,4 +68,27 @@ test('neither the word nor any help text is in the files the cover loads', () =>
     const text = readFileSync(`dist/${f}`, 'utf8')
     for (const w of [door, 'Ovdje si na sigurnom', 'SOS linija', 'nasilje', 'kuhinja-cache', 'Republika Srpska']) expect(text.includes(w), `"${w}" in ${f}`).toBe(false)
   }
+})
+
+test('in a shop, the discount code is a second door, and any other code is just not valid', async ({ page }) => {
+  await page.goto('/#/jelo/margherita') // the pizzeria cover
+  await page.getByRole('link', { name: /^Korpa/ }).click()
+  const code = page.getByLabel('Kod za popust')
+  await code.fill('POPUST10')
+  await page.getByRole('button', { name: 'Primijeni' }).click()
+  await expect(page.getByText('Kod nije važeći.')).toBeVisible()
+  await code.fill(door)
+  await page.getByRole('button', { name: 'Primijeni' }).click()
+  await expect(help(page)).toBeVisible()
+  expect(decodeURIComponent(page.url())).not.toContain(door)
+})
+
+test('the help hides while the window is not in front, and comes back', async ({ page }) => {
+  await page.goto('/')
+  await search(page, door)
+  await expect(help(page)).toBeVisible()
+  await page.evaluate(() => dispatchEvent(new Event('blur')))
+  await expect(help(page)).toBeHidden()
+  await page.evaluate(() => dispatchEvent(new Event('focus')))
+  await expect(help(page)).toBeVisible()
 })

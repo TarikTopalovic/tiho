@@ -106,6 +106,10 @@ ul { padding: 0; list-style: none; }
 .cv-qty button { width: var(--tap); height: var(--tap); border: 1px solid var(--line); border-radius: var(--r1); background: var(--card); font-size: 20px; }
 .cv-qty span { min-width: 24px; text-align: center; font-weight: 700; }
 .cv-total { display: flex; justify-content: space-between; font-size: 18px; }
+.cv-code { display: grid; gap: var(--s2); }
+.cv-code label { font-size: 14px; font-weight: 700; }
+.cv-code div { display: flex; gap: var(--s2); }
+.cv-code input { flex: 1; min-width: 0; height: var(--tap); padding: 0 var(--s3); border: 1px solid var(--line); border-radius: var(--round); background: var(--card); color: var(--ink); font-size: 16px; }
 .cv-notice { padding: var(--s3) var(--s4); border-radius: var(--r1); background: var(--soft); font-size: 14px; }
 .cv-credits { display: grid; gap: var(--s3); font-size: 14px; }
 .cv-credits li { display: grid; }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { fmtDate, T, type Lang, type Screen, type Text } from './i18n'
 import { I } from './icons'
 import * as vault from './vault'
@@ -25,6 +25,13 @@ function Recorder({ t, onDone }: { t: Text['d']; onDone: (b: Blob) => void }) {
   const [rec, setRec] = useState<MediaRecorder | null>(null)
   const [secs, setSecs] = useState(0)
   const [err, setErr] = useState('')
+  const mounted = useRef(false)
+  const stream = useRef<MediaStream | null>(null)
+  // On exit the microphone goes off, even if the browser was still asking for permission when the person left.
+  useEffect(() => {
+    mounted.current = true
+    return () => { mounted.current = false; for (const track of stream.current?.getTracks() ?? []) track.stop() }
+  }, [])
   useEffect(() => {
     if (!rec) return
     const started = Date.now()
@@ -33,13 +40,16 @@ function Recorder({ t, onDone }: { t: Text['d']; onDone: (b: Blob) => void }) {
   }, [rec])
   async function start() {
     setErr('')
-    let stream: MediaStream
-    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }) } catch { setErr(t.micDenied); return }
-    const r = new MediaRecorder(stream)
+    let s: MediaStream
+    try { s = await navigator.mediaDevices.getUserMedia({ audio: true }) } catch { setErr(t.micDenied); return }
+    if (!mounted.current) { for (const track of s.getTracks()) track.stop(); return } // left while the browser asked
+    stream.current = s
+    const r = new MediaRecorder(s)
     const chunks: Blob[] = []
     r.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data) }
     r.onstop = () => {
-      for (const track of stream.getTracks()) track.stop()
+      for (const track of s.getTracks()) track.stop()
+      stream.current = null
       setRec(null)
       setSecs(0)
       onDone(new Blob(chunks, { type: r.mimeType || 'audio/webm' }))

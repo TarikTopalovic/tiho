@@ -17,6 +17,7 @@ export default function Tiho({ onExit }: { onExit: () => void }) {
   const [lang, setLang] = useState<Lang>('bs') // memory only: nothing on the device says a language was picked
   const [key, setKey] = useState<CryptoKey | null>(null)
   const [country, setCountry] = useState<Country>('bih')
+  const [veiled, setVeiled] = useState(false) // hidden while the window is not in front (app switcher, other window)
   const picking = useRef(false)
   const title = useRef<HTMLHeadingElement>(null)
   const screen = stack[stack.length - 1]
@@ -27,12 +28,14 @@ export default function Tiho({ onExit }: { onExit: () => void }) {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onExit(); else poke() }
     // Switching apps or tabs hides everything, except while the photo picker / camera is open.
     const onHide = () => { if (!document.hidden) picking.current = false; else if (!picking.current) onExit() }
-    const onFocus = () => { picking.current = false }
+    const onFocus = () => { picking.current = false; setVeiled(false) }
+    const onBlur = () => { if (!picking.current) setVeiled(true) }
+    addEventListener('blur', onBlur)
     addEventListener('popstate', onExit) // the browser's Back button also hides everything
     addEventListener('keydown', onKey); addEventListener('pointerdown', poke)
     document.addEventListener('visibilitychange', onHide); addEventListener('focus', onFocus)
     return () => {
-      removeEventListener('focus', onFocus); removeEventListener('popstate', onExit)
+      removeEventListener('focus', onFocus); removeEventListener('blur', onBlur); removeEventListener('popstate', onExit)
       clearTimeout(idle); removeEventListener('keydown', onKey); removeEventListener('pointerdown', poke)
       document.removeEventListener('visibilitychange', onHide)
     }
@@ -68,7 +71,7 @@ export default function Tiho({ onExit }: { onExit: () => void }) {
   }
 
   return (
-    <div className="tiho" dir={meta.rtl ? 'rtl' : 'ltr'} lang={lang}>
+    <div className={veiled ? 'tiho veiled' : 'tiho'} dir={meta.rtl ? 'rtl' : 'ltr'} lang={lang}>
       <header className="t-head">
         <div className="t-top">
           <button type="button" className="t-logo" onClick={() => setStack(['home'])}>Tiho</button>
