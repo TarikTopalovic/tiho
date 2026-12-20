@@ -3,6 +3,7 @@
 // Run: node server/index.ts (Node 24 runs TypeScript directly). Settings come from the environment: server/README.md.
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
 import { DatabaseSync } from 'node:sqlite'
+import './viber.ts' // the Viber bot (server/README-viber.md)
 
 export class HttpError extends Error {
   status: number

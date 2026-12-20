@@ -7,7 +7,8 @@
     "skipLibCheck": true,
 
     /* Bundler mode */
-    "module": "nodenext",
+    "module": "esnext",
+    "moduleResolution": "bundler", // the server imports shared files (covers, directory) that use the cover app's extensionless imports
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
@@ -19,5 +20,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts", "vite.tiho.config.ts", "vite.partner.config.ts", "playwright.config.ts", "scripts", "e2e", "server"]
+  "include": ["vite.config.ts", "vite.tiho.config.ts", "vite.partner.config.ts", "playwright.config.ts", "scripts", "e2e", "server", "tests/*.node.test.ts"]
 }

@@ -24,5 +24,6 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "tests", "partner"]
+  "include": ["src", "tests", "partner"],
+  "exclude": ["tests/*.node.test.ts"] // tests of server and scripts: checked by tsconfig.node.json
 }
