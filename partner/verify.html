@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="bs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- This page cannot send anything anywhere: the browser itself refuses every network request it would make. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; form-action 'none'" />
+    <title>Provjera fajla s dokazima</title>
+    <link rel="stylesheet" href="./style.css" />
+    <style>
+      .drop { display: block; margin: 16px 0; padding: 28px 16px; border: 3px dashed #8a8a92; border-radius: 12px; text-align: center; cursor: pointer; background: var(--soft); }
+      .drop.over { border-color: var(--accent); background: #e8f2ee; }
+      .drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+      .banner { display: flex; gap: 12px; align-items: center; margin: 16px 0; padding: 16px; border: 3px solid; border-radius: 12px; font-size: 1.2rem; font-weight: 800; }
+      .banner.pass { border-color: var(--ok); color: var(--ok); }
+      .banner.fail { border-color: var(--danger); color: var(--danger); }
+      .mark { flex: none; vertical-align: -5px; }
+      .entry { margin: 12px 0; padding: 12px 16px; border: 1px solid var(--line); border-left-width: 6px; border-radius: 8px; }
+      .entry.pass { border-left-color: var(--ok); }
+      .entry.fail { border-left-color: var(--danger); }
+      .entry h3 { display: flex; gap: 8px; align-items: center; margin: 0 0 4px; }
+      .entry ul { margin: 4px 0; padding-left: 0; list-style: none; }
+      .entry li { display: flex; gap: 6px; align-items: baseline; }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
+    <header class="site"><nav aria-label="Glavni meni">
+      <a class="brand" href="./index.html">Tiho za partnere</a>
+      <a href="./kit/pharmacy.html">Apoteke</a><a href="./kit/telecom.html">Telekomi</a><a href="./demo-portal.html">Programeri</a><a href="./verify.html">Sudovi</a>
+    </nav></header>
+    <main id="sadrzaj">
+      <h1>Provjera fajla s dokazima</h1>
+      <p class="lead">Za sudove, advokatice, policiju i svakoga ko je dobio fajl s dokazima iz Tiho dnevnika. Stranica ponovo izračuna svaki otisak, provjeri potpis i pokaže šta je u redu, a šta nije. Sve se računa u ovom pregledniku: fajl se nikamo ne šalje, a preglednik tu stranicu ni ne pušta da pošalje išta.</p>
+
+      <label class="drop" id="drop">
+        <strong>Izaberi fajl ili ga ovdje spusti</strong><br />
+        <span>Fajl s dokazima (.json) iz dnevnika</span>
+        <input type="file" id="fajl" accept=".json,application/json" />
+      </label>
+
+      <div id="status" role="status" aria-live="polite"></div>
+      <div id="rezultat"></div>
+
+      <h2>Šta provjera znači</h2>
+      <ul>
+        <li><b>Potpis</b> pokazuje da se spisak otisaka nije mijenjao otkako ga je potpisao ključ uređaja. Otisak ključa (osam grupa od četiri znaka) osoba je zapisala pri izvozu: uporedite ga.</li>
+        <li><b>Svaki zapis, slika i snimak</b> ima SHA-256 otisak. Ako se promijeni jedan bajt, taj zapis pada.</li>
+        <li>Potpis ne dokazuje čiji je uređaj, niti da je ono što piše istina. Dokazuje da je sadržaj isti kao u trenutku izvoza.</li>
+      </ul>
+
+      <h2>Vremenski pečati (RFC 3161)</h2>
+      <p>Zapis može imati pečat nezavisne ustanove za mjerenje vremena (TSA): dokaz da je otisak zapisa postojao prije tog trenutka. Ova stranica ispisuje vrijeme i TSA, ali pečat ne provjerava do kraja jer za to treba TSA-ov korijenski certifikat. Pun provjeru radi <code>openssl</code>:</p>
+      <pre>echo '&lt;token iz fajla&gt;' | base64 -d &gt; pecat.tsr
+openssl ts -verify -in pecat.tsr -digest &lt;SHA-256 zapisa&gt; \
+  -CAfile tsa-korijen.pem -untrusted tsa-certifikat.pem
+# ako je u fajlu samo token, a ne cijeli odgovor TSA, dodaj: -token_in</pre>
+      <p>SHA-256 zapisa je ispisan uz svaki zapis. Certifikate TSA objavljuje na svojoj stranici. Uz svaki pečat je i veza za preuzimanje fajla <code>.tsr</code>.</p>
+
+      <p class="en"><b>In English.</b> Drop an evidence file exported from the Tiho diary. This page recomputes every entry and file hash, checks the ECDSA P-256 signature over the manifest, and marks each entry pass or fail. A passing file is unchanged since the device key signed it; it does not prove whose device it was or that the content is true. Time stamps (RFC 3161) are listed, not fully verified here: use the <code>openssl ts -verify</code> command above with the TSA's certificates. Nothing leaves your browser, and the page's content security policy forbids network requests.</p>
+    </main>
+    <footer>Tiho · provjera radi samo u pregledniku.</footer>
+    <script type="module" src="./verify.ts"></script>
+  </body>
+</html>

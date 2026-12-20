@@ -8,6 +8,8 @@
     "build": "tsc -b && vite build --config vite.tiho.config.ts && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
+    "build:partner": "vite build --config vite.partner.config.ts",
+    "dev:partner": "vite --config vite.partner.config.ts",
     "test": "vitest run",
     "e2e": "playwright test",
     "server": "node server/index.ts"
@@ -24,6 +26,7 @@
     "@vitejs/plugin-react": "^6.1.2",
     "fake-indexeddb": "^6.2.9",
     "oxlint": "^1.90.0",
+    "qrcode-generator": "^2.0.4",
     "typescript": "~7.0.2",
     "vite": "^8.3.6",
     "vitest": "^5.1.2"

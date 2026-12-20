@@ -19,5 +19,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts", "vite.tiho.config.ts", "playwright.config.ts", "scripts", "e2e", "server"]
+  "include": ["vite.config.ts", "vite.tiho.config.ts", "vite.partner.config.ts", "playwright.config.ts", "scripts", "e2e", "server"]
 }

@@ -66,7 +66,7 @@ test('neither the word nor any help text is in the files the cover loads', () =>
   expect(files.length).toBeGreaterThan(1)
   for (const f of files) {
     const text = readFileSync(`dist/${f}`, 'utf8')
-    for (const w of [door, 'Ovdje si na sigurnom', 'SOS linija', 'nasilje', 'kuhinja-cache', 'Republika Srpska']) expect(text.includes(w), `"${w}" in ${f}`).toBe(false)
+    for (const w of [door, 'Ovdje si na sigurnom', 'SOS linija', 'nasilje', 'kuhinja-cache', 'Republika Srpska', 'safe-door', 'evidence-bundle', 'zacini', 'Izvezi dokaze']) expect(text.includes(w), `"${w}" in ${f}`).toBe(false)
   }
 })
 

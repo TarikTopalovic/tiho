@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="bs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tiho za partnere</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
+    <header class="site"><nav aria-label="Glavni meni">
+      <a class="brand" href="./index.html">Tiho za partnere</a>
+      <a href="./kit/pharmacy.html">Apoteke</a><a href="./kit/telecom.html">Telekomi</a><a href="./demo-portal.html">Programeri</a><a href="./verify.html">Sudovi</a>
+    </nav></header>
+    <main id="sadrzaj">
+      <h1>Tiho: pomoć koja izgleda kao obična stranica</h1>
+      <p class="lead">Tiho je skrivena pomoć za osobe koje trpe nasilje u porodici u Bosni i Hercegovini. Izvana je to običan sajt: blog s receptima, piceria ili trgovina. Ko zna tajnu riječ, upiše je u pretragu i otvori pomoć: brojeve telefona, sigurnosni plan, prava i šifrirani dnevnik dokaza. Ništa ne ostaje u historiji preglednika, a izlaz je jedan dodir ili tipka Esc.</p>
+      <p>Tiho ne može uspjeti samo od sebe. Treba ljude koji znaju za riječ i mjesta gdje se ona čuje. Ova stranica je za one koji mogu pomoći.</p>
+
+      <ul class="grid">
+        <li class="card"><h3>Nevladine organizacije</h3>
+          <p>Svaka organizacija dobija vlastitu verziju: svoju tajnu riječ, svoje brojeve telefona i svoju adresu. Ako jedna riječ procuri, ostale verzije nisu pogođene.</p>
+          <p>Uputstvo: <code>docs/TENANTS.md</code> u repozitoriju projekta.</p></li>
+        <li class="card"><h3>Apoteke</h3>
+          <p>Osoblje apoteke je često prvo mjesto gdje žena smije da priča. Protokol od jedne stranice, plakat i kartice s receptom za čaj.</p>
+          <p><a href="./kit/pharmacy.html">Protokol i plakat</a> · <a href="./kit/cards.html">Kartice s receptom</a></p></li>
+        <li class="card"><h3>Telekomi</h3>
+          <p>Da stranica radi bez potrošnje podataka i da pozivi na 1265 i 1264 ne budu na specifikaciji računa.</p>
+          <p><a href="./kit/telecom.html">Prijedlog za BH Telecom, m:tel i HT Eronet</a></p></li>
+        <li class="card"><h3>Programeri i redakcije</h3>
+          <p>Jedna linija koda na vašem sajtu: pretraga koja, uz tajnu riječ, otvara pomoć preko cijelog ekrana. Domaćin sajta ne vidi šta se u njoj dešava.</p>
+          <p><a href="./demo-portal.html">Pokaži kako radi</a> · skripta <code>safe-door.js</code> · specifikacija <code>docs/SAFE_DOOR_SPEC.md</code></p></li>
+        <li class="card"><h3>Sudovi, advokatice, policija</h3>
+          <p>Dnevnik može izvesti dokaze u jednom potpisanom fajlu. Ovdje ga možete provjeriti: svaki zapis, slika i snimak, potpis i vremenski pečati. Radi samo u vašem pregledniku, ništa se ne šalje.</p>
+          <p><a href="./verify.html">Provjeri fajl s dokazima</a></p></li>
+      </ul>
+
+      <h2>Šta Tiho ne radi</h2>
+      <ul>
+        <li>Ne traži ime, e-poštu ni broj telefona i nema korisničke račune.</li>
+        <li>Ne ostavlja ništa u historiji preglednika, a dnevnik je šifriran PIN-om na uređaju osobe.</li>
+        <li>Ne zamjenjuje pozive: 122 (policija), 124 (hitna pomoć), 1265 (SOS FBiH), 1264 (SOS RS).</li>
+      </ul>
+
+      <p class="en"><b>In English.</b> Tiho is a hidden help site for people suffering domestic violence in Bosnia and Herzegovina, disguised as an ordinary website. This page is for partners: NGOs (their own build with their own secret word), pharmacies (staff protocol, poster, recipe cards), telecoms (zero-rating and keeping helplines off itemised bills), developers (a one-line "Safe Door" script that opens the help from any site's search box) and courts (a verifier for the signed evidence file the diary can export).</p>
+    </main>
+    <footer>Tiho · projekt iz predmeta CS412. Brojevi telefona su provjereni na stranicama organizacija; provjerite ih ponovo prije objave.</footer>
+  </body>
+</html>
