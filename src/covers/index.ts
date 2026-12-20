@@ -6,6 +6,7 @@ import { horoscope } from './horoscope'
 import { pizza } from './pizza'
 import { recipe } from './recipe'
 import { weather } from './weather'
+import { wordsearch } from './wordsearch'
 
 export type Section = { title: string; items: string[]; ordered?: boolean }
 export type Item = {
@@ -32,7 +33,7 @@ export type Cover = {
   footer: string
 }
 
-export const COVERS: Cover[] = [recipe, pizza, boutique, weather, horoscope]
+export const COVERS: Cover[] = [recipe, pizza, boutique, weather, horoscope, wordsearch]
 
 /** The cover a link or reload points at (#/recept/..., #/kategorija/Pite), like a real site; otherwise a different
  *  one from last time. Only an index is stored, nothing that hints at Tiho. */
