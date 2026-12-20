@@ -34,14 +34,28 @@ const migrations: string[] = []
 export const migrate = (sql: string) => { migrations.push(sql) }
 
 // ponytail: in-memory rate limits, fine for one server process; move them to the database if it ever runs on several.
-const hits = new Map<string, number[]>()
+const hits = new Map<string, { windowMs: number; times: number[] }>()
+let calls = 0
 /** Allows `max` calls per `windowMs` for `key` (e.g. 'sos:' + ip), else throws 429. */
 export function limit(key: string, max: number, windowMs: number) {
   const now = Date.now()
-  const recent = (hits.get(key) ?? []).filter((t) => now - t < windowMs)
-  if (recent.length >= max) throw new HttpError(429, 'too many requests')
-  recent.push(now)
-  hits.set(key, recent)
+  if (++calls % 1000 === 0) {
+    for (const [k, v] of hits) if (now - (v.times.at(-1) ?? 0) >= v.windowMs) hits.delete(k) // forget idle keys
+  }
+  const times = (hits.get(key)?.times ?? []).filter((t) => now - t < windowMs)
+  if (times.length >= max) throw new HttpError(429, 'too many requests')
+  times.push(now)
+  hits.set(key, { windowMs, times })
+}
+
+// Anyone can write an X-Forwarded-For header, so it only counts behind a known number of reverse proxies
+// (TRUST_PROXY, e.g. 1): then the client is the entry the nearest trusted proxy appended, counted from the right.
+const proxies = Number(process.env.TRUST_PROXY ?? 0)
+export function clientIp(req: IncomingMessage) {
+  const socket = req.socket.remoteAddress ?? ''
+  if (!proxies) return socket
+  const chain = String(req.headers['x-forwarded-for'] ?? '').split(',').map((s) => s.trim()).filter(Boolean)
+  return chain[chain.length - proxies] ?? socket
 }
 
 async function readJson(req: IncomingMessage, max: number) {
@@ -83,7 +97,7 @@ export function start({
     res.setHeader('Referrer-Policy', 'no-referrer')
     if (req.method === 'OPTIONS') { res.writeHead(204).end(); return }
     const url = new URL(req.url ?? '/', 'http://localhost')
-    const ip = String(req.headers['x-forwarded-for'] ?? req.socket.remoteAddress ?? '').split(',')[0].trim()
+    const ip = clientIp(req)
     try {
       for (const r of routes) {
         const m = req.method === r.method && r.re.exec(url.pathname)
