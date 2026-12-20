@@ -23,5 +23,6 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "tests"]
+  "include": ["src", "tests", "admin"],
+  "exclude": ["tests/server"] // these run on Node: tsconfig.node.json checks them
 }

@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
+import { api, ApiError, hasApi, post } from './api'
+import Ask from './Ask'
+import Chat from './Chat'
 import Diary from './Diary'
 import DiarySettings from './DiarySettings'
 import type { Country, Lang, Screen } from './i18n'
 import { LANGS, T } from './i18n'
 import { I } from './icons'
+import Sos from './Sos'
 import { Abuse, Contacts, Danger, Friend, Home, Leave, Menu, Others, Phone, Plan, Rights, Risk } from './Journey'
 import Statement from './Statement'
 import { isDecoy } from './vault'
@@ -18,6 +22,7 @@ export default function Tiho({ onExit }: { onExit: () => void }) {
   const [key, setKey] = useState<CryptoKey | null>(null)
   const [country, setCountry] = useState<Country>('bih')
   const [veiled, setVeiled] = useState(false) // hidden while the window is not in front (app switcher, other window)
+  const [askOk, setAskOk] = useState(false) // the server answers questions only when it has an AI key
   const picking = useRef(false)
   const title = useRef<HTMLHeadingElement>(null)
   const screen = stack[stack.length - 1]
@@ -41,6 +46,16 @@ export default function Tiho({ onExit }: { onExit: () => void }) {
     }
   }, [onExit])
 
+  // Which screens the server can serve, asked once the help is open. The AI helper says 503 when it has no key: that screen
+  // stays hidden (a 400 for the empty question means it is there).
+  useEffect(() => {
+    if (!hasApi) return
+    api('/api/ask', post({ q: '', lang: 'bs' })).catch((e) => setAskOk(e instanceof ApiError && e.status === 400))
+  }, [])
+  const hide = new Set<Exclude<Screen, 'home' | 'menu'>>()
+  if (!hasApi) hide.add('chat')
+  if (!askOk) hide.add('ask')
+
   // A new screen starts at the top, and screen readers start at its heading.
   useEffect(() => { scrollTo(0, 0); title.current?.focus() }, [stack])
 
@@ -53,7 +68,7 @@ export default function Tiho({ onExit }: { onExit: () => void }) {
   let body
   switch (screen) {
     case 'home': body = <Home {...p} />; break
-    case 'menu': body = <Menu {...p} />; break
+    case 'menu': body = <Menu {...p} hide={hide} />; break
     case 'danger': body = <Danger {...p} />; break
     case 'abuse': body = <Abuse {...p} />; break
     case 'risk': body = <Risk {...p} />; break
@@ -63,7 +78,10 @@ export default function Tiho({ onExit }: { onExit: () => void }) {
     case 'phone': body = <Phone {...p} />; break
     case 'others': body = <Others {...p} />; break
     case 'friend': body = <Friend {...p} />; break
-    case 'contacts': body = <Contacts t={t} country={country} setCountry={setCountry} />; break
+    case 'sos': body = <Sos t={t} />; break
+    case 'chat': body = <Chat t={t} />; break
+    case 'ask': body = <Ask t={t} lang={lang} />; break
+    case 'contacts': body = <Contacts t={t} lang={lang} country={country} setCountry={setCountry} />; break
     case 'diary': body = <Diary lang={lang} k={key} setK={setKey} picking={(on) => (picking.current = on)} go={go} />; break
     // Only the real diary, unlocked, reaches these two; anything else falls back to the diary screen.
     case 'statement': body = key && !isDecoy(key) ? <Statement k={key} lang={lang} /> : null; break

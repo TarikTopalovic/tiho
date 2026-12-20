@@ -1,8 +1,9 @@
 // The screens of the guided help: a first question (danger now or not), then topics that each end in a next step.
 // Nothing a person taps or ticks here is stored anywhere; only the diary keeps data, encrypted.
-import { useState, type ReactNode } from 'react'
-import { LINES, line, type Line } from './directory'
-import type { Cat, Country, Region, Screen, Text } from './i18n'
+import { useEffect, useState, type ReactNode } from 'react'
+import { api, hasApi } from './api'
+import { LINES, line, mergeLines, type Line, type Remote } from './directory'
+import type { Cat, Country, Lang, Region, Screen, Text } from './i18n'
 import { I } from './icons'
 
 export type Topic = Exclude<Screen, 'home' | 'menu'>
@@ -13,7 +14,7 @@ export function Lines({ t, lines, big }: { t: Text; lines: Line[]; big?: boolean
   return (
     <ul className={big ? 'lines big' : 'lines'}>
       {lines.map((l) => {
-        const [name, note] = t.dir[l.key]
+        const [name, note] = l.text ?? t.dir[l.key]
         return (
           <li key={l.key + l.num}>
             <a className="line" href={`tel:${l.num.replace(/\s/g, '')}`}>
@@ -125,19 +126,20 @@ export function Danger({ t, go }: P) {
 
 const GROUPS: [keyof Text['groups'], Topic[]][] = [
   ['understand', ['abuse', 'risk', 'rights']],
-  ['plan', ['plan', 'leave', 'phone']],
+  ['plan', ['plan', 'sos', 'leave', 'phone']],
   ['evidence', ['diary']],
-  ['talk', ['danger', 'contacts']],
+  ['talk', ['danger', 'contacts', 'chat', 'ask']],
   ['others', ['others', 'friend']],
 ]
 
-export function Menu({ t, go }: P) {
+/** `hide`: the topics that need the server, when there is none or it is not set up for them. */
+export function Menu({ t, go, hide }: P & { hide: Set<Topic> }) {
   return (
     <>
       {GROUPS.map(([g, topics]) => (
         <section key={g} className="group">
           <h2>{t.groups[g]}</h2>
-          <ul className="items">{topics.map((s) => <li key={s}><TopicRow t={t} s={s} go={go} /></li>)}</ul>
+          <ul className="items">{topics.filter((s) => !hide.has(s)).map((s) => <li key={s}><TopicRow t={t} s={s} go={go} /></li>)}</ul>
         </section>
       ))}
     </>
@@ -277,7 +279,17 @@ export function Friend({ t, go }: P) {
 
 const CATS: Cat[] = ['urgent', 'sos', 'houses', 'legal', 'children', 'lgbti']
 
-export function Contacts({ t, country, setCountry }: { t: Text; country: Country; setCountry: (c: Country) => void }) {
+export function Contacts({ t, lang, country, setCountry }: { t: Text; lang: Lang; country: Country; setCountry: (c: Country) => void }) {
+  // The organisations' own lines from the server (changed in /admin) go over the bundled numbers. Fetched only now, with
+  // the help open; without a server, or offline, the bundled numbers stand.
+  const [remote, setRemote] = useState<Remote[]>([])
+  useEffect(() => {
+    if (!hasApi) return
+    let live = true
+    api<Remote[]>(`/api/directory?country=${country}`).then((r) => { if (live) setRemote(r) }, () => { if (live) setRemote([]) })
+    return () => { live = false }
+  }, [country])
+  const all = mergeLines(LINES[country], remote, lang)
   return (
     <>
       <p className="lead">{t.contacts.lead}</p>
@@ -289,7 +301,7 @@ export function Contacts({ t, country, setCountry }: { t: Text; country: Country
       </label>
       <p className="note">{t.contacts.afterCall}</p>
       {CATS.map((c) => {
-        const lines = LINES[country].filter((l) => l.cat === c)
+        const lines = all.filter((l) => l.cat === c)
         if (!lines.length) return null
         return (
           <Card key={c} title={t.contacts.cats[c]}>

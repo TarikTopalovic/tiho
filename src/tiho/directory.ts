@@ -2,7 +2,10 @@
 // Where each number was checked, and when: docs/SOURCES.md. Re-check them before every release.
 import type { Cat, Country, Region } from './i18n'
 
-export type Line = { num: string; key: string; cat: Cat; region?: Region }
+/** `text` (name, note) is set for a line that came from the server: its texts are the organisation's own, per language. */
+export type Line = { num: string; key: string; cat: Cat; region?: Region; text?: [string, string] }
+/** A line as the server's /api/directory sends it. */
+export type Remote = { key: string; num: string; cat: Cat; name: Record<string, string>; note: Record<string, string> }
 
 export const CHECKED = '2026-12-20'
 
@@ -51,6 +54,20 @@ export const LINES: Record<Country, Line[]> = {
     { num: '080 111 111', key: 'cgSos', cat: 'sos' },
     { num: '116 111', key: 'cgChild', cat: 'children' },
   ],
+}
+
+/** The server's lines over the bundled ones: a server line with a bundled line's key replaces it (a new number, a new
+ *  text), any other is added at the end. The bundled lines stay the fallback when the server cannot be reached. */
+export function mergeLines(bundled: Line[], remote: Remote[], lang: string): Line[] {
+  const pick = (o: Record<string, string>) => o[lang] ?? o.bs ?? o.en ?? ''
+  const out = [...bundled]
+  for (const r of remote) {
+    const l: Line = { key: r.key, num: r.num, cat: r.cat, text: [pick(r.name), pick(r.note)] }
+    const at = out.findIndex((b) => b.key === r.key)
+    if (at < 0) out.push(l)
+    else out[at] = { ...out[at], ...l }
+  }
+  return out
 }
 
 /** The line for a key in BiH, for the journey screens that link a few numbers. */

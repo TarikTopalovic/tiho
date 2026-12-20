@@ -17,6 +17,7 @@ export const pizza: Cover = {
   section: 'Najtraženije', search: 'Traži jelo…',
   items: [
     pie('margherita', 'margherita', 'Margherita', 9, 'Pelat, mozzarella, bosiljak.', ['San Marzano pelat', 'fior di latte mozzarella', 'svježi bosiljak', 'maslinovo ulje'], { badge: 'Najprodavanije' }),
+    pie('pizza-mama', 'capricciosa', 'Pizza Mama', 12, 'Pileća šunka, šampinjoni, mozzarella, kuhano jaje.', ['pelat', 'mozzarella', 'pileća šunka', 'šampinjoni', 'kuhano jaje'], { order: true }),
     pie('capricciosa', 'capricciosa', 'Capricciosa', 12, 'Šunka, gljive, artičoke, masline.', ['pelat', 'mozzarella', 'pileća šunka', 'šampinjoni', 'artičoke', 'masline']),
     pie('quattro-formaggi', 'formaggi', 'Quattro formaggi', 13, 'Mozzarella, gorgonzola, parmezan, travnički sir.', ['mozzarella', 'gorgonzola', 'parmezan', 'travnički sir', 'bez pelata']),
     pie('diavola', 'diavola', 'Diavola', 12, 'Ljuta kobasica, feferoni, pelat.', ['pelat', 'mozzarella', 'ljuta goveđa kobasica', 'feferoni', 'origano'], { badge: 'Ljuto' }),
@@ -39,6 +40,6 @@ export const pizza: Cover = {
     'Pizzeria Bašta radi od 2011. godine. Tijesto pravimo svaki dan od italijanskog brašna tip 00 i ostavljamo ga da odmara 48 sati.',
     'Sir je s lokalnih farmi, a pelat stiže iz Italije. Peć je na bukova drva, pa svaka pizza ima malo dima i hrskave rubove.',
   ] },
-  shop: { add: 'Dodaj u korpu', added: 'Dodano u korpu', closed: 'Online narudžbe su privremeno isključene zbog nadogradnje sistema. Hvala na strpljenju.' },
+  shop: { add: 'Dodaj u korpu', added: 'Dodano u korpu', closed: 'Online narudžbe su privremeno isključene zbog nadogradnje sistema. Hvala na strpljenju.', done: 'Narudžba je primljena. Dostava za 30-45 min.' },
   footer: '© 2026 Pizzeria Bašta. Cijene su u KM, s PDV-om.',
 }

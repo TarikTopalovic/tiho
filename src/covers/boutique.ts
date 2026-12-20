@@ -30,6 +30,9 @@ export const boutique: Cover = {
     { slug: 'svileni-sal', img: 'scarf', name: 'Svileni šal', cat: 'Dodaci', price: 45, old: 59, badge: '−24%', desc: 'Ručno štampan uzorak.',
       intro: 'Lagani šal od svile s ručno štampanim uzorkom. Može kao marama ili oko ručke torbe.',
       facts: [['Materijal', '100% svila'], ['Dimenzije', '180 × 45 cm'], ['Šifra', 'LN-5120']], sections: [{ title: 'Dostava i povrat', items: [care] }] },
+    { slug: 'poklon-bon', img: 'scarf', name: 'Poklon bon 20 KM', cat: 'Dodaci', price: 20, desc: 'Vrijedi u svim našim prodavnicama.', order: true,
+      intro: 'Poklon bon za sve koji ne znaju šta odabrati. Vrijedi godinu dana od dana kupovine.',
+      facts: [['Vrijednost', '20 KM'], ['Vrijedi', '12 mjeseci'], ['Šifra', 'LN-9020']], sections: [{ title: 'Dostava i povrat', items: [care] }] },
     { slug: 'sat-noc', img: 'watch', name: 'Sat Noć', cat: 'Dodaci', price: 159, desc: 'Tamnoplavi brojčanik, kožni remen.',
       intro: 'Sat s tamnoplavim brojčanikom i kožnim remenom. Kućište je od nehrđajućeg čelika.',
       facts: [['Kućište', '38 mm, čelik'], ['Remen', 'koža'], ['Garancija', '2 godine'], ['Šifra', 'LN-6031']], sections: [{ title: 'Dostava i povrat', items: [care] }] },
@@ -42,6 +45,6 @@ export const boutique: Cover = {
     'LANA je mala porodična radnja koja od 2015. bira obuću, torbe i dodatke koji traju više od jedne sezone.',
     'Svaki komad prije prodaje sami isprobamo. Ako vam nešto ne odgovara, vraćate ga u roku od 14 dana bez objašnjenja.',
   ] },
-  shop: { add: 'Dodaj u korpu', added: 'Dodano u korpu', closed: 'Webshop je trenutno u pripremi i naručivanje još nije moguće. Hvala na strpljenju.' },
+  shop: { add: 'Dodaj u korpu', added: 'Dodano u korpu', closed: 'Webshop je trenutno u pripremi i naručivanje još nije moguće. Hvala na strpljenju.', done: 'Narudžba je primljena. Dostava za 30-45 min.' },
   footer: '© 2026 LANA. Cijene su u KM, s PDV-om.',
 }

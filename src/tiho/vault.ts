@@ -12,7 +12,9 @@ const ITER = 600_000
 
 /** A photo or voice note. sha256 is the fingerprint of the original bytes, taken when saved (v1 photos lack it). */
 export type Media = { id: string; name: string; type: string; sha256?: string }
-export type Entry = { id: string; at: string; kind: string; text: string; photos: Media[]; audio?: Media[] }
+/** An RFC 3161 time-stamp of the entry's hash (src/tiho/stamp.ts): proof from an independent authority that it existed then. */
+export type Stamp = { sha256: string; token: string; time: string; tsa: string }
+export type Entry = { id: string; at: string; kind: string; text: string; photos: Media[]; audio?: Media[]; stamp?: Stamp }
 const mediaOf = (e: Entry) => [...e.photos, ...(e.audio ?? [])]
 type Sealed = { iv: Uint8Array<ArrayBuffer>; data: ArrayBuffer }
 type Salt = Uint8Array<ArrayBuffer>

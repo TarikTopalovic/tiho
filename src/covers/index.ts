@@ -22,6 +22,8 @@ export type Item = {
   city?: number                                     // weather: index in covers/forecast.ts CITIES; the page shows the forecast
   puzzle?: { words: string[]; size: number; seed: number } // word search: the page shows the playable grid
   sign?: number                                     // horoscope: 0 = Ovan; the page adds this week's text
+  order?: boolean                                   // ordering it places the visitor's standing order, if they have one (src/order.ts)
+  share?: { label: string; done: string; failed: string } // a button that does the same, on a recipe
 }
 export type Cover = {
   id: string; path: string; title: string; icon: string; brand: string; tagline: string; strip?: string
@@ -30,7 +32,7 @@ export type Cover = {
   section: string; search: string; items: Item[]
   perks?: string[]; list?: { title: string; rows: [string, string][] }
   about: { title: string; text: string[] }
-  shop?: { add: string; added: string; closed: string }
+  shop?: { add: string; added: string; closed: string; done: string }
   footer: string
 }
 

@@ -52,6 +52,9 @@ export default function Statement({ k, lang }: { k: CryptoKey; lang: Lang }) {
         <article key={en.id} className="report-entry">
           <h3>{t.entryNo} {i + 1} · {fmtDate(en.at)} · {en.kind}</h3>
           <p className="entry-text">{en.text}</p>
+          {en.stamp && (
+            <p className="small">{t.stamp}: {en.stamp.tsa}, {fmtDate(en.stamp.time)} · {t.fingerprint}: <code>{en.stamp.sha256}</code> · <code>{en.stamp.token}</code></p>
+          )}
           {en.photos.map((m) => (
             <figure key={m.id} className="evidence">
               <MediaView k={k} m={m} big />
@@ -62,6 +65,7 @@ export default function Statement({ k, lang }: { k: CryptoKey; lang: Lang }) {
         </article>
       ))}
       <p className="small">{t.integrity}</p>
+      {list.some((e) => e.stamp) && <p className="small">{t.stampHint}</p>}
     </div>
   )
 }
