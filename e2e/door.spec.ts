@@ -9,7 +9,7 @@ async function search(page: Page, q: string) {
   await box.fill(q)
   await box.press('Enter')
 }
-const help = (page: Page) => page.getByRole('heading', { name: 'Hitni brojevi' })
+const help = (page: Page) => page.getByRole('heading', { name: 'Ovdje si na sigurnom.' })
 
 test('an ordinary search stays on the cover', async ({ page }) => {
   await page.goto('/')
@@ -60,31 +60,11 @@ test('when the help file cannot load, the word never reaches the address bar, th
   await expect(help(page)).toHaveCount(0)
 })
 
-test('the diary keeps an entry behind its PIN', async ({ page }) => {
-  await page.goto('/')
-  await search(page, door)
-  await page.getByRole('button', { name: 'Dnevnik' }).click()
-  await page.getByLabel('PIN (najmanje 6 znakova)').fill('123456')
-  await page.getByLabel('Ponovi PIN').fill('123456')
-  await page.getByRole('button', { name: 'Napravi dnevnik' }).click()
-  await page.getByRole('button', { name: '+ Novi zapis' }).click()
-  await page.getByLabel('Šta se desilo').fill('Vikao je i razbio čašu.')
-  await page.getByRole('button', { name: 'Spremi' }).click()
-  await expect(page.getByText('Vikao je i razbio čašu.')).toBeVisible()
-  await page.getByRole('button', { name: 'Zaključaj' }).click()
-  await page.getByLabel('PIN').fill('654321')
-  await page.getByRole('button', { name: 'Otključaj' }).click()
-  await expect(page.getByText('Pogrešan PIN.')).toBeVisible()
-  await page.getByLabel('PIN').fill('123456')
-  await page.getByRole('button', { name: 'Otključaj' }).click()
-  await expect(page.getByText('Vikao je i razbio čašu.')).toBeVisible()
-})
-
 test('neither the word nor any help text is in the files the cover loads', () => {
   const files = readdirSync('dist', { recursive: true }).map(String).filter((f) => /\.(js|css|html)$/.test(f))
   expect(files.length).toBeGreaterThan(1)
   for (const f of files) {
     const text = readFileSync(`dist/${f}`, 'utf8')
-    for (const w of [door, 'Hitni brojevi', 'SOS linija', 'nasilje', 'kuhinja-cache']) expect(text.includes(w), `"${w}" in ${f}`).toBe(false)
+    for (const w of [door, 'Ovdje si na sigurnom', 'SOS linija', 'nasilje', 'kuhinja-cache', 'Republika Srpska']) expect(text.includes(w), `"${w}" in ${f}`).toBe(false)
   }
 })

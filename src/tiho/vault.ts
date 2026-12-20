@@ -119,6 +119,7 @@ export async function unlock(pin: string, create = false): Promise<CryptoKey | n
   const key = await dataKey(p.raw!, true)
   if (p.slot === 'k2') {
     await put(S.meta, 'check', filler(SIZE.check)) // first destroy the real data key: the real diary is unreadable now
+    await del(S.meta, 'mig') // (a half-finished v1 migration holds a copy of it)
     await put(S.meta, 'k1r', filler(SIZE.k1r)) // and nothing links the real diary to the decoy any more
     await keepOnly(key) // then delete the unreadable records
   }

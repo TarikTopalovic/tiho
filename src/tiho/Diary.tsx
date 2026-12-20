@@ -1,32 +1,79 @@
 import { useEffect, useState } from 'react'
-import { T, type Lang } from './i18n'
+import { fmtDate, T, type Lang, type Screen, type Text } from './i18n'
+import { I } from './icons'
 import * as vault from './vault'
 import type { Entry, Media } from './vault'
 
 const nowLocal = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16) }
-const p2 = (n: number) => String(n).padStart(2, '0')
-const fmt = (at: string) => { const d = new Date(at); return `${p2(d.getDate())}.${p2(d.getMonth() + 1)}.${d.getFullYear()}. ${p2(d.getHours())}:${p2(d.getMinutes())}` }
+const canRecord = typeof MediaRecorder !== 'undefined'
 
-function Photo({ k, p, big }: { k: CryptoKey; p: Media; big?: boolean }) {
+/** A photo or voice note, decrypted only while it is on screen. */
+export function MediaView({ k, m, big }: { k: CryptoKey; m: Media; big?: boolean }) {
   const [url, setUrl] = useState('')
   useEffect(() => {
     let u = ''
-    vault.blob(k, p).then((b) => setUrl((u = URL.createObjectURL(b))))
-    return () => URL.revokeObjectURL(u) // decrypted pixels never outlive the view
-  }, [k, p])
-  return url ? <img className={big ? 'photo big' : 'photo'} src={url} alt={p.name} /> : <span className={big ? 'photo big' : 'photo'} />
+    let live = true
+    vault.blob(k, m).then((b) => { if (live) setUrl((u = URL.createObjectURL(b))) })
+    return () => { live = false; URL.revokeObjectURL(u) } // decrypted bytes never outlive the view
+  }, [k, m])
+  if (m.type.startsWith('audio/')) return url ? <audio className="audio" controls src={url} /> : <span className="audio" />
+  return url ? <img className={big ? 'photo big' : 'photo'} src={url} alt={m.name} /> : <span className={big ? 'photo big' : 'photo'} />
 }
 
-type Props = { lang: Lang; k: CryptoKey | null; setK: (k: CryptoKey | null) => void; picking: (on: boolean) => void }
+/** Records a voice note with the microphone. The recording stays in memory until the entry is saved (encrypted). */
+function Recorder({ t, onDone }: { t: Text['d']; onDone: (b: Blob) => void }) {
+  const [rec, setRec] = useState<MediaRecorder | null>(null)
+  const [secs, setSecs] = useState(0)
+  const [err, setErr] = useState('')
+  useEffect(() => {
+    if (!rec) return
+    const started = Date.now()
+    const id = setInterval(() => setSecs(Math.floor((Date.now() - started) / 1000)), 500)
+    return () => { clearInterval(id); if (rec.state === 'recording') rec.stop() } // leaving the form stops the microphone
+  }, [rec])
+  async function start() {
+    setErr('')
+    let stream: MediaStream
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }) } catch { setErr(t.micDenied); return }
+    const r = new MediaRecorder(stream)
+    const chunks: Blob[] = []
+    r.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data) }
+    r.onstop = () => {
+      for (const track of stream.getTracks()) track.stop()
+      setRec(null)
+      setSecs(0)
+      onDone(new Blob(chunks, { type: r.mimeType || 'audio/webm' }))
+    }
+    r.start()
+    setRec(r)
+  }
+  return (
+    <>
+      {rec
+        ? <button type="button" className="btn danger" onClick={() => rec.stop()}><I n="mic" />{t.stop} · {Math.floor(secs / 60)}:{String(secs % 60).padStart(2, '0')}</button>
+        : <button type="button" className="btn" onClick={start}><I n="mic" />{t.record}</button>}
+      {rec && <span className="sr" role="status">{t.recording}</span>}
+      {err && <p className="err" role="alert">{err}</p>}
+    </>
+  )
+}
 
-export default function Diary({ lang, k, setK, picking }: Props) {
-  const t = T[lang].d, kinds = T[lang].kinds
+type Form = { at: string; max: string; kind: number; text: string; files: Blob[] }
+type Props = { lang: Lang; k: CryptoKey | null; setK: (k: CryptoKey | null) => void; picking: (on: boolean) => void; go: (s: Screen) => void }
+
+export default function Diary({ lang, k, setK, picking, go }: Props) {
+  const tx = T[lang]
+  const t = tx.d
+  const decoy = !!k && vault.isDecoy(k) // the decoy looks like a plain notes app: no abuse kinds, no statement
+  const kinds = decoy ? tx.decoyKinds : tx.kinds
   const [has, setHas] = useState<boolean | null>(null)
-  const [pin, setPin] = useState(''), [pin2, setPin2] = useState('')
-  const [err, setErr] = useState(''), [busy, setBusy] = useState('')
+  const [pin, setPin] = useState('')
+  const [pin2, setPin2] = useState('')
+  const [err, setErr] = useState('')
+  const [msg, setMsg] = useState('')
+  const [busy, setBusy] = useState('')
   const [entries, setEntries] = useState<Entry[]>([])
-  const [form, setForm] = useState<{ at: string; max: string; kind: number; text: string; files: File[] } | null>(null)
-  const [report, setReport] = useState<string | null>(null) // when the report was opened
+  const [form, setForm] = useState<Form | null>(null)
 
   useEffect(() => { vault.exists().then(setHas) }, [])
   useEffect(() => {
@@ -36,17 +83,41 @@ export default function Diary({ lang, k, setK, picking }: Props) {
     return () => { live = false }
   }, [k])
 
+  const lock = () => { setEntries([]); setForm(null); setK(null) }
+
   async function enter(e: React.FormEvent) {
-    e.preventDefault(); setErr('')
+    e.preventDefault()
+    setErr('')
+    setMsg('')
     if (!has) {
       if (pin.length < 6) return setErr(t.pinShort)
       if (pin !== pin2) return setErr(t.pinMismatch)
     }
     setBusy(t.working)
     const key = await vault.unlock(pin, !has).catch(() => null)
-    setBusy(''); setPin(''); setPin2('')
+    setBusy('')
+    setPin('')
+    setPin2('')
     if (!key) return setErr(t.wrong)
-    setHas(true); setK(key)
+    setHas(true)
+    setK(key)
+  }
+
+  async function forgot() {
+    if (!confirm(t.forgotAsk)) return
+    await vault.reset()
+    setHas(false)
+    setErr('')
+  }
+
+  async function restore(f: File) {
+    if (!confirm(t.restoreAsk)) return
+    try {
+      await vault.importBackup(f)
+      setHas(true)
+      setErr('')
+      setMsg(t.restored)
+    } catch { setErr(t.restoreBad) }
   }
 
   async function save(e: React.FormEvent) {
@@ -55,61 +126,59 @@ export default function Diary({ lang, k, setK, picking }: Props) {
     setBusy(t.saving)
     try {
       await vault.save(k, { id: crypto.randomUUID(), at: new Date(form.at).toISOString(), kind: kinds[form.kind], text: form.text.trim(), photos: [] }, form.files)
-      setForm(null); setEntries(await vault.list(k))
+      setForm(null)
+      setEntries(await vault.list(k))
     } catch (x) { setErr(String(x)) } finally { setBusy('') }
   }
 
   async function drop(en: Entry) {
     if (!k || !confirm(t.delAsk)) return
-    await vault.remove(en); setEntries(await vault.list(k))
+    await vault.remove(en)
+    setEntries(await vault.list(k))
   }
 
   async function wipe() {
-    if (!confirm(t.wipeAsk)) return
-    if (!k) return
-    await vault.wipe(k); setEntries([]); setK(null); setHas(await vault.exists())
+    if (!k || !confirm(t.wipeAsk)) return
+    await vault.wipe(k)
+    lock()
+    setHas(await vault.exists())
   }
+
+  const addFiles = (list: FileList | null) => { if (form && list?.length) setForm({ ...form, files: [...form.files, ...list] }) }
 
   if (has === null) return null
 
   if (!k) return (
-    <form className="card narrow" onSubmit={enter}>
-      <h2>{has ? t.unlock : t.create}</h2>
-      {!has && <p className="muted">{t.createHint}</p>}
-      <label className="field"><span>{has ? 'PIN' : t.pin}</span>
-        <input type="password" inputMode="text" autoComplete="off" value={pin} onChange={(e) => setPin(e.target.value)} autoFocus />
-      </label>
-      {!has && <label className="field"><span>{t.pin2}</span>
-        <input type="password" autoComplete="off" value={pin2} onChange={(e) => setPin2(e.target.value)} />
-      </label>}
-      {err && <p className="err" role="alert">{err}</p>}
-      <button className="btn primary" disabled={!!busy || !pin}>{busy || (has ? t.open : t.make)}</button>
-    </form>
-  )
-
-  if (report) return (
-    <div className="report">
-      <div className="report-bar no-print">
-        <button className="btn" onClick={() => setReport(null)}>{t.cancel}</button>
-        <button className="btn primary" onClick={() => print()}>PDF / Print</button>
+    <div className="diary">
+      <form className="card narrow" onSubmit={enter}>
+        <h2>{has ? t.unlock : t.create}</h2>
+        {!has && <p className="muted">{t.createHint}</p>}
+        <label className="field"><span>{has ? 'PIN' : t.pin}</span>
+          <input type="password" autoComplete="off" value={pin} onChange={(e) => setPin(e.target.value)} />
+        </label>
+        {!has && <label className="field"><span>{t.pin2}</span>
+          <input type="password" autoComplete="off" value={pin2} onChange={(e) => setPin2(e.target.value)} />
+        </label>}
+        {err && <p className="err" role="alert">{err}</p>}
+        {msg && <p className="ok" role="status">{msg}</p>}
+        <button className="btn primary" disabled={!!busy || !pin}>{busy || (has ? t.open : t.make)}</button>
+      </form>
+      <div className="row narrow">
+        <label className="btn small file grow">{t.restore}
+          <input type="file" onClick={() => picking(true)} onChange={(e) => { picking(false); const f = e.target.files?.[0]; e.target.value = ''; if (f) restore(f) }} />
+        </label>
+        {has && <button type="button" className="btn small grow" onClick={forgot}>{t.forgot}</button>}
       </div>
-      <h1>{t.reportTitle}</h1>
-      <p className="muted">{fmt(report)} · {entries.length} {t.count}</p>
-      {[...entries].reverse().map((en) => (
-        <article key={en.id} className="report-entry">
-          <h3>{fmt(en.at)} · {en.kind}</h3>
-          <p>{en.text}</p>
-          {en.photos.map((p) => <Photo key={p.id} k={k} p={p} big />)}
-        </article>
-      ))}
     </div>
   )
 
+
+  const n = (type: string) => form?.files.filter((f) => f.type.startsWith(type)).length ?? 0
   return (
     <div className="diary">
       <div className="row">
-        <h2 className="grow">{t.title} <span className="muted">· {entries.length} {t.count}</span></h2>
-        <button className="btn" onClick={() => { setEntries([]); setK(null) }}>{t.lock}</button>
+        <h2 className="grow">{decoy ? t.notesTitle : t.title} <span className="muted">· {entries.length} {t.count}</span></h2>
+        <button type="button" className="btn" onClick={lock}><I n="lock" />{t.lock}</button>
       </div>
 
       {form ? (
@@ -120,17 +189,24 @@ export default function Diary({ lang, k, setK, picking }: Props) {
               <input type="datetime-local" value={form.at} max={form.max} onChange={(e) => setForm({ ...form, at: e.target.value })} required />
             </label>
             <label className="field"><span>{t.kind}</span>
-              <select value={form.kind} onChange={(e) => setForm({ ...form, kind: +e.target.value })}>{kinds.map((n, i) => <option key={n} value={i}>{n}</option>)}</select>
+              <select value={form.kind} onChange={(e) => setForm({ ...form, kind: +e.target.value })}>{kinds.map((x, i) => <option key={x} value={i}>{x}</option>)}</select>
             </label>
           </div>
           <label className="field"><span>{t.what}</span>
             <textarea rows={6} value={form.text} placeholder={t.whatHint} onChange={(e) => setForm({ ...form, text: e.target.value })} required />
           </label>
-          <label className="btn file">
-            {t.addPhotos}{form.files.length ? ` (${form.files.length})` : ''}
-            <input type="file" accept="image/*" multiple onClick={() => picking(true)}
-              onChange={(e) => { picking(false); setForm({ ...form, files: [...form.files, ...(e.target.files ?? [])] }) }} />
-          </label>
+          <div className="row">
+            <label className="btn file"><I n="camera" />{t.takePhoto}
+              <input type="file" accept="image/*" capture="environment" onClick={() => picking(true)} onChange={(e) => { picking(false); addFiles(e.target.files); e.target.value = '' }} />
+            </label>
+            <label className="btn file"><I n="image" />{t.addPhotos}
+              <input type="file" accept="image/*" multiple onClick={() => picking(true)} onChange={(e) => { picking(false); addFiles(e.target.files); e.target.value = '' }} />
+            </label>
+            {canRecord && <Recorder t={t} onDone={(b) => setForm((f) => (f ? { ...f, files: [...f.files, b] } : f))} />}
+          </div>
+          {!!form.files.length && <p className="muted" role="status">{n('image/')} × {t.photoNote} · {n('audio/')} × {t.audioNote}</p>}
+          <p className="muted">{t.photoHint}</p>
+          {canRecord && !decoy && <p className="muted">{t.recordHint}</p>}
           {err && <p className="err" role="alert">{err}</p>}
           <div className="row">
             <button type="button" className="btn grow" onClick={() => setForm(null)}>{t.cancel}</button>
@@ -139,8 +215,8 @@ export default function Diary({ lang, k, setK, picking }: Props) {
         </form>
       ) : (
         <div className="row">
-          <button className="btn primary grow" onClick={() => { const now = nowLocal(); setForm({ at: now, max: now, kind: 0, text: '', files: [] }) }}>+ {t.newEntry}</button>
-          <button className="btn grow" disabled={!entries.length} onClick={() => setReport(new Date().toISOString())}>{t.report}</button>
+          <button type="button" className="btn primary grow" onClick={() => { const now = nowLocal(); setForm({ at: now, max: now, kind: 0, text: '', files: [] }) }}><I n="plus" />{t.newEntry}</button>
+          {!decoy && <button type="button" className="btn grow" disabled={!entries.length} onClick={() => go('statement')}><I n="doc" />{t.statement}</button>}
         </div>
       )}
 
@@ -149,15 +225,34 @@ export default function Diary({ lang, k, setK, picking }: Props) {
         {entries.map((en) => (
           <li key={en.id} className="card">
             <div className="row">
-              <span className="grow"><b>{fmt(en.at)}</b> <span className="chip">{en.kind}</span></span>
-              <button className="btn small" onClick={() => drop(en)}>{t.del}</button>
+              <span className="grow"><b>{fmtDate(en.at)}</b> <span className="chip">{en.kind}</span></span>
+              <button type="button" className="btn small" onClick={() => drop(en)}>{t.del}</button>
             </div>
             <p className="entry-text">{en.text}</p>
-            {!!en.photos.length && <div className="photos">{en.photos.map((p) => <Photo key={p.id} k={k} p={p} />)}</div>}
+            {!!en.photos.length && <div className="photos">{en.photos.map((m) => <MediaView key={m.id} k={k} m={m} />)}</div>}
+            {en.audio?.map((m) => <MediaView key={m.id} k={k} m={m} />)}
           </li>
         ))}
       </ul>
-      {!form && <button className="btn danger-text" onClick={wipe}>{t.wipe}</button>}
+
+      {!decoy && !form && (
+        <>
+          <details className="card tips">
+            <summary>{t.tipsTitle}</summary>
+            <ul className="bullets">{tx.tips.map((x) => <li key={x}>{x}</li>)}</ul>
+          </details>
+          <ul className="items">
+            <li>
+              <button type="button" className="item" onClick={() => go('settings')}>
+                <I n="shield" />
+                <span className="item-text"><b>{t.settings}</b><span>{t.decoy} · {t.panic} · {t.backup}</span></span>
+                <I n="chevron" flip />
+              </button>
+            </li>
+          </ul>
+        </>
+      )}
+      {!form && <button type="button" className="danger-text" onClick={wipe}>{t.wipe}</button>}
     </div>
   )
 }

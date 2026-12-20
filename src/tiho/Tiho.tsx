@@ -1,15 +1,25 @@
 import { useEffect, useRef, useState } from 'react'
 import Diary from './Diary'
-import Help from './Help'
-import { LANGS, T, type Lang } from './i18n'
+import DiarySettings from './DiarySettings'
+import type { Country, Lang, Screen } from './i18n'
+import { LANGS, T } from './i18n'
+import { I } from './icons'
+import { Abuse, Contacts, Danger, Friend, Home, Leave, Menu, Others, Phone, Plan, Rights, Risk } from './Journey'
+import Statement from './Statement'
+import { isDecoy } from './vault'
 
 const IDLE_MS = 5 * 60_000
 
+/** The help behind the door: a header with the way out, and one screen at a time. Screens change in memory only, so
+ *  they add nothing to the browser history; the app's own Back button walks back through them. */
 export default function Tiho({ onExit }: { onExit: () => void }) {
-  const [view, setView] = useState<'help' | 'diary'>('help')
+  const [stack, setStack] = useState<Screen[]>(['home'])
   const [lang, setLang] = useState<Lang>('bs') // memory only: nothing on the device says a language was picked
   const [key, setKey] = useState<CryptoKey | null>(null)
+  const [country, setCountry] = useState<Country>('bih')
   const picking = useRef(false)
+  const title = useRef<HTMLHeadingElement>(null)
+  const screen = stack[stack.length - 1]
 
   useEffect(() => {
     let idle = setTimeout(onExit, IDLE_MS)
@@ -18,7 +28,7 @@ export default function Tiho({ onExit }: { onExit: () => void }) {
     // Switching apps or tabs hides everything, except while the photo picker / camera is open.
     const onHide = () => { if (!document.hidden) picking.current = false; else if (!picking.current) onExit() }
     const onFocus = () => { picking.current = false }
-    addEventListener('popstate', onExit) // the Back button also hides everything
+    addEventListener('popstate', onExit) // the browser's Back button also hides everything
     addEventListener('keydown', onKey); addEventListener('pointerdown', poke)
     document.addEventListener('visibilitychange', onHide); addEventListener('focus', onFocus)
     return () => {
@@ -28,26 +38,61 @@ export default function Tiho({ onExit }: { onExit: () => void }) {
     }
   }, [onExit])
 
+  // A new screen starts at the top, and screen readers start at its heading.
+  useEffect(() => { scrollTo(0, 0); title.current?.focus() }, [stack])
+
+  const go = (s: Screen) => setStack((st) => [...st, s])
+  const back = () => setStack((st) => (st.length > 1 ? st.slice(0, -1) : st))
   const t = T[lang]
+  const meta = LANGS.find((l) => l.id === lang)!
+  const p = { t, go }
+
+  let body
+  switch (screen) {
+    case 'home': body = <Home {...p} />; break
+    case 'menu': body = <Menu {...p} />; break
+    case 'danger': body = <Danger {...p} />; break
+    case 'abuse': body = <Abuse {...p} />; break
+    case 'risk': body = <Risk {...p} />; break
+    case 'rights': body = <Rights {...p} />; break
+    case 'plan': body = <Plan {...p} />; break
+    case 'leave': body = <Leave {...p} />; break
+    case 'phone': body = <Phone {...p} />; break
+    case 'others': body = <Others {...p} />; break
+    case 'friend': body = <Friend {...p} />; break
+    case 'contacts': body = <Contacts t={t} country={country} setCountry={setCountry} />; break
+    case 'diary': body = <Diary lang={lang} k={key} setK={setKey} picking={(on) => (picking.current = on)} go={go} />; break
+    // Only the real diary, unlocked, reaches these two; anything else falls back to the diary screen.
+    case 'statement': body = key && !isDecoy(key) ? <Statement k={key} lang={lang} /> : null; break
+    case 'settings': body = key && !isDecoy(key) ? <DiarySettings k={key} lang={lang} picking={(on) => (picking.current = on)} /> : null; break
+  }
+
   return (
-    <div className="tiho" dir={lang === 'ar' ? 'rtl' : 'ltr'} lang={lang}>
+    <div className="tiho" dir={meta.rtl ? 'rtl' : 'ltr'} lang={lang}>
       <header className="t-head">
         <div className="t-top">
-          <span className="t-logo">Tiho</span>
-          <div className="seg" role="group" aria-label="Jezik">
-            {LANGS.map((l) => <button key={l.id} className={l.id === lang ? 'on' : ''} onClick={() => setLang(l.id)}>{l.label}</button>)}
-          </div>
-          <button className="exit" onClick={onExit}>✕ {t.exit}</button>
+          <button type="button" className="t-logo" onClick={() => setStack(['home'])}>Tiho</button>
+          <label className="t-lang">
+            <I n="globe" />
+            <span className="sr">{t.ui.lang}</span>
+            <select value={lang} onChange={(e) => setLang(e.target.value as Lang)}>
+              {LANGS.map((l) => <option key={l.id} value={l.id} lang={l.id}>{l.label}</option>)}
+            </select>
+          </label>
+          <button type="button" className="exit" onClick={onExit}><I n="close" />{t.ui.exit}</button>
         </div>
-        <nav className="tabs">
-          {(['help', 'diary'] as const).map((v, i) => (
-            <button key={v} className={view === v ? 'on' : ''} onClick={() => setView(v)}>{t.tabs[i]}</button>
-          ))}
-        </nav>
       </header>
       <main className="t-main">
-        <p className="hint">{t.exitHint}</p>
-        {view === 'help' ? <Help lang={lang} /> : <Diary lang={lang} k={key} setK={setKey} picking={(on) => (picking.current = on)} />}
+        {screen !== 'home' && (
+          <button type="button" className="back" onClick={back}><I n="back" flip />{t.ui.back}</button>
+        )}
+        <h1 ref={title} tabIndex={-1}>{screen === 'home' ? t.home.safe : screen === 'menu' ? t.ui.menu : t.items[screen][0]}</h1>
+        {meta.auto && <p className="note">{t.ui.auto}</p>}
+        {body}
+        <footer className="t-foot">
+          <p>{t.ui.exitHint}</p>
+          <p>{t.ui.checked}</p>
+        </footer>
       </main>
     </div>
   )
