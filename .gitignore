@@ -29,3 +29,4 @@ playwright-report
 *.sln
 *.sw?
 dist-admin
+.vercel
