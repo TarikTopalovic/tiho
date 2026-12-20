@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { defineConfig, type Plugin } from 'vite'
 import { seal } from './scripts/seal.ts'
 
-const tenant = JSON.parse(readFileSync('tenants/tiho.json', 'utf8')) as { door: string }
+const tenant = JSON.parse(readFileSync('tenants/tiho.json', 'utf8')) as { door: string; api?: string }
 
 // Encrypts the help app (built first by vite.tiho.config.ts) with a key derived from the door word and ships it
 // as one opaque asset. The cover learns only where that file is, its salt and the iteration count (__TIHO__).
@@ -25,7 +25,9 @@ function sealTiho(): Plugin {
 
 export default defineConfig({
   plugins: [react(), sealTiho()],
-  define: { __TIHO__: 'null' }, // dev and unit tests: the door imports src/tiho directly
+  // dev and unit tests: the door imports src/tiho directly, so the help's __API__ must exist here too. No cover code may
+  // read it: e2e/door.spec.ts checks the built cover files for the server's address.
+  define: { __TIHO__: 'null', __API__: JSON.stringify(process.env.TIHO_API ?? tenant.api ?? '') },
   build: {
     rolldownOptions: {
       // neutral file names, so nothing in the page source hints at what a file holds
