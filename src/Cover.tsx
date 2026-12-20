@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { COVERS, credits, type Cover as C, type Item } from './covers'
+import { ItemExtra, Pic } from './covers/Special'
 
 // A small, real-looking site: every link goes somewhere and every page has its own address (#/...),
 // title and Back button, the way a normal recipe blog or web shop behaves.
@@ -22,7 +23,7 @@ const norm = (s: string) => s.trim().toLowerCase()
 const money = (n: number) => n.toFixed(2).replace('.', ',') + ' KM'
 const plural = (n: number, [one, few, many]: [string, string, string]) =>
   `${n} ${n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many}`
-const words = (i: Item) => [i.name, i.desc, i.cat, i.intro, ...(i.sections ?? []).flatMap((s) => s.items)].join(' ').toLowerCase()
+const words = (i: Item) => [i.name, i.desc, i.cat, i.intro, ...(i.puzzle?.words ?? []), ...(i.sections ?? []).flatMap((s) => s.items)].join(' ').toLowerCase()
 
 type Line = { key: string; item: Item; opt?: string; unit: number; qty: number }
 
@@ -65,12 +66,12 @@ export default function Cover({ c, onDoor }: { c: C; onDoor: (q: string) => Prom
   // plain render helpers (not components), so typing in the search doesn't remount the grid
   const card = (i: Item) => (
     <a className="cv-card" key={i.slug} href={link({ p: 'item', v: i.slug })}>
-      <span className="cv-card-img"><img src={`/img/${i.img}.jpg`} alt={i.name} loading="lazy" />{i.badge && <span className="cv-badge">{i.badge}</span>}</span>
+      <span className="cv-card-img">{i.img ? <img src={`/img/${i.img}.jpg`} alt={i.name} loading="lazy" /> : <Pic i={i} />}{i.badge && <span className="cv-badge">{i.badge}</span>}</span>
       <span className="cv-card-body">
         <span className="cv-card-name">{i.name}</span>
         {i.price != null
           ? <span className="cv-price">{money(i.price)}{i.old && <s>{money(i.old)}</s>}</span>
-          : <span className="cv-card-meta">{i.meta} · ★ {i.rating?.toFixed(1).replace('.', ',')}</span>}
+          : <span className="cv-card-meta">{i.meta}{i.rating != null && ` · ★ ${i.rating.toFixed(1).replace('.', ',')}`}</span>}
         <span className="cv-card-desc">{i.desc}</span>
       </span>
     </a>
@@ -105,14 +106,14 @@ export default function Cover({ c, onDoor }: { c: C; onDoor: (q: string) => Prom
     <section className="cv-section cv-prose">
       {crumbs([['Fotografije']])}<h1>Fotografije</h1>
       <p>Fotografije su s Wikimedia Commons, pod slobodnim licencama.</p>
-      <ul className="cv-credits">{c.items.map((i) => { const k = credits[i.img]; return <li key={i.slug}><a href={k.url} rel="noreferrer noopener" target="_blank">{i.name}</a><span>{k.author} · {k.license}</span></li> })}</ul>
+      <ul className="cv-credits">{c.items.filter((i) => i.img).map((i) => { const k = credits[i.img!]; return <li key={i.slug}><a href={k.url} rel="noreferrer noopener" target="_blank">{i.name}</a><span>{k.author} · {k.license}</span></li> })}</ul>
     </section>
   )
   else if (route.p === 'cart' && c.shop) body = <CartPage c={c} cart={cart} setCart={setCart} crumbs={crumbs([['Korpa']])} onDoor={onDoor} />
   else body = (
     <>
       <a className="cv-hero" href={link({ p: 'item', v: c.heroSlug })}>
-        <img src={`/img/${find(c.heroSlug)!.img}.jpg`} alt="" />
+        {find(c.heroSlug)!.img ? <img src={`/img/${find(c.heroSlug)!.img}.jpg`} alt="" /> : <span className="cv-hero-art"><Pic i={find(c.heroSlug)!} size={96} /></span>}
         <span className="cv-hero-text">
           <span className="cv-kicker">{c.kicker}</span>
           <span className="cv-h1">{c.hero}</span>
@@ -164,7 +165,7 @@ export default function Cover({ c, onDoor }: { c: C; onDoor: (q: string) => Prom
         <div className="cv-foot-cols">
           <div><b>{c.brand}</b><span>{c.tagline}</span></div>
           <div><b>Kategorije</b>{c.cats.map((n) => <a key={n} href={link({ p: 'cat', v: n })}>{n}</a>)}</div>
-          <div><b>Informacije</b><a href={link({ p: 'about' })}>O nama</a><a href={link({ p: 'photos' })}>Fotografije</a></div>
+          <div><b>Informacije</b><a href={link({ p: 'about' })}>O nama</a>{c.items.some((i) => i.img) && <a href={link({ p: 'photos' })}>Fotografije</a>}</div>
         </div>
         <span>{c.footer}</span>
       </footer>
@@ -179,12 +180,12 @@ function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item
   return (
     <article className="cv-section">
       {crumbs}
-      <div className="cv-item">
-        <img className="cv-item-img" src={`/img/${i.img}.jpg`} alt={i.name} />
+      <div className={`cv-item${i.city !== undefined || i.puzzle ? ' solo' : ''}`}>
+        {i.img ? <img className="cv-item-img" src={`/img/${i.img}.jpg`} alt={i.name} /> : i.city === undefined && !i.puzzle && <span className="cv-item-img cv-item-art"><Pic i={i} size={96} /></span>}
         <div className="cv-item-info">
           {i.badge && <span className="cv-chip">{i.badge}</span>}
           <h1>{i.name}</h1>
-          {i.by && <p className="cv-byline">★ {i.rating!.toFixed(1).replace('.', ',')} ({i.reviews} ocjena) · {i.by} · {i.date}</p>}
+          {i.by && <p className="cv-byline">{i.rating != null && `★ ${i.rating.toFixed(1).replace('.', ',')} (${i.reviews} ocjena) · `}{i.by} · {i.date}</p>}
           {i.price != null && <p className="cv-price big">{money(i.price + (o?.add ?? 0))}{i.old && <s>{money(i.old)}</s>}</p>}
           {i.intro && <p className="cv-lead">{i.intro}</p>}
           {i.facts && <dl className="cv-facts">{i.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
@@ -202,6 +203,7 @@ function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item
           )}
         </div>
       </div>
+      <ItemExtra i={i} />
       {i.sections?.map((s) => {
         const L = s.ordered ? 'ol' : 'ul'
         return <section key={s.title} className="cv-block"><h2>{s.title}</h2><L className={s.ordered ? 'cv-steps' : 'cv-bullets'}>{s.items.map((x) => <li key={x}>{x}</li>)}</L></section>
