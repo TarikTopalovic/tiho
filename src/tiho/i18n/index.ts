@@ -36,6 +36,7 @@ type DiaryKey =
   | 'backup' | 'backupHint' | 'exportBtn' | 'shareBtn' | 'restore' | 'restoreAsk' | 'restoreBad' | 'restored' | 'forgot' | 'forgotAsk'
   | 'statement' | 'statementLead' | 'from' | 'to' | 'allKinds' | 'total' | 'entryNo' | 'fingerprint' | 'integrity' | 'made'
   | 'printBtn' | 'printNote' | 'audioNote' | 'photoNote'
+  | 'evidence' | 'evidenceLead' | 'evidenceWarnTitle' | 'evidenceWarn' | 'evidenceGo' | 'evidenceCancel' | 'evidenceBusy' | 'evidenceDone' | 'evidenceFail'
 
 export type Text = {
   ui: { exit: string; exitHint: string; back: string; menu: string; lang: string; call: string; checked: string; auto: string; next: string }
