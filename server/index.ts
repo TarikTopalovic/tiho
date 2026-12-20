@@ -6,6 +6,7 @@ import { createServer, type IncomingMessage, type Server } from 'node:http'
 import { dirname } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { HttpError, pendingMigrations, periodic, route, routes } from './core.ts'
+import './viber.ts' // the Viber bot (server/README-viber.md)
 
 export { HttpError, every, limit, migrate, route } from './core.ts'
 export type { Ctx, Handler } from './core.ts'

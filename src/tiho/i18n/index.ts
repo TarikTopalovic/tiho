@@ -38,6 +38,7 @@ type DiaryKey =
   | 'printBtn' | 'printNote' | 'audioNote' | 'photoNote'
   | 'stamp' | 'stampHint' | 'cloud' | 'cloudHint' | 'cloudMake' | 'cloudShares' | 'cloudSharesHint' | 'cloudCopy' | 'cloudCopied' | 'cloudDelete' | 'cloudDeleted'
   | 'cloudRecover' | 'cloudRecoverHint' | 'cloudPaste' | 'cloudGo' | 'cloudBad' | 'cloudFail' | 'cloudOk'
+  | 'evidence' | 'evidenceLead' | 'evidenceWarnTitle' | 'evidenceWarn' | 'evidenceGo' | 'evidenceCancel' | 'evidenceBusy' | 'evidenceDone' | 'evidenceFail'
 
 export type Text = {
   ui: { exit: string; exitHint: string; back: string; menu: string; lang: string; call: string; checked: string; auto: string; next: string }

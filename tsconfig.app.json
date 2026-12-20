@@ -14,6 +14,7 @@
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
     "noEmit": true,
+    "paths": { "@tenant": ["./tenants/tiho.json"] }, // dev alias (vite.config.ts) points at the TENANT file
     "jsx": "react-jsx",
     "resolveJsonModule": true,
 
@@ -23,6 +24,6 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "tests", "admin"],
-  "exclude": ["tests/server"] // these run on Node: tsconfig.node.json checks them
+  "include": ["src", "tests", "admin", "partner"],
+  "exclude": ["tests/server", "tests/*.node.test.ts"] // these run on Node: tsconfig.node.json checks them
 }

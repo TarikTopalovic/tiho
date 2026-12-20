@@ -5,6 +5,7 @@ import { defineConfig, devices } from '@playwright/test'
 // A fake microphone for the voice-note test (Chromium and Firefox; WebKit has none, see e2e/diary.spec.ts).
 const FAKE_MIC = ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream']
 
+const PORT = Number(process.env.E2E_PORT ?? 4273) // where the preview of the production build listens
 const SERVER = 'http://localhost:8887'
 const PASSWORD = 'e2e-only-password-1' // a made-up password for two throw-away accounts in a throw-away database
 
@@ -12,15 +13,23 @@ export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
   retries: process.env.CI ? 1 : 0,
-  use: { baseURL: 'http://localhost:4273', trace: 'retain-on-failure' },
+  use: { baseURL: `http://localhost:${PORT}`, trace: 'retain-on-failure' },
   webServer: [
     {
       // The cover and the help, built with the server's address inside the help, and the admin pages the server serves.
-      command: 'npm run build && npm run build:admin && npx vite preview --port 4273 --strictPort',
-      url: 'http://localhost:4273',
+      command: `npm run build && npm run build:admin && npx vite preview --port ${PORT} --strictPort`,
+      url: `http://localhost:${PORT}`,
       reuseExistingServer: !process.env.CI,
       timeout: 240_000,
-      env: { TIHO_API: SERVER },
+      // the partner site below may frame the cover (127.0.0.1 may not)
+      env: { TIHO_API: SERVER, TIHO_PARTNERS: `http://localhost:${PORT + 100}` },
+    },
+    // The partner site (partner/), on another port and so another origin, the way a partner's website is to the cover.
+    {
+      command: `npm run build:partner && npx vite preview --config vite.partner.config.ts --port ${PORT + 100} --strictPort --host`, // --host: also reachable as 127.0.0.1, a second origin for tests
+      url: `http://localhost:${PORT + 100}`,
+      reuseExistingServer: !process.env.CI,
+      timeout: 180_000,
     },
     {
       // The real server, on a fresh database, with two accounts, SMS to the console, and the fakes below as the outside world.
@@ -30,7 +39,7 @@ export default defineConfig({
       timeout: 60_000,
       env: {
         PORT: '8887', DB_PATH: 'test-results/e2e.db', TEST_MODE: '1', SMS_PROVIDER: 'console', PUBLIC_URL: SERVER,
-        ALLOWED_ORIGINS: 'http://localhost:4273', LIMIT_SCALE: '1000', SOS_DAILY_CAP: '100000', ASK_DAILY_CAP: '100000',
+        ALLOWED_ORIGINS: `http://localhost:${PORT}`, LIMIT_SCALE: '1000', SOS_DAILY_CAP: '100000', ASK_DAILY_CAP: '100000',
         TSA_URL: 'http://localhost:8892/tsr', ANTHROPIC_BASE_URL: 'http://localhost:8891',
       },
     },

@@ -13,6 +13,7 @@ import Statement from './Statement'
 import { isDecoy } from './vault'
 
 const IDLE_MS = 5 * 60_000
+declare const __COUNTRY__: Country // the NGO's country (tenants/<id>.json), where the contact list starts
 
 /** The help behind the door: a header with the way out, and one screen at a time. Screens change in memory only, so
  *  they add nothing to the browser history; the app's own Back button walks back through them. */
@@ -20,7 +21,7 @@ export default function Tiho({ onExit }: { onExit: () => void }) {
   const [stack, setStack] = useState<Screen[]>(['home'])
   const [lang, setLang] = useState<Lang>('bs') // memory only: nothing on the device says a language was picked
   const [key, setKey] = useState<CryptoKey | null>(null)
-  const [country, setCountry] = useState<Country>('bih')
+  const [country, setCountry] = useState<Country>(__COUNTRY__)
   const [veiled, setVeiled] = useState(false) // hidden while the window is not in front (app switcher, other window)
   const [askOk, setAskOk] = useState(false) // the server answers questions only when it has an AI key
   const picking = useRef(false)

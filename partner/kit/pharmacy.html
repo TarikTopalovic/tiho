@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="bs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apoteke: protokol i plakat</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+      /* One sheet at a time goes to the printer: the buttons set data-print and the page size (below). */
+      body[data-print="a4"] #plakat, body[data-print="a5"] #protokol { display: none !important; }
+      body[data-print] .sheet { margin: 0; border: 0; padding: 0; }
+      #plakat { text-align: center; }
+      #plakat .big { margin: 8mm 0; font-size: 2.6rem; font-weight: 800; line-height: 1.15; }
+      #plakat .nums { display: flex; justify-content: center; gap: 12mm; margin: 6mm 0; }
+      #plakat .nums b { display: block; font-size: 2.4rem; }
+      @media print { #plakat .big { font-size: 26pt; } }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
+    <header class="site"><nav aria-label="Glavni meni">
+      <a class="brand" href="../index.html">Tiho za partnere</a>
+      <a href="./pharmacy.html">Apoteke</a><a href="./telecom.html">Telekomi</a><a href="../demo-portal.html">Programeri</a><a href="../verify.html">Sudovi</a>
+    </nav></header>
+    <main id="sadrzaj">
+      <h1>Apoteke: kako pomoći, a da nikoga ne ugrozite</h1>
+      <p class="lead">Žena koja trpi nasilje često ne smije nigdje otvoreno da priča. Apoteka je mjesto gdje može ući bez objašnjenja. Ovaj komplet ima protokol za osoblje (A4) i plakat (A5), a kartice s receptom su na <a href="./cards.html">posebnoj stranici</a>. Zamišljen je po uzoru na „Ask for ANI” u Velikoj Britaniji i „Mascarilla 19” u Španiji: jedna kodna fraza, koju zna osoblje i žene kojima je NVO kaže.</p>
+      <p class="no-print">
+        <button class="btn" type="button" id="p4">Štampaj protokol (A4)</button>
+        <button class="btn plain" type="button" id="p5">Štampaj plakat (A5)</button>
+      </p>
+
+      <section class="sheet" id="protokol" aria-labelledby="h-protokol">
+        <h2 id="h-protokol">Protokol za osoblje apoteke</h2>
+        <p><b>Kodna fraza:</b> <span class="big-number">„Čaj od kamilice za Tiho”</span><br />Neko je traži na pultu, ili je izgovori tiho, ili pokaže karticu.</p>
+        <ol>
+          <li><b>Ostanite mirni.</b> Isti glas, isto lice. Ne reagujte naglo, ne prekidajte posluživanje ostalih. Ako je neko s njom, ponašajte se kao pri običnoj kupovini.</li>
+          <li><b>Ponudite mjesto bez drugih.</b> „Izvolite iza, tamo je mirnije.” Savjetovalište, kancelarija ili magacin. Ako ne može sama, dajte joj obični proizvod i karticu s receptom i pustite je da ode.</li>
+          <li><b>Ponudite poziv.</b> „Želite li da nazovem?” SOS linija za žene u FBiH: <b>1265</b>. U RS: <b>1264</b>. Policija: <b>122</b>. Hitna pomoć: <b>124</b>. Zovite samo ako ona pristane; može i sama, iz privatnosti vaše kancelarije. Odmah zovite 122 ako joj ili djeci prijeti neposredna opasnost.</li>
+          <li><b>Ne ispitujte.</b> Ne pitajte šta se desilo, ko je, ni zašto ne ode. Dovoljno je da kažete da je vjerujete i da nije sama. Ne obećavajte tajnost koju ne možete garantovati; ako vaša ustanova ima obavezu prijave, recite joj to otvoreno.</li>
+          <li><b>Dajte karticu s receptom.</b> Izgleda kao uz bilo koji čaj. Na njoj je adresa stranice i riječ koju upiše u pretragu. Ne dajte ništa što govori o nasilju.</li>
+          <li><b>Ne konfrontirajte počinioca.</b> Ne govorite mu ništa o njoj, ne zapisujte njeno ime nigdje, ne ostavljajte trag u sistemu apoteke.</li>
+          <li><b>Poslije:</b> recite kolegama samo da se fraza desila, bez imena i opisa. Pitajte NVO u vašem gradu za obuku.</li>
+        </ol>
+        <p><small>Brojevi telefona su provjereni na stranicama organizacija; provjerite ih prije štampanja.</small></p>
+      </section>
+
+      <section class="sheet" id="plakat" aria-labelledby="h-plakat">
+        <h2 id="h-plakat">Plakat za izlog ili pult</h2>
+        <div class="big">Tražite „čaj od kamilice za Tiho”.</div>
+        <p>Nećemo ništa pitati. Pokazat ćemo vam gdje je mirnije i pomoći da nazovete.</p>
+        <div class="nums"><div><b>1265</b>SOS FBiH</div><div><b>1264</b>SOS RS</div><div><b>122</b>policija</div></div>
+        <p><small>Besplatno · povjerljivo · bez objašnjavanja</small></p>
+      </section>
+
+      <p class="en no-print"><b>In English.</b> A kit for pharmacies, modelled on "Ask for ANI" (UK) and "Mascarilla 19" (Spain): a code phrase ("a chamomile tea for Tiho"), a one-page staff protocol (stay calm, offer a private space, offer to call 1265 / 1264 or 122, do not ask for details, hand over a recipe card, never confront the abuser) and an A5 poster. Print the protocol on A4 and the poster on A5.</p>
+    </main>
+    <footer>Tiho · komplet za apoteke.</footer>
+    <script>
+      // Prints one sheet on its own paper size: the other is hidden and @page is set for the chosen one.
+      function printSheet(which, size) {
+        var st = document.createElement('style')
+        st.textContent = '@page { size: ' + size + '; margin: 12mm }'
+        document.head.append(st)
+        document.body.dataset.print = which
+        print()
+        delete document.body.dataset.print
+        st.remove()
+      }
+      document.getElementById('p4').addEventListener('click', function () { printSheet('a4', 'A4') })
+      document.getElementById('p5').addEventListener('click', function () { printSheet('a5', 'A5') })
+    </script>
+  </body>
+</html>

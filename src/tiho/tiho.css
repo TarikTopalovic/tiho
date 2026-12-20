@@ -101,6 +101,7 @@
 .chip { display: inline-block; padding: 2px var(--s2); border-radius: 999px; background: var(--soft); color: var(--accent); font-size: 14px; font-weight: 600; }
 .entries { display: grid; gap: var(--s3); }
 .entry-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.tiho code { overflow-wrap: anywhere; } /* a 64-digit fingerprint or a key fingerprint must not widen the page on a phone */
 .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--s2); }
 .photo { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--r1); background: var(--line); object-fit: cover; }
 .photo.big { aspect-ratio: auto; max-height: 70vh; object-fit: contain; }
@@ -108,8 +109,8 @@
 .report h1 { font-size: 24px; }
 .report-entry { display: grid; gap: var(--s2); padding-block: var(--s4); border-top: 1px solid var(--line); break-inside: avoid; }
 .report-entry h3 { font-size: 16px; }
-.report-bar { display: flex; gap: var(--s2); }
-.report-bar .btn { flex: 1; }
+.report-bar { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.report-bar .btn { flex: 1 1 12rem; height: auto; padding-block: var(--s2); } /* long labels wrap instead of running over the next button */
 
 /* While the window is not in front, nothing of the help shows: phones take the app-switcher picture at that moment. */
 .tiho.veiled .t-main, .tiho.veiled .t-head > * { visibility: hidden; }
@@ -127,6 +128,9 @@
 @media (min-width: 560px) {
   .choice { grid-template-columns: 1fr 1fr; }
 }
+/* the sticky header must never cover a button that is scrolled into view (a tap or a keyboard focus) */
+.btn, .field input, .field select, .field textarea { scroll-margin-top: calc(var(--tap) + var(--s6, 32px)); }
+
 @media print {
   .t-head, .back, .t-foot, .no-print { display: none !important; }
   .tiho { background: #fff; }

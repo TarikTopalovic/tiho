@@ -6,6 +6,8 @@
 // forces the diary open. Records of both diaries look alike on disk and each opens only with its own key, so list()
 // simply skips what it can't open. Database, stores and keys have dull kitchen names so they don't stand out.
 
+import { forgetDeviceKey } from './signing'
+
 const DB = 'kuhinja-cache'
 const S = { meta: 'postavke', entries: 'recepti', media: 'slike' } as const // v1 called them meta, entries, photos
 const ITER = 600_000
@@ -263,6 +265,7 @@ export async function wipe(key: CryptoKey) {
 
 /** Deletes everything on this device without a PIN: for a forgotten PIN, or before restoring a backup. */
 export async function reset() {
+  await forgetDeviceKey() // the evidence signing key goes with the diary
   for (const s of Object.values(S)) for (const k of await keys(s)) await del(s, String(k))
 }
 

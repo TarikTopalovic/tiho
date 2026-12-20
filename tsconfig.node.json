@@ -8,7 +8,7 @@
 
     /* Bundler mode */
     "module": "esnext",
-    "moduleResolution": "bundler", // the server imports a few src/ files (the help's texts and numbers) that import each other without extensions
+    "moduleResolution": "bundler", // the server imports shared src/ files (texts, numbers, covers) that use extensionless imports
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
@@ -20,5 +20,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts", "vite.tiho.config.ts", "playwright.config.ts", "scripts", "e2e", "server", "tests/server"]
+  "include": ["vite.config.ts", "vite.tiho.config.ts", "vite.partner.config.ts", "playwright.config.ts", "scripts", "e2e", "server", "tests/server", "tests/*.node.test.ts"]
 }

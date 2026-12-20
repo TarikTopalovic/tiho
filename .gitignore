@@ -11,6 +11,8 @@ node_modules
 dist
 dist-ssr
 dist-tiho
+dist-partner
+dist-example-ngo*
 server/data
 test-results
 playwright-report

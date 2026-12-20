@@ -1,8 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync, readdirSync } from 'node:fs'
+import { door } from './tenant.ts'
 
 // The door and the ways out, on the production build, where the help is an encrypted file.
-const { door } = JSON.parse(readFileSync('tenants/tiho.json', 'utf8')) as { door: string }
 
 async function search(page: Page, q: string) {
   const box = page.getByRole('searchbox')
@@ -69,7 +69,7 @@ test('neither the word nor any help text is in the files the cover loads', () =>
   expect(files.length).toBeGreaterThan(1)
   for (const f of files) {
     const text = readFileSync(`dist/${f}`, 'utf8')
-    for (const w of [door, 'Ovdje si na sigurnom', 'SOS linija', 'nasilje', 'kuhinja-cache', 'Republika Srpska', 'localhost:8887', 'Tihi SOS', 'savjetnic', 'maps.google.com', '/api/']) expect(text.includes(w), `"${w}" in ${f}`).toBe(false)
+    for (const w of [door, 'Ovdje si na sigurnom', 'SOS linija', 'nasilje', 'kuhinja-cache', 'Republika Srpska', 'localhost:8887', 'Tihi SOS', 'savjetnic', 'maps.google.com', '/api/', 'safe-door', 'evidence-bundle', 'zacini', 'Izvezi dokaze']) expect(text.includes(w), `"${w}" in ${f}`).toBe(false)
   }
 })
 

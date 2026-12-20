@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="bs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dnevne vijesti</title>
+    <style>
+      body { margin: 0; font: 17px/1.5 Georgia, serif; color: #1a1a1a; background: #fafafa; }
+      header { background: #12263f; color: #fff; }
+      .bar { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; max-width: 60rem; margin: 0 auto; padding: 14px 16px; }
+      .bar b { font: 800 1.6rem system-ui, sans-serif; margin-right: auto; }
+      form { display: flex; gap: 6px; }
+      input[type=search] { min-height: 44px; padding: 0 12px; border: 0; border-radius: 6px; font: 16px system-ui, sans-serif; }
+      form button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 6px; background: #e0a526; font: 700 16px system-ui, sans-serif; }
+      main { max-width: 60rem; margin: 0 auto; padding: 16px; }
+      article { padding: 14px 0; border-bottom: 1px solid #ddd; }
+      article h2 { margin: 0 0 4px; font-size: 1.25rem; }
+      article p { margin: 0; color: #444; }
+      .demo { max-width: 60rem; margin: 0 auto; padding: 12px 16px 32px; color: #555; font: 14px/1.5 system-ui, sans-serif; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <b>Dnevne vijesti</b>
+        <form role="search" id="trazi">
+          <input type="search" name="q" placeholder="Traži vijesti" aria-label="Traži vijesti" autocomplete="off" />
+          <button type="submit">Traži</button>
+        </form>
+      </div>
+    </header>
+    <main>
+      <h1 id="naslov">Danas</h1>
+      <div id="vijesti"></div>
+    </main>
+    <p class="demo">Ovo je demo: lažni novinski portal koji pokazuje Safe Door skriptu (<code>safe-door.js</code>). Obična pretraga radi kao i uvijek. Tajna riječ u istom polju otvara pomoć preko cijelog ekrana; Izlaz ili Esc je zatvaraju, a u historiji preglednika ne ostaje ništa. Adresu pomoći i otisak riječi stavlja vlasnik sajta u dva atributa skripte; ovdje se mogu zadati u adresi stranice: <code>?help=https://adresa-sajta/&amp;hash=…&amp;salt=…&amp;iter=…</code> (vrijednosti izračunaj s <code>node scripts/door-hash.ts riječ</code>; adresa portala mora biti na popisu partnera u postavkama verzije).</p>
+
+    <script>
+      // The portal's own search, like any news site's: it shows matching headlines and never leaves the page.
+      var vijesti = [
+        ['Gradsko vijeće usvojilo budžet za iduću godinu', 'Najveći dio sredstava ide za puteve i školske zgrade.'],
+        ['Počela sezona berbe jabuka u Posavini', 'Voćari očekuju dobar rod uprkos suhom ljetu.'],
+        ['Nova autobuska linija povezuje Zenicu i Tuzlu', 'Polazak je svakog jutra u 6:30.'],
+        ['Biblioteka produžila radno vrijeme', 'Čitaonica sada radi do 20 sati.'],
+        ['Vremenska prognoza: oblačno uz kišu', 'Temperature do 12 stepeni.'],
+        ['Sarajevski filmski festival objavio program', 'Prikazuje se više od dvjesto filmova.'],
+      ]
+      function show(q) {
+        var list = vijesti.filter(function (v) { return !q || (v[0] + ' ' + v[1]).toLowerCase().indexOf(q.toLowerCase()) >= 0 })
+        document.getElementById('naslov').textContent = q ? 'Rezultati za „' + q + '”: ' + list.length : 'Danas'
+        var box = document.getElementById('vijesti')
+        box.replaceChildren.apply(box, list.map(function (v) {
+          var a = document.createElement('article'), h = document.createElement('h2'), p = document.createElement('p')
+          h.textContent = v[0]; p.textContent = v[1]; a.append(h, p)
+          return a
+        }))
+      }
+      show('')
+      document.getElementById('trazi').addEventListener('submit', function (e) { e.preventDefault(); show(this.q.value.trim()) })
+
+      // What a site owner adds: one script tag. Written out here only so the demo can take its two values from the address.
+      var args = new URLSearchParams(location.search)
+      var s = document.createElement('script')
+      s.src = './safe-door.js'
+      s.setAttribute('data-hash', args.get('hash') || 'ba1fe169ab693919eb680745fbcd096732fa2384b4fe26791d3d8b0f174dc86f') // "kamilica"
+      s.setAttribute('data-salt', args.get('salt') || 'demo-salt-1')
+      s.setAttribute('data-iter', args.get('iter') || '200000')
+      s.setAttribute('data-help', args.get('help') || 'https://example.org/')
+      document.body.append(s)
+    </script>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="bs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kartice s receptom</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+      .cards { display: grid; grid-template-columns: repeat(2, 105mm); grid-auto-rows: 74.25mm; gap: 0; justify-content: start; margin: 16px 0; }
+      .rcard { display: grid; grid-template-columns: 1fr 24mm; gap: 3mm; padding: 5mm; border: 1px dashed #999; overflow: hidden; font-size: 8.6pt; line-height: 1.3; background: #fff; }
+      .rcard h2 { margin: 0 0 1mm; font: 700 12pt Georgia, serif; }
+      .rcard p, .rcard ul, .rcard ol { margin: 0 0 1.4mm; padding-left: 4.2mm; }
+      .rcard p { padding: 0; }
+      .rcard .foot { grid-column: 1 / -1; align-self: end; padding-top: 1.5mm; border-top: 1px solid #bbb; font-size: 8pt; }
+      .rcard svg.qr { width: 24mm; height: 24mm; align-self: start; }
+      @media print { @page { size: A4; margin: 0 } .cards { margin: 0; } .rcard { border-color: #ccc; } }
+      @media (max-width: 700px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
+    <header class="site"><nav aria-label="Glavni meni">
+      <a class="brand" href="../index.html">Tiho za partnere</a>
+      <a href="./pharmacy.html">Apoteke</a><a href="./telecom.html">Telekomi</a><a href="../demo-portal.html">Programeri</a><a href="../verify.html">Sudovi</a>
+    </nav></header>
+    <main id="sadrzaj">
+      <section class="no-print">
+        <h1>Kartice s receptom</h1>
+        <p class="lead">Kartica izgleda kao recept za čaj koji apotekarka daje uz bilo koji čaj. Riječ koju žena treba upisati je u receptu kao običan sastojak. Ispod je adresa sajta, a u uglu QR kod za adresu. Listovi su A4 s osam kartica.</p>
+        <form id="forma" action="#" onsubmit="return false">
+          <label for="domena">Adresa sajta (bez https://)</label>
+          <input type="text" id="domena" value="domaca-kuhinja.example" autocomplete="off" spellcheck="false" />
+          <label for="rijec">Tajna riječ (kako se upisuje u pretragu)</label>
+          <input type="text" id="rijec" value="kamilica" autocomplete="off" spellcheck="false" />
+          <p><button class="btn" type="button" id="stampaj">Štampaj list (A4, 8 kartica)</button></p>
+        </form>
+        <p class="note">Karticu štampaj na običnom papiru i izreži po isprekidanim linijama. Riječ se ovdje unosi samo u tvom pregledniku i nikamo se ne šalje. Štampani listovi su kao ključ: ne ostavljaj ih na zajedničkom pisaču.</p>
+      </section>
+      <div class="cards" id="kartice" aria-label="Pregled kartica"></div>
+      <p class="en no-print"><b>In English.</b> Pick the cover site's domain and the secret word; the page prints an A4 sheet of 8 recipe cards for a chamomile-type tea in which the word appears as an everyday ingredient, with the site address and a QR code to it. Everything is generated in the browser.</p>
+    </main>
+    <footer>Tiho · kartice s receptom. QR kod pravi biblioteka qrcode-generator (MIT).</footer>
+    <script type="module" src="./cards.ts"></script>
+  </body>
+</html>
