@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { hasApi } from './api'
+import { backupToCloud, cloudOf, deleteCloud } from './cloud'
 import { T, type Lang } from './i18n'
 import { I } from './icons'
 import * as vault from './vault'
@@ -19,7 +21,22 @@ export default function DiarySettings({ k, lang, picking }: { k: CryptoKey; lang
   const [busy, setBusy] = useState(false)
   const [canShare] = useState(() => typeof navigator.canShare === 'function' && navigator.canShare({ files: [new File([''], 'x.bak')] }))
 
+  const [shares, setShares] = useState<string[]>([])
+  const [copied, setCopied] = useState(-1)
+  const [hasCloud, setHasCloud] = useState(false)
   useEffect(() => { vault.slots(k).then(setSlots) }, [k])
+  useEffect(() => { cloudOf().then((c) => setHasCloud(!!c)) }, [])
+
+  async function makeCloud() {
+    setBusy(true); setErr(''); setMsg('')
+    try { setShares(await backupToCloud(k)); setHasCloud(true) } catch { setErr(t.cloudFail) } finally { setBusy(false) }
+  }
+  async function dropCloud() {
+    try { await deleteCloud(); setHasCloud(false); setShares([]); setMsg(t.cloudDeleted) } catch { setErr(t.cloudFail) }
+  }
+  async function copy(i: number) {
+    try { await navigator.clipboard.writeText(shares[i]); setCopied(i) } catch { /* the text can still be selected by hand */ }
+  }
 
   const open = (which: 'decoy' | 'panic') => { setEdit(which); setPin(''); setPin2(''); setErr(''); setMsg('') }
 
@@ -109,6 +126,31 @@ export default function DiarySettings({ k, lang, picking }: { k: CryptoKey; lang
           {canShare && <button type="button" className="btn" onClick={share}><I n="share" />{t.shareBtn}</button>}
         </div>
       </section>
+
+      {hasApi && (
+        <section className="card">
+          <h3>{t.cloud}</h3>
+          <p className="muted">{t.cloudHint}</p>
+          <div className="row">
+            <button type="button" className="btn" disabled={busy} onClick={makeCloud}>{busy ? t.working : t.cloudMake}</button>
+            {hasCloud && <button type="button" className="btn small" onClick={dropCloud}>{t.cloudDelete}</button>}
+          </div>
+          {!!shares.length && (
+            <>
+              <h3>{t.cloudShares}</h3>
+              <p className="muted">{t.cloudSharesHint}</p>
+              <ul className="shares">
+                {shares.map((s, i) => (
+                  <li key={s}>
+                    <code data-share>{s}</code>
+                    <button type="button" className="btn small" onClick={() => copy(i)}>{copied === i ? t.cloudCopied : t.cloudCopy}</button>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
+      )}
     </div>
   )
 }

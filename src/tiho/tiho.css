@@ -132,3 +132,14 @@
   .tiho { background: #fff; }
   .t-main { max-width: none; padding: 0; }
 }
+
+/* standing request, chat, ask, cloud backup */
+.check { display: flex; align-items: flex-start; gap: var(--s3); min-height: var(--tap); cursor: pointer; }
+.check input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.chat { display: grid; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
+.chat li { max-width: 85%; padding: var(--s2) var(--s3); border-radius: var(--r2); background: var(--soft); }
+.chat li.me { justify-self: end; background: var(--accent); color: #fff; }
+.chat li.me .entry-text { color: inherit; }
+.shares { display: grid; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
+.shares code { display: block; padding: var(--s2) var(--s3); border: 1px solid var(--line); border-radius: var(--r2); background: var(--soft); font-size: 13px; overflow-wrap: anywhere; user-select: all; }

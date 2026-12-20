@@ -20,7 +20,7 @@ export const LANGS: { id: Lang; label: string; rtl?: boolean; auto?: boolean }[]
 ]
 
 export type Screen = 'home' | 'danger' | 'menu' | 'abuse' | 'risk' | 'rights' | 'plan' | 'leave' | 'phone' | 'diary' | 'contacts' | 'others' | 'friend'
-  | 'statement' | 'settings'
+  | 'statement' | 'settings' | 'sos' | 'chat' | 'ask'
 export type Region = 'fbih' | 'rs' | 'bd'
 export type Country = 'bih' | 'srb' | 'hrv' | 'cg'
 export type Cat = 'urgent' | 'sos' | 'houses' | 'legal' | 'children' | 'lgbti'
@@ -36,6 +36,8 @@ type DiaryKey =
   | 'backup' | 'backupHint' | 'exportBtn' | 'shareBtn' | 'restore' | 'restoreAsk' | 'restoreBad' | 'restored' | 'forgot' | 'forgotAsk'
   | 'statement' | 'statementLead' | 'from' | 'to' | 'allKinds' | 'total' | 'entryNo' | 'fingerprint' | 'integrity' | 'made'
   | 'printBtn' | 'printNote' | 'audioNote' | 'photoNote'
+  | 'stamp' | 'stampHint' | 'cloud' | 'cloudHint' | 'cloudMake' | 'cloudShares' | 'cloudSharesHint' | 'cloudCopy' | 'cloudCopied' | 'cloudDelete' | 'cloudDeleted'
+  | 'cloudRecover' | 'cloudRecoverHint' | 'cloudPaste' | 'cloudGo' | 'cloudBad' | 'cloudFail' | 'cloudOk'
 
 export type Text = {
   ui: { exit: string; exitHint: string; back: string; menu: string; lang: string; call: string; checked: string; auto: string; next: string }
@@ -51,6 +53,17 @@ export type Text = {
   phone: { lead: string; warnTitle: string; warn: string[]; sections: Section[]; source: string }
   others: { lead: string; sections: (Section & { lines: string[] })[] }
   friend: { lead: string; doTitle: string; do: string[]; dontTitle: string; dont: string[] }
+  sos: {
+    lead: string; how: string; name: string; number: string; numberHint: string; message: string; messageDefault: string
+    location: string; locationHint: string; save: string; saved: string; test: string; testSent: string; testFail: string; bad: string
+    smsNote: string; remove: string; removed: string; timerTitle: string; timerLead: string; timerMessage: string; minutes: string; arm: string
+    armed: string; imOk: string; cancelled: string; timerFail: string; needSaved: string
+  }
+  chat: {
+    lead: string; e2e: string; start: string; working: string; waiting: string; waitingHint: string; safety: string; safetyHint: string
+    placeholder: string; send: string; del: string; delAsk: string; error: string; you: string; counselor: string; ended: string
+  }
+  ask: { lead: string; examples: string[]; placeholder: string; send: string; thinking: string; notLegal: string; error: string }
   contacts: { lead: string; country: string; afterCall: string; housesNote: string; countries: Record<Country, string>; cats: Record<Cat, string> }
   dir: Record<string, Pair>
   d: Record<DiaryKey, string>

@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import { hasApi } from './api'
+import { recoverFromCloud } from './cloud'
+import { stampEntry } from './stamp'
 import { fmtDate, T, type Lang, type Screen, type Text } from './i18n'
 import { I } from './icons'
 import * as vault from './vault'
@@ -84,6 +87,7 @@ export default function Diary({ lang, k, setK, picking, go }: Props) {
   const [busy, setBusy] = useState('')
   const [entries, setEntries] = useState<Entry[]>([])
   const [form, setForm] = useState<Form | null>(null)
+  const [shares, setShares] = useState('')
 
   useEffect(() => { vault.exists().then(setHas) }, [])
   useEffect(() => {
@@ -130,12 +134,31 @@ export default function Diary({ lang, k, setK, picking, go }: Props) {
     } catch { setErr(t.restoreBad) }
   }
 
+  async function restoreCloud(e: React.FormEvent) {
+    e.preventDefault()
+    if (!confirm(t.restoreAsk)) return
+    setErr('')
+    setBusy(t.working)
+    try {
+      await recoverFromCloud(shares.split(/\s+/).filter(Boolean))
+      setHas(true)
+      setShares('')
+      setMsg(t.cloudOk)
+    } catch (x) {
+      setMsg('')
+      setErr(x instanceof Error && /share|backups/.test(x.message) ? t.cloudBad : x instanceof Error && x.name === 'OperationError' ? t.cloudBad : t.cloudFail)
+    } finally { setBusy('') }
+  }
+
   async function save(e: React.FormEvent) {
     e.preventDefault()
     if (!k || !form || !form.text.trim()) return
     setBusy(t.saving)
     try {
-      await vault.save(k, { id: crypto.randomUUID(), at: new Date(form.at).toISOString(), kind: kinds[form.kind], text: form.text.trim(), photos: [] }, form.files)
+      const en: Entry = { id: crypto.randomUUID(), at: new Date(form.at).toISOString(), kind: kinds[form.kind], text: form.text.trim(), photos: [] }
+      await vault.save(k, en, form.files)
+      // With a server, the entry's hash gets an independent time-stamp (the real diary only; a failure just means no stamp).
+      if (!decoy && hasApi) { await stampEntry(en); if (en.stamp) await vault.save(k, en) }
       setForm(null)
       setEntries(await vault.list(k))
     } catch (x) { setErr(String(x)) } finally { setBusy('') }
@@ -179,6 +202,16 @@ export default function Diary({ lang, k, setK, picking, go }: Props) {
         </label>
         {has && <button type="button" className="btn small grow" onClick={forgot}>{t.forgot}</button>}
       </div>
+      {hasApi && (
+        <details className="card narrow">
+          <summary>{t.cloudRecover}</summary>
+          <form onSubmit={restoreCloud}>
+            <p className="muted">{t.cloudRecoverHint}</p>
+            <label className="field"><span>{t.cloudPaste}</span><textarea rows={3} value={shares} autoComplete="off" spellCheck={false} onChange={(e) => setShares(e.target.value)} /></label>
+            <button className="btn" disabled={!!busy || !shares.trim()}>{t.cloudGo}</button>
+          </form>
+        </details>
+      )}
     </div>
   )
 
@@ -239,6 +272,7 @@ export default function Diary({ lang, k, setK, picking, go }: Props) {
               <button type="button" className="btn small" onClick={() => drop(en)}>{t.del}</button>
             </div>
             <p className="entry-text">{en.text}</p>
+            {en.stamp && <p className="small">✓ {t.stamp}: {en.stamp.tsa}, {fmtDate(en.stamp.time)}</p>}
             {!!en.photos.length && <div className="photos">{en.photos.map((m) => <MediaView key={m.id} k={k} m={m} />)}</div>}
             {en.audio?.map((m) => <MediaView key={m.id} k={k} m={m} />)}
           </li>
