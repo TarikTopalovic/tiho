@@ -60,9 +60,18 @@ const tryOpen = (key: CryptoKey, s?: Sealed) => (s ? open(key, s).catch(() => nu
 const enc = (v: unknown) => new TextEncoder().encode(JSON.stringify(v))
 const dec = <T>(b: ArrayBuffer) => JSON.parse(new TextDecoder().decode(b)) as T
 
-// Meta keys: 'salt'; 'check' (opens with the real key); 'k1' (the decoy's data key, sealed with the decoy PIN);
-// 'k1r' (the same, sealed with the real key, so the real diary can manage the decoy); 'k2' (the same again, sealed
-// with the emergency PIN).
+// Meta keys, always all present and always the same sizes, so the storage panel looks the same whether or not a
+// decoy or an emergency PIN exists, and after the emergency PIN was used:
+//   'salt'   16 random bytes
+//   'check'  opens with the real key; holds two flags, decoy set and emergency set ("00".."11", v1 wrote "ok")
+//   'k1'     the decoy's data key, sealed with the decoy PIN        } random filler of the same size while unset
+//   'k1r'    the same key, sealed with the real key                 }
+//   'k2'     the same key, sealed with the emergency PIN            }
+const DEK_SEALED = 48 // a 32-byte key + the 16-byte GCM tag
+const CHECK_SEALED = 20 // a 4-byte JSON string ("10") + the tag
+const filler = (n: number): Sealed => ({ iv: crypto.getRandomValues(new Uint8Array(12)), data: crypto.getRandomValues(new Uint8Array(n)).buffer })
+const fill = async (...ks: string[]) => { for (const k of ks) await put(S.meta, k, filler(DEK_SEALED)) }
+
 const decoys = new WeakSet<CryptoKey>()
 /** True when `key` came from the decoy or emergency PIN. */
 export const isDecoy = (key: CryptoKey) => decoys.has(key)
@@ -79,37 +88,50 @@ async function probe(pin: string) {
   const salt = await get<Salt>(S.meta, 'salt')
   if (!salt) return null
   const key = await derive(pin, salt)
-  if (await tryOpen(key, await get<Sealed>(S.meta, 'check'))) return { slot: 'real' as const, key }
+  const flags = await tryOpen(key, await get<Sealed>(S.meta, 'check'))
+  if (flags) return { slot: 'real' as const, key, flags: dec<string>(flags) }
   for (const slot of ['k1', 'k2'] as const) {
     const raw = await tryOpen(key, await get<Sealed>(S.meta, slot))
     if (raw) return { slot, key, raw }
   }
   return { slot: null, key }
 }
+const setFlags = async (real: CryptoKey, decoy: boolean, panic: boolean) => put(S.meta, 'check', await seal(real, enc(`${+decoy}${+panic}`)))
 
 /** Creates the diary, or opens it. Returns null for a wrong PIN. The real PIN opens the real diary and a decoy PIN
- *  the decoy. The emergency PIN first deletes the real diary, then opens the decoy as if nothing had happened. */
+ *  the decoy. The emergency PIN deletes the real diary and its keys, then opens the decoy as if nothing happened. */
 export async function unlock(pin: string, create = false): Promise<CryptoKey | null> {
   if (create) {
     if (await exists()) throw new Error('diary already exists')
     const salt = crypto.getRandomValues(new Uint8Array(16))
     const key = await derive(pin, salt)
-    await put(S.meta, 'check', await seal(key, enc('ok')))
+    await setFlags(key, false, false)
+    await fill('k1', 'k1r', 'k2')
     await put(S.meta, 'salt', salt)
     return key
   }
   const p = await probe(pin)
   if (!p?.slot) return null
-  if (p.slot === 'real') return p.key
+  if (p.slot === 'real') {
+    if (!(await get(S.meta, 'k1'))) await fill('k1', 'k1r', 'k2') // a diary from before the slots existed
+    return p.key
+  }
   const key = await decoyKey(p.raw!)
-  if (p.slot === 'k2') await keepOnly(key)
+  if (p.slot === 'k2') {
+    await keepOnly(key)
+    await put(S.meta, 'check', filler(CHECK_SEALED)) // the real PIN now opens nothing...
+    await put(S.meta, 'k1r', filler(DEK_SEALED)) // ...and nothing links it to the decoy; sizes stay the same
+  }
   return key
 }
 
-/** The decoy's data key, opened with the real key, or null when there is no decoy. */
-const decoyRaw = async (real: CryptoKey) => tryOpen(real, await get<Sealed>(S.meta, 'k1r'))
-
 function realOnly(key: CryptoKey) { if (isDecoy(key)) throw new Error('only the real diary can do this') }
+/** The real diary's flags and the decoy's data key (null when there is no decoy). */
+async function realState(real: CryptoKey) {
+  realOnly(real)
+  const f = dec<string>((await tryOpen(real, await get<Sealed>(S.meta, 'check')))!)
+  return { decoy: f[0] === '1', panic: f[1] === '1', raw: await tryOpen(real, await get<Sealed>(S.meta, 'k1r')) }
+}
 
 /** Sets (or replaces) the decoy PIN. `notes` are the harmless entries the decoy starts with. */
 export async function setDecoy(real: CryptoKey, pin: string, notes: Entry[] = []) {
@@ -120,32 +142,33 @@ export async function setDecoy(real: CryptoKey, pin: string, notes: Entry[] = []
   const raw = crypto.getRandomValues(new Uint8Array(32))
   await put(S.meta, 'k1', await seal(p.key, raw))
   await put(S.meta, 'k1r', await seal(real, raw))
+  await setFlags(real, true, false)
   const k = await decoyKey(raw)
   for (const e of notes) await save(k, e)
 }
 
 /** Sets the emergency PIN. It needs a decoy, because that is what it opens. */
 export async function setPanic(real: CryptoKey, pin: string) {
-  realOnly(real)
-  const raw = await decoyRaw(real)
+  const { raw } = await realState(real)
   if (!raw) throw new Error('set a decoy PIN first')
   const p = await probe(pin)
   if (!p || p.slot) throw new Error('PIN already in use')
   await put(S.meta, 'k2', await seal(p.key, raw))
+  await setFlags(real, true, true)
 }
 
 /** Removes the decoy, its notes and the emergency PIN. */
 export async function removeDecoy(real: CryptoKey) {
-  realOnly(real)
-  const raw = await decoyRaw(real)
+  const { raw } = await realState(real)
   if (raw) await deleteWhere(await decoyKey(raw), true)
-  for (const k of ['k1', 'k1r', 'k2']) await del(S.meta, k)
+  await fill('k1', 'k1r', 'k2')
+  await setFlags(real, false, false)
 }
 
 /** Which extra PINs are set, for the settings screen. */
 export async function slots(real: CryptoKey) {
-  realOnly(real)
-  return { decoy: !!(await get(S.meta, 'k1')), panic: !!(await get(S.meta, 'k2')) }
+  const { decoy, panic } = await realState(real)
+  return { decoy, panic }
 }
 
 /** Deletes the entries `key` can open (opens = true) or can't open (opens = false), with their photos. */
@@ -203,6 +226,11 @@ export async function remove(e: Entry) {
  *  the decoy's notes, so deleting "everything" under pressure never touches the real diary. */
 export async function wipe(key: CryptoKey) {
   if (isDecoy(key)) return deleteWhere(key, true)
+  await reset()
+}
+
+/** Deletes everything on this device without a PIN: for a forgotten PIN, or before restoring a backup. */
+export async function reset() {
   for (const s of Object.values(S)) for (const k of await keys(s)) await del(s, String(k))
 }
 
@@ -248,6 +276,6 @@ export async function importBackup(file: Blob) {
   let b: { tiho?: number; stores?: Record<string, [string, unknown][]> }
   try { b = JSON.parse(await gunzip(file)) } catch { throw new Error('not a backup file') }
   if (b?.tiho !== 2 || !b.stores?.[S.meta]?.some(([k]) => k === 'salt')) throw new Error('not a backup file')
-  for (const s of Object.values(S)) for (const k of await keys(s)) await del(s, String(k))
+  await reset()
   for (const s of Object.values(S)) for (const [k, v] of b.stores[s] ?? []) await put(s, String(k), unpack(v))
 }

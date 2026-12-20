@@ -10,10 +10,19 @@ const entry = (id: string, text: string): Entry => ({ id, at: '2026-12-01T10:00:
 const texts = async (k: CryptoKey) => (await vault.list(k)).map((e) => e.text)
 const bytes = async (b: Blob) => new Uint8Array(await b.arrayBuffer())
 
-afterEach(async () => {
-  const k = await vault.unlock(REAL)
-  if (k) await vault.wipe(k)
-})
+afterEach(() => vault.reset())
+
+/** What anyone opening the browser's storage panel sees: every key in the settings store and the size of its value. */
+async function layout() {
+  const db = await new Promise<IDBDatabase>((ok) => { const r = indexedDB.open('kuhinja-cache'); r.onsuccess = () => ok(r.result) })
+  const st = db.transaction('postavke').objectStore('postavke')
+  const [ks, vs] = await Promise.all([st.getAllKeys(), st.getAll()].map((r) => new Promise<unknown[]>((ok) => { r.onsuccess = () => ok(r.result as unknown[]) })))
+  db.close()
+  return ks.map((k, i) => {
+    const v = vs[i] as { data?: ArrayBuffer; byteLength?: number }
+    return `${String(k)}:${v.data ? v.data.byteLength : v.byteLength}`
+  })
+}
 
 it('creates a diary, refuses a wrong PIN, and keeps entries and photos only behind the right one', async () => {
   expect(await vault.exists()).toBe(false)
@@ -137,4 +146,33 @@ it('refuses a file that is not a backup, and only the real diary can make one', 
   await expect(vault.importBackup(new Blob(['nije kopija']))).rejects.toThrow()
   expect(await vault.exists()).toBe(true) // a bad file changes nothing
   expect(vault.isDecoy((await vault.unlock(DECOY))!)).toBe(true)
+})
+
+it('storage looks the same with or without a decoy and an emergency PIN', async () => {
+  await vault.unlock(REAL, true)
+  const plain = await layout()
+  await vault.reset()
+  const real = (await vault.unlock(REAL, true))!
+  await vault.setDecoy(real, DECOY)
+  await vault.setPanic(real, PANIC)
+  expect(await layout()).toEqual(plain)
+  expect(await vault.slots(real)).toEqual({ decoy: true, panic: true })
+})
+
+it('after the emergency PIN the real PIN opens nothing, and storage still looks the same', async () => {
+  const real = (await vault.unlock(REAL, true))!
+  await vault.setDecoy(real, DECOY, [entry('d1', 'kupiti brašno')])
+  await vault.setPanic(real, PANIC)
+  const before = await layout()
+  await vault.unlock(PANIC)
+  expect(await layout()).toEqual(before)
+  expect(await vault.unlock(REAL)).toBeNull()
+  expect(await texts((await vault.unlock(PANIC))!)).toEqual(['kupiti brašno']) // using it again still looks normal
+})
+
+it('start over deletes everything, for a forgotten PIN', async () => {
+  await vault.unlock(REAL, true)
+  await vault.reset()
+  expect(await vault.exists()).toBe(false)
+  expect(await vault.unlock(REAL, true)).not.toBeNull()
 })
