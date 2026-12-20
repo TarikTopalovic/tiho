@@ -56,6 +56,35 @@ it('sends what is due and deletes it, leaves the rest, purges anything older tha
   expect(rows()).toBe(0)
 })
 
+it('check-ins draw on the same daily budget as SOS texts', async () => {
+  srv = await boot({ SOS_DAILY_CAP: '2' })
+  const h = (n: number) => ({ 'x-forwarded-for': `7.7.7.${n}` })
+  expect((await srv.call('POST', '/api/sos', { to: '+38761234545', text: 'x' }, h(1))).status).toBe(200)
+  expect((await srv.call('POST', '/api/checkins', mk(), h(2))).status).toBe(200)
+  expect((await srv.call('POST', '/api/checkins', mk(), h(3))).status).toBe(429)
+  expect((await srv.call('POST', '/api/sos', { to: '+38761234545', text: 'x' }, h(4))).status).toBe(429)
+})
+
+it('does not store anything that can be reversed into the address', async () => {
+  srv = await boot()
+  await srv.call('POST', '/api/checkins', mk(), { 'x-forwarded-for': '203.0.113.9' })
+  const { createHash } = await import('node:crypto')
+  const row = srv.db.prepare('SELECT who FROM checkins').get() as { who: string }
+  expect(row.who).not.toBe(createHash('sha256').update('203.0.113.9').digest('hex'))
+})
+
+it('two overlapping runs send a due check-in once', async () => {
+  const { fake } = await import('./helper')
+  const f = await fake(async () => { await new Promise((r) => setTimeout(r, 100)); return [200, {}] })
+  srv = await boot({ SMS_PROVIDER: 'infobip', INFOBIP_BASE_URL: f.url })
+  await srv.call('POST', '/api/checkins', mk({ dueAt: new Date(Date.now() + 1000).toISOString() }))
+  const at = Date.now() + 5000
+  await Promise.all([sendDue(srv.db, at), sendDue(srv.db, at)])
+  expect(f.seen).toHaveLength(1)
+  expect(rows()).toBe(0)
+  await f.close()
+})
+
 it('keeps a check-in when the provider is down, and sends it at the next run', async () => {
   srv = await boot({ SMS_PROVIDER: 'infobip', INFOBIP_BASE_URL: 'http://127.0.0.1:1' })
   await srv.call('POST', '/api/checkins', mk({ dueAt: new Date(Date.now() + 1000).toISOString() }))

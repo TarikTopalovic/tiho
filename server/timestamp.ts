@@ -7,7 +7,7 @@ import { HttpError, limit, route } from './index.ts'
 
 // ---- DER, just enough for this one request and its answer ----
 const len = (n: number) => (n < 0x80 ? [n] : n < 0x100 ? [0x81, n] : [0x82, n >> 8, n & 255])
-const tlv = (tag: number, ...parts: Uint8Array[]) => {
+export const tlv = (tag: number, ...parts: Uint8Array[]) => {
   const size = parts.reduce((s, p) => s + p.length, 0)
   return Buffer.concat([Buffer.from([tag, ...len(size)]), ...parts])
 }

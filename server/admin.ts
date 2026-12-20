@@ -76,10 +76,11 @@ const me = (u: User) => ({ email: u.email, name: u.name, org: u.org, role: u.rol
 route('POST', '/api/admin/login', async (c) => {
   csrf(c)
   limit('login:' + c.ip, 10, 10 * 60_000)
-  const { email, password } = await c.json<{ email?: unknown; password?: unknown }>()
-  if (typeof email !== 'string' || typeof password !== 'string') throw new HttpError(400, 'bad request')
-  limit('login-mail:' + email.toLowerCase(), 10, 10 * 60_000)
-  const row = c.db.prepare('SELECT * FROM users WHERE email = ?').get(email.trim().toLowerCase()) as (User & { pw: string }) | undefined
+  const body = await c.json<{ email?: unknown; password?: unknown }>()
+  if (typeof body?.email !== 'string' || typeof body.password !== 'string') throw new HttpError(400, 'bad request')
+  const email = body.email.trim().toLowerCase(), password = body.password // one form of the e-mail, for the limit and the lookup alike
+  limit('login-mail:' + email, 10, 10 * 60_000)
+  const row = c.db.prepare('SELECT * FROM users WHERE email = ?').get(email) as (User & { pw: string }) | undefined
   const ok = checkPw(password, row?.pw ?? DUMMY)
   if (!row || !ok) throw new HttpError(401, 'wrong e-mail or password')
   const sid = randomBytes(32).toString('base64url')
