@@ -7,7 +7,8 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; font: 16px/1.5 var(--sans); }
+/* viewport-fit=cover (index.html) puts the page under a phone's notch in landscape: keep clear of it */
+body { margin: 0; padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); font: 16px/1.5 var(--sans); }
 img { display: block; max-width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }

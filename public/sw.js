@@ -17,8 +17,9 @@ self.addEventListener('fetch', (e) => {
     }).catch(() => caches.match('/')))
     return
   }
-  // Files have content hashes in their names, so a saved copy is always right.
-  e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {
+  // Files have content hashes in their names, so a saved copy is always right (ignoreVary: the page saves its first files
+  // itself, src/main.tsx, without the Origin header a module script sends, and a Vary: Origin answer would not match).
+  e.respondWith(caches.match(req, { ignoreVary: true }).then((hit) => hit || fetch(req).then((res) => {
     if (res.ok) { const copy = res.clone(); e.waitUntil(caches.open(CACHE).then((c) => c.put(req, copy))) }
     return res
   })))
