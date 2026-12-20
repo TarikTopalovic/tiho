@@ -47,7 +47,9 @@ for (const [name, act] of ways) {
   })
 }
 
-test('when the help file cannot load, the word never reaches the address bar, the title or the history', async ({ page }) => {
+test.describe(() => {
+  test.use({ serviceWorkers: 'block' }) // page.route cannot see what a service worker fetches
+  test('when the help file cannot load, the word never reaches the address bar, the title or the history', async ({ page }) => {
   await page.route('**/*.bin', (r) => r.abort())
   await page.goto('/')
   await expect(page).not.toHaveTitle('Recepti') // index.html's placeholder, until the cover sets its own title
@@ -59,6 +61,7 @@ test('when the help file cannot load, the word never reaches the address bar, th
   await expect(page).toHaveTitle(title)
   expect(await page.evaluate(() => history.length)).toBe(length)
   await expect(help(page)).toHaveCount(0)
+  })
 })
 
 test('neither the word nor any help text is in the files the cover loads', () => {
@@ -91,4 +94,19 @@ test('the help hides while the window is not in front, and comes back', async ({
   await expect(help(page)).toBeHidden()
   await page.evaluate(() => dispatchEvent(new Event('focus')))
   await expect(help(page)).toBeVisible()
+})
+
+test('without a connection, the cover and the help still work after one visit', async ({ page, context, browserName }) => {
+  test.skip(browserName !== 'chromium', 'offline service-worker control in Playwright is reliable in Chromium only')
+  await page.goto('/')
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  await page.reload() // the second load goes through the service worker and fills its cache
+  await expect(page).not.toHaveTitle('Recepti')
+  await page.waitForTimeout(2500) // the encrypted help file is fetched 1.5 s after load
+  await context.setOffline(true)
+  await page.reload()
+  await expect(page.getByRole('searchbox')).toBeVisible()
+  await search(page, door)
+  await expect(help(page)).toBeVisible()
+  await context.setOffline(false)
 })
