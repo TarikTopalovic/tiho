@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react'
 import { T, type Lang } from './i18n'
 import * as vault from './vault'
-import type { Entry } from './vault'
+import type { Entry, Media } from './vault'
 
 const nowLocal = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16) }
 const p2 = (n: number) => String(n).padStart(2, '0')
 const fmt = (at: string) => { const d = new Date(at); return `${p2(d.getDate())}.${p2(d.getMonth() + 1)}.${d.getFullYear()}. ${p2(d.getHours())}:${p2(d.getMinutes())}` }
 
-function Photo({ k, p, big }: { k: CryptoKey; p: Entry['photos'][number]; big?: boolean }) {
+function Photo({ k, p, big }: { k: CryptoKey; p: Media; big?: boolean }) {
   const [url, setUrl] = useState('')
   useEffect(() => {
     let u = ''
-    vault.photo(k, p).then((b) => setUrl((u = URL.createObjectURL(b))))
+    vault.blob(k, p).then((b) => setUrl((u = URL.createObjectURL(b))))
     return () => URL.revokeObjectURL(u) // decrypted pixels never outlive the view
   }, [k, p])
   return url ? <img className={big ? 'photo big' : 'photo'} src={url} alt={p.name} /> : <span className={big ? 'photo big' : 'photo'} />
@@ -66,7 +66,8 @@ export default function Diary({ lang, k, setK, picking }: Props) {
 
   async function wipe() {
     if (!confirm(t.wipeAsk)) return
-    await vault.wipe(); setEntries([]); setK(null); setHas(false)
+    if (!k) return
+    await vault.wipe(k); setEntries([]); setK(null); setHas(await vault.exists())
   }
 
   if (has === null) return null

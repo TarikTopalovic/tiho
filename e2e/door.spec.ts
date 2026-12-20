@@ -20,6 +20,7 @@ test('an ordinary search stays on the cover', async ({ page }) => {
 
 test('the door word opens the help, with no history entry and the cover title', async ({ page }) => {
   await page.goto('/')
+  await expect(page).not.toHaveTitle('Recepti') // index.html's placeholder, until the cover sets its own title
   const title = await page.title()
   const length = await page.evaluate(() => history.length)
   await search(page, ` ${door.toUpperCase()} `)
