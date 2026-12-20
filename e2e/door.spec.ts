@@ -46,6 +46,19 @@ for (const [name, act] of ways) {
   })
 }
 
+test('when the help file cannot load, the word never reaches the address bar, the title or the history', async ({ page }) => {
+  await page.route('**/*.bin', (r) => r.abort())
+  await page.goto('/')
+  const title = await page.title()
+  const length = await page.evaluate(() => history.length)
+  await search(page, door)
+  await page.waitForTimeout(1000)
+  expect(decodeURIComponent(page.url())).not.toContain(door)
+  await expect(page).toHaveTitle(title)
+  expect(await page.evaluate(() => history.length)).toBe(length)
+  await expect(help(page)).toHaveCount(0)
+})
+
 test('the diary keeps an entry behind its PIN', async ({ page }) => {
   await page.goto('/')
   await search(page, door)

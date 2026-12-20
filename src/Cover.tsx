@@ -26,7 +26,7 @@ const words = (i: Item) => [i.name, i.desc, i.cat, i.intro, ...(i.sections ?? []
 
 type Line = { key: string; item: Item; opt?: string; unit: number; qty: number }
 
-export default function Cover({ c, onDoor }: { c: C; onDoor: (q: string) => Promise<boolean> }) {
+export default function Cover({ c, onDoor }: { c: C; onDoor: (q: string) => Promise<'open' | 'search' | 'unchecked'> }) {
   const [route, setRoute] = useState(() => parse(location.hash))
   const [q, setQ] = useState('')
   const [cart, setCart] = useState<Line[]>([])
@@ -47,8 +47,11 @@ export default function Cover({ c, onDoor }: { c: C; onDoor: (q: string) => Prom
     e.preventDefault()
     const v = q.trim()
     if (!v) return
-    if (await onDoor(v)) { setQ(''); return } // the door (src/door.ts); it leaves no history entry
-    location.hash = link({ p: 'search', v })
+    const door = await onDoor(v) // src/door.ts; opening the help leaves no history entry
+    if (door === 'open') setQ('')
+    // 'unchecked': the help file didn't load, so this may be the word. A search would write it into the address bar,
+    // the title and the history, so nothing happens; the next try loads the file again.
+    else if (door === 'search') location.hash = link({ p: 'search', v })
   }
 
   function add(i: Item, opt?: { name: string; add?: number }) {

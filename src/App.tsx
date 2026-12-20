@@ -20,11 +20,11 @@ export default function App() {
   }, [])
 
   const onDoor = useCallback(async (q: string) => {
-    const tiho = await tryDoor(q)
-    if (!tiho) return false
+    const door = await tryDoor(q)
+    if (typeof door === 'string') return door
     scrollTo(0, 0)
-    openTiho(tiho, () => { setCover(pickCover()); history.replaceState(null, '', '/'); scrollTo(0, 0) })
-    return true
+    openTiho(door, () => { setCover(pickCover()); history.replaceState(null, '', '/'); scrollTo(0, 0) })
+    return 'open' as const
   }, [])
 
   return <Cover key={cover.id} c={cover} onDoor={onDoor} />
