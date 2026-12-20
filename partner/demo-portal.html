@@ -33,7 +33,7 @@
       <h1 id="naslov">Danas</h1>
       <div id="vijesti"></div>
     </main>
-    <p class="demo">Ovo je demo: lažni novinski portal koji pokazuje Safe Door skriptu (<code>safe-door.js</code>). Obična pretraga radi kao i uvijek. Tajna riječ u istom polju otvara pomoć preko cijelog ekrana; Izlaz ili Esc je zatvaraju, a u historiji preglednika ne ostaje ništa. Adresu pomoći i otisak riječi stavlja vlasnik sajta u dva atributa skripte; ovdje se mogu zadati u adresi stranice: <code>?help=https://adresa-sajta/&amp;hash=…</code> (otisak izračunaj s <code>node scripts/door-hash.ts riječ</code>).</p>
+    <p class="demo">Ovo je demo: lažni novinski portal koji pokazuje Safe Door skriptu (<code>safe-door.js</code>). Obična pretraga radi kao i uvijek. Tajna riječ u istom polju otvara pomoć preko cijelog ekrana; Izlaz ili Esc je zatvaraju, a u historiji preglednika ne ostaje ništa. Adresu pomoći i otisak riječi stavlja vlasnik sajta u dva atributa skripte; ovdje se mogu zadati u adresi stranice: <code>?help=https://adresa-sajta/&amp;hash=…&amp;salt=…&amp;iter=…</code> (vrijednosti izračunaj s <code>node scripts/door-hash.ts riječ</code>; adresa portala mora biti na popisu partnera u postavkama verzije).</p>
 
     <script>
       // The portal's own search, like any news site's: it shows matching headlines and never leaves the page.
@@ -62,9 +62,10 @@
       var args = new URLSearchParams(location.search)
       var s = document.createElement('script')
       s.src = './safe-door.js'
-      s.setAttribute('data-hash', args.get('hash') || 'ae506057c5c1988f956a1242eeb4c229f7ebfca98849937b6f12d45a00974ead') // "kamilica"
+      s.setAttribute('data-hash', args.get('hash') || 'ba1fe169ab693919eb680745fbcd096732fa2384b4fe26791d3d8b0f174dc86f') // "kamilica"
+      s.setAttribute('data-salt', args.get('salt') || 'demo-salt-1')
+      s.setAttribute('data-iter', args.get('iter') || '200000')
       s.setAttribute('data-help', args.get('help') || 'https://example.org/')
-      if (args.get('salt')) { s.setAttribute('data-salt', args.get('salt')); s.setAttribute('data-iter', args.get('iter') || '200000') }
       document.body.append(s)
     </script>
   </body>

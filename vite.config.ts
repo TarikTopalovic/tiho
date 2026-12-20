@@ -27,7 +27,7 @@ export default defineConfig({
   plugins: [react(), sealTiho()],
   // dev and unit tests: the door imports src/tiho directly, so the help's __API__ must exist here too. No cover code may
   // read it: e2e/door.spec.ts checks the built cover files for the server's address.
-  define: { __TIHO__: 'null', __API__: JSON.stringify(process.env.TIHO_API ?? tenant.api ?? ''), __COUNTRY__: JSON.stringify(tenant.country) },
+  define: { __TIHO__: 'null', __API__: JSON.stringify(process.env.TIHO_API ?? tenant.api ?? ''), __COUNTRY__: JSON.stringify(tenant.country), __PARTNERS__: JSON.stringify(tenant.partners) }, // origins, not secret
   // dev only: src/door.ts imports the door word from the tenant file of this build (dead code in a build)
   resolve: { alias: { '@tenant': resolve(`tenants/${TENANT}.json`) } },
   build: {

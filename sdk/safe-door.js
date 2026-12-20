@@ -1,21 +1,25 @@
 /*! Safe Door: a hidden way into Tiho from inside any website's search box. Spec: docs/SAFE_DOOR_SPEC.md
  *
- *   <script src="https://partner.example/safe-door.js"
- *           data-hash="<sha256 hex of the normalised word>" data-help="https://<cover-domain>/"></script>
+ *   <script src="https://partner.example/safe-door.js" data-help="https://<cover-domain>/"
+ *           data-hash="<hex>" data-salt="<text>" data-iter="200000"></script>
  *
- * Normalised = NFC, trimmed, lower case (the same as the cover's own door). Optional: data-exit="Izlaz" (label of the
- * exit button), data-salt + data-iter (use PBKDF2-SHA256 instead of plain SHA-256, so the hash in the page source
- * cannot be broken with a dictionary; see the spec). No dependencies, no storage, no network except the iframe.
+ * Make the three values with `node scripts/door-hash.ts <word>`. The hash is PBKDF2-SHA256 of the normalised word (NFC,
+ * trimmed, lower case) with the salt and at least 200000 iterations, as costly to guess as the cover's own sealed help.
+ * With a weaker or missing salt/iteration count the script refuses to run (a console warning; searches work as before).
+ * Optional: data-exit="Izlaz" (label of the exit button). The partner's origin must be in the cover's tenant "partners".
+ * No dependencies, no storage, no network except the iframe.
  */
 (function () {
+  var MIN_ITER = 200000 // = ITER in scripts/seal.ts: the sealed help bundle costs this much to guess too
   var me = document.currentScript
   if (!me || !window.crypto || !crypto.subtle) return // no WebCrypto (plain http): the door stays shut, the site works as before
   var hash = (me.getAttribute('data-hash') || '').toLowerCase()
   var help = me.getAttribute('data-help')
-  if (!/^[0-9a-f]{64}$/.test(hash) || !help) return
-  var label = me.getAttribute('data-exit') || 'Izlaz'
   var salt = me.getAttribute('data-salt')
-  var iter = Number(me.getAttribute('data-iter')) || 200000
+  var iter = Number(me.getAttribute('data-iter'))
+  if (!/^[0-9a-f]{64}$/.test(hash) || !help) return
+  if (!salt || !(iter >= MIN_ITER)) { console.warn('safe-door: data-salt and data-iter >= ' + MIN_ITER + ' are required; not running'); return }
+  var label = me.getAttribute('data-exit') || 'Izlaz'
   var enc = new TextEncoder()
   var replay = new WeakSet() // forms and keys we let through after checking them
 
@@ -25,12 +29,9 @@
   /** Does this text equal the word? Resolves false for anything else, and for errors. */
   function matches(word) {
     if (!word || word.length > 64) return Promise.resolve(false) // the word is short: never hash a pasted essay
-    var h = salt
-      ? crypto.subtle.importKey('raw', enc.encode(word), 'PBKDF2', false, ['deriveBits']).then(function (k) {
-        return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode(salt), iterations: iter, hash: 'SHA-256' }, k, 256)
-      })
-      : crypto.subtle.digest('SHA-256', enc.encode(word))
-    return h.then(function (b) { return hex(b) === hash }, function () { return false })
+    return crypto.subtle.importKey('raw', enc.encode(word), 'PBKDF2', false, ['deriveBits']).then(function (k) {
+      return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode(salt), iterations: iter, hash: 'SHA-256' }, k, 256)
+    }).then(function (b) { return hex(b) === hash }, function () { return false })
   }
 
   // ---- the overlay ----
@@ -38,8 +39,7 @@
   function open(word) {
     if (shut) return
     var back = document.activeElement
-    var url = new URL(help, location.href)
-    url.hash = 'door=' + encodeURIComponent(word) // the cover reads it once, inside the frame, and removes it at once
+    var url = new URL(help, location.href) // the word is not in the address: the cover asks for it (below)
     var box = document.createElement('div')
     box.setAttribute('role', 'dialog')
     box.setAttribute('aria-modal', 'true')
@@ -63,7 +63,14 @@
     out.focus()
 
     var onKey = function (e) { if (e.key === 'Escape') shut() }
-    var onMsg = function (e) { if (e.source === frame.contentWindow && e.data === 'bye') shut() } // the help's own Exit and Esc: the cover posts this one neutral word
+    // The cover says hello once its page has loaded; the word goes back to exactly that origin, so a page that swapped
+    // the frame's address for another site's gets nothing. The cover accepts it only from an origin on its partner list.
+    // "bye" is the help's own Exit or Esc. Both words are neutral on purpose.
+    var onMsg = function (e) {
+      if (e.source !== frame.contentWindow || e.origin !== url.origin) return
+      if (e.data === 'hi') frame.contentWindow.postMessage({ door: word }, url.origin)
+      else if (e.data === 'bye') shut()
+    }
     shut = function () {
       removeEventListener('keydown', onKey, true)
       removeEventListener('message', onMsg)

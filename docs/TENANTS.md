@@ -12,6 +12,7 @@ own country, on its own domain. Nothing is shared at run time, so a word that le
 | Server | `api` | Address of the NGO's Tiho server, or `""` for a build without one (the help then hides what needs a server). `TIHO_API` overrides it for one build. |
 | Covers | `src/covers/*.ts` | The disguises. Add or remove sites in `src/covers/index.ts`; use the products and the language of the NGO's region. |
 | Phone numbers | `src/tiho/directory.ts` | Once, for all languages. Add the NGO's own lines and re-check every number before the launch (`docs/SOURCES.md`). |
+| Partner sites | `partners` | Origins of the websites that may frame the cover and open the help with their Safe Door script (`docs/SAFE_DOOR_SPEC.md`), e.g. `https://partner.example`. Also list them in the host's `frame-ancestors` header (`vercel.json`). |
 | Domain | the web host | An ordinary, boring name that fits a cover (a recipe or shop name). Never "tiho", never the NGO's name. Serve `dist/` over HTTPS (WebCrypto needs it). |
 
 ## Making the build

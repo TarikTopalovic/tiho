@@ -15,13 +15,14 @@ export default defineConfig({
   webServer: [
     {
       command: `npm run build && npx vite preview --port ${PORT} --strictPort`,
+      env: { TIHO_PARTNERS: `http://localhost:${PORT + 100}` }, // the partner site below may frame the cover; 127.0.0.1 may not
       url: `http://localhost:${PORT}`,
       reuseExistingServer: !process.env.CI,
       timeout: 180_000,
     },
     // The partner site (partner/), on another port and so another origin, the way a partner's website is to the cover.
     {
-      command: `npm run build:partner && npx vite preview --config vite.partner.config.ts --port ${PORT + 100} --strictPort`,
+      command: `npm run build:partner && npx vite preview --config vite.partner.config.ts --port ${PORT + 100} --strictPort --host`, // --host: also reachable as 127.0.0.1, a second origin for tests
       url: `http://localhost:${PORT + 100}`,
       reuseExistingServer: !process.env.CI,
       timeout: 180_000,

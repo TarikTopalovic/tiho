@@ -52,24 +52,40 @@ export async function tryDoor(input: string): Promise<Door> {
   return 'search'
 }
 
-/** The word a partner site passed in with its Safe Door script (sdk/safe-door.js, docs/SAFE_DOOR_SPEC.md): "#door=<word>".
- *  Read once, when this file loads, and only inside a frame: on a page of its own the hash is just a hash. It is removed
- *  at once, so the word is never in the address bar, a reload or the history. While the word is being tried the cover
- *  stays hidden, so the partner's visitor does not see a recipe blog flash by inside the overlay. */
-export const inFrame = window.top !== window
-let partnerWord = (() => {
-  const m = inFrame ? /^#door=(.+)$/.exec(location.hash) : null
-  if (!m) return null
-  history.replaceState(null, '', location.pathname + location.search)
-  document.getElementById('root')!.hidden = true
-  try { return decodeURIComponent(m[1]) } catch { return null }
-})()
-/** The partner's word, once; null after that (and in dev's double effects). */
-export function takePartnerWord() {
-  const w = partnerWord
-  partnerWord = null
-  return w
+/** Safe Door (sdk/safe-door.js, docs/SAFE_DOOR_SPEC.md): a partner site's script opens this cover in a frame and passes
+ *  the secret word. The cover trusts a word only from its parent frame, and only when that parent's origin is on the
+ *  tenant's partner list (tenants/<id>.json "partners", built in as __PARTNERS__: origins are not secret). Three checks:
+ *  the browser's own list of ancestors where it has one, the sender of the message, and the origin of the message. The
+ *  word travels by postMessage, never in the address. Elsewhere (no frame, another parent) nothing happens at all. */
+declare const __PARTNERS__: string[]
+const inFrame = window.top !== window
+const ancestor = [location.ancestorOrigins?.[0]].find((o) => o && o !== 'null') // Chrome and Safari; Firefox hides it ("null"), so there only the other checks apply
+const parentOk = (origin: string) => __PARTNERS__.includes(origin) && (!ancestor || ancestor === origin)
+let verifiedParent: string | null = null // the one origin "bye" may be sent to
+let asked = false
+
+/** Asks the parent frame for a word, once: resolves with it, or null when there is no trusted parent or none answers.
+ *  The cover stays hidden meanwhile, so no recipe blog flashes by inside the partner's overlay. */
+export function takePartnerWord(): Promise<string | null> {
+  if (asked || !inFrame || (ancestor && !parentOk(ancestor))) return Promise.resolve(null)
+  asked = true
+  const root = document.getElementById('root')!
+  root.hidden = true
+  return new Promise((ok) => {
+    const done = (w: string | null) => { removeEventListener('message', on); clearTimeout(t); if (!w) root.hidden = false; ok(w) }
+    const on = (e: MessageEvent) => {
+      const w = (e.data as { door?: unknown } | null)?.door
+      if (e.source !== parent || !parentOk(e.origin) || typeof w !== 'string' || w.length > 64) return
+      verifiedParent = e.origin
+      done(w)
+    }
+    const t = setTimeout(() => done(null), 3000)
+    addEventListener('message', on)
+    for (const o of __PARTNERS__) parent.postMessage('hi', o) // the browser delivers it only to the parent that has this origin
+  })
 }
+/** Tells the partner's overlay the help has closed, if the word came from a verified parent. */
+export const tellParent = () => { if (verifiedParent) parent.postMessage('bye', verifiedParent) }
 
 /** Hides the cover and shows Tiho beside it. `onClose` runs once, after Exit, Esc, Back, idle or an app switch. */
 export function openTiho(tiho: TihoModule, onClose: () => void) {

@@ -2,5 +2,6 @@
   "id": "tiho",
   "door": "kamilica",
   "country": "bih",
-  "api": ""
+  "api": "",
+  "partners": ["https://partner.example"]
 }

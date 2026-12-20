@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import { doorHash } from '../scripts/door-hash.ts'
+import { doorHash, ITER, newSalt } from '../scripts/door-hash.ts'
 import { door } from './tenant.ts'
 
 // The partner site (partner/, built to dist-partner and served on the next hundred port, so on another origin than the
@@ -10,7 +10,11 @@ const COVER = `http://localhost:${PORT}/`
 const PARTNER = `http://localhost:${PORT + 100}`
 const help = 'Ovdje si na sigurnom.'
 
-const portal = (salt?: string) => `${PARTNER}/demo-portal.html?help=${encodeURIComponent(COVER)}&hash=${doorHash(door, salt)}${salt ? `&salt=${salt}` : ''}`
+const SALT = newSalt()
+const portal = (o: { host?: string; salt?: string; iter?: number } = {}) => {
+  const salt = o.salt ?? SALT, iter = o.iter ?? ITER
+  return `${o.host ?? PARTNER}/demo-portal.html?help=${encodeURIComponent(COVER)}&salt=${salt}&iter=${iter}&hash=${doorHash(door, salt, iter)}`
+}
 const box = (page: Page) => page.getByRole('searchbox', { name: 'Traži vijesti' })
 const overlay = (page: Page) => page.getByRole('dialog')
 const inside = (page: Page) => page.frameLocator('iframe').getByRole('heading', { name: help })
@@ -35,7 +39,7 @@ test.describe('Safe Door in a partner site', () => {
     expect(await page.evaluate(() => document.body.inert)).toBe(true) // the page behind is out of reach
     // inside the frame the word is gone from the address at once, and no entry was added there either
     const frame = page.frames().find((f) => f.url().startsWith(COVER))!
-    expect(frame.url()).not.toContain('door')
+    expect(frame.url()).toBe(COVER) // the word is not in the frame's address
     expect(await frame.evaluate(() => history.length)).toBe(await page.evaluate(() => history.length))
     expect(await page.evaluate(() => document.title)).toBe('Dnevne vijesti')
   })
@@ -72,27 +76,52 @@ test.describe('Safe Door in a partner site', () => {
     await expect(page.locator('iframe')).toHaveCount(0)
   })
 
-  test('a salted hash (PBKDF2) works the same, and a wrong word still does not open', async ({ page }) => {
-    await page.goto(portal('pepper'))
-    await search(page, 'kamilica2')
-    await expect(overlay(page)).toHaveCount(0)
+  test('the script refuses a weak setting (too few iterations, no salt) and the search is just a search', async ({ page }) => {
+    const warnings: string[] = []
+    page.on('console', (m) => { if (m.type() === 'warning') warnings.push(m.text()) })
+    await page.goto(portal({ iter: 1000 }))
     await search(page, door)
-    await expect(inside(page)).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: new RegExp(`^Rezultati za „${door}”`) })).toBeVisible()
+    await expect(overlay(page)).toHaveCount(0)
+    expect(warnings.join()).toContain('not running')
+    await page.goto(portal().replace(/&salt=[^&]*/, '').replace(/&iter=[^&]*/, '&iter=200000') + '&salt=') // an empty salt
+    await search(page, door)
+    await expect(overlay(page)).toHaveCount(0)
   })
 
-  test('the cover ignores #door= on a page of its own: the hash only counts inside a frame', async ({ page }) => {
+  test('a wrong word still does not open', async ({ page }) => {
+    await page.goto(portal())
+    await search(page, door + '2')
+    await expect(overlay(page)).toHaveCount(0)
+  })
+
+  test('the cover opens the word from nobody: not from #door=, not on a page of its own', async ({ page }) => {
     await page.goto(`${COVER}#door=${door}`)
     await expect(page.getByRole('searchbox')).toBeVisible()
     await expect(page.getByRole('heading', { name: help })).toHaveCount(0)
+    await page.evaluate(() => postMessage({ door: 'x' }, '*')) // a message to itself is not a parent either
+    await expect(page.getByRole('searchbox')).toBeVisible()
   })
 
-  test('a wrong word in the hash inside a frame just shows the cover, and the hash is gone', async ({ page }) => {
-    await page.goto(`${PARTNER}/demo-portal.html`)
-    await page.evaluate((src) => { const f = document.createElement('iframe'); f.src = src; f.id = 'x'; document.body.append(f) }, `${COVER}#door=nope`)
-    const frame = page.frameLocator('#x')
-    await expect(frame.getByRole('searchbox')).toBeVisible()
+  test('a site that is not on the partner list cannot open the help, even with the right word and the real script', async ({ page }) => {
+    const other = PARTNER.replace('localhost', '127.0.0.1') // the same site on another origin, which is not on the list
+    await page.goto(portal({ host: other }))
+    await search(page, door)
+    await expect(overlay(page)).toBeVisible() // the overlay itself is the script's, the cover decides
+    const frame = page.frameLocator('iframe')
+    await expect(frame.getByRole('searchbox')).toBeVisible({ timeout: 8000 }) // just the cover
+    await page.waitForTimeout(500)
+    await expect(inside(page)).toHaveCount(0)
     await expect(frame.getByRole('heading', { name: help })).toHaveCount(0)
-    expect(page.frames().find((f) => f.url().startsWith(COVER))!.url()).not.toContain('nope')
+  })
+
+  test('a listed site that is not the frame\'s parent cannot send the word: a stranger frame in between is ignored', async ({ page }) => {
+    // the cover framed by the partner portal; a hostile script on that page posts its own word from the wrong source
+    await page.goto(`${PARTNER}/demo-portal.html`)
+    await page.evaluate((src) => { const f = document.createElement('iframe'); f.src = src; f.id = 'x'; document.body.append(f) }, COVER)
+    const frame = page.frameLocator('#x')
+    await expect(frame.getByRole('searchbox')).toBeVisible({ timeout: 8000 }) // nobody answered the hello: the cover appears
+    await expect(frame.getByRole('heading', { name: help })).toHaveCount(0)
   })
 })
 
@@ -172,7 +201,8 @@ test.describe('the partner pages', () => {
       page.on('pageerror', (e) => errors.push(e.message))
       await page.goto(`${PARTNER}/${path}`)
       await expect(page.getByRole('heading', { level: 1, name: h1 })).toBeVisible()
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+      await page.waitForLoadState('load')
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true) // a pixel of rounding is no overflow
       expect(errors).toEqual([])
     })
   }
