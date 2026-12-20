@@ -110,8 +110,8 @@ it('lines are validated', async () => {
 
 it('the public directory lists a country\'s lines without an account', async () => {
   const s = await setup()
-  const { h } = await login(s, 'ana@ngo.example')
-  await s.call('POST', '/api/admin/lines', line({ key: 'sosFbih', num: '1265' }), h)
+  const { h } = await login(s, 'root@tiho.example') // sosFbih is a bundled number: only an admin may write it
+  await s.call('POST', '/api/admin/lines', line({ key: 'sosFbih', num: '1265', org: 'Ngo A' }), h)
   await s.call('POST', '/api/admin/lines', line({ country: 'srb', num: '0800 100 600' }), h)
   const r = await s.call('GET', '/api/directory?country=bih')
   expect(r.body).toEqual([{ key: 'sosFbih', num: '1265', cat: 'sos', name: { bs: 'Linija', en: 'Line' }, note: { bs: 'Cijeli dan' }, checked_on: expect.any(String), org: 'Ngo A' }])
@@ -145,4 +145,15 @@ it('serves the admin pages as static files, and nothing outside the folder', asy
   expect((await srv.call('GET', '/admin/../secret.txt')).body?.toString()).not.toContain('nope')
   expect((await srv.call('GET', '/admin/missing.js')).status).toBe(404)
   expect((await srv.call('GET', '/admin/')).headers.get('content-security-policy')).toContain("default-src 'self'")
+})
+
+it('an NGO account cannot replace a bundled number or take another organisation\'s key; only an admin changes bundled ones', async () => {
+  const s = await setup()
+  const a = (await login(s, 'ana@ngo.example')).h, b = (await login(s, 'bojan@ngo2.example')).h, root = (await login(s, 'root@tiho.example')).h
+  for (const key of ['police', 'sosFbih', 'cgSos']) expect((await s.call('POST', '/api/admin/lines', line({ key }), a)).status).toBe(403)
+  const own = (await s.call('POST', '/api/admin/lines', line({ key: 'anaLine' }), a)).body as { id: number }
+  expect((await s.call('POST', '/api/admin/lines', line({ key: 'anaLine' }), b)).status).toBe(403) // Ngo A's key
+  expect((await s.call('PUT', `/api/admin/lines/${own.id}`, line({ key: 'police' }), a)).status).toBe(403) // not by an edit either
+  expect((await s.call('POST', '/api/admin/lines', line({ key: 'police', org: 'Tiho' }), root)).status).toBe(200)
+  expect((await s.call('POST', '/api/admin/lines', line({ key: 'anaLine', org: 'Tiho' }), root)).status).toBe(403) // one owner per key
 })

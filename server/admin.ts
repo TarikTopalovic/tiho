@@ -6,6 +6,16 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import { extname, join, normalize, resolve, sep } from 'node:path'
 import type { DatabaseSync } from 'node:sqlite'
 import { HttpError, every, limit, migrate, route, type Ctx } from './index.ts'
+import { LINES } from '../src/tiho/directory.ts'
+
+// The bundled numbers (police, the SOS lines, safe houses...) can be replaced only by an admin: one NGO login, or a stolen
+// one, must never change the emergency numbers everybody sees, because the help puts a server line over the bundled
+// line with the same key (src/tiho/directory.ts mergeLines).
+const PROTECTED = new Set(Object.values(LINES).flat().map((l) => l.key))
+/** A key belongs to one organisation, so two organisations' lines never compete for the same place in the help. */
+function oneOwner(c: Ctx, key: string, org: string, id = -1) {
+  if (c.db.prepare('SELECT 1 FROM lines WHERE key = ? AND org != ? AND id != ?').get(key, org, id)) throw new HttpError(403, 'that key belongs to another organisation')
+}
 
 migrate(`
 CREATE TABLE users (
@@ -138,7 +148,9 @@ function cleanLine(b: Record<string, unknown>, u: User) {
   if (typeof day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new HttpError(400, 'bad date')
   // An NGO account can only write its own organisation's lines; an admin names the organisation.
   const org = u.role === 'admin' && typeof b.org === 'string' && b.org.trim() ? b.org.trim().slice(0, 80) : u.org
-  return { country, cat, key: (key as string) || 'n' + randomBytes(4).toString('hex'), num, name: texts(b.name, 100, true), note: texts(b.note, 300, false), checked_on: day, org }
+  const k = (key as string) || 'n' + randomBytes(4).toString('hex')
+  if (u.role !== 'admin' && PROTECTED.has(k)) throw new HttpError(403, 'only an admin can change a bundled number')
+  return { country, cat, key: k, num, name: texts(b.name, 100, true), note: texts(b.note, 300, false), checked_on: day, org }
 }
 const mine = (c: Ctx, u: User, id: string) => {
   const r = c.db.prepare('SELECT * FROM lines WHERE id = ?').get(Number(id)) as Row | undefined
@@ -161,6 +173,7 @@ route('GET', '/api/admin/lines', (c) => {
 route('POST', '/api/admin/lines', async (c) => {
   const u = requireUserCsrf(c)
   const l = cleanLine(await c.json<Record<string, unknown>>(), u)
+  oneOwner(c, l.key, l.org)
   const r = c.db.prepare('INSERT INTO lines (country, cat, key, num, name, note, checked_on, org) VALUES (?, ?, ?, ?, ?, ?, ?, ?)').run(l.country, l.cat, l.key, l.num, l.name, l.note, l.checked_on, l.org)
   audit(c.db, u.id, 'line.create', l.key + ' ' + l.num)
   return out(c.db.prepare('SELECT * FROM lines WHERE id = ?').get(r.lastInsertRowid) as unknown as Row)
@@ -169,6 +182,7 @@ route('PUT', '/api/admin/lines/:id', async (c) => {
   const u = requireUserCsrf(c)
   const old = mine(c, u, c.params.id)
   const l = cleanLine(await c.json<Record<string, unknown>>(), u)
+  oneOwner(c, l.key, u.role === 'admin' ? l.org : old.org, old.id)
   c.db.prepare('UPDATE lines SET country = ?, cat = ?, key = ?, num = ?, name = ?, note = ?, checked_on = ?, org = ? WHERE id = ?').run(l.country, l.cat, l.key, l.num, l.name, l.note, l.checked_on, u.role === 'admin' ? l.org : old.org, old.id)
   audit(c.db, u.id, l.checked_on !== old.checked_on && l.num === old.num ? 'line.checked' : 'line.update', l.key + ' ' + l.num)
   return out(c.db.prepare('SELECT * FROM lines WHERE id = ?').get(old.id) as unknown as Row)
