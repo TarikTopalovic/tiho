@@ -286,12 +286,22 @@ test('cloud backup: three shares, and any two bring the diary back on a clean de
 })
 
 // ---- the AI helper: one project, because it switches the server's key ----
-test('Pitaj is hidden while the server answers 503, and answers once it has a key', async ({ page }, info) => {
+test('opening the help sends no request to the server', async ({ page }) => {
+  const calls: string[] = []
+  page.on('request', (r) => { if (r.url().startsWith(SERVER)) calls.push(r.url()) })
+  await menu(page) // the door, the help's home, the menu
+  expect(calls).toEqual([]) // only a screen the person opens may talk to the server
+})
+
+test('Pitaj says when it cannot answer (503), and answers once the server has a key', async ({ page }, info) => {
   test.skip(info.project.name !== 'chromium', 'one project: it switches the key on the shared server')
   await page.request.post(`${SERVER}/api/test/ask-key`, { data: { on: false } })
   expect((await page.request.post(`${SERVER}/api/ask`, { data: { q: 'zdravo', lang: 'bs' } })).status()).toBe(503)
   await menu(page)
-  await expect(page.getByRole('button', { name: startsWith('Pitaj') })).toHaveCount(0)
+  await topic(page, 'Pitaj')
+  await page.getByRole('button', { name: 'Šta je zaštitna mjera?' }).click()
+  await page.getByRole('button', { name: 'Pitaj', exact: true }).click()
+  await expect(page.getByRole('alert')).toBeVisible()
   await page.getByRole('button', { name: /Izlaz/ }).click()
 
   await page.request.post(`${SERVER}/api/test/ask-key`, { data: { on: true } })

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { api, ApiError, hasApi, post } from './api'
+import { hasApi } from './api'
 import Ask from './Ask'
 import Chat from './Chat'
 import Diary from './Diary'
@@ -23,7 +23,6 @@ export default function Tiho({ onExit }: { onExit: () => void }) {
   const [key, setKey] = useState<CryptoKey | null>(null)
   const [country, setCountry] = useState<Country>(__COUNTRY__)
   const [veiled, setVeiled] = useState(false) // hidden while the window is not in front (app switcher, other window)
-  const [askOk, setAskOk] = useState(false) // the server answers questions only when it has an AI key
   const picking = useRef(false)
   const title = useRef<HTMLHeadingElement>(null)
   const screen = stack[stack.length - 1]
@@ -47,15 +46,10 @@ export default function Tiho({ onExit }: { onExit: () => void }) {
     }
   }, [onExit])
 
-  // Which screens the server can serve, asked once the help is open. The AI helper says 503 when it has no key: that screen
-  // stays hidden (a 400 for the empty question means it is there).
-  useEffect(() => {
-    if (!hasApi) return
-    api('/api/ask', post({ q: '', lang: 'bs' })).catch((e) => setAskOk(e instanceof ApiError && e.status === 400))
-  }, [])
+  // Screens that need the server are hidden without one. Opening the help sends no request at all (see src/door.ts):
+  // the AI helper says whether it is available only when someone asks it something.
   const hide = new Set<Exclude<Screen, 'home' | 'menu'>>()
-  if (!hasApi) hide.add('chat')
-  if (!askOk) hide.add('ask')
+  if (!hasApi) { hide.add('chat'); hide.add('ask') }
 
   // A new screen starts at the top, and screen readers start at its heading.
   useEffect(() => { scrollTo(0, 0); title.current?.focus() }, [stack])
