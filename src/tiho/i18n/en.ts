@@ -215,7 +215,7 @@ const en: Text = {
     waiting: 'Waiting for a counselor.',
     waitingHint: 'Keep this page open. It can take a while. If you are in danger now, call 122.',
     safety: 'Safety code',
-    safetyHint: 'If you can also speak by phone, read this code to each other: it is the same if the conversation is really encrypted between you.',
+    safetyHint: 'If you want to be sure nobody is intercepting the conversation, compare this code with your counselor by phone. It must be the same code on their side.',
     placeholder: 'Write a message',
     send: 'Send',
     del: 'Delete the conversation',
@@ -224,6 +224,7 @@ const en: Text = {
     you: 'You',
     counselor: 'Counselor',
     ended: 'The conversation has ended or was deleted.',
+    tampered: 'A message did not arrive the way it was sent. Someone may have interfered with the conversation. Stop it and, if you are in danger, call 122.',
   },
   ask: {
     lead: 'Ask in plain words. A computer program answers, using only this help and the numbers in it. Do not write names, addresses or phone numbers.',

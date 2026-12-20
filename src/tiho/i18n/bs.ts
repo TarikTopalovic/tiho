@@ -215,7 +215,7 @@ const bs: Text = {
     waiting: 'Čekamo savjetnicu.',
     waitingHint: 'Ostavi ovu stranicu otvorenom. Može potrajati. Ako je opasno sada, zovi 122.',
     safety: 'Sigurnosni kod',
-    safetyHint: 'Ako se čujete i telefonom, pročitajte ovaj kod jedna drugoj: isti je ako je razgovor zaista šifriran između vas.',
+    safetyHint: 'Ako želiš biti sigurna da niko ne presreće razgovor, uporedi ovaj kod sa savjetnicom telefonom. Mora biti isti kod nje.',
     placeholder: 'Napiši poruku',
     send: 'Pošalji',
     del: 'Obriši razgovor',
@@ -224,6 +224,7 @@ const bs: Text = {
     you: 'Ti',
     counselor: 'Savjetnica',
     ended: 'Razgovor je završen ili obrisan.',
+    tampered: 'Neka poruka nije stigla onako kako je poslana. Možda je neko mijenjao razgovor. Prekini ga i, ako je opasno, zovi 122.',
   },
   ask: {
     lead: 'Postavi pitanje običnim riječima. Odgovara računarski program koji koristi samo ovu pomoć i brojeve u njoj. Ne piši imena, adrese ni brojeve telefona.',

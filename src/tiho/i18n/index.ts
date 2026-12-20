@@ -61,7 +61,7 @@ export type Text = {
   }
   chat: {
     lead: string; e2e: string; start: string; working: string; waiting: string; waitingHint: string; safety: string; safetyHint: string
-    placeholder: string; send: string; del: string; delAsk: string; error: string; you: string; counselor: string; ended: string
+    placeholder: string; send: string; del: string; delAsk: string; error: string; you: string; counselor: string; ended: string; tampered: string
   }
   ask: { lead: string; examples: string[]; placeholder: string; send: string; thinking: string; notLegal: string; error: string }
   contacts: { lead: string; country: string; afterCall: string; housesNote: string; countries: Record<Country, string>; cats: Record<Cat, string> }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { api, ApiError, post } from './api'
-import { decrypt, encrypt, newPair, safetyCode, sessionKey } from './chatcrypto'
+import { Channel, newPair, safetyCode, sessionKeys } from './chatcrypto'
 import type { Text } from './i18n'
 import { readPrefs, updatePrefs } from './prefs'
 
@@ -20,31 +20,39 @@ export default function Chat({ t }: { t: Text }) {
   const [text, setText] = useState('')
   const [note, setNote] = useState('')
   const [busy, setBusy] = useState(false)
-  const key = useRef<CryptoKey | null>(null)
+  const [ready, setReady] = useState(false) // the history has been read, so a new message gets the right number
+  const chan = useRef<Channel | null>(null)
+  const broken = useRef(false) // a message did not open: the conversation may have been tampered with, so it stops here
   const last = useRef(0)
 
   useEffect(() => { readPrefs().then((p) => setMine((p.chat as Mine | undefined) ?? null)) }, [])
 
   async function forget() {
     await updatePrefs((p) => { const { chat: _, ...rest } = p; return rest })
-    key.current = null; last.current = 0
-    setMine(null); setCpub(null); setMsgs([]); setCode('')
+    chan.current = null; last.current = 0; broken.current = false
+    setMine(null); setCpub(null); setMsgs([]); setCode(''); setReady(false)
   }
 
   async function poll(m: Mine) {
+    if (broken.current) return
     try {
       const r = await api<Poll>(`/api/chats/${m.id}/messages?after=${last.current}`, auth(m))
       setNote('')
-      if (r.cpub && !key.current) {
-        key.current = await sessionKey(m.priv, r.cpub, m.id)
+      if (r.cpub && !chan.current) {
+        chan.current = new Channel('v', await sessionKeys(m.priv, r.cpub, m.id))
         setCpub(r.cpub)
         setCode(await safetyCode(m.pub, r.cpub))
       }
-      if (!key.current || !r.messages.length) return
+      if (!chan.current) return
       const add: Msg[] = []
-      for (const x of r.messages) { try { add.push({ n: x.n, from: x.from, text: await decrypt(key.current, x.iv, x.data) }) } catch { add.push({ n: x.n, from: x.from, text: '…' }) } }
-      last.current = r.messages[r.messages.length - 1].n
-      setMsgs((old) => [...old, ...add])
+      for (const x of r.messages) {
+        const text = await chan.current.open(x.from, x.iv, x.data) // only the message that is exactly next opens
+        if (text === null) { broken.current = true; setNote(c.tampered); break }
+        add.push({ n: x.n, from: x.from, text })
+        last.current = x.n
+      }
+      if (add.length) setMsgs((old) => [...old, ...add])
+      setReady(true)
     } catch (e) {
       if (e instanceof ApiError && (e.status === 404 || e.status === 403)) { await forget(); setNote(c.ended) } else setNote(c.error)
     }
@@ -72,11 +80,11 @@ export default function Chat({ t }: { t: Text }) {
 
   async function send(e: React.FormEvent) {
     e.preventDefault()
-    if (!mine || !key.current || !text.trim()) return
+    if (!mine || !chan.current || !ready || broken.current || !text.trim()) return
     const body = text.trim()
     setText('')
     try {
-      await api(`/api/chats/${mine.id}/messages`, { ...post({ ...(await encrypt(key.current, body)), from: 'v' }), ...auth(mine) })
+      await api(`/api/chats/${mine.id}/messages`, { ...post({ ...(await chan.current.seal(body)), from: 'v' }), ...auth(mine) })
       await poll(mine)
     } catch { setText(body); setNote(c.error) }
   }
@@ -101,13 +109,13 @@ export default function Chat({ t }: { t: Text }) {
       {!cpub ? (
         <section className="card" role="status"><h2>{c.waiting}</h2><p className="muted">{c.waitingHint}</p></section>
       ) : (
-        <p className="small">{c.safety}: <code>{code}</code> · {c.safetyHint}</p>
+        <section className="card"><p>{c.safety}: <code>{code}</code></p><p className="small">{c.safetyHint}</p></section>
       )}
       <ul className="chat" aria-live="polite">
         {msgs.map((m) => <li key={m.n} className={m.from === 'v' ? 'me' : 'them'}><b>{m.from === 'v' ? c.you : c.counselor}</b><p className="entry-text">{m.text}</p></li>)}
       </ul>
       {note && <p className="err" role="alert">{note}</p>}
-      {cpub && (
+      {cpub && ready && !broken.current && (
         <form className="row" onSubmit={send}>
           <label className="field grow"><span className="sr">{c.placeholder}</span><textarea rows={2} maxLength={2000} value={text} placeholder={c.placeholder} onChange={(e) => setText(e.target.value)} /></label>
           <button className="btn primary" disabled={!text.trim()}>{c.send}</button>

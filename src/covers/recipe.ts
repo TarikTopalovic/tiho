@@ -2,7 +2,7 @@ import type { Cover } from '.'
 
 export const recipe: Cover = {
   id: 'recipe', path: 'recept', title: 'Domaća kuhinja – recepti kao kod nane', icon: '🥧', brand: 'Domaća kuhinja', tagline: 'Recepti kao kod nane',
-  cats: ['Pite', 'Glavna jela', 'Peciva', 'Kolači'], unit: ['recept', 'recepta', 'recepata'],
+  cats: ['Pite', 'Glavna jela', 'Peciva', 'Kolači', 'Napici'], unit: ['recept', 'recepta', 'recepata'],
   kicker: 'Recept sedmice', hero: 'Zeljanica kao nekad', heroSlug: 'zeljanica', cta: 'Pogledaj recept',
   heroText: 'Tanke jufke, svježi sir i mladi špinat. Korak po korak, s naninim trikom za hrskave rubove.',
   section: 'Najnoviji recepti', search: 'Traži recept ili sastojak…',
@@ -144,6 +144,23 @@ export const recipe: Cover = {
           'Ohlađenu agdu prelij po vrućoj baklavi i ostavi da upije preko noći.',
         ] },
       ],
+    },
+    {
+      slug: 'caj-od-kamilice', img: 'caj', name: 'Čaj od kamilice', cat: 'Napici', meta: '10 min · Lako', by: 'Nana Hajra', date: '14. 11. 2026.', rating: 4.9, reviews: 87,
+      desc: 'Umirujući čaj od sušenog cvijeta, s medom i limunom.',
+      intro: 'Čaj koji nana kuha uvečer, kad se kuća smiri. Dobar je za san i za želudac, a ovako se pravi da ne postane gorak.',
+      facts: [['Priprema', '10 min'], ['Porcije', '2'], ['Težina', 'Lako']],
+      sections: [
+        { title: 'Sastojci', items: ['2 pune kašičice sušenog cvijeta kamilice', '400 ml vruće vode', '1 kašičica meda', 'kriška limuna po želji'] },
+        { title: 'Priprema', ordered: true, items: [
+          'Vodu zagrij do ključanja, pa je skloni s vatre i ostavi minut da se malo smiri.',
+          'Cvijet stavi u šolju ili čajnik i prelij vodom.',
+          'Poklopi i ostavi da odstoji 7 do 10 minuta. Duže od toga čaj postaje gorak.',
+          'Procijedi, dodaj med i limun i pij dok je topao.',
+        ] },
+      ],
+      tip: 'Med dodaj tek kad se čaj malo ohladi, tako zadrži svoj miris.',
+      share: { label: 'Pošalji recept prijateljici', done: 'Recept je poslan.', failed: 'Slanje nije uspjelo. Pokušaj ponovo kasnije.' },
     },
     {
       slug: 'hurmasice', img: 'hurmasice', name: 'Hurmašice', cat: 'Kolači', meta: '50 min · Lako', by: 'Merima iz Tuzle', date: '9. 9. 2026.', rating: 4.8, reviews: 119,

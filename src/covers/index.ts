@@ -13,6 +13,8 @@ export type Item = {
   options?: { label: string; values: { name: string; add?: number }[] }
   facts?: [string, string][]; intro?: string; sections?: Section[]; tip?: string
   by?: string; date?: string; rating?: number; reviews?: number
+  order?: boolean                                   // ordering it places the visitor's standing order, if they have one (src/order.ts)
+  share?: { label: string; done: string; failed: string } // a button that does the same, on a recipe
 }
 export type Cover = {
   id: string; path: string; title: string; icon: string; brand: string; tagline: string; strip?: string
@@ -21,7 +23,7 @@ export type Cover = {
   section: string; search: string; items: Item[]
   perks?: string[]; list?: { title: string; rows: [string, string][] }
   about: { title: string; text: string[] }
-  shop?: { add: string; added: string; closed: string }
+  shop?: { add: string; added: string; closed: string; done: string }
   footer: string
 }
 

@@ -1,25 +1,70 @@
 import 'fake-indexeddb/auto'
 import { expect, it } from 'vitest'
-import { decrypt, encrypt, newPair, safetyCode, sessionKey } from '../src/tiho/chatcrypto'
+import { Channel, newPair, safetyCode, sessionKeys } from '../src/tiho/chatcrypto'
 import { readPrefs, updatePrefs } from '../src/tiho/prefs'
 
-it('two key pairs agree on one key: what one encrypts the other reads, and a third party cannot', async () => {
-  const v = await newPair(), c = await newPair(), eve = await newPair()
-  expect(v.pub.length).toBeGreaterThanOrEqual(40)
-  const kv = await sessionKey(v.priv, c.pub, 'chat1'), kc = await sessionKey(c.priv, v.pub, 'chat1')
-  const m = await encrypt(kv, 'Pomoć, Ćevapčići ✓')
-  expect(await decrypt(kc, m.iv, m.data)).toBe('Pomoć, Ćevapčići ✓')
-  const m2 = await encrypt(kc, 'a'), m3 = await encrypt(kc, 'a')
-  expect(m2.iv).not.toBe(m3.iv)
-  await expect(decrypt(await sessionKey(eve.priv, c.pub, 'chat1'), m.iv, m.data)).rejects.toThrow()
-  await expect(decrypt(await sessionKey(c.priv, v.pub, 'other-chat'), m.iv, m.data)).rejects.toThrow() // the chat id is the salt
+async function pair() {
+  const v = await newPair(), c = await newPair()
+  const person = new Channel('v', await sessionKeys(v.priv, c.pub, 'chat1'))
+  const counselor = new Channel('c', await sessionKeys(c.priv, v.pub, 'chat1'))
+  return { v, c, person, counselor }
+}
+
+it('a normal exchange works, in both directions, with any text', async () => {
+  const { person, counselor } = await pair()
+  const m1 = await person.seal('Pomoć, Ćevapčići ✓')
+  expect(await counselor.open('v', m1.iv, m1.data)).toBe('Pomoć, Ćevapčići ✓')
+  const m2 = await counselor.seal('Tu sam.')
+  expect(await person.open('c', m2.iv, m2.data)).toBe('Tu sam.')
+  const m3 = await person.seal('a'), m4 = await person.seal('a')
+  expect(m3.iv).not.toBe(m4.iv)
+  expect(await counselor.open('v', m3.iv, m3.data)).toBe('a')
+  expect(await counselor.open('v', m4.iv, m4.data)).toBe('a')
+  expect(await person.open('v', m1.iv, m1.data)).toBe('Pomoć, Ćevapčići ✓') // a person resuming reads their own history
 })
 
-it('the safety code is the same on both sides and changes if a key is swapped', async () => {
+it('a reflected message fails: the server cannot send a side its own words back as the other side\'s', async () => {
+  const { person, counselor } = await pair()
+  const m = await person.seal('tajna')
+  expect(await person.open('c', m.iv, m.data)).toBeNull() // relabelled as the counselor's
+  const r = await counselor.seal('odgovor')
+  expect(await counselor.open('v', r.iv, r.data)).toBeNull() // and the other way
+})
+
+it('a replayed message fails', async () => {
+  const { person, counselor } = await pair()
+  const m = await person.seal('jednom')
+  expect(await counselor.open('v', m.iv, m.data)).toBe('jednom')
+  expect(await counselor.open('v', m.iv, m.data)).toBeNull()
+})
+
+it('a reordered message fails, and the right order still works afterwards', async () => {
+  const { person, counselor } = await pair()
+  const m1 = await person.seal('prva'), m2 = await person.seal('druga')
+  expect(await counselor.open('v', m2.iv, m2.data)).toBeNull()
+  expect(await counselor.open('v', m1.iv, m1.data)).toBe('prva')
+  expect(await counselor.open('v', m2.iv, m2.data)).toBe('druga')
+})
+
+it('a third party, another chat and an altered message all fail', async () => {
+  const { v, c, person, counselor } = await pair()
+  const eve = await newPair()
+  const m = await person.seal('x')
+  const evesView = new Channel('c', await sessionKeys(eve.priv, v.pub, 'chat1'))
+  expect(await evesView.open('v', m.iv, m.data)).toBeNull()
+  const otherChat = new Channel('c', await sessionKeys(c.priv, v.pub, 'chat2'))
+  expect(await otherChat.open('v', m.iv, m.data)).toBeNull()
+  expect(await counselor.open('v', m.iv, m.data.slice(0, -2) + (m.data.endsWith('AA') ? 'BB' : 'AA'))).toBeNull()
+})
+
+it('the safety code is 25 digits, the same on both sides, in a fixed order, and changes if a key is swapped', async () => {
   const v = await newPair(), c = await newPair(), x = await newPair()
-  expect(await safetyCode(v.pub, c.pub)).toMatch(/^[0-9A-F]{3} [0-9A-F]{3}$/)
-  expect(await safetyCode(v.pub, c.pub)).toBe(await safetyCode(v.pub, c.pub))
-  expect(await safetyCode(v.pub, x.pub)).not.toBe(await safetyCode(v.pub, c.pub))
+  const code = await safetyCode(v.pub, c.pub)
+  expect(code).toMatch(/^\d{5}( \d{5}){4}$/)
+  expect(code).toBe(await safetyCode(v.pub, c.pub))
+  expect(await safetyCode(c.pub, v.pub)).not.toBe(code) // the person's key always goes first
+  expect(await safetyCode(v.pub, x.pub)).not.toBe(code)
+  expect(await safetyCode(x.pub, c.pub)).not.toBe(code)
 })
 
 it('device settings are stored encrypted, readable without a PIN, and an empty device reads {}', async () => {
