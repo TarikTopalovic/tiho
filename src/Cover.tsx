@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { COVERS, SECRET, credits, type Cover as C, type Item } from './covers'
+import { COVERS, credits, type Cover as C, type Item } from './covers'
 
 // A small, real-looking site: every link goes somewhere and every page has its own address (#/...),
 // title and Back button, the way a normal recipe blog or web shop behaves.
@@ -26,7 +26,7 @@ const words = (i: Item) => [i.name, i.desc, i.cat, i.intro, ...(i.sections ?? []
 
 type Line = { key: string; item: Item; opt?: string; unit: number; qty: number }
 
-export default function Cover({ c, onSecret }: { c: C; onSecret: () => void }) {
+export default function Cover({ c, onDoor }: { c: C; onDoor: (q: string) => Promise<boolean> }) {
   const [route, setRoute] = useState(() => parse(location.hash))
   const [q, setQ] = useState('')
   const [cart, setCart] = useState<Line[]>([])
@@ -43,10 +43,12 @@ export default function Cover({ c, onSecret }: { c: C; onSecret: () => void }) {
   const page = route.p === 'cat' ? route.v : item?.name ?? (route.p === 'about' ? c.about.title : route.p === 'cart' ? 'Korpa' : route.p === 'photos' ? 'Fotografije' : route.p === 'search' ? `Pretraga: ${route.v}` : '')
   useEffect(() => { document.title = page ? `${page} – ${c.brand}` : c.title }, [page, c])
 
-  function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault()
-    if (norm(q) === SECRET) { setQ(''); onSecret(); return } // the only door into Tiho; it leaves no history entry
-    if (q.trim()) location.hash = link({ p: 'search', v: q.trim() })
+    const v = q.trim()
+    if (!v) return
+    if (await onDoor(v)) { setQ(''); return } // the door (src/door.ts); it leaves no history entry
+    location.hash = link({ p: 'search', v })
   }
 
   function add(i: Item, opt?: { name: string; add?: number }) {

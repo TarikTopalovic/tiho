@@ -25,11 +25,16 @@ export default function Diary({ lang, k, setK, picking }: Props) {
   const [pin, setPin] = useState(''), [pin2, setPin2] = useState('')
   const [err, setErr] = useState(''), [busy, setBusy] = useState('')
   const [entries, setEntries] = useState<Entry[]>([])
-  const [form, setForm] = useState<{ at: string; kind: number; text: string; files: File[] } | null>(null)
-  const [report, setReport] = useState(false)
+  const [form, setForm] = useState<{ at: string; max: string; kind: number; text: string; files: File[] } | null>(null)
+  const [report, setReport] = useState<string | null>(null) // when the report was opened
 
   useEffect(() => { vault.exists().then(setHas) }, [])
-  useEffect(() => { if (k) vault.list(k).then(setEntries); else setEntries([]) }, [k])
+  useEffect(() => {
+    if (!k) return
+    let live = true // a lock while the list is still decrypting must not bring the entries back
+    vault.list(k).then((es) => { if (live) setEntries(es) })
+    return () => { live = false }
+  }, [k])
 
   async function enter(e: React.FormEvent) {
     e.preventDefault(); setErr('')
@@ -61,7 +66,7 @@ export default function Diary({ lang, k, setK, picking }: Props) {
 
   async function wipe() {
     if (!confirm(t.wipeAsk)) return
-    await vault.wipe(); setK(null); setHas(false)
+    await vault.wipe(); setEntries([]); setK(null); setHas(false)
   }
 
   if (has === null) return null
@@ -84,11 +89,11 @@ export default function Diary({ lang, k, setK, picking }: Props) {
   if (report) return (
     <div className="report">
       <div className="report-bar no-print">
-        <button className="btn" onClick={() => setReport(false)}>{t.cancel}</button>
+        <button className="btn" onClick={() => setReport(null)}>{t.cancel}</button>
         <button className="btn primary" onClick={() => print()}>PDF / Print</button>
       </div>
       <h1>{t.reportTitle}</h1>
-      <p className="muted">{fmt(new Date().toISOString())} · {entries.length} {t.count}</p>
+      <p className="muted">{fmt(report)} · {entries.length} {t.count}</p>
       {[...entries].reverse().map((en) => (
         <article key={en.id} className="report-entry">
           <h3>{fmt(en.at)} · {en.kind}</h3>
@@ -103,7 +108,7 @@ export default function Diary({ lang, k, setK, picking }: Props) {
     <div className="diary">
       <div className="row">
         <h2 className="grow">{t.title} <span className="muted">· {entries.length} {t.count}</span></h2>
-        <button className="btn" onClick={() => setK(null)}>{t.lock}</button>
+        <button className="btn" onClick={() => { setEntries([]); setK(null) }}>{t.lock}</button>
       </div>
 
       {form ? (
@@ -111,7 +116,7 @@ export default function Diary({ lang, k, setK, picking }: Props) {
           <h2>{t.newEntry}</h2>
           <div className="pair">
             <label className="field"><span>{t.when}</span>
-              <input type="datetime-local" value={form.at} max={nowLocal()} onChange={(e) => setForm({ ...form, at: e.target.value })} required />
+              <input type="datetime-local" value={form.at} max={form.max} onChange={(e) => setForm({ ...form, at: e.target.value })} required />
             </label>
             <label className="field"><span>{t.kind}</span>
               <select value={form.kind} onChange={(e) => setForm({ ...form, kind: +e.target.value })}>{kinds.map((n, i) => <option key={n} value={i}>{n}</option>)}</select>
@@ -133,8 +138,8 @@ export default function Diary({ lang, k, setK, picking }: Props) {
         </form>
       ) : (
         <div className="row">
-          <button className="btn primary grow" onClick={() => setForm({ at: nowLocal(), kind: 0, text: '', files: [] })}>+ {t.newEntry}</button>
-          <button className="btn grow" disabled={!entries.length} onClick={() => setReport(true)}>{t.report}</button>
+          <button className="btn primary grow" onClick={() => { const now = nowLocal(); setForm({ at: now, max: now, kind: 0, text: '', files: [] }) }}>+ {t.newEntry}</button>
+          <button className="btn grow" disabled={!entries.length} onClick={() => setReport(new Date().toISOString())}>{t.report}</button>
         </div>
       )}
 

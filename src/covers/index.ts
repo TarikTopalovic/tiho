@@ -5,8 +5,6 @@ import { boutique } from './boutique'
 import { pizza } from './pizza'
 import { recipe } from './recipe'
 
-export const SECRET = 'kamilica' // ponytail: one fixed word shared by NGOs; per-user words need a server or a stored hint
-
 export type Section = { title: string; items: string[]; ordered?: boolean }
 export type Item = {
   slug: string; img: keyof typeof credits; name: string; cat: string; desc: string
