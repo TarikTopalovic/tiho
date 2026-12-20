@@ -17,7 +17,9 @@
 .t-top { display: flex; align-items: center; gap: var(--s2); max-width: 688px; margin-inline: auto; }
 .t-logo { margin-inline-end: auto; min-height: var(--tap); padding: 0 var(--s1); border: 0; background: none; font-size: 20px; font-weight: 800; letter-spacing: -.01em; color: var(--accent); }
 .t-lang { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); padding-inline: 10px 4px; border: 1px solid var(--line); border-radius: var(--r1); background: var(--card); color: var(--muted); }
-.t-lang select { max-width: 8.5em; min-height: 40px; border: 0; background: none; color: var(--ink); font-size: 16px; font-weight: 700; }
+.t-lang { min-width: 0; } /* the picker gives way before the Exit button runs off a 320 px screen (Safari sizes a select wider than Chrome) */
+@media (max-width: 340px) { .t-lang .icon { display: none; } } /* the globe makes room for the language's whole name */
+.t-lang select { min-width: 0; max-width: 8.5em; min-height: 40px; border: 0; background: none; color: var(--ink); font-size: 16px; font-weight: 700; }
 .exit { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); padding: 0 var(--s4); border: 0; border-radius: var(--r1); background: var(--danger); color: #fff; font-weight: 800; }
 
 /* Page */
