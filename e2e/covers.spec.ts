@@ -56,6 +56,10 @@ for (const c of covers) {
   })
 }
 
+// These tests block or fake the weather service with page.route, which cannot see requests from a page that a service
+// worker controls (WebKit). The covers do not depend on the service worker, so it is blocked here.
+test.use({ serviceWorkers: 'block' })
+
 test('weather: a forecast table for seven days, and the cards on the home page show the temperature', async ({ page }) => {
   await withForecast(page)
   await page.goto('/#/grad/sarajevo')
