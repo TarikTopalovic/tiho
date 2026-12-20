@@ -52,6 +52,25 @@ export async function tryDoor(input: string): Promise<Door> {
   return 'search'
 }
 
+/** The word a partner site passed in with its Safe Door script (sdk/safe-door.js, docs/SAFE_DOOR_SPEC.md): "#door=<word>".
+ *  Read once, when this file loads, and only inside a frame: on a page of its own the hash is just a hash. It is removed
+ *  at once, so the word is never in the address bar, a reload or the history. While the word is being tried the cover
+ *  stays hidden, so the partner's visitor does not see a recipe blog flash by inside the overlay. */
+export const inFrame = window.top !== window
+let partnerWord = (() => {
+  const m = inFrame ? /^#door=(.+)$/.exec(location.hash) : null
+  if (!m) return null
+  history.replaceState(null, '', location.pathname + location.search)
+  document.getElementById('root')!.hidden = true
+  try { return decodeURIComponent(m[1]) } catch { return null }
+})()
+/** The partner's word, once; null after that (and in dev's double effects). */
+export function takePartnerWord() {
+  const w = partnerWord
+  partnerWord = null
+  return w
+}
+
 /** Hides the cover and shows Tiho beside it. `onClose` runs once, after Exit, Esc, Back, idle or an app switch. */
 export function openTiho(tiho: TihoModule, onClose: () => void) {
   const cover = document.getElementById('root')!
