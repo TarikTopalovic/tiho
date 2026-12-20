@@ -34,6 +34,7 @@ export function Pic({ i, size = 56 }: { i: Item; size?: number }) {
   )
 }
 
+const rain = (d: { rain: number }) => `${d.rain.toFixed(1).replace('.', ',')} mm`
 const DAYS = ['ned', 'pon', 'uto', 'sri', 'čet', 'pet', 'sub']
 function Forecast_({ city }: { city: number }) {
   const [all, retry] = useForecasts()
@@ -51,7 +52,7 @@ function Forecast_({ city }: { city: number }) {
       <div className="cv-now"><Icon name={icon} size={64} /><b>{deg(f.temp)}</b><span>{text}</span></div>
       <h2>Prognoza za sedam dana</h2>
       <table className="cv-table">
-        <thead><tr><th scope="col">Dan</th><th scope="col">Vrijeme</th><th scope="col">Min / maks</th><th scope="col">Padavine</th><th scope="col" className="hide-s">Vjetar</th></tr></thead>
+        <thead><tr><th scope="col">Dan</th><th scope="col">Vrijeme</th><th scope="col">Min / maks</th><th scope="col" className="hide-s">Padavine</th><th scope="col" className="hide-s">Vjetar</th></tr></thead>
         <tbody>
           {f.days.map((d, n) => {
             const [y, m, dd] = d.date.split('-').map(Number)
@@ -59,9 +60,9 @@ function Forecast_({ city }: { city: number }) {
             return (
               <tr key={d.date}>
                 <th scope="row">{n === 0 ? 'Danas' : DAYS[new Date(y, m - 1, dd).getDay()]}<span>{dd}. {m}.</span></th>
-                <td><span className="cv-wx"><Icon name={ic} size={28} /><span>{tx}</span></span></td>
+                <td><span className="cv-wx"><Icon name={ic} size={28} /><span>{tx}</span></span><span className="only-s">{rain(d)} · {Math.round(d.wind)} km/h</span></td>
                 <td>{deg(d.min)} / <b>{deg(d.max)}</b></td>
-                <td>{d.rain.toFixed(1).replace('.', ',')} mm</td>
+                <td className="hide-s">{rain(d)}</td>
                 <td className="hide-s">{Math.round(d.wind)} km/h</td>
               </tr>
             )

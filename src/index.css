@@ -81,7 +81,7 @@ ul { padding: 0; list-style: none; }
 .cv-about { display: grid; gap: var(--s3); justify-items: start; padding: var(--s5); border-radius: var(--round); background: var(--soft); }
 .cv-about a, .cv-prose a, .cv-none a, .cv-buy a { font-weight: 700; color: var(--accent); }
 .cv-prose { max-width: 680px; }
-.cv-item { display: grid; gap: var(--s5); }
+.cv-item { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); } /* minmax(0,…): Firefox would otherwise widen the column to fit the facts in one row */
 .cv-item-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--round); }
 .cv-item-info { display: grid; gap: var(--s3); align-content: start; justify-items: start; }
 .cv-chip { padding: 2px var(--s2); border-radius: var(--r1); background: var(--soft); color: var(--accent); font-size: 14px; font-weight: 700; }
@@ -142,7 +142,8 @@ ul { padding: 0; list-style: none; }
 .cv-table tbody th span { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
 .cv-wx { display: inline-flex; align-items: center; gap: var(--s2); color: var(--accent); }
 .cv-wx span { color: var(--ink); }
-.hide-s { display: none; }
+.hide-s, .only-s { display: none; }
+@media (max-width: 559px) { .only-s { display: block; margin-block-start: var(--s1); font-size: 14px; color: var(--muted); } }
 .cv-offline { display: grid; gap: var(--s3); justify-items: start; }
 .cv-weekly { display: grid; gap: var(--s3); margin: 0; }
 .cv-weekly div { display: grid; gap: var(--s1); padding: var(--s4); border: 1px solid var(--line); border-radius: var(--round); background: var(--card); }
@@ -152,7 +153,9 @@ ul { padding: 0; list-style: none; }
 .cv-grid-words { display: grid; gap: 2px; width: 100%; max-width: 480px; user-select: none; -webkit-user-select: none; }
 .cv-cell { min-width: 0; aspect-ratio: 1; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--card); font-weight: 700; font-size: clamp(14px, 4.4vw, 20px); touch-action: manipulation; }
 .cv-cell.found { border-color: var(--accent); background: var(--accent); color: #fff; }
-.cv-cell.sel { border-color: var(--accent); background: var(--soft); outline: 3px solid var(--accent); outline-offset: -3px; }
+/* a selected letter that is already part of a found word keeps the found colours */
+.cv-cell.sel:not(.found) { background: var(--soft); }
+.cv-cell.sel { border-color: var(--accent); outline: 3px solid var(--accent); outline-offset: -3px; }
 .cv-words { display: flex; flex-wrap: wrap; align-content: start; gap: var(--s2); }
 .cv-words li { padding: var(--s1) var(--s3); border-radius: 999px; background: var(--soft); font-weight: 700; letter-spacing: .04em; }
 .cv-words li.done { color: var(--muted); }
@@ -166,6 +169,6 @@ ul { padding: 0; list-style: none; }
   .cv-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--s5); }
   .cv-head { grid-template-columns: auto 1fr minmax(260px, 340px); align-items: center; gap: var(--s5); }
   .cv-perks { grid-template-columns: repeat(3, 1fr); }
-  .cv-item { grid-template-columns: 1fr 1fr; }
-  .cv-item.solo { grid-template-columns: 1fr; }
+  .cv-item { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cv-item.solo { grid-template-columns: minmax(0, 1fr); }
 }
