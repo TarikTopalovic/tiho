@@ -46,7 +46,7 @@ export async function tryDoor(input: string): Promise<Door> {
     try { return (await unseal(word, __TIHO__)) ?? 'search' } catch { return 'unchecked' }
   }
   if (import.meta.env.DEV) {
-    const { door } = (await import('../tenants/tiho.json')).default
+    const { door } = (await import('@tenant')).default
     return word === norm(door) ? import('./tiho') : 'search'
   }
   return 'search'

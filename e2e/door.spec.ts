@@ -1,8 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync, readdirSync } from 'node:fs'
+import { door } from './tenant.ts'
 
 // The door and the ways out, on the production build, where the help is an encrypted file.
-const { door } = JSON.parse(readFileSync('tenants/tiho.json', 'utf8')) as { door: string }
 
 async function search(page: Page, q: string) {
   const box = page.getByRole('searchbox')

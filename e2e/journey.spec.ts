@@ -1,7 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
-import { readFileSync } from 'node:fs'
+import { door } from './tenant.ts'
 
-const { door } = JSON.parse(readFileSync('tenants/tiho.json', 'utf8')) as { door: string }
 async function openHelp(page: Page) {
   await page.goto('/')
   const box = page.getByRole('searchbox')
