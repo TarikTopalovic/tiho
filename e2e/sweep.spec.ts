@@ -153,3 +153,23 @@ test('sweep languages at 320 wide', async ({ page }, info) => {
   }
   expect(problems).toEqual([])
 })
+
+// A phone in landscape has the notch beside the page: with viewport-fit=cover the page must keep clear of it (iOS Safari reports
+// it as env(safe-area-inset-*); Chromium can fake it).
+test('landscape notch: the cover and the help stay clear of the side insets', async ({ page, context }, info) => {
+  test.skip(info.project.name !== 'chromium', 'Chromium can fake safe-area insets')
+  await page.route('**/api.open-meteo.com/**', (r) => r.fulfill({ json: forecast }))
+  await page.setViewportSize({ width: 844, height: 390 })
+  await page.goto('/#/recept')
+  await (await context.newCDPSession(page)).send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 0, left: 59, bottom: 21, right: 59 } })
+  await expect(page.locator('.cv-brand')).toBeVisible()
+  expect((await page.locator('.cv-brand').boundingBox())!.x).toBeGreaterThanOrEqual(59)
+  const box = page.getByRole('searchbox')
+  await box.fill(door)
+  await box.press('Enter')
+  await expect(page.getByRole('heading', { name: 'Ovdje si na sigurnom.' })).toBeVisible()
+  expect((await page.locator('.t-logo').boundingBox())!.x).toBeGreaterThanOrEqual(59)
+  const exit = (await page.locator('.exit').boundingBox())!
+  expect(exit.x + exit.width).toBeLessThanOrEqual(844 - 59)
+  expect((await page.locator('h1').boundingBox())!.x).toBeGreaterThanOrEqual(59)
+})
