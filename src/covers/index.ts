@@ -2,6 +2,7 @@
 // the same "special" site twice. Typing the secret word into any cover's search opens the help.
 import credits from '../credits.json'
 import { boutique } from './boutique'
+import { football } from './football'
 import { horoscope } from './horoscope'
 import { pizza } from './pizza'
 import { recipe } from './recipe'
@@ -33,7 +34,7 @@ export type Cover = {
   footer: string
 }
 
-export const COVERS: Cover[] = [recipe, pizza, boutique, weather, horoscope, wordsearch]
+export const COVERS: Cover[] = [recipe, pizza, boutique, weather, horoscope, wordsearch, football]
 
 /** The cover a link or reload points at (#/recept/..., #/kategorija/Pite), like a real site; otherwise a different
  *  one from last time. Only an index is stored, nothing that hints at Tiho. */
