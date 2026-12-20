@@ -1,5 +1,6 @@
 // Starts a server on a free port with an empty in-memory database, for the server tests.
 import { start } from '../../server/index.ts'
+import { resetLimits } from '../../server/core.ts'
 import { resetDailyCaps } from '../../server/sos.ts'
 
 let n = 0
@@ -11,6 +12,7 @@ export async function boot(env: Record<string, string> = {}) {
   set = Object.keys(all)
   Object.assign(process.env, all)
   resetDailyCaps()
+  resetLimits()
   const { server, db, ready } = start({ port: 0, dbPath: ':memory:' })
   const port = await ready
   const base = `http://127.0.0.1:${port}`
