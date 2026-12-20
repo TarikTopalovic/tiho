@@ -1,13 +1,12 @@
 // Cloud backup of the diary with Shamir 2-of-3. The backup file (already encrypted with the diary's keys) is encrypted
 // once more with a random key that exists only as three share texts. The server stores the ciphertext; no share and no key
 // ever reach it. To get the diary back on a new phone: any two shares, then the diary's own PIN.
-import { api, apiRaw, hasApi } from './api'
+import { api, apiRaw } from './api'
 import { b64u } from './chatcrypto'
 import { readPrefs, updatePrefs } from './prefs'
 import { combine, fromText, split, toText } from './shamir'
 import * as vault from './vault'
 
-export { hasApi }
 type Cloud = { id: string; token: string }
 export const cloudOf = async () => (await readPrefs()).cloud as Cloud | undefined
 
