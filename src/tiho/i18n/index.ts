@@ -10,7 +10,7 @@ import ur from './ur'
 
 export type Lang = 'bs' | 'en' | 'ar' | 'fa' | 'ur' | 'rom'
 /** auto: translated by machine, not yet checked by a native speaker (the page says so). */
-const ALL: { id: Lang; label: string; rtl?: boolean; auto?: boolean }[] = [
+export const LANGS: { id: Lang; label: string; rtl?: boolean; auto?: boolean }[] = [
   { id: 'bs', label: 'Bosanski' },
   { id: 'en', label: 'English' },
   { id: 'ar', label: 'العربية', rtl: true, auto: true },
@@ -18,10 +18,6 @@ const ALL: { id: Lang; label: string; rtl?: boolean; auto?: boolean }[] = [
   { id: 'ur', label: 'اردو', rtl: true, auto: true },
   { id: 'rom', label: 'Romani', auto: true },
 ]
-// What the picker offers: a language whose file is still empty would show English (right to left, under a note that says it
-// was machine translated), so it stays out of the list until it has text.
-const filled: Partial<Record<Lang, object>> = { ar, fa, ur, rom }
-export const LANGS = ALL.filter((l) => !(l.id in filled) || Object.keys(filled[l.id]!).length)
 
 export type Screen = 'home' | 'danger' | 'menu' | 'abuse' | 'risk' | 'rights' | 'plan' | 'leave' | 'phone' | 'diary' | 'contacts' | 'others' | 'friend'
   | 'statement' | 'settings' | 'sos' | 'chat' | 'ask'
