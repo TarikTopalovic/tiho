@@ -1,6 +1,7 @@
 // The everyday sites Tiho hides behind. A different one shows on each visit, so the page never looks like
 // the same "special" site twice. Typing the secret word into any cover's search opens the help.
 import credits from '../credits.json'
+import type { Block } from './Blocks'
 import { boutique } from './boutique'
 import { football } from './football'
 import { pizza } from './pizza'
@@ -10,11 +11,12 @@ import { wordsearch } from './wordsearch'
 
 export type Section = { title: string; items: string[]; ordered?: boolean }
 export type Item = {
-  slug: string; img?: keyof typeof credits; name: string; cat: string; desc: string
+  slug: string; img?: string; name: string; cat: string; desc: string
   meta?: string                                     // recipe: "75 min · Srednje"
   price?: number; old?: number; badge?: string      // shops
   options?: { label: string; values: { name: string; add?: number }[] }
   facts?: [string, string][]; intro?: string; sections?: Section[]; tip?: string
+  blocks?: Block[]                                  // more about the item, under its sections (covers/Blocks.tsx)
   by?: string; date?: string; rating?: number; reviews?: number
   // No photo: a drawn icon takes its place (covers/Icons.tsx). The rest marks the pages that are more than text:
   icon?: string                                     // name in covers/Icons.tsx
@@ -32,7 +34,11 @@ export type Cover = {
   about: { title: string; text: string[] }
   shop?: { add: string; added: string; closed: string; done: string }
   footer: string
+  home?: Block[]                                    // the home page, under the listing
+  pages?: { slug: string; title: string; blocks: Block[] }[] // info pages (#/stranica/slug), linked in the footer
+  catText?: Record<string, string>                  // a paragraph above each category's listing
 }
+export type Credit = { author: string; license: string; url: string }
 
 export const COVERS: Cover[] = [recipe, pizza, boutique, weather, wordsearch, football]
 
@@ -47,4 +53,6 @@ export function pickCover(hash = ''): Cover {
   return COVERS[i]
 }
 
-export { credits }
+// Photo authors: one file per cover (credits-<id>.json) next to the shared one.
+const more = import.meta.glob<Record<string, Credit>>('./credits-*.json', { eager: true, import: 'default' })
+export const allCredits: Record<string, Credit> = Object.assign({}, credits, ...Object.values(more))

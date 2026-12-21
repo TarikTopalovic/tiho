@@ -1,18 +1,20 @@
 import { useEffect, useState } from 'react'
-import { COVERS, credits, type Cover as C, type Item } from './covers'
+import Blocks from './covers/Blocks'
+import { COVERS, allCredits, type Cover as C, type Item } from './covers'
 import { ItemExtra, Pic } from './covers/Special'
 import { placeOrder } from './order'
 
 // A small, real-looking site: every link goes somewhere and every page has its own address (#/...),
 // title and Back button, the way a normal recipe blog or web shop behaves.
-type Route = { p: 'home' | 'about' | 'photos' | 'cart' } | { p: 'cat' | 'item' | 'search'; v: string }
-const PATH = { cat: 'kategorija', search: 'pretraga', about: 'o-nama', photos: 'fotografije', cart: 'korpa' }
+type Route = { p: 'home' | 'about' | 'photos' | 'cart' } | { p: 'cat' | 'item' | 'search' | 'info'; v: string }
+const PATH = { cat: 'kategorija', search: 'pretraga', about: 'o-nama', photos: 'fotografije', cart: 'korpa', info: 'stranica' }
 
 function parse(hash: string): Route {
   const [, a = '', ...rest] = hash.replace(/^#/, '').split('/')
   const v = decodeURIComponent(rest.join('/'))
   if (a === PATH.cat && v) return { p: 'cat', v }
   if (COVERS.some((c) => c.path === a) && v) return { p: 'item', v }
+  if (a === PATH.info && v) return { p: 'info', v }
   if (a === PATH.search) return { p: 'search', v }
   if (a === PATH.about) return { p: 'about' }
   if (a === PATH.photos) return { p: 'photos' }
@@ -42,8 +44,13 @@ export default function Cover({ c, onDoor }: { c: C; onDoor: (q: string) => Prom
   }, [])
 
   const item = route.p === 'item' ? find(route.v) : undefined
-  const page = route.p === 'cat' ? route.v : item?.name ?? (route.p === 'about' ? c.about.title : route.p === 'cart' ? 'Korpa' : route.p === 'photos' ? 'Fotografije' : route.p === 'search' ? `Pretraga: ${route.v}` : '')
+  const info = route.p === 'info' ? c.pages?.find((x) => x.slug === route.v) : undefined
+  const page = info ? info.title : route.p === 'cat' ? route.v : item?.name ?? (route.p === 'about' ? c.about.title : route.p === 'cart' ? 'Korpa' : route.p === 'photos' ? 'Fotografije' : route.p === 'search' ? `Pretraga: ${route.v}` : '')
   useEffect(() => { document.title = page ? `${page} – ${c.brand}` : c.title }, [page, c])
+  // every photo this cover shows, for the credits page
+  const photos = [...new Map([...c.items.flatMap((i) => (i.img ? [[i.img, i.name] as const] : [])),
+    ...[...(c.home ?? []), ...(c.pages ?? []).flatMap((p) => p.blocks), ...c.items.flatMap((i) => i.blocks ?? [])]
+      .flatMap((b) => (b.type === 'gallery' ? b.items : b.type === 'cards' ? b.items.flatMap((i) => (i.img ? [[i.img, i.title] as const] : [])) : []))])]
 
   async function submit(e: React.FormEvent) {
     e.preventDefault()
@@ -97,17 +104,19 @@ export default function Cover({ c, onDoor }: { c: C; onDoor: (q: string) => Prom
           <h1>{route.p === 'cat' ? route.v : `Rezultati za „${route.v}”`}</h1>
           <span className="cv-count">{plural(list.length, c.unit)}</span>
         </div>
+        {route.p === 'cat' && c.catText?.[route.v] && <p className="cv-prose">{c.catText[route.v]}</p>}
         {list.length ? grid(list) : <p className="cv-none">Nema rezultata. Probaj drugu riječ ili pogledaj <a href="#/">sve {c.unit[2]}</a>.</p>}
       </section>
     )
   } else if (route.p === 'about') body = (
     <section className="cv-section cv-prose">{crumbs([[c.about.title]])}<h1>{c.about.title}</h1>{c.about.text.map((t) => <p key={t}>{t}</p>)}</section>
   )
+  else if (info) body = <div className="cv-page">{crumbs([[info.title]])}<h1>{info.title}</h1><Blocks blocks={info.blocks} /></div>
   else if (route.p === 'photos') body = (
     <section className="cv-section cv-prose">
       {crumbs([['Fotografije']])}<h1>Fotografije</h1>
       <p>Fotografije su s Wikimedia Commons, pod slobodnim licencama.</p>
-      <ul className="cv-credits">{c.items.filter((i) => i.img).map((i) => { const k = credits[i.img!]; return <li key={i.slug}><a href={k.url} rel="noreferrer noopener" target="_blank">{i.name}</a><span>{k.author} · {k.license}</span></li> })}</ul>
+      <ul className="cv-credits">{photos.map(([img, name]) => { const k = allCredits[img]; return k && <li key={img}><a href={k.url} rel="noreferrer noopener" target="_blank">{name}</a><span>{k.author} · {k.license}</span></li> })}</ul>
     </section>
   )
   else if (route.p === 'cart' && c.shop) body = <CartPage c={c} cart={cart} setCart={setCart} crumbs={crumbs([['Korpa']])} onDoor={onDoor} />
@@ -130,6 +139,7 @@ export default function Cover({ c, onDoor }: { c: C; onDoor: (q: string) => Prom
           <ul className="cv-list">{c.list.rows.map(([a, b]) => <li key={a}><span>{a}</span><b>{b}</b></li>)}</ul>
         </section>
       )}
+      <Blocks blocks={c.home} />
       <section className="cv-about"><h2>{c.about.title}</h2><p>{c.about.text[0]}</p><a href={link({ p: 'about' })}>Pročitaj više</a></section>
     </>
   )
@@ -166,7 +176,7 @@ export default function Cover({ c, onDoor }: { c: C; onDoor: (q: string) => Prom
         <div className="cv-foot-cols">
           <div><b>{c.brand}</b><span>{c.tagline}</span></div>
           <div><b>Kategorije</b>{c.cats.map((n) => <a key={n} href={link({ p: 'cat', v: n })}>{n}</a>)}</div>
-          <div><b>Informacije</b><a href={link({ p: 'about' })}>O nama</a>{c.items.some((i) => i.img) && <a href={link({ p: 'photos' })}>Fotografije</a>}</div>
+          <div><b>Informacije</b><a href={link({ p: 'about' })}>O nama</a>{c.pages?.map((p) => <a key={p.slug} href={link({ p: 'info', v: p.slug })}>{p.title}</a>)}{photos.length > 0 && <a href={link({ p: 'photos' })}>Fotografije</a>}</div>
         </div>
         <span>{c.footer}</span>
       </footer>
@@ -216,6 +226,7 @@ function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item
           {shared && <p className="cv-notice" role="status">{shared}</p>}
         </div>
       )}
+      <Blocks blocks={i.blocks} />
       {i.tip && <aside className="cv-tip"><b>Savjet</b><p>{i.tip}</p></aside>}
       <section className="cv-section"><h2>{c.shop ? 'Možda vam se svidi' : 'Probajte i ovo'}</h2>{related}</section>
     </article>
