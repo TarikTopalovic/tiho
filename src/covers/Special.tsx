@@ -49,7 +49,7 @@ function Forecast_({ city }: { city: number }) {
     <section className="cv-block">
       <div className="cv-now"><Icon name={icon} size={64} /><b>{deg(f.temp)}</b><span>{text}</span></div>
       <h2>Prognoza za sedam dana</h2>
-      <table className="cv-table">
+      <table className="cv-table cv-week">
         <thead><tr><th scope="col">Dan</th><th scope="col">Vrijeme</th><th scope="col">Min / maks</th><th scope="col" className="hide-s">Padavine</th><th scope="col" className="hide-s">Vjetar</th></tr></thead>
         <tbody>
           {f.days.map((d, n) => {

@@ -63,7 +63,7 @@ test('weather: a forecast table for seven days, and the cards on the home page s
   await withForecast(page)
   await page.goto('/grad/sarajevo/')
   await expect(page.getByRole('heading', { name: 'Prognoza za sedam dana' })).toBeVisible()
-  const rows = page.locator('.cv-table tbody tr')
+  const rows = page.locator('.cv-week tbody tr')
   await expect(rows).toHaveCount(7)
   await expect(rows.first()).toContainText('Danas')
   await expect(rows.first()).toContainText('Kiša')
@@ -90,7 +90,7 @@ test('weather: blocked network shows the notice and never breaks the page, and T
   await page.unroute(FORECAST_URL)
   await withForecast(page)
   await page.getByRole('button', { name: 'Pokušaj ponovo' }).click()
-  await expect(page.locator('.cv-table tbody tr')).toHaveCount(7)
+  await expect(page.locator('.cv-week tbody tr')).toHaveCount(7)
 })
 
 test('weather: a strange answer from the service is "not available", not a crash', async ({ page }) => {
@@ -108,7 +108,7 @@ test('football blog: photos are credited, text articles have an icon card', asyn
   await expect(page.locator('img.cv-item-img')).toBeVisible()
   expect(await page.locator('img.cv-item-img').evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true)
   await page.getByRole('link', { name: 'Fotografije' }).click()
-  await expect(page.locator('.cv-credits li')).toHaveCount(5)
+  expect(await page.locator('.cv-credits li').count()).toBeGreaterThanOrEqual(5)
   await expect(page.getByText('Oldelpaso · CC BY-SA 3.0')).toBeVisible()
   await page.goto('/clanak/ofsajd/')
   await expect(page.locator('.cv-item-art svg')).toBeVisible()

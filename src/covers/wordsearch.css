@@ -1,0 +1,15 @@
+.c-wordsearch .cv-b { padding-block-start: var(--s4); border-top: 3px solid var(--ink); }
+.c-wordsearch .cv-b-facts .cv-rows div { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s1); }
+.c-wordsearch .cv-b-facts dt { color: var(--accent); font-weight: 700; letter-spacing: .06em; }
+.c-wordsearch .cv-b-facts dd { font-weight: 400; text-align: start; }
+.c-wordsearch .cv-tiles { gap: 0 var(--s6); }
+.c-wordsearch .cv-tiles > * { padding-block: var(--s3); border-bottom: 1px solid var(--line); }
+.c-wordsearch .cv-tiles b { letter-spacing: .04em; }
+.c-wordsearch .cv-tiles small { font-size: 14px; }
+.c-wordsearch .cv-table thead th { background: var(--ink); color: #fff; }
+.c-wordsearch .cv-table td:not(:nth-child(2)) { white-space: normal; }
+.c-wordsearch .cv-table th, .c-wordsearch .cv-table td { padding-inline: var(--s2); overflow-wrap: anywhere; font-size: 14px; }
+.c-wordsearch .cv-quotes li { border-inline-start: 0; padding: var(--s3) 0 0; border-top: 1px dashed var(--ink); }
+.c-wordsearch .cv-how li::before { width: 32px; height: 32px; display: grid; place-items: center; background: var(--ink); color: #fff; font-size: 18px; }
+.c-wordsearch .cv-page > .cv-b:first-of-type { border-top: 0; padding-block-start: 0; }
+.c-wordsearch .cv-faq summary { min-height: 48px; }

@@ -1,0 +1,56 @@
+/* The football blog's long pages: a match programme. Condensed italic heads, square corners, a dark green band for pictures. */
+.c-football .cv-section { grid-template-columns: minmax(0, 1fr); }
+.c-football .cv-page h1 { padding-block-end: var(--s3); border-bottom: 6px solid var(--head); }
+.c-football .cv-lead { font-size: 18px; }
+.c-football .cv-facts dd, .c-football .cv-rows dd { font: 700 20px/1.2 var(--title); }
+.c-football .cv-block h2 { font: italic 700 24px/1.2 var(--title); text-transform: uppercase; }
+.c-football .cv-bullets { list-style: square; }
+.c-football .cv-bullets li::marker, .c-football .cv-steps li::marker { color: var(--accent); }
+.c-football .cv-bullets li, .c-football .cv-steps li { max-width: 68ch; }
+.c-football .cv-b-text p:first-of-type::first-line { font-weight: 700; }
+
+.c-football .cv-list li { align-items: baseline; }
+.c-football .cv-list b { flex: none; text-align: end; font: 700 20px/1.2 var(--title); color: var(--accent); }
+
+.c-football .cv-table th, .c-football .cv-table td { white-space: normal; padding-inline: 6px; font-size: 14px; }
+.c-football .cv-table thead th { background: var(--head); color: #fff; border-bottom: 0; font: 700 16px/1.2 var(--title); text-transform: uppercase; }
+.c-football .cv-table tbody tr:nth-child(even) { background: var(--soft); }
+.c-football .cv-b-table .cv-count { max-width: 68ch; }
+
+.c-football .cv-b-facts .cv-rows { padding: var(--s2) var(--s4); border: 0; background: var(--soft); border-block-start: 6px solid var(--accent); }
+.c-football .cv-b-facts .cv-rows div:last-child { border-bottom: 0; }
+
+.c-football .cv-how { gap: 0; }
+.c-football .cv-how li { grid-template-columns: 44px minmax(0, 1fr); padding-block: var(--s3); border-bottom: 1px solid var(--line); }
+.c-football .cv-how li::before { display: grid; place-items: center; width: 44px; height: 44px; background: var(--head); color: #fff; font: italic 700 24px/1 var(--title); }
+.c-football .cv-how b { font: 700 20px/1.2 var(--title); text-transform: uppercase; }
+
+.c-football .cv-tiles { gap: var(--s6) var(--s5); }
+.c-football .cv-tiles img { aspect-ratio: 16 / 9; border-bottom: 5px solid var(--accent); }
+.c-football .cv-tiles b { font: italic 700 24px/1.1 var(--title); text-transform: uppercase; }
+.c-football .cv-tiles small { font: 600 16px/1.2 var(--title); color: var(--accent); text-transform: uppercase; }
+
+/* pictures on the dark band, edge to edge */
+.c-football .cv-b-gallery { padding-block: var(--s5) var(--s6); background: var(--head); color: #fff; box-shadow: 0 0 0 100vmax var(--head); clip-path: inset(0 -100vmax); }
+.c-football .cv-gallery { grid-template-columns: repeat(auto-fill, minmax(min(100%, 136px), 1fr)); gap: var(--s4) var(--s2); grid-auto-flow: dense; }
+.c-football .cv-gallery figure:first-child { grid-column: 1 / -1; }
+.c-football .cv-gallery figure:first-child img { aspect-ratio: 16 / 9; }
+.c-football .cv-gallery img { aspect-ratio: 4 / 3; }
+.c-football .cv-gallery figcaption { color: #cfe0d3; }
+
+.c-football .cv-quotes { gap: var(--s5) var(--s6); }
+.c-football .cv-quotes li { padding: var(--s3) 0 0; border-inline-start: 0; border-block-start: 3px solid var(--ink); }
+.c-football .cv-quotes li p::before { content: '„'; }
+.c-football .cv-quotes li p::after { content: '”'; }
+.c-football .cv-quotes small { font: 600 16px/1.2 var(--title); text-transform: uppercase; color: var(--accent); }
+
+.c-football .cv-faq { border-top: 3px solid var(--ink); }
+.c-football .cv-faq summary { font: 700 19px/1.25 var(--title); }
+.c-football .cv-faq summary::after { display: grid; place-items: center; width: 28px; height: 28px; background: var(--accent); color: #fff; font: 700 20px/1 var(--sans); }
+
+@media (min-width: 760px) {
+  .c-football .cv-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .c-football .cv-gallery figure:first-child { grid-column: span 2; grid-row: span 2; }
+  .c-football .cv-gallery figure:first-child img { aspect-ratio: 4 / 3; height: 100%; }
+  .c-football .cv-b-faq .cv-faq, .c-football .cv-how { max-width: 760px; }
+}

@@ -1,5 +1,12 @@
 import { useEffect, useState } from 'react'
 import Blocks from './covers/Blocks'
+// Each cover's own styles for the long sections. Imported here, not in the data files: the server reads those in plain Node.
+import './covers/boutique.css'
+import './covers/football.css'
+import './covers/pizza.css'
+import './covers/recipe.css'
+import './covers/weather.css'
+import './covers/wordsearch.css'
 import { allCredits, type Cover as C, type Item } from './covers'
 import { ItemExtra, Pic } from './covers/Special'
 import { link as url, parse, type Route } from './covers/urls'
@@ -24,7 +31,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
   const route = parse(at ?? location.pathname, at ? '' : location.search, c.cats)
   const [q, setQ] = useState('')
   const [cart, setCart] = useState<Line[]>(() => (typeof sessionStorage === 'undefined' ? [] : saved(c)))
-  useEffect(() => { sessionStorage.setItem('korpa-' + c.id, JSON.stringify(cart)) }, [cart, c])
+  useEffect(() => { if (cart.length) sessionStorage.setItem('korpa-' + c.id, JSON.stringify(cart)); else sessionStorage.removeItem('korpa-' + c.id) }, [cart, c])
   const link = (r: Route) => url(c.path, r)
   const find = (slug: string) => c.items.find((i) => i.slug === slug)
 
@@ -147,7 +154,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
           {c.cats.map((n) => <a key={n} href={link({ p: 'cat', v: n })} className={route.p === 'cat' && route.v === n ? 'on' : ''}>{n}</a>)}
           <a href={link({ p: 'about' })} className={route.p === 'about' ? 'on' : ''}>O nama</a>
         </nav>
-        <form className="cv-search" role="search" onSubmit={submit}>
+        <form className="cv-search" role="search" method="dialog" onSubmit={submit}>
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={c.search} aria-label={c.search} autoComplete="off" enterKeyHint="search" />
           <button type="submit" aria-label="Traži">
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m20 20-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
@@ -246,7 +253,7 @@ function CartPage({ c, cart, setCart, crumbs, onDoor }: { c: C; cart: Line[]; se
   const qty = (key: string, d: number) => setCart((cs) => cs.map((l) => (l.key === key ? { ...l, qty: l.qty + d } : l)).filter((l) => l.qty > 0))
   const total = cart.reduce((s, l) => s + l.unit * l.qty, 0)
   const codeForm = (
-    <form className="cv-code" onSubmit={apply}>
+    <form className="cv-code" method="dialog" onSubmit={apply}>
       <label htmlFor="cv-code">Kod za popust</label>
       <div>
         <input id="cv-code" value={code} onChange={(e) => { setCode(e.target.value); setBad(false) }} autoComplete="off" autoCapitalize="off" spellCheck={false} />

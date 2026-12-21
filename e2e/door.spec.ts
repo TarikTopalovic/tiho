@@ -39,6 +39,7 @@ for (const [name, act] of ways) {
   test(`${name} hides the help and brings back a cover`, async ({ page }) => {
     await page.goto('/')
     await page.getByRole('link', { name: 'O nama', exact: true }).first().click() // a history entry for Back
+    await page.waitForURL('**/o-nama/')
     await search(page, door)
     await expect(help(page)).toBeVisible()
     await act(page)
@@ -76,6 +77,7 @@ test('neither the word nor any help text is in the files the cover loads', () =>
 test('in a shop, the discount code is a second door, and any other code is just not valid', async ({ page }) => {
   await page.goto('/jelo/margherita/') // the pizzeria cover
   await page.getByRole('link', { name: /^Korpa/ }).click()
+  await page.waitForURL('**/korpa/')
   const code = page.getByLabel('Kod za popust')
   await code.fill('POPUST10')
   await page.getByRole('button', { name: 'Primijeni' }).click()

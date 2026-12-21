@@ -1,1 +1,62 @@
-{}
+{
+  "pizza-vegetariana": {
+    "author": "Nenad Stojkovic from Srbija",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pizza_vegetariana_on_a_wooden_rustic_table_(49255624582).jpg"
+  },
+  "pizza-rukola": {
+    "author": "Nicholas Gemini",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pizza_with_cherry_tomatoes,_mushrooms_and_arugula.jpg"
+  },
+  "pizza-tagliatelle": {
+    "author": "https://www.flickr.com/photos/wordridden/",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tagliatelle_rag%C3%B9_bolognese_01.jpg"
+  },
+  "pizza-gnocchi": {
+    "author": "Amy Aletheia Cahill",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Gnocchi_Red_Sauce.jpg"
+  },
+  "pizza-pannacotta": {
+    "author": "Kimberly Vardeman",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Panna_Cotta_with_fresh_berries.jpg"
+  },
+  "pizza-mozzarella": {
+    "author": "Rizzelli Stefania",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Mozzarella_fior_di_latte.jpg"
+  },
+  "pizza-brasno": {
+    "author": "Man vyi",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Kneading_bread_dough.jpg"
+  },
+  "pizza-kafa": {
+    "author": "Mostarac au",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Dzezva_kafa_fildzan.jpg"
+  },
+  "pizza-trg": {
+    "author": "Edinwiki",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tuzla_-_Trg_slobode.JPG"
+  },
+  "pizza-jezero": {
+    "author": "Edinwiki",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Panonsko_jezero.JPG"
+  },
+  "pizza-zima": {
+    "author": "KalyEV.",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pannonian_Lakes,_Winter.jpg"
+  },
+  "pizza-drva": {
+    "author": "Kreuzschnabel",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Buchenholz_gehackt.jpg"
+  }
+}

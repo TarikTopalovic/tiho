@@ -40,7 +40,7 @@ test("a build for another NGO opens with its own word, starts in its country, an
   const help = page.getByRole('heading', { name: 'Ovdje si na sigurnom.' })
   await page.goto(url)
   await search(page, DEFAULT_DOOR)
-  await expect(page).toHaveURL(/#\/pretraga\//) // only an ordinary search here
+  await expect(page).toHaveURL(/\/pretraga\/\?q=/) // only an ordinary search here
   await expect(help).toHaveCount(0)
   await page.goto(url)
   await search(page, ngo.door)

@@ -1,0 +1,19 @@
+/* The boutique's long pages: a lookbook. Thin rules, spaced capitals, no boxes. */
+.c-boutique .cv-b > p { justify-self: center; text-align: center; }
+.c-boutique .cv-table th, .c-boutique .cv-table td { white-space: normal; padding-inline: var(--s1); font-size: 14px; }
+.c-boutique .cv-table thead th { font-weight: 400; letter-spacing: .06em; text-transform: uppercase; }
+.c-boutique .cv-table tbody th { font-weight: 500; }
+.c-boutique .cv-how li::before { font-weight: 300; font-size: 32px; }
+.c-boutique .cv-how li b { font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.c-boutique .cv-faq summary { font-weight: 400; font-size: 17px; }
+.c-boutique .cv-tiles { gap: var(--s6) var(--s4); text-align: center; }
+.c-boutique .cv-tiles img { aspect-ratio: 4 / 5; }
+.c-boutique .cv-tiles b { font-weight: 400; letter-spacing: .12em; text-transform: uppercase; }
+.c-boutique .cv-tiles small { font-size: 14px; }
+.c-boutique .cv-gallery { gap: var(--s4) var(--s2); }
+.c-boutique .cv-gallery img { aspect-ratio: 4 / 5; }
+.c-boutique .cv-gallery figcaption { text-align: center; }
+.c-boutique .cv-quotes li { justify-items: center; padding: var(--s5) 0 0; border-inline-start: 0; border-top: 1px solid var(--line); text-align: center; }
+.c-boutique .cv-quotes p { font-size: 18px; font-weight: 300; }
+.c-boutique .cv-quotes small { font-size: 14px; letter-spacing: .1em; text-transform: uppercase; }
+.c-boutique .cv-b-steps { padding-block: var(--s5); border-block: 1px solid var(--ink); }

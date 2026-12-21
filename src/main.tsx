@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { flushSync } from 'react-dom'
 import './index.css'
 import App from './App.tsx'
 
@@ -11,8 +12,10 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').then(() => navigator.serviceWorker.ready).then(saveVisit).catch(() => {}) })
 }
 
-createRoot(document.getElementById('root')!).render(
+// flushSync: the live page replaces the prerendered one before 'load', so a search typed after that is never lost.
+const root = createRoot(document.getElementById('root')!)
+flushSync(() => root.render(
   <StrictMode>
     <App />
   </StrictMode>,
-)
+))

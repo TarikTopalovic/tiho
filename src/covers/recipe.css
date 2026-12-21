@@ -1,0 +1,27 @@
+.c-recipe .cv-b h2 { padding-block-end: var(--s2); border-bottom: 1px solid var(--line); }
+.c-recipe .cv-b-text p { max-width: 62ch; }
+.c-recipe .cv-b-text p:first-of-type::first-letter { float: left; margin-inline-end: var(--s2); font: 700 46px/.95 var(--title); color: var(--accent); }
+.c-recipe .cv-table { font-size: 14px; }
+.c-recipe .cv-table td { white-space: normal; }
+.c-recipe .cv-table thead th { white-space: normal; }
+.c-recipe .cv-table th, .c-recipe .cv-table td { vertical-align: top; overflow-wrap: anywhere; }
+.c-recipe .cv-scroll .cv-table th, .c-recipe .cv-scroll .cv-table td { overflow-wrap: break-word; }
+.c-recipe .cv-tiles img { aspect-ratio: 1; width: 128px; border-radius: 50%; justify-self: center; }
+.c-recipe .cv-tiles > * { justify-items: center; text-align: center; }
+.c-recipe .cv-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.c-recipe .cv-gallery figure:first-child { grid-column: span 2; }
+.c-recipe .cv-gallery figure:first-child img { aspect-ratio: 16 / 9; }
+.c-recipe .cv-gallery figcaption { font-style: italic; }
+.c-recipe .cv-quotes { grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 680px; }
+.c-recipe .cv-quotes li { padding: var(--s4) 0; border-inline-start: 0; border-bottom: 1px solid var(--line); }
+.c-recipe .cv-quotes li p::before { content: '„'; color: var(--accent); }
+.c-recipe .cv-quotes li p::after { content: '“'; color: var(--accent); }
+.c-recipe .cv-quotes small { font-weight: 700; }
+.c-recipe .cv-faq summary { font: 700 17px/1.3 var(--title); }
+.c-recipe .cv-b-facts { padding: var(--s4); background: var(--soft); }
+.c-recipe .cv-b-steps .cv-how li::before { font-style: italic; }
+@media (min-width: 760px) {
+  .c-recipe .cv-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .c-recipe .cv-gallery figure:first-child { grid-row: span 2; }
+  .c-recipe .cv-gallery figure:first-child img { aspect-ratio: auto; height: 100%; }
+}

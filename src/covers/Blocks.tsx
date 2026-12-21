@@ -16,7 +16,7 @@ export default function Blocks({ blocks, cover }: { blocks?: Block[]; cover: str
         </div>
         {b.note && <p className="cv-count">{b.note}</p>}
       </>}
-      {b.type === 'faq' && <div className="cv-faq">{b.items.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>}
+      {b.type === 'faq' && <div className="cv-faq">{b.items.map(([q, a]) => <details key={q} onToggle={(e) => { if (e.currentTarget.open) e.currentTarget.scrollIntoView({ block: 'nearest' }) }}><summary>{q}</summary><p>{a}</p></details>)}</div>}
       {b.type === 'steps' && <ol className="cv-how">{b.items.map(([t, x]) => <li key={t}><b>{t}</b><span>{x}</span></li>)}</ol>}
       {b.type === 'cards' && <>
         {b.intro && <p>{b.intro}</p>}

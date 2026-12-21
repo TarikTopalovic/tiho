@@ -1,0 +1,14 @@
+.c-weather .cv-b h2 { color: var(--accent); }
+.c-weather .cv-b-facts .cv-rows { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); column-gap: var(--s6); }
+.c-weather .cv-b-facts dd { font-weight: 600; white-space: nowrap; }
+.c-weather .cv-b-text { max-width: 720px; }
+.c-weather .cv-b-table thead th { background: var(--soft); }
+.c-weather .cv-b-table td:not(:nth-child(2)) { white-space: normal; }
+.c-weather .cv-b-table th, .c-weather .cv-b-table td { font-size: 14px; }
+.c-weather .cv-tiles { gap: 0; border-top: 1px solid var(--line); }
+.c-weather .cv-tiles > * { padding-block: var(--s4); border-bottom: 1px solid var(--line); }
+.c-weather .cv-tiles small { font-size: 14px; }
+.c-weather .cv-gallery { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+.c-weather .cv-gallery img { aspect-ratio: 3 / 2; }
+.c-weather .cv-quotes li { border-inline-start: 0; padding: var(--s4); background: var(--soft); }
+.c-weather .cv-b-steps, .c-weather .cv-b-faq { max-width: 720px; }

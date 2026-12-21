@@ -54,7 +54,7 @@ test('no connection at all: the cover and the help open from the saved copy, and
   await page.goto('/recept/')
   // the service worker takes over, and the encrypted help file (fetched a moment after load) is saved
   await page.evaluate(() => navigator.serviceWorker.ready)
-  await expect.poll(() => page.evaluate(async () => (await (await caches.open('v1')).keys()).some((r) => r.url.endsWith('.bin'))), { timeout: 15_000 }).toBe(true)
+  await expect.poll(() => page.evaluate(async () => (await (await caches.open('v2')).keys()).some((r) => r.url.endsWith('.bin'))), { timeout: 15_000 }).toBe(true)
   await context.setOffline(true)
   await page.reload()
   await expect(page.getByRole('searchbox')).toBeVisible()
