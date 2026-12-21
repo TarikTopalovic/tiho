@@ -8,7 +8,10 @@ import './covers/recipe.css'
 import './covers/weather.css'
 import './covers/wordsearch.css'
 import { allCredits, type Cover as C, type Item } from './covers'
+import AskPlace from './covers/AskPlace'
 import { ItemExtra, Pic } from './covers/Special'
+import { CityForecast, CityTag, WeatherHero } from './covers/Weather'
+import { CITIES } from './covers/forecast'
 import { link as url, parse, type Route } from './covers/urls'
 import { placeOrder } from './order'
 
@@ -66,7 +69,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
   // plain render helpers (not components), so typing in the search doesn't remount the grid
   const card = (i: Item) => (
     <a className="cv-card" key={i.slug} href={link({ p: 'item', v: i.slug })}>
-      <span className="cv-card-img">{i.img ? <img src={`/img/${i.img}.jpg`} alt={i.name} loading="lazy" /> : <Pic i={i} />}{i.badge && <span className="cv-badge">{i.badge}</span>}</span>
+      <span className="cv-card-img">{i.img ? <img src={`/img/${i.img}.jpg`} alt={i.name} loading="lazy" /> : <Pic i={i} />}{i.city !== undefined && <CityTag city={i.city} />}{i.badge && <span className="cv-badge">{i.badge}</span>}</span>
       <span className="cv-card-body">
         <span className="cv-card-name">{i.name}</span>
         {i.price != null
@@ -85,7 +88,24 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
   )
 
   let body: React.ReactNode
-  if (route.p === 'item' && item) body = <ItemPage key={item.slug} i={item} c={c} add={add} crumbs={crumbs([[item.cat, link({ p: 'cat', v: item.cat })], [item.name]])}
+  if (route.p === 'item' && item && item.city !== undefined) body = (
+    <article className="cv-section">
+      {crumbs([[item.cat, link({ p: 'cat', v: item.cat })], [item.name]])}
+      <header className="wx-banner">
+        <img src={`/img/${item.img}.jpg`} alt={item.name} />
+        <div><h1>{item.name}</h1><p>{item.cat} · {CITIES[item.city].alt} m nadmorske visine</p></div>
+      </header>
+      <CityForecast city={item.city} />
+      <section className="cv-block">
+        <h2>O gradu</h2>
+        <p className="cv-lead">{item.intro}</p>
+        <dl className="cv-facts">{item.facts!.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </section>
+      <Blocks cover={c.path} blocks={item.blocks} />
+      <section className="cv-section"><h2>Drugi gradovi</h2>{grid(c.items.filter((x) => x !== item).slice(0, 4))}</section>
+    </article>
+  )
+  else if (route.p === 'item' && item) body = <ItemPage key={item.slug} i={item} c={c} add={add} crumbs={crumbs([[item.cat, link({ p: 'cat', v: item.cat })], [item.name]])}
     related={grid([...c.items.filter((x) => x.cat === item.cat && x !== item), ...c.items.filter((x) => x.cat !== item.cat)].slice(0, 4))} />
   else if (route.p === 'cat' || route.p === 'search') {
     const list = route.p === 'cat' ? c.items.filter((i) => i.cat === route.v) : c.items.filter((i) => words(i).includes(norm(route.v)))
@@ -114,7 +134,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
   else if (route.p === 'cart' && c.shop) body = <CartPage c={c} cart={cart} setCart={setCart} crumbs={crumbs([['Korpa']])} onDoor={onDoor} />
   else body = (
     <>
-      <a className="cv-hero" href={link({ p: 'item', v: c.heroSlug })}>
+      {c.id === 'weather' ? <WeatherHero link={(v) => link({ p: 'item', v })} /> : <a className="cv-hero" href={link({ p: 'item', v: c.heroSlug })}>
         {find(c.heroSlug)!.img ? <img src={`/img/${find(c.heroSlug)!.img}.jpg`} alt="" /> : <span className="cv-hero-art">{find(c.heroSlug)!.puzzle ? [...find(c.heroSlug)!.cat.toUpperCase()].slice(0, 6).map((l, n) => <span key={n}>{l}</span>) : <Pic i={find(c.heroSlug)!} size={96} />}</span>}
         <span className="cv-hero-text">
           <span className="cv-kicker">{c.kicker}</span>
@@ -122,7 +142,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
           <span className="cv-lead">{c.heroText}</span>
           <span className="cv-cta">{c.cta}</span>
         </span>
-      </a>
+      </a>}
       {c.perks && <ul className="cv-perks">{c.perks.map((p) => <li key={p}>{p}</li>)}</ul>}
       <section className="cv-section"><h2>{c.section}</h2>{grid(c.items)}</section>
       {c.list && (
@@ -162,7 +182,10 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
         </form>
       </header>
 
-      <main className="cv-main">{body}</main>
+      <main className="cv-main">
+        <AskPlace text={c.id === 'weather' ? 'Dozvoli lokaciju i vidi prognozu tačno za mjesto na kojem si.' : 'Dozvoli lokaciju da ti prikažemo sadržaj za tvoj kraj.'} />
+        {body}
+      </main>
 
       <footer className="cv-foot">
         <div className="cv-foot-cols">
@@ -185,8 +208,8 @@ function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item
   return (
     <article className="cv-section">
       {crumbs}
-      <div className={`cv-item${i.city !== undefined || i.puzzle ? ' solo' : ''}`}>
-        {i.img ? <img className="cv-item-img" src={`/img/${i.img}.jpg`} alt={i.name} /> : i.city === undefined && !i.puzzle && <span className="cv-item-img cv-item-art"><Pic i={i} size={96} /></span>}
+      <div className={`cv-item${i.puzzle ? ' solo' : ''}`}>
+        {i.img ? <img className="cv-item-img" src={`/img/${i.img}.jpg`} alt={i.name} /> : !i.puzzle && <span className="cv-item-img cv-item-art"><Pic i={i} size={96} /></span>}
         <div className="cv-item-info">
           {i.badge && <span className="cv-chip">{i.badge}</span>}
           <h1>{i.name}</h1>

@@ -1,1 +1,132 @@
-{}
+{
+ "weather-sarajevo": {
+  "author": "Fred Romero from Paris, France",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Sarajevo_-_%C5%BDuta_Tabija_(49126643466).jpg"
+ },
+ "weather-banja-luka": {
+  "author": "ArhistefoBL",
+  "license": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Rijeka_Vrbas_i_tvrdjava_Kastel_Banja_Luka.jpg"
+ },
+ "weather-mostar": {
+  "author": "Berthold Werner",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Mostar_Stari_Most_BW_2024-10-01_12-58-38.jpg"
+ },
+ "weather-tuzla": {
+  "author": "Apokar",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Trg_slobode_on_9_Sep._2024_(2).jpg"
+ },
+ "weather-zenica": {
+  "author": "Quahadi",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:PANOrama_Bosna,_Zenica_095946400.jpg"
+ },
+ "weather-bihac": {
+  "author": "Nacionalni park Una",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:%C5%A0TRBA%C4%8CKI_BUK_2.JPG"
+ },
+ "weather-bijeljina": {
+  "author": "Dalibor1997",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Centar_za_visoko_obrazovanje_Bijeljina.jpg"
+ },
+ "weather-brcko": {
+  "author": "Ahbab",
+  "license": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Savska_-_panoramio.jpg"
+ },
+ "weather-trebinje": {
+  "author": "Diego Delso",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Puente_Arslanagi%C4%87,_Trebinje,_Bosnia_y_Herzegovina,_2014-04-14,_DD_24.jpg"
+ },
+ "weather-travnik": {
+  "author": "Krešimir Bikić",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Travnik_0484.jpg"
+ },
+ "weather-sarajevo-2": {
+  "author": "Julian Nyča",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Vratnik_Sarajevo_2.jpg"
+ },
+ "weather-sarajevo-3": {
+  "author": "Fred Romero from Paris, France",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Sarajevo_-_%C5%BDuta_Tabija_(49126830122).jpg"
+ },
+ "weather-banja-luka-2": {
+  "author": "130309p",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Vrbas_from_Kastel_Banja_Luka_2019.jpg"
+ },
+ "weather-banja-luka-3": {
+  "author": "130309p",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:KastelVrbas_Banja_Luka_2019.jpg"
+ },
+ "weather-mostar-2": {
+  "author": "Ramirez",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Mostar_Old_Town_Panorama_2007.jpg"
+ },
+ "weather-mostar-3": {
+  "author": "BáthoryPéter (talk)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Mostar,_Stari_Most_at_night.jpg"
+ },
+ "weather-tuzla-2": {
+  "author": "Sebleouf",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Tuzla_-_Trg_slobode_2_(2019).jpg"
+ },
+ "weather-tuzla-3": {
+  "author": "Sebleouf",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Tuzla_-_Trg_slobode_1_(2019).jpg"
+ },
+ "weather-zenica-2": {
+  "author": "Quahadi",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:PANOrama,_Bosna,_Zenica_105917434.jpg"
+ },
+ "weather-zenica-3": {
+  "author": "Emin Tarahija",
+  "license": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Trgovi%C5%A1%C4%87e_d%C5%BEamija,_harem_(Zenica).jpg"
+ },
+ "weather-bihac-2": {
+  "author": "Julian Nyča",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:%C5%A0trba%C4%8Dki_buk_1.jpg"
+ },
+ "weather-bihac-3": {
+  "author": "Nacionalni park Una",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:%C5%A0TRBA%C4%8CKI_BUK_3.JPG"
+ },
+ "weather-trebinje-2": {
+  "author": "Diego Delso",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Puente_Arslanagi%C4%87,_Trebinje,_Bosnia_y_Herzegovina,_2014-04-14,_DD_28.jpg"
+ },
+ "weather-trebinje-3": {
+  "author": "Minja Klarić",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Arslanagi%C4%87_bridge_in_Trebinje_at_night,_Bosnia_and_Herzegovina_(November_2026)-bs.jpg"
+ },
+ "weather-travnik-2": {
+  "author": "Kondephy",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:View_over_Travnik.jpg"
+ },
+ "weather-travnik-3": {
+  "author": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Narrow-Gauge-Railway_Spalatobahn_Travnik_Musala_(2).jpg"
+ }
+}

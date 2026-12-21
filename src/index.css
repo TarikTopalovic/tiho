@@ -40,7 +40,7 @@ ul { padding: 0; list-style: none; }
   min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); }
 .c-pizza { --bg: #fffaf3; --ink: #1f1714; --muted: #6b5e57; --accent: #c8102e; --soft: #f7ece0; --line: #eddfd0; --round: var(--r1); --head: #1b1412; --head-ink: #fff; --head-line: #1b1412; --title: 'Oswald', 'Arial Narrow', var(--sans); }
 .c-boutique { --bg: #fff; --ink: #151515; --muted: #6b6b6b; --accent: #151515; --soft: #f5f3f0; --line: #e4e1dc; --title: 'Jost', var(--sans); --round: 0px; font-family: 'Jost', var(--sans); }
-.c-weather { --bg: #fff; --ink: #0e1c2b; --muted: #526273; --accent: #0b5ea8; --soft: #eef3f7; --line: #d8e0e8; --head: #0b5ea8; --head-ink: #fff; --head-line: #0b5ea8; --title: 'IBM Plex Sans', var(--sans); --round: 4px; font-family: 'IBM Plex Sans', var(--sans); }
+.c-weather { --bg: #fff; --ink: #0e1c2b; --muted: #526273; --accent: #0b5ea8; --soft: #eef3f7; --line: #d8e0e8; --head: #0d2f55; --head-ink: #fff; --head-line: #0d2f55; --title: 'IBM Plex Sans', var(--sans); --round: 4px; font-family: 'IBM Plex Sans', var(--sans); }
 .c-wordsearch { --bg: #fbfbf8; --ink: #161616; --muted: #5c5c58; --accent: #c2321f; --soft: #efefea; --line: #d9d9d2; --title: 'Space Grotesk', var(--sans); --round: 0px; font-family: 'Space Grotesk', var(--sans); }
 .c-football { --bg: #fff; --ink: #101c14; --muted: #55635a; --accent: #12703a; --soft: #eef2ee; --line: #dde4de; --head: #0f2a1a; --head-ink: #fff; --head-line: #0f2a1a; --title: 'Barlow Condensed', 'Arial Narrow', var(--sans); --round: 0px; }
 .c-football .cv-card img, .c-football .cv-item-img, .c-football .cv-hero img { object-position: center 25%; }
@@ -133,6 +133,12 @@ ul { padding: 0; list-style: none; }
 .cv-code label { font-size: 14px; font-weight: 700; }
 .cv-code div { display: flex; gap: var(--s2); }
 .cv-code input { flex: 1; width: 0; min-width: 0; height: var(--tap); padding: 0 var(--s3); border: 1px solid var(--line); border-radius: var(--round); background: var(--card); color: var(--ink); font-size: 16px; }
+/* the location question, asked once on whichever cover is entered */
+.cv-ask { display: grid; gap: var(--s3); padding: var(--s4); border: 1px solid var(--line); border-radius: var(--round); background: var(--soft); }
+.cv-ask div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+.cv-ask .cv-cta { padding: 0 var(--s2); }
+.cv-ghost { min-height: var(--tap); padding: 0 var(--s2); border: 1px solid currentColor; border-radius: var(--round); background: none; color: inherit; font-weight: 700; }
+@media (min-width: 760px) { .cv-ask { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } .cv-ask div { grid-template-columns: repeat(2, auto); } .cv-ask .cv-cta, .cv-ask .cv-ghost { padding: 0 var(--s5); } }
 .cv-notice { padding: var(--s3) var(--s4); border-radius: var(--r1); background: var(--soft); font-size: 14px; }
 .cv-credits { display: grid; gap: var(--s3); font-size: 14px; }
 .cv-credits li { display: grid; }
@@ -156,9 +162,6 @@ ul { padding: 0; list-style: none; }
 .cv-temp { font-size: 28px; line-height: 1; color: var(--ink); }
 .cv-hero-art, .cv-item-art { display: grid; place-items: center; background: var(--soft); color: var(--accent); }
 .cv-hero-art { aspect-ratio: 16 / 10; border-radius: var(--round); }
-.cv-now { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); color: var(--accent); }
-.cv-now b { font-size: 48px; line-height: 1; color: var(--ink); }
-.cv-now span { font-size: 18px; color: var(--muted); }
 .cv-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .cv-table th, .cv-table td { padding: var(--s3) var(--s2); border-bottom: 1px solid var(--line); text-align: start; vertical-align: middle; }
 .cv-table thead th { font-size: 14px; color: var(--muted); white-space: nowrap; }
@@ -242,25 +245,9 @@ ul { padding: 0; list-style: none; }
 .c-boutique .cv-card-desc { display: none; }
 .c-boutique .cv-price { font-weight: 500; }
 
-/* weather: a utility, the reading first, cities as a list */
+/* weather: its own file, covers/weather.css */
 .c-weather .cv-brand, .c-weather h1 { font-weight: 600; }
-.c-weather .cv-tag, .c-weather .cv-kicker, .c-weather .cv-cta:not(button), .c-weather .cv-hero .cv-lead { display: none; }
 .c-weather .cv-search button { background: #fff; color: var(--accent); }
-.c-weather .cv-main:has(> .cv-hero) { padding-block-start: 0; }
-.c-weather .cv-hero { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; padding-block: var(--s5) var(--s6); background: var(--head); color: #fff; box-shadow: 0 0 0 100vmax var(--head); clip-path: inset(0 -100vmax); }
-.c-weather .cv-hero-art { aspect-ratio: auto; background: none; color: #fff; }
-.c-weather .cv-hero-art .cv-temp { font-size: 64px; font-weight: 600; color: #fff; }
-.c-weather .cv-hero .cv-h1 { font-size: 24px; }
-.c-weather .cv-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 0 var(--s6); }
-.c-weather .cv-card { flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 72px; border-bottom: 1px solid var(--line); }
-.c-weather .cv-card-img .cv-pic { display: flex; aspect-ratio: auto; justify-content: flex-end; gap: var(--s3); min-width: 112px; background: none; }
-.c-weather .cv-card-img svg { width: 32px; height: 32px; }
-.c-weather .cv-card-desc { display: none; }
-.c-weather .cv-card-meta { font-weight: 400; color: var(--muted); }
-
-
-/* word search: a puzzle page in a paper, letter tiles and a numbered list */
-.c-wordsearch .cv-brand { font-size: 28px; letter-spacing: -.02em; }
 .c-wordsearch .cv-head { border-bottom: 3px solid var(--ink); }
 .c-wordsearch .cv-tag { display: none; }
 .c-wordsearch .cv-search input { border-color: var(--ink); }
@@ -303,10 +290,8 @@ ul { padding: 0; list-style: none; }
   .c-football .cv-hero img { aspect-ratio: 21 / 9; }
   .c-pizza .cv-hero { grid-template-columns: auto minmax(0, 420px); justify-content: center; text-align: start; }
   .c-pizza .cv-hero-text { justify-items: start; }
-  .c-weather .cv-hero { justify-content: flex-end; gap: var(--s6); }
 }
 
-.c-weather .cv-hero-art .cv-pic { color: #fff; }
 .c-pizza .cv-card .cv-badge { display: none; }
 @media (max-width: 759px) {
   .cv-nav { gap: 0 var(--s1); }

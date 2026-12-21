@@ -1,5 +1,6 @@
 import type { Block } from './types'
 import { fromData } from './urls'
+import { Climate } from './Weather'
 
 export default function Blocks({ blocks, cover }: { blocks?: Block[]; cover: string }) {
   return blocks?.map((b) => (
@@ -7,6 +8,7 @@ export default function Blocks({ blocks, cover }: { blocks?: Block[]; cover: str
       <h2>{b.title}</h2>
       {b.type === 'text' && b.text.map((t) => <p key={t}>{t}</p>)}
       {b.type === 'facts' && <dl className="cv-rows">{b.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+      {b.type === 'climate' && <Climate b={b} />}
       {b.type === 'table' && <>
         <div className="cv-scroll" tabIndex={0} role="region" aria-label={b.title}>
           <table className="cv-table">

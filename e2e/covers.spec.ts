@@ -71,7 +71,37 @@ test('weather: a forecast table for seven days, and the cards on the home page s
   await page.getByRole('link', { name: 'Vremenar', exact: true }).first().click()
   await expect(page.locator('.cv-card').first().locator('.cv-temp')).toHaveText('3°')
   await expect(page.locator('.cv-card')).toHaveCount(10)
-  await expect(page.locator('img')).toHaveCount(0) // icons are drawn, no photos
+  await expect(page.locator('.cv-card img')).toHaveCount(10)
+})
+
+test('weather: with the location allowed, the home page shows the weather where the visitor is', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation'])
+  await context.setGeolocation({ latitude: 43.34561, longitude: 17.80923 })
+  const asked: string[] = []
+  await page.route(FORECAST_URL, (r) => {
+    const lat = new URL(r.request().url()).searchParams.get('latitude')!
+    asked.push(lat)
+    return r.fulfill({ json: lat.includes(',') ? fake : fake[0] })
+  })
+  await page.goto('/grad/')
+  await page.locator('.wx-actions button').click()
+  await expect(page.locator('.wx-now .cv-h1')).toHaveText('Mostar')
+  await expect(page.locator('.wx-mine tbody tr')).toHaveCount(7)
+  expect(asked).toContain('43.35') // rounded to about a kilometre before it leaves
+})
+
+test('the location question: "not now" is remembered, and a refusal is explained', async ({ page }) => {
+  await page.addInitScript(() => { navigator.geolocation.getCurrentPosition = (_ok, no) => no!({ code: 1 } as GeolocationPositionError) })
+  await withForecast(page)
+  await page.goto('/grad/')
+  await page.getByRole('button', { name: 'Moja lokacija' }).click()
+  await expect(page.getByText('Lokacija nije dozvoljena.')).toBeVisible()
+  await page.goto('/recept/')
+  await page.getByRole('button', { name: 'Ne sada' }).click()
+  await expect(page.getByRole('button', { name: 'Dozvoli lokaciju' })).toHaveCount(0)
+  await page.goto('/jelo/')
+  await expect(page.getByRole('searchbox')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Dozvoli lokaciju' })).toHaveCount(0)
 })
 
 test('weather: blocked network shows the notice and never breaks the page, and Try again recovers', async ({ page }) => {

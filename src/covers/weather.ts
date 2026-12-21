@@ -24,7 +24,7 @@ const cities: Record<string, City> = {
         ['Ljeto', 'Tanka duksa ili košulja', 'Majica; šešir za Baščaršiju u podne'],
         ['Jesen', 'Jakna, zatvorene cipele', 'Lagani slojevi koji se skidaju'],
       ] },
-      { type: 'gallery', title: 'Kuda za vikend', items: [] },
+      { type: 'gallery', title: 'Kuda za vikend', items: [['weather-sarajevo-2','Sarajevo iz zraka'],['weather-sarajevo-3','Pogled na grad s brda']] },
       { type: 'faq', title: 'Pitaju nas o Sarajevu', items: [
         ['Zašto prognoza kaže sunčano, a ja vidim maglu?', 'Model računa vrijeme za tačku od nekoliko kilometara i često ne uhvati tanak sloj magle na dnu kotline. Ako je noć bila vedra i mirna, a zima je, računaj na sivo jutro makar do deset ili jedanaest sati.'],
         ['Koliko je hladnije na Bjelašnici?', 'Grubo pravilo je oko šest stepeni na svaki kilometar visine, a vrh Bjelašnice je preko 1.500 metara iznad grada. To je skoro deset stepeni razlike, uz vjetar koji čini svoje. Kod inverzije pravilo se okrene i gore bude toplije.'],
@@ -53,7 +53,7 @@ const cities: Record<string, City> = {
         ['Predvečer', 'Šetnja uz Vrbas i kod Kastela, gdje se od vode osjeti dašak hladnijeg zraka.'],
         ['Noću', 'Kad vani padne ispod dvadeset i četiri, otvori sve i napravi promaju.'],
       ] },
-      { type: 'gallery', title: 'Uz Vrbas', items: [] },
+      { type: 'gallery', title: 'Uz Vrbas', items: [['weather-banja-luka-2','Vrbas kroz grad'],['weather-banja-luka-3','Obala Vrbasa']] },
       { type: 'faq', title: 'Često o Banjoj Luci', items: [
         ['Treba li zimi računati na poledicu?', 'Da, naročito na mostovima i uz rijeku poslije vedre noći. Vlaga s Vrbasa se uhvati na asfaltu i kad prognoza pokazuje nula ili jedan stepen iznad.'],
         ['Šta znači kad prognoza kaže pljuskovi?', 'Kratka i jaka kiša koja ne zahvati nužno cijeli grad. Na Borku može liti, a u Lazarevu biti suho.'],
@@ -82,7 +82,7 @@ const cities: Record<string, City> = {
         ['Septembar', 'toplo, a podnošljivo', 'kraj mjeseca pokvari kiša'],
         ['Decembar do februar', 'mir u čaršiji', 'kiša i bura'],
       ] },
-      { type: 'gallery', title: 'Blizu Mostara', items: [] },
+      { type: 'gallery', title: 'Mostar u slikama', items: [['weather-mostar-2','Stari grad i Neretva'],['weather-mostar-3','Stari most noću']] },
       { type: 'faq', title: 'Pitanja o Mostaru', items: [
         ['Pada li u Mostaru snijeg?', 'Rijetko i kratko. Prosjek je nekoliko snježnih dana u cijeloj zimi, i obično se otopi isti dan. Kad ipak napada, grad stane.'],
         ['Zašto toliko kiše, a grad djeluje suh?', 'Kiša padne u jesen i zimu, često u velikim količinama odjednom, i brzo ode kroz krš. Ljeti je gotovo nema, pa bašta bez zalijevanja ne preživi.'],
@@ -109,7 +109,7 @@ const cities: Record<string, City> = {
         { title: 'Kad je magla', text: 'Vozi sa kratkim svjetlima, ne dugim. Na Konjuhu je tada često sunčano, pa se isplati pola sata puta.' },
         { title: 'Kad grmi', text: 'Skloni se s otvorene livade i ne stoj pod usamljenim drvetom. Pljusak obično prođe za sat.' },
       ] },
-      { type: 'gallery', title: 'Jezera i okolina', items: [] },
+      { type: 'gallery', title: 'Tuzla u slikama', items: [['weather-tuzla-2','Trg slobode'],['weather-tuzla-3','Na trgu, vedar dan']] },
       { type: 'quotes', title: 'Čitaoci javljaju', items: [
         ['Mirza D.', 'Djeca me pitaju hoćemo li na Pannonicu čim prognoza pokaže tri sunca zaredom. Ja gledam i noćnu, zbog vode ujutro.', 'juni 2026.'],
         ['Nedim A.', 'Zimi mi je najkorisnija kolona za vjetar. Ako je ispod pet kilometara na sat tri dana, znam kakav će biti zrak.', 'januar 2026.'],
@@ -134,7 +134,7 @@ const cities: Record<string, City> = {
       { type: 'table', title: 'Zenica naspram Sarajeva, najviše dnevne', head: ['Mjesec', 'Zenica', 'Sarajevo'], rows: [
         ['Januar', '4,9°', '4,1°'], ['April', '19,1°', '16,5°'], ['Juli', '29,7°', '27,8°'], ['Oktobar', '19,0°', '17,3°'],
       ], note: 'Dvjesto metara niže znači toplije popodne, ali ne i toplije jutro: zimski minimumi su skoro isti.' },
-      { type: 'gallery', title: 'Grad i Vranduk', items: [] },
+      { type: 'gallery', title: 'Uz rijeku Bosnu', items: [['weather-zenica-2','Bosna u jesen'],['weather-zenica-3','Zenička ulica']] },
       { type: 'faq', title: 'Pitanja o Zenici', items: [
         ['Zašto je magla baš ujutro?', 'Noću se tlo hladi, a s njim i zrak pri tlu, dok vlaga iz rijeke nema kud. Kad sunce ugrije padine, magla se podigne. Zimi nekad ne uspije do mraka.'],
         ['Da li se isplati nositi kišobran u junu?', 'Da. Juni je najmokriji mjesec i pljuskovi su česti popodne.'],
@@ -162,7 +162,7 @@ const cities: Record<string, City> = {
         ['Ponesi suhu odjeću', 'Majica i čarape u kesi koja ne propušta vodu. Uvijek nešto pokisne.'],
         ['Obuća koja se može namočiti', 'Sandale s kaišem, ne japanke, i nikad nove patike.'],
       ] },
-      { type: 'gallery', title: 'Una i okolina', items: [] },
+      { type: 'gallery', title: 'Una i okolina', items: [['weather-bihac-2','Štrbački buk'],['weather-bihac-3','Kaskade na Uni']] },
       { type: 'faq', title: 'Pitanja o Bihaću', items: [
         ['Kad je Una najljepša?', 'Po našem ukusu krajem maja i u junu, kad ima dosta vode, a zelenilo je svježe. U kasno ljeto je mirnija i providnija.'],
         ['Koliko je hladnije na Plješevici?', 'Osjetno. Vrhovi su preko 1.600 metara, pa snijeg tamo ostaje i kad u gradu već cvjeta.'],
@@ -191,7 +191,6 @@ const cities: Record<string, City> = {
         ['Septembar', 'ajvar i turšija', 'ostaje dovoljno suhih dana'],
         ['Novembar', 'zaštita smokve i rozmarina', 'prvi jači mraz'],
       ], note: 'Ovo je iskustvo iz naših bašta, ne stručni savjet. Vaša parcela može kasniti ili raniti.' },
-      { type: 'gallery', title: 'Semberija', items: [] },
       { type: 'faq', title: 'Pitaju nas iz Semberije', items: [
         ['Kada je posljednji proljetni mraz?', 'Najčešće početkom aprila, ali zna iznenaditi i kasnije. Ako prognoza pokazuje minimum ispod tri stepena uz vedro nebo, pokrij rasad, jer pri tlu je hladnije nego na visini gdje se mjeri.'],
         ['Zašto kiša često zaobiđe grad?', 'Ljetni pljuskovi su mali i jaki. Jedno selo dobije trideset milimetara, susjedno kap. Model to vidi samo kao vjerovatnoću.'],
@@ -219,7 +218,6 @@ const cities: Record<string, City> = {
         { title: 'Proljetni pljusak', text: 'Nailazi sa zapada, traje kratko i ostavi miris lipe i blato na stazi uz nasip.' },
         { title: 'Suh zimski s istočnim vjetrom', text: 'Sunce vara. Kapa i rukavice, naročito na mostu.' },
       ] },
-      { type: 'gallery', title: 'Brčko', items: [] },
       { type: 'faq', title: 'Pitanja o Brčkom', items: [
         ['Zašto se vaši prosjeci razlikuju od onoga što pamtim?', 'Pamtimo krajnosti, a prosjek ih izravna. Uz to, ovo su modelske vrijednosti za širu tačku, ne za centar grada koji noću bude topliji od okolnih polja.'],
         ['Da li je u Brčkom toplije nego u Tuzli?', 'Po ovim brojkama, ljetna jutra su toplija za dva do tri stepena, popodneva su slična. Zimi je razlika mala.'],
@@ -247,7 +245,7 @@ const cities: Record<string, City> = {
         ['Zima', 'čvrst đon za mokar kamen', 'srednje topla jakna protiv vjetra'],
         ['Proljeće', 'patike', 'duksa ujutro, majica popodne'],
       ] },
-      { type: 'gallery', title: 'Uz Trebišnjicu i gore na Crkvini', items: [] },
+      { type: 'gallery', title: 'Uz Trebišnjicu', items: [['weather-trebinje-2','Arslanagića most'],['weather-trebinje-3','Most noću']] },
       { type: 'faq', title: 'Pitanja o Trebinju', items: [
         ['Ima li snijega?', 'Rijetko u gradu i kratko. Na okolnim brdima i prema Bileći zna zabijeliti, pa za put na sjever provjeri cestu.'],
         ['Kada je najbolje doći?', 'Maj i septembar. Toplo je, a ne gori. U novembru ponesi strpljenje i gumene čizme.'],
@@ -275,7 +273,7 @@ const cities: Record<string, City> = {
         ['Ponesi sunčane naočale', 'Snijeg odbija svjetlo i po oblačnom danu.'],
         ['Vrati se za dana', 'Magla na visoravni pada brzo i tada se staza lako izgubi iz vida.'],
       ] },
-      { type: 'gallery', title: 'Travnik i Vlašić', items: [] },
+      { type: 'gallery', title: 'Travnik u slikama', items: [['weather-travnik-2','Travnik u dolini'],['weather-travnik-3','Šarena džamija, stara razglednica']] },
       { type: 'faq', title: 'Pitanja o Travniku', items: [
         ['Može li se s djecom na Vlašić u oktobru?', 'Može, po suhom i mirnom danu. Obucite ih kao za novembar u gradu i ponesite rezervne čarape.'],
         ['Zašto je zimi u gradu magla, a gore sunce?', 'Inverzija: hladan zrak teži, klizi niz padine i puni dolinu. Iznad njega je topliji i suhlji.'],
@@ -431,16 +429,16 @@ const pages: { slug: string; title: string; blocks: Block[] }[] = [
   ] },
   { slug: 'privatnost', title: 'Privatnost i kolačići', blocks: [
     { type: 'text', title: 'Šta ne skupljamo', text: [
-      'Nemamo korisničke račune, prijavu, komentare ni obrazac za upis. Ne tražimo lokaciju i ne pitamo gdje živiš: grad biraš sam. Na stranici nema reklama ni alata koji te prate po drugim stranicama.',
+      'Nemamo korisničke račune, prijavu, komentare ni obrazac za upis. Ne pitamo gdje živiš, a lokaciju koristimo samo ako je ti dozvoliš. Na stranici nema reklama ni alata koji te prate po drugim stranicama.',
       'Ne prodajemo ništa i ne šaljemo biltene, pa nemamo ni spisak na kojem bi se tvoje ime moglo naći.',
     ] },
     { type: 'text', title: 'Šta ide drugome', text: [
-      'Da bi prikazala prognozu, stranica iz tvog preglednika šalje zahtjev na api.open-meteo.com s koordinatama deset gradova. Kao kod svake internetske veze, taj servis vidi IP adresu s koje zahtjev dolazi. Koordinate su uvijek iste i ne govore ništa o tome koji grad gledaš.',
+      'Da bi prikazala prognozu, stranica iz tvog preglednika šalje zahtjev na api.open-meteo.com s koordinatama deset gradova. Ako dozvoliš lokaciju, šalje i tvoje koordinate, zaokružene na otprilike jedan kilometar, da bi dobila prognozu za to mjesto. Mi ih ne primamo i ne čuvamo. Kao kod svake internetske veze, taj servis vidi IP adresu s koje zahtjev dolazi.',
       'Pravila koja Open-Meteo primjenjuje na takve podatke objavljena su na njegovoj stranici. Ako ne želiš da se zahtjev pošalje, mjesečne prosjeke i tekstove možeš čitati i bez prognoze.',
     ] },
     { type: 'faq', title: 'Kratka pitanja', items: [
       ['Koristite li kolačiće za reklame?', 'Ne. Reklama nema.'],
-      ['Treba li mi dozvola za lokaciju?', 'Ne. Ako preglednik ikad pita za lokaciju u naše ime, odbij, jer mi to nikad ne tražimo.'],
+      ['Treba li mi dozvola za lokaciju?', 'Nije obavezna. Ako je daš, pokazujemo prognozu za mjesto na kojem si; bez nje biraš grad na karti. Dozvolu možeš ukinuti kad god hoćeš u postavkama preglednika.'],
       ['Kako da obrišem podatke o sebi?', 'Kod nas ih nema. Historiju i sačuvane podatke preglednika brišeš u njegovim postavkama.'],
       ['Da li se pravila mijenjaju?', 'Ako dodamo nešto što skuplja podatke, napisat ćemo to ovdje prije nego što uključimo.'],
     ] },
@@ -509,9 +507,6 @@ const pages: { slug: string; title: string; blocks: Block[] }[] = [
   ] },
 ]
 
-const MONTHS = ['Januar', 'Februar', 'Mart', 'April', 'Maj', 'Juni', 'Juli', 'August', 'Septembar', 'Oktobar', 'Novembar', 'Decembar']
-const n = (x: number) => String(x).replace('.', ',').replace('-', '−')
-
 export const weather: Cover = {
   id: 'weather', path: 'grad', title: 'Vremenar – vrijeme u Bosni i Hercegovini', icon: '⛅', brand: 'Vremenar', tagline: 'Vrijeme za cijelu Bosnu i Hercegovinu',
   cats: ['Sjever', 'Centar', 'Jug'], unit: ['grad', 'grada', 'gradova'],
@@ -520,15 +515,9 @@ export const weather: Cover = {
   section: 'Gradovi', search: 'Traži grad…',
   items: CITIES.map((c, city) => {
     const d = cities[c.slug]
-    // a fact list, not a table: the page's one table is the seven-day forecast
-    const climate: Block = {
-      type: 'facts', title: `Klima po mjesecima: ${c.name}`,
-      rows: MONTHS.map((m, k) => [m, d.high
-        ? `${n(d.high[k])}° / ${n(d.low![k])}° · ${Math.round(d.rain[k])} mm`
-        : `prosjek ${n(d.mean![k])}° · ${Math.round(d.rain[k])} mm`] as [string, string]),
-    }
+    const climate: Block = { type: 'climate', title: `Klima po mjesecima: ${c.name}`, high: d.high, low: d.low, mean: d.mean, rain: d.rain }
     return {
-      slug: c.slug, icon: 'partly', city, name: c.name, cat: c.region, meta: `${c.region} · ${c.alt} m n/v`,
+      slug: c.slug, icon: 'partly', img: `weather-${c.slug}`, city, name: c.name, cat: c.region, meta: `${c.region} · ${c.alt} m n/v`,
       desc: c.note, intro: d.intro,
       facts: [['Regija', c.region], ['Nadmorska visina', `${c.alt} m`], ...d.facts],
       blocks: [climate, { type: 'text', title: 'Kako čitati ove brojke', text: [d.source] }, ...d.blocks],
