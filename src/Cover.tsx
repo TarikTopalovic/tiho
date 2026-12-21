@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
 import Blocks from './covers/Blocks'
-// Each cover's own styles for the long sections. Imported here, not in the data files: the server reads those in plain Node.
-import './covers/boutique.css'
-import './covers/football.css'
-import './covers/pizza.css'
-import './covers/recipe.css'
-import './covers/weather.css'
-import './covers/wordsearch.css'
 import { allCredits, type Cover as C, type Item } from './covers'
+// Each cover's own parts and styles. Imported here, not from the data files: the server reads those in plain Node.
+import { view as boutiqueView } from './covers/boutique.view'
+import { view as footballView } from './covers/football.view'
+import { view as pizzaView } from './covers/pizza.view'
+import { view as recipeView } from './covers/recipe.view'
+import { view as weatherView } from './covers/weather.view'
+import { view as wordsearchView } from './covers/wordsearch.view'
+import { money, plural, Share } from './covers/ui'
+import type { Ctx, Line, View } from './covers/view'
 import AskPlace from './covers/AskPlace'
 import { ItemExtra, Pic } from './covers/Special'
 import { CityForecast, CityTag, WeatherHero } from './covers/Weather'
@@ -15,15 +17,12 @@ import { CITIES } from './covers/forecast'
 import { link as url, parse, type Route } from './covers/urls'
 import { placeOrder } from './order'
 
+const VIEWS: Record<string, View> = { recipe: recipeView, pizza: pizzaView, boutique: boutiqueView, weather: weatherView, wordsearch: wordsearchView, football: footballView }
+
 // A small, real-looking site: every link goes somewhere and every page has its own address (#/...),
 // title and Back button, the way a normal recipe blog or web shop behaves.
 const norm = (s: string) => s.trim().toLowerCase()
-const money = (n: number) => n.toFixed(2).replace('.', ',') + ' KM'
-const plural = (n: number, [one, few, many]: [string, string, string]) =>
-  `${n} ${n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many}`
 const words = (i: Item) => [i.name, i.desc, i.cat, i.intro, ...(i.puzzle?.words ?? []), ...(i.sections ?? []).flatMap((s) => s.items)].join(' ').toLowerCase()
-
-type Line = { key: string; item: Item; opt?: string; unit: number; qty: number }
 
 const saved = (c: C): Line[] => { // the basket survives going from page to page, like any shop's
   try { return (JSON.parse(sessionStorage.getItem('korpa-' + c.id) ?? '[]') as Line[]).flatMap((l) => { const item = c.items.find((i) => i.slug === l.item.slug); return item ? [{ ...l, item }] : [] }) } catch { return [] }
@@ -58,11 +57,11 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
     else if (door === 'search') location.assign(link({ p: 'search', v }))
   }
 
-  function add(i: Item, opt?: { name: string; add?: number }) {
+  function add(i: Item, opt?: { name: string; add?: number }, qty = 1) {
     const key = i.slug + '|' + (opt?.name ?? '')
     setCart((cs) => cs.some((l) => l.key === key)
-      ? cs.map((l) => (l.key === key ? { ...l, qty: l.qty + 1 } : l))
-      : [...cs, { key, item: i, opt: opt?.name, unit: (i.price ?? 0) + (opt?.add ?? 0), qty: 1 }])
+      ? cs.map((l) => (l.key === key ? { ...l, qty: l.qty + qty } : l))
+      : [...cs, { key, item: i, opt: opt?.name, unit: (i.price ?? 0) + (opt?.add ?? 0), qty }])
   }
   const count = cart.reduce((n, l) => n + l.qty, 0)
 
@@ -87,8 +86,13 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
     </nav>
   )
 
+  const V = VIEWS[c.id] ?? {}
+  const ctx: Ctx = { c, route, link, find, card, grid, crumbs, cart, add }
+  const Own = info ? V.pages?.[info.slug] : undefined
+
   let body: React.ReactNode
-  if (route.p === 'item' && item && item.city !== undefined) body = (
+  if (route.p === 'item' && item && V.Item) body = <V.Item key={item.slug} {...ctx} i={item} />
+  else if (route.p === 'item' && item && item.city !== undefined) body = (
     <article className="cv-section">
       {crumbs([[item.cat, link({ p: 'cat', v: item.cat })], [item.name]])}
       <header className="wx-banner">
@@ -109,7 +113,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
     related={grid([...c.items.filter((x) => x.cat === item.cat && x !== item), ...c.items.filter((x) => x.cat !== item.cat)].slice(0, 4))} />
   else if (route.p === 'cat' || route.p === 'search') {
     const list = route.p === 'cat' ? c.items.filter((i) => i.cat === route.v) : c.items.filter((i) => words(i).includes(norm(route.v)))
-    body = (
+    body = V.List ? <V.List {...ctx} title={route.p === 'cat' ? route.v : `Rezultati za „${route.v}”`} items={list} /> : (
       <section className="cv-section">
         {crumbs([[route.p === 'cat' ? route.v : 'Pretraga']])}
         <div className="cv-title-row">
@@ -123,7 +127,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
   } else if (route.p === 'about') body = (
     <section className="cv-section cv-prose">{crumbs([[c.about.title]])}<h1>{c.about.title}</h1>{c.about.text.map((t) => <p key={t}>{t}</p>)}</section>
   )
-  else if (info) body = <div className="cv-page">{crumbs([[info.title]])}<h1>{info.title}</h1><Blocks cover={c.path} blocks={info.blocks} /></div>
+  else if (info) body = <div className="cv-page">{crumbs([[info.title]])}<h1>{info.title}</h1>{Own && <Own {...ctx} />}<Blocks cover={c.path} blocks={info.blocks} /></div>
   else if (route.p === 'photos') body = (
     <section className="cv-section cv-prose">
       {crumbs([['Fotografije']])}<h1>Fotografije</h1>
@@ -131,7 +135,8 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
       <ul className="cv-credits">{photos.map(([img, name]) => { const k = allCredits[img]; return k && <li key={img}><a href={k.url} rel="noreferrer noopener" target="_blank">{name}</a><span>{k.author} · {k.license}</span></li> })}</ul>
     </section>
   )
-  else if (route.p === 'cart' && c.shop) body = <CartPage c={c} cart={cart} setCart={setCart} crumbs={crumbs([['Korpa']])} onDoor={onDoor} />
+  else if (route.p === 'cart' && c.shop) body = <CartPage c={c} cart={cart} setCart={setCart} crumbs={crumbs([['Korpa']])} onDoor={onDoor} top={V.CartTop && <V.CartTop {...ctx} total={cart.reduce((s, l) => s + l.unit * l.qty, 0)} />} />
+  else if (V.Home) body = <V.Home {...ctx} />
   else body = (
     <>
       {c.id === 'weather' ? <WeatherHero link={(v) => link({ p: 'item', v })} /> : <a className="cv-hero" href={link({ p: 'item', v: c.heroSlug })}>
@@ -163,6 +168,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
         <div className="cv-bar">
           <a className="cv-brand" href={link({ p: 'home' })}>{c.brand}</a>
           <span className="cv-tag">{c.tagline}</span>
+          {V.Tools && <V.Tools {...ctx} />}
           {c.shop && (
             <a className="cv-cart" href={link({ p: 'cart' })} aria-label={`Korpa, ${count}`}>
               <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" d="M5 8h14l-1.2 11H6.2zM9 8a3 3 0 0 1 6 0" /></svg>
@@ -171,8 +177,10 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
           )}
         </div>
         <nav className="cv-nav">
-          {c.cats.map((n) => <a key={n} href={link({ p: 'cat', v: n })} className={route.p === 'cat' && route.v === n ? 'on' : ''}>{n}</a>)}
-          <a href={link({ p: 'about' })} className={route.p === 'about' ? 'on' : ''}>O nama</a>
+          {V.Nav ? <V.Nav {...ctx} /> : <>
+            {c.cats.map((n) => <a key={n} href={link({ p: 'cat', v: n })} className={route.p === 'cat' && route.v === n ? 'on' : ''}>{n}</a>)}
+            <a href={link({ p: 'about' })} className={route.p === 'about' ? 'on' : ''}>O nama</a>
+          </>}
         </nav>
         <form className="cv-search" role="search" method="dialog" onSubmit={submit}>
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={c.search} aria-label={c.search} autoComplete="off" enterKeyHint="search" />
@@ -181,6 +189,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
           </button>
         </form>
       </header>
+      {V.Under && <V.Under {...ctx} />}
 
       <main className="cv-main">
         <AskPlace text={c.id === 'weather' ? 'Dozvoli lokaciju i vidi prognozu tačno za mjesto na kojem si.' : 'Dozvoli lokaciju da ti prikažemo sadržaj za tvoj kraj.'} />
@@ -188,6 +197,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
       </main>
 
       <footer className="cv-foot">
+        {V.Foot && <V.Foot {...ctx} />}
         <div className="cv-foot-cols">
           <div className="cv-foot-brand"><b>{c.brand}</b><span>{c.tagline}</span><span>{c.about.text[0]}</span></div>
           <nav aria-label="Kategorije"><b>Kategorije</b>{c.cats.map((n) => <a key={n} href={link({ p: 'cat', v: n })}>{n}</a>)}</nav>
@@ -203,7 +213,6 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
 function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item, o?: { name: string; add?: number }) => void; crumbs: React.ReactNode; related: React.ReactNode }) {
   const [opt, setOpt] = useState(0)
   const [added, setAdded] = useState(false)
-  const [shared, setShared] = useState('')
   const o = i.options?.values[opt]
   return (
     <article className="cv-section">
@@ -236,12 +245,7 @@ function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item
         const L = s.ordered ? 'ol' : 'ul'
         return <section key={s.title} className="cv-block"><h2>{s.title}</h2><L className={s.ordered ? 'cv-steps' : 'cv-bullets'}>{s.items.map((x) => <li key={x}>{x}</li>)}</L></section>
       })}
-      {i.share && (
-        <div className="cv-buy">
-          <button type="button" className="cv-cta" onClick={async () => setShared((await placeOrder()) ? i.share!.done : i.share!.failed)}>{i.share.label}</button>
-          {shared && <p className="cv-notice" role="status">{shared}</p>}
-        </div>
-      )}
+      <Share i={i} />
       <Blocks cover={c.path} blocks={i.blocks} />
       {i.tip && <aside className="cv-tip"><b>Savjet</b><p>{i.tip}</p></aside>}
       <section className="cv-section"><h2>{c.shop ? 'Možda vam se svidi' : 'Probajte i ovo'}</h2>{related}</section>
@@ -251,7 +255,7 @@ function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item
 
 type Door = (q: string) => Promise<'open' | 'search' | 'unchecked'>
 
-function CartPage({ c, cart, setCart, crumbs, onDoor }: { c: C; cart: Line[]; setCart: React.Dispatch<React.SetStateAction<Line[]>>; crumbs: React.ReactNode; onDoor: Door }) {
+function CartPage({ c, cart, setCart, crumbs, onDoor, top }: { c: C; cart: Line[]; setCart: React.Dispatch<React.SetStateAction<Line[]>>; crumbs: React.ReactNode; onDoor: Door; top?: React.ReactNode }) {
   const home = url(c.path, { p: 'home' })
   const [tried, setTried] = useState<'closed' | 'done' | null>(null)
   const [busy, setBusy] = useState(false)
@@ -289,6 +293,7 @@ function CartPage({ c, cart, setCart, crumbs, onDoor }: { c: C; cart: Line[]; se
     <section className="cv-section">
       {crumbs}
       <h1>Korpa</h1>
+      {top}
       {!cart.length ? <><p className="cv-none">Korpa je prazna. <a href={home}>Nastavi kupovinu</a></p>{codeForm}</> : (
         <>
           <ul className="cv-lines">
