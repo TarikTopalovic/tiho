@@ -1,6 +1,6 @@
 import type { Block } from './types'
 import { fromData } from './urls'
-import { Climate } from './Weather'
+import { Climate } from './WeatherParts'
 
 export default function Blocks({ blocks, cover }: { blocks?: Block[]; cover: string }) {
   return blocks?.map((b) => (
