@@ -13,7 +13,7 @@ export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
   retries: process.env.CI ? 1 : 0,
-  use: { baseURL: `http://localhost:${PORT}`, trace: 'retain-on-failure' },
+  use: { baseURL: `http://localhost:${PORT}`, trace: 'on-first-retry' },
   webServer: [
     {
       // The cover and the help, built with the server's address inside the help, and the admin pages the server serves.

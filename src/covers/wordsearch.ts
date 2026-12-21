@@ -32,7 +32,6 @@ export const wordsearch: Cover = {
   heroText: 'Jabuka, kruška, šljiva… Riječi se kriju u svim smjerovima. Za ovu osmosmjerku ti treba desetak minuta i malo strpljenja.',
   section: 'Sve osmosmjerke', search: 'Traži osmosmjerku ili temu…',
   items,
-  perks: ['Bez prijave i bez reklama', 'Nove osmosmjerke svake sedmice', 'Za mobitel, tablet i računar'],
   about: { title: 'O nama', text: [
     'Slovolov je mala stranica za sve koji vole osmosmjerke. Počeli smo s olovkom i papirom, uz kafu u nedjelju ujutro, a danas ih pravimo za ekran.',
     'Svaka osmosmjerka ima jednu temu: voće, gradove naše zemlje, životinje. Riječi su obične, svakodnevne i pisane našim pismom, sa č, ć, š, ž i đ.',

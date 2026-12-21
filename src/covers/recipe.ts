@@ -27,7 +27,7 @@ export const recipe: Cover = {
       tip: 'Kašika griza u filu upije višak vode iz špinata, pa dno ostaje suho, a rubovi hrskavi.',
     },
     {
-      slug: 'burek', img: 'burek', name: 'Burek sa mesom', cat: 'Pite', meta: '90 min · Srednje', by: 'Amra K.', date: '28. 10. 2026.', rating: 4.8, reviews: 214,
+      slug: 'burek', img: 'burek', name: 'Burek', cat: 'Pite', meta: '90 min · Srednje', by: 'Amra K.', date: '28. 10. 2026.', rating: 4.8, reviews: 214,
       desc: 'Razvučene jufke, mljevena junetina i crveni luk.',
       intro: 'Pravi burek je samo s mesom i lukom, sve ostalo su pite. Ovaj recept radi i s kupovnim korama.',
       facts: [['Priprema', '90 min'], ['Porcije', '6'], ['Težina', 'Srednje']],

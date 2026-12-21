@@ -13,7 +13,6 @@ export const weather: Cover = {
     intro: `Vrijeme u gradu ${c.name} za narednih sedam dana: temperatura, padavine i brzina vjetra.`,
     facts: [['Regija', c.region], ['Nadmorska visina', `${c.alt} m`]],
   })),
-  perks: ['Prognoza za deset gradova', 'Sedam dana unaprijed', 'Podaci se osvježavaju sami'],
   about: { title: 'O nama', text: [
     'Vremenar je mala stranica koja pokazuje kakvo će vrijeme biti u većim gradovima Bosne i Hercegovine. Napravili smo je da se na jednom mjestu brzo vidi šta nosiš sutra.',
     'Podatke o vremenu daje servis Open-Meteo (open-meteo.com), pod licencom CC BY 4.0. Prognoze su orijentacione. Kad nema veze s internetom, stranica to kaže, ali ostaje upotrebljiva.',

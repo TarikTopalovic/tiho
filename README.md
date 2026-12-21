@@ -21,6 +21,7 @@ npm run build    # static site in dist/, host anywhere (HTTPS needed for WebCryp
 ```
 
 ## Notes
+- Every cover has its own typeface and layout. The fonts are files in `public/fonts` (SIL Open Font License), so nothing is loaded from another site.
 - The help contacts were checked on the organisations' own pages on 9 Nov 2026 (`src/i18n.ts`). Re-check them before any public launch.
 - Cover photos come from Wikimedia Commons (CC licences). Authors and licences are in `src/credits.json` and shown in each cover's footer. The weather, horoscope and puzzle covers have no photos at all: their pictures are SVG drawn in `src/covers/Icons.tsx`.
 - The weather cover is the only cover that calls a third party (`api.open-meteo.com`, free, CC BY 4.0, no key). Without a network it says "Prognoza trenutno nije dostupna" and the rest of the cover still works.

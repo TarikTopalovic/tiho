@@ -114,7 +114,7 @@ export default function Cover({ c, onDoor }: { c: C; onDoor: (q: string) => Prom
   else body = (
     <>
       <a className="cv-hero" href={link({ p: 'item', v: c.heroSlug })}>
-        {find(c.heroSlug)!.img ? <img src={`/img/${find(c.heroSlug)!.img}.jpg`} alt="" /> : <span className="cv-hero-art"><Pic i={find(c.heroSlug)!} size={96} /></span>}
+        {find(c.heroSlug)!.img ? <img src={`/img/${find(c.heroSlug)!.img}.jpg`} alt="" /> : <span className="cv-hero-art">{find(c.heroSlug)!.puzzle ? [...find(c.heroSlug)!.cat.toUpperCase()].slice(0, 6).map((l, n) => <span key={n}>{l}</span>) : <Pic i={find(c.heroSlug)!} size={96} />}</span>}
         <span className="cv-hero-text">
           <span className="cv-kicker">{c.kicker}</span>
           <span className="cv-h1">{c.hero}</span>
@@ -122,7 +122,7 @@ export default function Cover({ c, onDoor }: { c: C; onDoor: (q: string) => Prom
           <span className="cv-cta">{c.cta}</span>
         </span>
       </a>
-      {c.perks && <ul className="cv-perks">{c.perks.map((p) => <li key={p}>✓ {p}</li>)}</ul>}
+      {c.perks && <ul className="cv-perks">{c.perks.map((p) => <li key={p}>{p}</li>)}</ul>}
       <section className="cv-section"><h2>{c.section}</h2>{grid(c.items)}</section>
       {c.list && (
         <section className="cv-section">

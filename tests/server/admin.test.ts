@@ -122,7 +122,7 @@ it('the audit log is for admins, and records who changed what', async () => {
   const s = await setup()
   const a = (await login(s, 'ana@ngo.example')).h, root = (await login(s, 'root@tiho.example')).h
   const { id } = (await s.call('POST', '/api/admin/lines', line(), a)).body as { id: number }
-  await s.call('PUT', `/api/admin/lines/${id}`, line({ checked_on: '2026-12-21' }), a)
+  await s.call('PUT', `/api/admin/lines/${id}`, line({ checked_on: '2000-01-01' }), a) // never today, or nothing changed
   expect((await s.call('GET', '/api/admin/audit', undefined, a)).status).toBe(403)
   const log = (await s.call('GET', '/api/admin/audit', undefined, root)).body as { user: string; action: string }[]
   expect(log.map((e) => e.action)).toEqual(expect.arrayContaining(['login', 'line.create', 'line.checked']))

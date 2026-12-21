@@ -76,7 +76,7 @@ it('a recipe query gets a recipe, by name or by ingredient, accents or not', asy
     expect(text, q).toContain('Priprema:')
     expect(text, q).not.toContain('1265')
   }
-  expect(replyFor('burek')).toMatch(/^Burek sa mesom/)
+  expect(replyFor('burek')).toMatch(/^Burek/)
   expect(replyFor('spinat')).toMatch(/^Zeljanica/)
 })
 

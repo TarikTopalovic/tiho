@@ -144,7 +144,6 @@ export const horoscope: Cover = {
   heroText: 'Ljubav, posao i jedan savjet za svaki od dvanaest znakova. Tekst se mijenja svake sedmice, u ponedjeljak.',
   section: 'Dvanaest znakova', search: 'Traži znak ili element…',
   items,
-  perks: ['Nova sedmična prognoza svakog ponedjeljka', 'Svi znakovi na jednom mjestu', 'Bez prijave'],
   about: { title: 'O nama', text: [
     'Nebeski krug je mala stranica za sve koji uz jutarnju kafu vole pročitati šta zvijezde kažu. Pišemo je za zabavu i razmišljanje, ne kao savjet o životnim odlukama.',
     'Osobine znakova ostaju iste cijele godine, a sedmični horoskop se mijenja svakog ponedjeljka. Znakovi su podijeljeni po elementima: vatra, zemlja, zrak i voda.',

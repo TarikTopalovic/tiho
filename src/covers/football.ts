@@ -171,7 +171,6 @@ export const football: Cover = {
       tip: 'Radije vježbaj petnaest minuta svaki dan nego sat vremena jednom sedmično.',
     },
   ],
-  perks: ['Članci o fudbalu iz Bosne i Hercegovine', 'Pravila objašnjena jednostavno', 'Savjeti za mlade igrače'],
   about: { title: 'O nama', text: [
     'Dvanaesti igrač je blog nekoliko prijatelja koji uz fudbal odrastaju. Pišemo o historiji naših klubova, o igračima koje pamtimo i o pravilima igre.',
     'Imamo i savjete za najmlađe: kako se zagrijati, kako vježbati kod kuće i kako uživati u igri. Fudbal je najljepši kad je igra.',
