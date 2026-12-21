@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build --config vite.tiho.config.ts && vite build",
+    "build": "tsc -b && vite build --config vite.tiho.config.ts && vite build && node scripts/prerender.ts",
     "build:admin": "vite build --config vite.admin.config.ts",
     "lint": "oxlint",
     "preview": "vite preview",

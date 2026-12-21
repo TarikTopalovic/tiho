@@ -19,7 +19,7 @@ async function openHelp(page: Page) {
 const menu = async (page: Page) => { await openHelp(page); await page.getByRole('button', { name: 'Ne, ne trenutno' }).click() }
 const topic = (page: Page, name: string) => page.getByRole('button', { name: startsWith(name) }).first().click()
 /** A cover by its address, as a fresh visit: a hash-only change would keep the cover that is already showing. */
-const visit = async (page: Page, hash: string) => { await page.goto('/' + hash); await page.reload() }
+const visit = async (page: Page, hash: string) => { await page.goto(hash); await page.reload() }
 const lastSms = async (page: Page, to: string) => (await (await page.request.get(`${SERVER}/api/test/last-sms?to=${encodeURIComponent(to)}`)).json()) as { line: string; text: string }
 
 async function setupSos(page: Page, to: string) {
@@ -57,7 +57,7 @@ test.describe('silent SOS', () => {
     const to = num()
     await setupSos(page, to)
     await page.getByRole('button', { name: /Izlaz/ }).click()
-    await visit(page, '#/jelo/pizza-mama') // a full page load: the cover, as an outsider would see it
+    await visit(page, '/jelo/pizza-mama/') // a full page load: the cover, as an outsider would see it
     await page.getByRole('button', { name: 'Dodaj u korpu' }).click()
     await page.getByRole('link', { name: /^Korpa/ }).click()
     await page.getByRole('button', { name: 'Naruči', exact: true }).click()
@@ -70,26 +70,26 @@ test.describe('silent SOS', () => {
     const to = num()
     await setupSos(page, to)
     await page.getByRole('button', { name: /Izlaz/ }).click()
-    await visit(page, '#/proizvod/poklon-bon')
+    await visit(page, '/proizvod/poklon-bon/')
     await page.getByRole('button', { name: 'Dodaj u korpu' }).click()
     await page.getByRole('link', { name: /^Korpa/ }).click()
     await page.getByRole('button', { name: 'Naruči', exact: true }).click()
     await expect(page.getByText('Narudžba je primljena.')).toBeVisible()
     await expect.poll(async () => (await lastSms(page, to)).text).toContain('Trebam pomoć, dođi.')
 
-    await visit(page, '#/recept/caj-od-kamilice')
+    await visit(page, '/recept/caj-od-kamilice/')
     await expect(page.getByRole('heading', { name: 'Čaj od kamilice' })).toBeVisible()
     await page.getByRole('button', { name: 'Pošalji recept prijateljici' }).click()
     await expect(page.getByText('Recept je poslan.')).toBeVisible()
   })
 
   test('without a saved contact an order is an ordinary closed shop, and the share button just fails', async ({ page }) => {
-    await visit(page, '#/jelo/pizza-mama')
+    await visit(page, '/jelo/pizza-mama/')
     await page.getByRole('button', { name: 'Dodaj u korpu' }).click()
     await page.getByRole('link', { name: /^Korpa/ }).click()
     await page.getByRole('button', { name: 'Naruči', exact: true }).click()
     await expect(page.getByText(/privremeno isključene/)).toBeVisible()
-    await visit(page, '#/recept/caj-od-kamilice')
+    await visit(page, '/recept/caj-od-kamilice/')
     await page.getByRole('button', { name: 'Pošalji recept prijateljici' }).click()
     await expect(page.getByText('Slanje nije uspjelo.')).toBeVisible()
   })
@@ -98,7 +98,7 @@ test.describe('silent SOS', () => {
     const to = num()
     await setupSos(page, to)
     await page.getByRole('button', { name: /Izlaz/ }).click()
-    await visit(page, '#/jelo/margherita')
+    await visit(page, '/jelo/margherita/')
     await page.getByRole('button', { name: 'Dodaj u korpu' }).click()
     await page.getByRole('link', { name: /^Korpa/ }).click()
     await page.getByRole('button', { name: 'Naruči', exact: true }).click()

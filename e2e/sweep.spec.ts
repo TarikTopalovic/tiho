@@ -72,13 +72,13 @@ for (const [w, h] of SIZES) {
 
     for (const [c, brand] of COVERS) {
       await page.goto('about:blank') // a new page load: the cover is chosen at load, a hash change alone keeps the old one
-      await page.goto('/#/' + c)
+      await page.goto('/' + c + '/')
       await expect(page.locator('.cv-brand')).toHaveText(brand)
       await expect(page.getByRole('searchbox')).toBeVisible()
       await stop('cover-' + c, false)
     }
 
-    await page.goto('/#/recept')
+    await page.goto('/recept/')
     const box = page.getByRole('searchbox')
     await box.fill(door)
     await box.press('Enter')
@@ -139,7 +139,7 @@ test('sweep languages at 320 wide', async ({ page }, info) => {
   await page.route('**/api.open-meteo.com/**', (r) => r.fulfill({ json: forecast }))
   await page.setViewportSize({ width: 320, height: 568 })
   const { problems, stop } = watch(page, 'lang')
-  await page.goto('/#/recept')
+  await page.goto('/recept/')
   const box = page.getByRole('searchbox')
   await box.fill(door)
   await box.press('Enter')
@@ -161,7 +161,7 @@ test('landscape notch: the cover and the help stay clear of the side insets', as
   test.skip(info.project.name !== 'chromium', 'Chromium can fake safe-area insets')
   await page.route('**/api.open-meteo.com/**', (r) => r.fulfill({ json: forecast }))
   await page.setViewportSize({ width: 844, height: 390 })
-  await page.goto('/#/recept')
+  await page.goto('/recept/')
   await (await context.newCDPSession(page)).send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 0, left: 59, bottom: 21, right: 59 } })
   await expect(page.locator('.cv-brand')).toBeVisible()
   expect((await page.locator('.cv-brand').boundingBox())!.x).toBeGreaterThanOrEqual(59)

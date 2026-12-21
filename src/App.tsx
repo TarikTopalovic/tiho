@@ -4,7 +4,7 @@ import { pickCover } from './covers'
 import { openTiho, prefetch, takePartnerWord, tellParent, tryDoor } from './door'
 
 export default function App() {
-  const [cover, setCover] = useState(() => pickCover(location.hash))
+  const [cover, setCover] = useState(() => pickCover(location.pathname))
 
   // The tab icon always belongs to the cover (the cover sets the title), also while the help is open.
   useEffect(() => {

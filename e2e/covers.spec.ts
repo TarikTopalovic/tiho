@@ -23,20 +23,20 @@ const fake = Array.from({ length: 10 }, (_, n) => ({
 const withForecast = (page: Page) => page.route(FORECAST_URL, (r) => r.fulfill({ json: fake }))
 
 const covers = [
-  { name: 'weather', hash: '#/grad/sarajevo', h1: 'Sarajevo', brand: 'Vremenar' },
-  { name: 'word search', hash: '#/osmosmjerka/voce-1', h1: 'Voće 1', brand: 'Slovolov' },
-  { name: 'football blog', hash: '#/clanak/ofsajd', h1: 'Ofsajd objašnjen jednostavno', brand: 'Dvanaesti igrač' },
+  { name: 'weather', hash: '/grad/sarajevo/', h1: 'Sarajevo', brand: 'Vremenar' },
+  { name: 'word search', hash: '/osmosmjerka/voce-1/', h1: 'Voće 1', brand: 'Slovolov' },
+  { name: 'football blog', hash: '/clanak/ofsajd/', h1: 'Ofsajd objašnjen jednostavno', brand: 'Dvanaesti igrač' },
 ]
 for (const c of covers) {
   test(`${c.name}: a deep link renders the cover, and its search is still the door`, async ({ page }) => {
     await withForecast(page)
-    await page.goto('/' + c.hash)
+    await page.goto(c.hash)
     await expect(page.getByRole('heading', { level: 1, name: c.h1 })).toBeVisible()
     await expect(page.getByRole('link', { name: c.brand, exact: true }).first()).toBeVisible()
     await expect(page.getByRole('link', { name: 'O nama', exact: true }).first()).toBeVisible()
     await expect(page).toHaveTitle(new RegExp(c.brand))
     await search(page, 'zzzz') // an ordinary search stays on the cover
-    await expect(page).toHaveURL(/#\/pretraga\/zzzz$/)
+    await expect(page).toHaveURL(/pretraga\/\?q=zzzz$/)
     const length = await page.evaluate(() => history.length)
     await search(page, door)
     await expect(help(page)).toBeVisible()
@@ -47,7 +47,7 @@ for (const c of covers) {
   })
   test(`${c.name}: the about page and the home page work`, async ({ page }) => {
     await withForecast(page)
-    await page.goto('/' + c.hash)
+    await page.goto(c.hash)
     await page.getByRole('link', { name: 'O nama', exact: true }).first().click()
     await expect(page.getByRole('heading', { level: 1, name: 'O nama' })).toBeVisible()
     await page.getByRole('link', { name: c.brand, exact: true }).first().click()
@@ -61,7 +61,7 @@ test.use({ serviceWorkers: 'block' })
 
 test('weather: a forecast table for seven days, and the cards on the home page show the temperature', async ({ page }) => {
   await withForecast(page)
-  await page.goto('/#/grad/sarajevo')
+  await page.goto('/grad/sarajevo/')
   await expect(page.getByRole('heading', { name: 'Prognoza za sedam dana' })).toBeVisible()
   const rows = page.locator('.cv-table tbody tr')
   await expect(rows).toHaveCount(7)
@@ -76,7 +76,7 @@ test('weather: a forecast table for seven days, and the cards on the home page s
 
 test('weather: blocked network shows the notice and never breaks the page, and Try again recovers', async ({ page }) => {
   await page.route(FORECAST_URL, (r) => r.abort())
-  await page.goto('/#/grad/mostar')
+  await page.goto('/grad/mostar/')
   await expect(page.getByText('Prognoza trenutno nije dostupna')).toBeVisible()
   await expect(page.getByRole('heading', { level: 1, name: 'Mostar' })).toBeVisible()
   await page.getByRole('link', { name: 'Vremenar', exact: true }).first().click() // the home page survives it too
@@ -84,7 +84,7 @@ test('weather: blocked network shows the notice and never breaks the page, and T
   await page.getByRole('link', { name: 'Mostar' }).first().click()
   await expect(page.getByText('Prognoza trenutno nije dostupna')).toBeVisible()
   await search(page, 'zzzz')
-  await expect(page).toHaveURL(/#\/pretraga\/zzzz$/) // the search box works offline
+  await expect(page).toHaveURL(/pretraga\/\?q=zzzz$/) // the search box works offline
   await page.goBack()
   await expect(page.getByText('Prognoza trenutno nije dostupna')).toBeVisible() // wait for the failed load before the network comes back
   await page.unroute(FORECAST_URL)
@@ -95,7 +95,7 @@ test('weather: blocked network shows the notice and never breaks the page, and T
 
 test('weather: a strange answer from the service is "not available", not a crash', async ({ page }) => {
   await page.route(FORECAST_URL, (r) => r.fulfill({ json: { error: true, reason: 'nope' } }))
-  await page.goto('/#/grad/tuzla')
+  await page.goto('/grad/tuzla/')
   await expect(page.getByText('Prognoza trenutno nije dostupna')).toBeVisible()
   await page.unroute(FORECAST_URL)
   await page.route(FORECAST_URL, (r) => r.fulfill({ status: 500, body: 'oops' }))
@@ -104,18 +104,18 @@ test('weather: a strange answer from the service is "not available", not a crash
 })
 
 test('football blog: photos are credited, text articles have an icon card', async ({ page }) => {
-  await page.goto('/#/clanak/edin-dzeko')
+  await page.goto('/clanak/edin-dzeko/')
   await expect(page.locator('img.cv-item-img')).toBeVisible()
   expect(await page.locator('img.cv-item-img').evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true)
   await page.getByRole('link', { name: 'Fotografije' }).click()
   await expect(page.locator('.cv-credits li')).toHaveCount(5)
   await expect(page.getByText('Oldelpaso · CC BY-SA 3.0')).toBeVisible()
-  await page.goto('/#/clanak/ofsajd')
+  await page.goto('/clanak/ofsajd/')
   await expect(page.locator('.cv-item-art svg')).toBeVisible()
 })
 
 test('word search has no photos page link', async ({ page }) => {
-  await page.goto('/#/osmosmjerka/voce-1')
+  await page.goto('/osmosmjerka/voce-1/')
   await expect(page.getByRole('link', { name: 'Fotografije' })).toHaveCount(0)
   await expect(page.locator('img')).toHaveCount(0)
 })
@@ -143,7 +143,7 @@ async function mark(page: Page, cells: Cell[], backwards = false) {
 }
 
 test('word search: tapping the first and last letter crosses the word out; a wrong pair does not', async ({ page }) => {
-  await page.goto('/#/osmosmjerka/voce-1')
+  await page.goto('/osmosmjerka/voce-1/')
   await expect(page.locator('.cv-cell')).toHaveCount(100)
   const [first] = await solve(page)
   const [r, c] = first.cells[0]
@@ -162,7 +162,7 @@ test('word search: tapping the first and last letter crosses the word out; a wro
 })
 
 test('word search: the last letter first works too, and finding all eight ends the game', async ({ page }) => {
-  await page.goto('/#/osmosmjerka/voce-1')
+  await page.goto('/osmosmjerka/voce-1/')
   const all = await solve(page)
   for (const [k, w] of all.entries()) await mark(page, w.cells, k % 2 === 1)
   await expect(page.locator('.cv-words li.done')).toHaveCount(8)
@@ -173,7 +173,7 @@ test('word search: the last letter first works too, and finding all eight ends t
 })
 
 test('word search: it can be played with the keyboard alone', async ({ page }) => {
-  await page.goto('/#/osmosmjerka/voce-1')
+  await page.goto('/osmosmjerka/voce-1/')
   const [{ cells }] = await solve(page)
   const [r0, c0] = cells[0], [r1, c1] = cells[cells.length - 1]
   await cell(page, [0, 0]).focus()
@@ -191,7 +191,7 @@ test('word search: it can be played with the keyboard alone', async ({ page }) =
 })
 
 test('word search: the grid fits the screen with no sideways scroll', async ({ page }) => {
-  await page.goto('/#/osmosmjerka/gradovi-bih-1')
+  await page.goto('/osmosmjerka/gradovi-bih-1/')
   await expect(page.locator('.cv-cell')).toHaveCount(100)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
@@ -199,9 +199,9 @@ test('word search: the grid fits the screen with no sideways scroll', async ({ p
 test('no cover scrolls sideways on the narrowest phone', async ({ page }) => {
   await withForecast(page)
   await page.setViewportSize({ width: 320, height: 640 })
-  for (const hash of ['#/grad/banja-luka', '#/grad/', '#/osmosmjerka/zivotinje-3', '#/kategorija/Za djecu', '#/clanak/zmajevi-2014']) {
+  for (const hash of ['/grad/banja-luka/', '/grad/', '/osmosmjerka/zivotinje-3/', '/kategorija/Za djecu/', '/clanak/zmajevi-2014/']) {
     await page.goto('about:blank')
-    await page.goto('/' + hash)
+    await page.goto(hash)
     await expect(page.locator('.cv-main')).toBeVisible()
     await page.waitForTimeout(150)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), hash).toBe(true)

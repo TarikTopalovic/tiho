@@ -48,12 +48,12 @@ export type Credit = { author: string; license: string; url: string }
 
 export const COVERS: Cover[] = [recipe, pizza, boutique, weather, wordsearch, football]
 
-/** The cover a link or reload points at (#/recept/..., #/kategorija/Pite), like a real site; otherwise a different
- *  one from last time. Only an index is stored, nothing that hints at Tiho. */
-export function pickCover(hash = ''): Cover {
-  const [, a = '', v = ''] = hash.split('/'), cat = decodeURIComponent(v)
+/** The cover an address belongs to (/recept/…), like a real site; at "/" a different one from last time. Only an
+ *  index is stored, nothing that hints at Tiho. */
+export function pickCover(pathname = ''): Cover {
+  const a = pathname.split('/')[1]
   const last = Number(localStorage.getItem('kc') ?? -1)
-  let i = COVERS.findIndex((c) => c.path === a || (a === 'kategorija' && c.cats.includes(cat)))
+  let i = COVERS.findIndex((c) => c.path === a)
   if (i < 0) i = (last + 1 + Math.floor(Math.random() * (COVERS.length - 1))) % COVERS.length
   localStorage.setItem('kc', String(i))
   return COVERS[i]

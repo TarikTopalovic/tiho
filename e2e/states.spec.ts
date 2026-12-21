@@ -22,7 +22,7 @@ test.describe('services blocked (page.route cannot see a service worker, so it i
   test('weather service blocked: the city page says so and offers a retry', async ({ page }) => {
     const errors = fails(page)
     await page.route('**/api.open-meteo.com/**', (r) => r.abort())
-    await page.goto('/#/grad/sarajevo')
+    await page.goto('/grad/sarajevo/')
     await expect(page.getByRole('heading', { level: 1, name: 'Sarajevo' })).toBeVisible()
     await expect(page.getByText('Prognoza trenutno nije dostupna')).toBeVisible()
     await expect(page.getByRole('button', { name: 'Pokušaj ponovo' })).toBeVisible()
@@ -31,7 +31,7 @@ test.describe('services blocked (page.route cannot see a service worker, so it i
 
   test('Tiho server down: chat and the silent SOS say so, in the person\'s words', async ({ page }) => {
     const errors = fails(page)
-    await page.goto('/#/recept')
+    await page.goto('/recept/')
     await page.route('http://localhost:8887/**', (r) => r.abort())
     await openHelp(page)
     await page.getByRole('button', { name: 'Ne, ne trenutno' }).click()
@@ -51,7 +51,7 @@ test.describe('services blocked (page.route cannot see a service worker, so it i
 
 test('no connection at all: the cover and the help open from the saved copy, and the diary still works', async ({ page, context }) => {
   const errors = fails(page)
-  await page.goto('/#/recept')
+  await page.goto('/recept/')
   // the service worker takes over, and the encrypted help file (fetched a moment after load) is saved
   await page.evaluate(() => navigator.serviceWorker.ready)
   await expect.poll(() => page.evaluate(async () => (await (await caches.open('v1')).keys()).some((r) => r.url.endsWith('.bin'))), { timeout: 15_000 }).toBe(true)

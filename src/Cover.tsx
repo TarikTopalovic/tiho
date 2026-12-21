@@ -1,27 +1,12 @@
 import { useEffect, useState } from 'react'
 import Blocks from './covers/Blocks'
-import { COVERS, allCredits, type Cover as C, type Item } from './covers'
+import { allCredits, type Cover as C, type Item } from './covers'
 import { ItemExtra, Pic } from './covers/Special'
+import { link as url, parse, type Route } from './covers/urls'
 import { placeOrder } from './order'
 
 // A small, real-looking site: every link goes somewhere and every page has its own address (#/...),
 // title and Back button, the way a normal recipe blog or web shop behaves.
-type Route = { p: 'home' | 'about' | 'photos' | 'cart' } | { p: 'cat' | 'item' | 'search' | 'info'; v: string }
-const PATH = { cat: 'kategorija', search: 'pretraga', about: 'o-nama', photos: 'fotografije', cart: 'korpa', info: 'stranica' }
-
-function parse(hash: string): Route {
-  const [, a = '', ...rest] = hash.replace(/^#/, '').split('/')
-  const v = decodeURIComponent(rest.join('/'))
-  if (a === PATH.cat && v) return { p: 'cat', v }
-  if (COVERS.some((c) => c.path === a) && v) return { p: 'item', v }
-  if (a === PATH.info && v) return { p: 'info', v }
-  if (a === PATH.search) return { p: 'search', v }
-  if (a === PATH.about) return { p: 'about' }
-  if (a === PATH.photos) return { p: 'photos' }
-  if (a === PATH.cart) return { p: 'cart' }
-  return { p: 'home' }
-}
-
 const norm = (s: string) => s.trim().toLowerCase()
 const money = (n: number) => n.toFixed(2).replace('.', ',') + ' KM'
 const plural = (n: number, [one, few, many]: [string, string, string]) =>
@@ -30,18 +15,18 @@ const words = (i: Item) => [i.name, i.desc, i.cat, i.intro, ...(i.puzzle?.words 
 
 type Line = { key: string; item: Item; opt?: string; unit: number; qty: number }
 
-export default function Cover({ c, onDoor }: { c: C; onDoor: (q: string) => Promise<'open' | 'search' | 'unchecked'> }) {
-  const [route, setRoute] = useState(() => parse(location.hash))
-  const [q, setQ] = useState('')
-  const [cart, setCart] = useState<Line[]>([])
-  const link = (r: Route) => '#/' + (r.p === 'home' ? '' : r.p === 'item' ? `${c.path}/${encodeURIComponent(r.v)}` : PATH[r.p] + ('v' in r ? '/' + encodeURIComponent(r.v) : ''))
-  const find = (slug: string) => c.items.find((i) => i.slug === slug)
+const saved = (c: C): Line[] => { // the basket survives going from page to page, like any shop's
+  try { return (JSON.parse(sessionStorage.getItem('korpa-' + c.id) ?? '[]') as Line[]).flatMap((l) => { const item = c.items.find((i) => i.slug === l.item.slug); return item ? [{ ...l, item }] : [] }) } catch { return [] }
+}
 
-  useEffect(() => {
-    const on = () => { setRoute(parse(location.hash)); scrollTo(0, 0) }
-    addEventListener('hashchange', on)
-    return () => removeEventListener('hashchange', on)
-  }, [])
+// `at` is the address being written out by scripts/prerender.ts; in the browser it is the address bar.
+export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => Promise<'open' | 'search' | 'unchecked'>; at?: string }) {
+  const route = parse(at ?? location.pathname, at ? '' : location.search, c.cats)
+  const [q, setQ] = useState('')
+  const [cart, setCart] = useState<Line[]>(() => (typeof sessionStorage === 'undefined' ? [] : saved(c)))
+  useEffect(() => { sessionStorage.setItem('korpa-' + c.id, JSON.stringify(cart)) }, [cart, c])
+  const link = (r: Route) => url(c.path, r)
+  const find = (slug: string) => c.items.find((i) => i.slug === slug)
 
   const item = route.p === 'item' ? find(route.v) : undefined
   const info = route.p === 'info' ? c.pages?.find((x) => x.slug === route.v) : undefined
@@ -60,7 +45,7 @@ export default function Cover({ c, onDoor }: { c: C; onDoor: (q: string) => Prom
     if (door === 'open') setQ('')
     // 'unchecked': the help file didn't load, so this may be the word. A search would write it into the address bar,
     // the title and the history, so nothing happens; the next try loads the file again.
-    else if (door === 'search') location.hash = link({ p: 'search', v })
+    else if (door === 'search') location.assign(link({ p: 'search', v }))
   }
 
   function add(i: Item, opt?: { name: string; add?: number }) {
@@ -87,7 +72,7 @@ export default function Cover({ c, onDoor }: { c: C; onDoor: (q: string) => Prom
   const grid = (items: Item[]) => <div className="cv-grid">{items.map(card)}</div>
   const crumbs = (trail: [string, string?][]) => (
     <nav className="cv-crumbs" aria-label="Putanja">
-      <a href="#/">Početna</a>
+      <a href={link({ p: 'home' })}>Početna</a>
       {trail.map(([t, h]) => <span key={t}><span aria-hidden="true">/</span>{h ? <a href={h}>{t}</a> : <span>{t}</span>}</span>)}
     </nav>
   )
@@ -105,13 +90,13 @@ export default function Cover({ c, onDoor }: { c: C; onDoor: (q: string) => Prom
           <span className="cv-count">{plural(list.length, c.unit)}</span>
         </div>
         {route.p === 'cat' && c.catText?.[route.v] && <p className="cv-prose">{c.catText[route.v]}</p>}
-        {list.length ? grid(list) : <p className="cv-none">Nema rezultata. Probaj drugu riječ ili pogledaj <a href="#/">sve {c.unit[2]}</a>.</p>}
+        {list.length ? grid(list) : <p className="cv-none">Nema rezultata. Probaj drugu riječ ili pogledaj <a href={link({ p: 'home' })}>sve {c.unit[2]}</a>.</p>}
       </section>
     )
   } else if (route.p === 'about') body = (
     <section className="cv-section cv-prose">{crumbs([[c.about.title]])}<h1>{c.about.title}</h1>{c.about.text.map((t) => <p key={t}>{t}</p>)}</section>
   )
-  else if (info) body = <div className="cv-page">{crumbs([[info.title]])}<h1>{info.title}</h1><Blocks blocks={info.blocks} /></div>
+  else if (info) body = <div className="cv-page">{crumbs([[info.title]])}<h1>{info.title}</h1><Blocks cover={c.path} blocks={info.blocks} /></div>
   else if (route.p === 'photos') body = (
     <section className="cv-section cv-prose">
       {crumbs([['Fotografije']])}<h1>Fotografije</h1>
@@ -139,7 +124,7 @@ export default function Cover({ c, onDoor }: { c: C; onDoor: (q: string) => Prom
           <ul className="cv-list">{c.list.rows.map(([a, b]) => <li key={a}><span>{a}</span><b>{b}</b></li>)}</ul>
         </section>
       )}
-      <Blocks blocks={c.home} />
+      <Blocks cover={c.path} blocks={c.home} />
       <section className="cv-about"><h2>{c.about.title}</h2><p>{c.about.text[0]}</p><a href={link({ p: 'about' })}>Pročitaj više</a></section>
     </>
   )
@@ -149,7 +134,7 @@ export default function Cover({ c, onDoor }: { c: C; onDoor: (q: string) => Prom
       {c.strip && <div className="cv-strip">{c.strip}</div>}
       <header className="cv-head">
         <div className="cv-bar">
-          <a className="cv-brand" href="#/">{c.brand}</a>
+          <a className="cv-brand" href={link({ p: 'home' })}>{c.brand}</a>
           <span className="cv-tag">{c.tagline}</span>
           {c.shop && (
             <a className="cv-cart" href={link({ p: 'cart' })} aria-label={`Korpa, ${count}`}>
@@ -174,11 +159,12 @@ export default function Cover({ c, onDoor }: { c: C; onDoor: (q: string) => Prom
 
       <footer className="cv-foot">
         <div className="cv-foot-cols">
-          <div><b>{c.brand}</b><span>{c.tagline}</span></div>
-          <div><b>Kategorije</b>{c.cats.map((n) => <a key={n} href={link({ p: 'cat', v: n })}>{n}</a>)}</div>
-          <div><b>Informacije</b><a href={link({ p: 'about' })}>O nama</a>{c.pages?.map((p) => <a key={p.slug} href={link({ p: 'info', v: p.slug })}>{p.title}</a>)}{photos.length > 0 && <a href={link({ p: 'photos' })}>Fotografije</a>}</div>
+          <div className="cv-foot-brand"><b>{c.brand}</b><span>{c.tagline}</span><span>{c.about.text[0]}</span></div>
+          <nav aria-label="Kategorije"><b>Kategorije</b>{c.cats.map((n) => <a key={n} href={link({ p: 'cat', v: n })}>{n}</a>)}</nav>
+          <nav aria-label="Popularno"><b>Popularno</b>{c.items.slice(0, 6).map((i) => <a key={i.slug} href={link({ p: 'item', v: i.slug })}>{i.name}</a>)}</nav>
+          <nav aria-label="Informacije"><b>Informacije</b><a href={link({ p: 'about' })}>O nama</a>{c.pages?.map((p) => <a key={p.slug} href={link({ p: 'info', v: p.slug })}>{p.title}</a>)}{photos.length > 0 && <a href={link({ p: 'photos' })}>Fotografije</a>}</nav>
         </div>
-        <span>{c.footer}</span>
+        <div className="cv-foot-end"><span>{c.footer}</span><a href={link({ p: 'home' })}>Početna stranica</a></div>
       </footer>
     </div>
   )
@@ -210,7 +196,7 @@ function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item
           {c.shop && (
             <div className="cv-buy">
               <button type="button" className="cv-cta" onClick={() => { add(i, o); setAdded(true) }}>{c.shop.add}</button>
-              {added && <a href="#/korpa">✓ {c.shop.added}. Pogledaj korpu</a>}
+              {added && <a href={url(c.path, { p: 'cart' })}>✓ {c.shop.added}. Pogledaj korpu</a>}
             </div>
           )}
         </div>
@@ -226,7 +212,7 @@ function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item
           {shared && <p className="cv-notice" role="status">{shared}</p>}
         </div>
       )}
-      <Blocks blocks={i.blocks} />
+      <Blocks cover={c.path} blocks={i.blocks} />
       {i.tip && <aside className="cv-tip"><b>Savjet</b><p>{i.tip}</p></aside>}
       <section className="cv-section"><h2>{c.shop ? 'Možda vam se svidi' : 'Probajte i ovo'}</h2>{related}</section>
     </article>
@@ -236,6 +222,7 @@ function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item
 type Door = (q: string) => Promise<'open' | 'search' | 'unchecked'>
 
 function CartPage({ c, cart, setCart, crumbs, onDoor }: { c: C; cart: Line[]; setCart: React.Dispatch<React.SetStateAction<Line[]>>; crumbs: React.ReactNode; onDoor: Door }) {
+  const home = url(c.path, { p: 'home' })
   const [tried, setTried] = useState<'closed' | 'done' | null>(null)
   const [busy, setBusy] = useState(false)
   const [code, setCode] = useState('')
@@ -272,7 +259,7 @@ function CartPage({ c, cart, setCart, crumbs, onDoor }: { c: C; cart: Line[]; se
     <section className="cv-section">
       {crumbs}
       <h1>Korpa</h1>
-      {!cart.length ? <><p className="cv-none">Korpa je prazna. <a href="#/">Nastavi kupovinu</a></p>{codeForm}</> : (
+      {!cart.length ? <><p className="cv-none">Korpa je prazna. <a href={home}>Nastavi kupovinu</a></p>{codeForm}</> : (
         <>
           <ul className="cv-lines">
             {cart.map((l) => (

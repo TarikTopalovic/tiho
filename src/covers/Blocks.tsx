@@ -1,6 +1,7 @@
 import type { Block } from './types'
+import { fromData } from './urls'
 
-export default function Blocks({ blocks }: { blocks?: Block[] }) {
+export default function Blocks({ blocks, cover }: { blocks?: Block[]; cover: string }) {
   return blocks?.map((b) => (
     <section key={b.title} className={`cv-section cv-b cv-b-${b.type}`}>
       <h2>{b.title}</h2>
@@ -21,7 +22,7 @@ export default function Blocks({ blocks }: { blocks?: Block[] }) {
         {b.intro && <p>{b.intro}</p>}
         <div className="cv-tiles">{b.items.map((i) => {
           const inner = <>{i.img && <img src={`/img/${i.img}.jpg`} alt="" loading="lazy" />}<b>{i.title}</b>{i.meta && <small>{i.meta}</small>}<span>{i.text}</span></>
-          return i.href ? <a key={i.title} href={i.href}>{inner}</a> : <div key={i.title}>{inner}</div>
+          return i.href ? <a key={i.title} href={fromData(cover, i.href)}>{inner}</a> : <div key={i.title}>{inner}</div>
         })}</div>
       </>}
       {b.type === 'gallery' && <div className="cv-gallery">{b.items.map(([img, cap]) => <figure key={img + cap}><img src={`/img/${img}.jpg`} alt={cap} loading="lazy" /><figcaption>{cap}</figcaption></figure>)}</div>}

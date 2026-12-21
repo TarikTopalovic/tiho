@@ -31,7 +31,7 @@ async function tabs(page: Page, n: number, key = 'Tab') {
   return seen
 }
 async function openByKeyboard(page: Page) {
-  await page.goto('/#/recept')
+  await page.goto('/recept/')
   let n = 0
   while (n++ < 30 && (await page.evaluate(() => document.activeElement?.getAttribute('type'))) !== 'search') await page.keyboard.press('Tab')
   expect(n, 'the cover search box is reachable by Tab').toBeLessThan(30)

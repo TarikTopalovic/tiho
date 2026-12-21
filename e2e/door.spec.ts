@@ -14,7 +14,7 @@ const help = (page: Page) => page.getByRole('heading', { name: 'Ovdje si na sigu
 test('an ordinary search stays on the cover', async ({ page }) => {
   await page.goto('/')
   await search(page, 'sir')
-  await expect(page).toHaveURL(/#\/pretraga\/sir$/)
+  await expect(page).toHaveURL(/pretraga\/\?q=sir$/)
   await expect(help(page)).toHaveCount(0)
 })
 
@@ -74,7 +74,7 @@ test('neither the word nor any help text is in the files the cover loads', () =>
 })
 
 test('in a shop, the discount code is a second door, and any other code is just not valid', async ({ page }) => {
-  await page.goto('/#/jelo/margherita') // the pizzeria cover
+  await page.goto('/jelo/margherita/') // the pizzeria cover
   await page.getByRole('link', { name: /^Korpa/ }).click()
   const code = page.getByLabel('Kod za popust')
   await code.fill('POPUST10')
