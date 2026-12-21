@@ -146,6 +146,7 @@
 .wx-parts ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); margin: 0; padding: 0; list-style: none; }
 .wx-parts li { display: grid; justify-items: center; align-content: start; gap: var(--s1); padding: var(--s2) 0; border-radius: 12px; background: var(--soft); font-size: 14px; text-align: center; }
 .wx-parts li svg { color: var(--accent); }
+.wx-parts small { font-size: 14px; }
 .wx-parts li.past { color: var(--muted); }
 .wx-temps { font-weight: 600; white-space: nowrap; }
 

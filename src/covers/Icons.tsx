@@ -32,6 +32,7 @@ const art: Record<string, React.ReactNode> = {
 export default function Icon({ name, size = 24 }: { name: string; size?: number }) {
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M0 0h24v24H0z" stroke="none" />{/* every icon measures the same, whatever its shape */}
       {art[name]}
     </svg>
   )

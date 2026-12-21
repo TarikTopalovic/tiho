@@ -72,6 +72,7 @@
   .ws-make { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: var(--s5); }
   .ws-game .cv-play { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: var(--s6); align-items: start; }
   .ws-game .cv-grid-words { max-width: 560px; }
+  .ws-side :is(.ws-tools, .ws-level) button { min-height: 56px; }
 }
 @media print {
   .c-wordsearch :is(.cv-head, .cv-foot, .cv-ask, .ws-bar, .ws-tools, .ws-level, .cv-crumbs, .cv-b, .cv-section > .cv-section, .cv-prose, .cv-byline) { display: none; }
