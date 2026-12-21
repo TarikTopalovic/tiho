@@ -22,7 +22,7 @@ const SIZES: [number, number][] = [
 // In Firefox and WebKit: the extremes and one of each class, so each engine meets small, medium, large and short screens.
 const OTHER_ENGINES = new Set(['320x568', '375x667', '932x430', '568x320', '768x1024', '1024x768', '1280x720', '1920x1080', '3440x1440', '3840x2160'])
 const COVERS: [string, string][] = [['recept', 'Domaća kuhinja'], ['jelo', 'Pizzeria Bašta'], ['proizvod', 'LANA'], ['grad', 'Vremenar'],
-  ['znak', 'Nebeski krug'], ['osmosmjerka', 'Slovolov'], ['clanak', 'Dvanaesti igrač']]
+  ['osmosmjerka', 'Slovolov'], ['clanak', 'Dvanaesti igrač']]
 const SHOTS = process.env.SWEEP_SHOTS
 test.use({ serviceWorkers: 'block' }) // page.route cannot see what a service worker fetches (WebKit), and no test may reach the real weather service
 

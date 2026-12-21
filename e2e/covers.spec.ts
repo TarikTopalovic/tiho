@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 
-// The four covers without a recipe, a menu or a shop: weather, horoscope, word search, football blog.
+// The three covers without a recipe, a menu or a shop: weather, word search, football blog.
 const { door } = JSON.parse(readFileSync('tenants/tiho.json', 'utf8')) as { door: string }
 const help = (page: Page) => page.getByRole('heading', { name: 'Ovdje si na sigurnom.' })
 async function search(page: Page, q: string) {
@@ -24,7 +24,6 @@ const withForecast = (page: Page) => page.route(FORECAST_URL, (r) => r.fulfill({
 
 const covers = [
   { name: 'weather', hash: '#/grad/sarajevo', h1: 'Sarajevo', brand: 'Vremenar' },
-  { name: 'horoscope', hash: '#/znak/lav', h1: 'Lav', brand: 'Nebeski krug' },
   { name: 'word search', hash: '#/osmosmjerka/voce-1', h1: 'Voće 1', brand: 'Slovolov' },
   { name: 'football blog', hash: '#/clanak/ofsajd', h1: 'Ofsajd objašnjen jednostavno', brand: 'Dvanaesti igrač' },
 ]
@@ -104,24 +103,6 @@ test('weather: a strange answer from the service is "not available", not a crash
   await expect(page.getByText('Prognoza trenutno nije dostupna')).toBeVisible()
 })
 
-test('horoscope: the weekly text is shown and changes with the week', async ({ page }) => {
-  const text = async (d: Date) => {
-    await page.clock.setFixedTime(d)
-    await page.reload()
-    await expect(page.getByRole('heading', { name: 'Horoskop za ovu sedmicu' })).toBeVisible()
-    return page.locator('.cv-weekly').innerText()
-  }
-  await page.clock.install({ time: new Date(2026, 11, 21, 12) })
-  await page.goto('/#/znak/ovan')
-  await expect(page.getByText('Sedmica 52 · 21. – 27. 12. 2026.')).toBeVisible()
-  const a = await text(new Date(2026, 11, 21, 12))
-  expect(await text(new Date(2026, 11, 27, 20))).toBe(a) // same week, same text
-  expect(await text(new Date(2026, 11, 28, 9))).not.toBe(a) // next Monday, new text
-  await expect(page.getByText('Sedmica 53')).toBeVisible()
-  await page.getByRole('link', { name: 'Vatra', exact: true }).first().click()
-  await expect(page.locator('.cv-card')).toHaveCount(3) // categories are the elements
-})
-
 test('football blog: photos are credited, text articles have an icon card', async ({ page }) => {
   await page.goto('/#/clanak/edin-dzeko')
   await expect(page.locator('img.cv-item-img')).toBeVisible()
@@ -133,8 +114,8 @@ test('football blog: photos are credited, text articles have an icon card', asyn
   await expect(page.locator('.cv-item-art svg')).toBeVisible()
 })
 
-test('horoscope and word search have no photos page link', async ({ page }) => {
-  await page.goto('/#/znak/bik')
+test('word search has no photos page link', async ({ page }) => {
+  await page.goto('/#/osmosmjerka/voce-1')
   await expect(page.getByRole('link', { name: 'Fotografije' })).toHaveCount(0)
   await expect(page.locator('img')).toHaveCount(0)
 })
@@ -218,7 +199,7 @@ test('word search: the grid fits the screen with no sideways scroll', async ({ p
 test('no cover scrolls sideways on the narrowest phone', async ({ page }) => {
   await withForecast(page)
   await page.setViewportSize({ width: 320, height: 640 })
-  for (const hash of ['#/grad/banja-luka', '#/grad/', '#/znak/skorpija', '#/kategorija/Zrak', '#/osmosmjerka/zivotinje-3', '#/kategorija/Za djecu', '#/clanak/zmajevi-2014']) {
+  for (const hash of ['#/grad/banja-luka', '#/grad/', '#/osmosmjerka/zivotinje-3', '#/kategorija/Za djecu', '#/clanak/zmajevi-2014']) {
     await page.goto('about:blank')
     await page.goto('/' + hash)
     await expect(page.locator('.cv-main')).toBeVisible()

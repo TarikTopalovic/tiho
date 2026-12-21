@@ -3,7 +3,6 @@
 import credits from '../credits.json'
 import { boutique } from './boutique'
 import { football } from './football'
-import { horoscope } from './horoscope'
 import { pizza } from './pizza'
 import { recipe } from './recipe'
 import { weather } from './weather'
@@ -21,7 +20,6 @@ export type Item = {
   icon?: string                                     // name in covers/Icons.tsx
   city?: number                                     // weather: index in covers/forecast.ts CITIES; the page shows the forecast
   puzzle?: { words: string[]; size: number; seed: number } // word search: the page shows the playable grid
-  sign?: number                                     // horoscope: 0 = Ovan; the page adds this week's text
   order?: boolean                                   // ordering it places the visitor's standing order, if they have one (src/order.ts)
   share?: { label: string; done: string; failed: string } // a button that does the same, on a recipe
 }
@@ -36,7 +34,7 @@ export type Cover = {
   footer: string
 }
 
-export const COVERS: Cover[] = [recipe, pizza, boutique, weather, horoscope, wordsearch, football]
+export const COVERS: Cover[] = [recipe, pizza, boutique, weather, wordsearch, football]
 
 /** The cover a link or reload points at (#/recept/..., #/kategorija/Pite), like a real site; otherwise a different
  *  one from last time. Only an index is stored, nothing that hints at Tiho. */

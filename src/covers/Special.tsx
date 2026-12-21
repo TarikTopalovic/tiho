@@ -1,12 +1,10 @@
-// The pages that are more than text: a weather city (live forecast), a word search (playable grid), a horoscope sign
-// (this week's text), plus the picture that stands in for a photo on the covers that have none.
+// The pages that are more than text: a weather city (live forecast), a word search (playable grid),
+// plus the picture that stands in for a photo on the covers that have none.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Item } from '.'
 import { describe, loadForecasts, type Forecast } from './forecast'
-import { WEEKLY } from './horoscope'
 import Icon from './Icons'
 import { cellsOf, line, makePuzzle, wordAt, type Cell } from './puzzle'
-import { isoWeek, weekRange, weeklyPick } from './week'
 
 const deg = (t: number) => `${Math.round(t)}°`.replace('-', '−')
 
@@ -73,23 +71,6 @@ function Forecast_({ city }: { city: number }) {
   )
 }
 
-function Weekly({ sign }: { sign: number }) {
-  const [now] = useState(() => new Date())
-  const w = isoWeek(now)
-  const [a, b, c] = weeklyPick(sign, now, WEEKLY.love.length)
-  return (
-    <section className="cv-block">
-      <h2>Horoskop za ovu sedmicu</h2>
-      <p className="cv-byline">Sedmica {w.week} · {weekRange(w)}</p>
-      <dl className="cv-weekly">
-        <div><dt>Ljubav</dt><dd>{WEEKLY.love[a]}</dd></div>
-        <div><dt>Posao</dt><dd>{WEEKLY.work[b]}</dd></div>
-        <div><dt>Savjet sedmice</dt><dd>{WEEKLY.tip[c]}</dd></div>
-      </dl>
-    </section>
-  )
-}
-
 function PuzzleGame({ p }: { p: NonNullable<Item['puzzle']> }) {
   const g = useMemo(() => makePuzzle(p.words, p.size, p.seed), [p])
   const [found, setFound] = useState<number[]>([])
@@ -149,6 +130,5 @@ function PuzzleGame({ p }: { p: NonNullable<Item['puzzle']> }) {
 export function ItemExtra({ i }: { i: Item }) {
   if (i.city !== undefined) return <Forecast_ city={i.city} />
   if (i.puzzle) return <PuzzleGame key={i.slug} p={i.puzzle} />
-  if (i.sign !== undefined) return <Weekly sign={i.sign} />
   return null
 }
