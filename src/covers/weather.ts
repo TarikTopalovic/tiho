@@ -329,6 +329,38 @@ const home: Block[] = [
 ]
 
 const pages: { slug: string; title: string; blocks: Block[] }[] = [
+  { slug: 'po-satu', title: 'Prognoza po satima', blocks: [
+    { type: 'text', title: 'Kako koristiti prognozu po satima', text: [
+      'Dnevna prognoza kaže da će biti kiše, a prognoza po satima kaže kada. To je razlika između nošenja kišobrana cijeli dan i izlaska na pijacu prije nego počne. Gledaj kolonu s padavinama: postotak kaže koliko je vjerovatno, a milimetri koliko bi moglo pasti.',
+      'Prva dva dana su najpouzdanija. Poslije toga satnica je više skica nego raspored, pa za izlet za sedam dana gledaj samo ide li na bolje ili na gore.',
+    ] },
+  ] },
+  { slug: 'deset-dana', title: 'Prognoza za deset dana', blocks: [
+    { type: 'text', title: 'Deset dana unaprijed', text: [
+      'Do trećeg dana prognoza uglavnom pogodi i temperaturu i vrijeme. Od četvrtog do sedmog dobro pokazuje da li dolazi toplije ili hladnije. Zadnja tri dana su procjena i najčešće se još promijene, zato ih provjeri ponovo kad se približe.',
+    ] },
+  ] },
+  { slug: 'karta', title: 'Karta vremena', blocks: [
+    { type: 'text', title: 'Šta pokazuje karta', text: [
+      'Na karti su deset gradova i tvoje mjesto, ako dozvoliš lokaciju. Možeš birati temperaturu sada, ukupne padavine za danas ili brzinu vjetra. Dodir na grad otvara njegovu punu prognozu.',
+    ] },
+  ] },
+  { slug: 'kvalitet-zraka', title: 'Kvalitet zraka', blocks: [
+    { type: 'table', title: 'Evropski indeks kvaliteta zraka', head: ['Indeks', 'Stanje', 'Šta raditi'], rows: [
+      ['0 do 20', 'Dobar', 'Provjetri i uživaj vani.'], ['21 do 40', 'Prihvatljiv', 'Bez posebnih mjera.'], ['41 do 60', 'Umjeren', 'Osjetljivi neka skrate vježbanje vani.'],
+      ['61 do 80', 'Loš', 'Trčanje ostavi za drugi dan.'], ['81 do 100', 'Vrlo loš', 'Šetnje skrati, prozore zatvori ujutro.'], ['preko 100', 'Izuzetno loš', 'Ostani unutra koliko možeš.'],
+    ], note: 'Vrijednosti dolaze iz modela CAMS preko servisa Open-Meteo; mjerne stanice u tvojoj ulici mogu pokazati drugačije.' },
+    { type: 'text', title: 'Zašto je zimi gore', text: [
+      'U kotlinama kao što su sarajevska, zenička i tuzlanska zimi se dim iz ložišta i auspuha zadrži pri dnu kad nema vjetra. Hladan zrak leži dolje, topliji stoji iznad njega kao poklopac, i sve što pustimo u zrak ostaje s nama dok ne puhne ili ne padne kiša.',
+      'PM2,5 su najsitnije čestice i ulaze najdublje u pluća. Kad je broj visok, prozore otvaraj kratko i oko podne, kad je zrak najčešće nešto bolji.',
+    ] },
+  ] },
+  { slug: 'sunce-i-mjesec', title: 'Sunce i mjesec', blocks: [
+    { type: 'text', title: 'Koliko traje dan', text: [
+      'Najkraći dan u godini pada oko 21. decembra, kada Sarajevo ima tek nešto manje od devet sati dana. Od tada se svaki dan produži po malo: prvo jedva primjetno, a u martu i do tri minute dnevno. Najduži dan je oko 21. juna i traje više od petnaest sati.',
+    ] },
+  ] },
+  { slug: 'gradovi', title: 'Svi gradovi', blocks: [] },
   { slug: 'kako-citati-prognozu', title: 'Kako čitati prognozu', blocks: [
     { type: 'text', title: 'Prognoza nije obećanje', text: [
       'Brojke na stranicama gradova nastaju tako što računar podijeli atmosferu na kockice i za svaku računa kako će se mijenjati pritisak, temperatura, vlaga i vjetar. Ulazni podaci dolaze sa mjernih stanica, balona, aviona i satelita. Što dalje u budućnost, to se male greške na početku više nagomilaju.',

@@ -7,15 +7,15 @@ import { locate, nearest, usePermission, usePlace, type Spot } from './place'
 import type { Block } from './types'
 import { deg, useForecasts } from './useForecasts'
 
-const num = (x: number) => x.toFixed(1).replace('.', ',').replace('-', '−')
-const DAYS = ['ned', 'pon', 'uto', 'sri', 'čet', 'pet', 'sub']
+export const num = (x: number) => x.toFixed(1).replace('.', ',').replace('-', '−')
+export const DAYS = ['ned', 'pon', 'uto', 'sri', 'čet', 'pet', 'sub']
 const MONTHS = ['Januar', 'Februar', 'Mart', 'April', 'Maj', 'Juni', 'Juli', 'August', 'Septembar', 'Oktobar', 'Novembar', 'Decembar']
 /** One colour per temperature, the same on the map and in the week. */
-const tone = (t: number) => (t <= 0 ? '#3b78d8' : t <= 10 ? '#1f97b0' : t <= 20 ? '#4c9a4a' : t <= 28 ? '#d0861a' : '#c8463a')
-const compass = (d: number) => ['S', 'SI', 'I', 'JI', 'J', 'JZ', 'Z', 'SZ'][Math.round(d / 45) % 8]
-const sky = (f?: Forecast) => (!f ? 'cloudy' : f.night ? 'night' : describe(f.code)[0])
+export const tone = (t: number) => (t <= 0 ? '#3b78d8' : t <= 10 ? '#1f97b0' : t <= 20 ? '#4c9a4a' : t <= 28 ? '#d0861a' : '#c8463a')
+export const compass = (d: number) => ['S', 'SI', 'I', 'JI', 'J', 'JZ', 'Z', 'SZ'][Math.round(d / 45) % 8]
+export const sky = (f?: Forecast) => (!f ? 'cloudy' : f.night ? 'night' : describe(f.code)[0])
 
-function Unavailable({ all, retry }: { all: null | undefined; retry: () => void }) {
+export function Unavailable({ all, retry }: { all: null | undefined; retry: () => void }) {
   if (all === undefined) return <p className="wx-wait" role="status">Učitavanje prognoze…</p>
   return (
     <div className="cv-notice cv-offline" role="status">
@@ -25,7 +25,7 @@ function Unavailable({ all, retry }: { all: null | undefined; retry: () => void 
   )
 }
 
-function Reading({ f }: { f: Forecast }) {
+export function Reading({ f }: { f: Forecast }) {
   const [icon, text] = describe(f.code)
   return (
     <div className="wx-big">
@@ -36,7 +36,7 @@ function Reading({ f }: { f: Forecast }) {
   )
 }
 
-function Stats({ f }: { f: Forecast }) {
+export function Stats({ f, more = [] }: { f: Forecast; more?: [string, string | undefined][] }) {
   const today = f.days[0]
   const rows: [string, string | undefined][] = [
     ['Vjetar', f.wind === undefined ? undefined : `${Math.round(f.wind)} km/h${f.dir === undefined ? '' : ` ${compass(f.dir)}`}`],
@@ -45,12 +45,13 @@ function Stats({ f }: { f: Forecast }) {
     ['UV indeks', today.uv === undefined ? undefined : String(Math.round(today.uv))],
     ['Izlazak sunca', today.sunrise?.slice(11, 16)],
     ['Zalazak sunca', today.sunset?.slice(11, 16)],
+    ...more,
   ]
   return <dl className="wx-stats">{rows.map(([k, v]) => v !== undefined && <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
 }
 
 const COL = 56
-function Hours({ hours }: { hours: Hour[] }) {
+export function Hours({ hours }: { hours: Hour[] }) {
   const lo = Math.min(...hours.map((h) => h.temp)), hi = Math.max(...hours.map((h) => h.temp))
   const at = hours.map((h, n) => [n * COL + COL / 2, 8 + (1 - (h.temp - lo) / (hi - lo || 1)) * 32])
   return (
@@ -75,7 +76,7 @@ function Hours({ hours }: { hours: Hour[] }) {
   )
 }
 
-function Week({ f }: { f: Forecast }) {
+export function Week({ f }: { f: Forecast }) {
   const lo = Math.min(...f.days.map((d) => d.min)), span = Math.max(...f.days.map((d) => d.max)) - lo || 1
   return (
     <table className="cv-table cv-week wx-week">
@@ -111,7 +112,10 @@ const LABEL: Record<string, [number, number]> = {
   bihac: [91, 177], bijeljina: [896, 213], brcko: [707, 85], trebinje: [768, 890], travnik: [380, 365],
 }
 
-function MapOfBih({ all, spot, link }: { all?: Forecast[] | null; spot?: Spot; link: (slug: string) => string }) {
+type Shown = { text: (f: Forecast) => string; colour: (f: Forecast) => string }
+const TEMP: Shown = { text: (f) => deg(f.temp), colour: (f) => tone(f.temp) }
+
+export function MapOfBih({ all, spot, link, show = TEMP }: { all?: Forecast[] | null; spot?: Spot; link: (slug: string) => string; show?: Shown }) {
   const you = spot && project(spot.lat, spot.lon)
   return (
     <div className="wx-map" style={{ aspectRatio: `${W} / ${H}` }}>
@@ -125,9 +129,9 @@ function MapOfBih({ all, spot, link }: { all?: Forecast[] | null; spot?: Spot; l
         {you && you[0] > 0 && you[0] < W && you[1] > 0 && you[1] < H && <circle className="wx-you" cx={you[0]} cy={you[1]} r="16" />}
       </svg>
       {CITIES.map((c, n) => (
-        <a key={c.slug} href={link(c.slug)} style={{ left: `${LABEL[c.slug][0] / W * 100}%`, top: `${LABEL[c.slug][1] / H * 100}%`, borderColor: all ? tone(all[n].temp) : undefined }}>
+        <a key={c.slug} href={link(c.slug)} style={{ left: `${LABEL[c.slug][0] / W * 100}%`, top: `${LABEL[c.slug][1] / H * 100}%`, borderColor: all ? show.colour(all[n]) : undefined }}>
           <span>{c.name}</span>
-          <b>{all ? deg(all[n].temp) : '–'}</b>
+          <b>{all ? show.text(all[n]) : '–'}</b>
         </a>
       ))}
     </div>
@@ -151,32 +155,15 @@ export function WeatherHero({ link }: { link: (slug: string) => string }) {
         </div>
         {f ? <><Reading f={f} />{f.hours && <Hours hours={f.hours.slice(0, 12)} />}</> : <Unavailable all={(at.spot ? mine : all) === null ? null : undefined} retry={at.spot ? retryMine : retry} />}
         <div className="wx-actions">
-          {!at.spot && <a className="cv-cta" href={link('sarajevo')}>Sedam dana</a>}
+          {!at.spot && <a className="cv-cta" href={link('sarajevo')}>Deset dana</a>}
           <button type="button" className="cv-ghost" onClick={locate} disabled={at.state === 'asking'}>{at.state === 'asking' ? 'Tražim te…' : at.spot ? 'Osvježi lokaciju' : 'Moja lokacija'}</button>
         </div>
         {at.state === 'denied' && <p className="wx-hint" role="status">Lokacija nije dozvoljena. Izaberi grad na karti.</p>}
         {at.state === 'failed' && <p className="wx-hint" role="status">Nismo mogli odrediti lokaciju. Pokušaj ponovo.</p>}
       </div>
       <MapOfBih all={all} spot={at.spot} link={link} />
-      {at.spot && f && <div className="wx-mine"><h2>Sedam dana na tvojoj lokaciji</h2><Week f={f} /></div>}
+      {at.spot && f && <div className="wx-mine"><h2>Deset dana na tvojoj lokaciji</h2><Week f={f} /></div>}
     </section>
-  )
-}
-
-/** A city's own page: the reading, the next 24 hours, the week. */
-export function CityForecast({ city }: { city: number }) {
-  const [all, retry] = useForecasts()
-  if (!all) return <Unavailable all={all} retry={retry} />
-  const f = all[city]
-  return (
-    <>
-      <section className={`wx-panel wx-${sky(f)}`} aria-label="Trenutno">
-        <Reading f={f} />
-        <Stats f={f} />
-      </section>
-      {f.hours && <section className="cv-block"><h2>Naredna 24 sata</h2><Hours hours={f.hours} /></section>}
-      <section className="cv-block"><h2>Prognoza za sedam dana</h2><Week f={f} /></section>
-    </>
   )
 }
 

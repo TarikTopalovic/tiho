@@ -14,9 +14,9 @@ export const CITIES = [
 ]
 
 export type Day = { date: string; code: number; max: number; min: number; rain: number; wind: number; sunrise?: string; sunset?: string; uv?: number; prob?: number }
-export type Hour = { time: string; temp: number; code: number; prob?: number }
+export type Hour = { time: string; temp: number; code: number; prob?: number; rain?: number; wind?: number; dir?: number; humidity?: number }
 /** The optional parts are extras: an answer without them is still a forecast. */
-export type Forecast = { temp: number; code: number; days: Day[]; hours?: Hour[]; feels?: number; humidity?: number; wind?: number; dir?: number; pressure?: number; night?: boolean }
+export type Forecast = { temp: number; code: number; days: Day[]; hours?: Hour[]; feels?: number; humidity?: number; wind?: number; dir?: number; pressure?: number; night?: boolean; dew?: number; visibility?: number; cloud?: number; gusts?: number; soon?: { time: string; rain: number }[] }
 
 /** WMO weather code to [icon, Bosnian description] (https://open-meteo.com/en/docs, "WMO Weather interpretation codes"). */
 export function describe(code: number): [string, string] {
@@ -54,9 +54,12 @@ export function parse(json: unknown, n: number): Forecast[] | null {
     const h = x.hourly
     const hours: Hour[] = Array.isArray(h?.time) ? h.time.flatMap((time: unknown, i: number) => {
       const temp = h.temperature_2m?.[i], code = h.weather_code?.[i]
-      return typeof time === 'string' && num(temp) && num(code) ? [{ time, temp, code, prob: opt(h.precipitation_probability?.[i]) }] : []
+      return typeof time === 'string' && num(temp) && num(code) ? [{ time, temp, code, prob: opt(h.precipitation_probability?.[i]), rain: opt(h.precipitation?.[i]), wind: opt(h.wind_speed_10m?.[i]), dir: opt(h.wind_direction_10m?.[i]), humidity: opt(h.relative_humidity_2m?.[i]) }] : []
     }) : []
-    out.push({ temp: cur.temperature_2m, code: cur.weather_code, days, ...(hours.length ? { hours } : {}),
+    const m = x.minutely_15
+    const soon = Array.isArray(m?.time) ? m.time.flatMap((time: unknown, i: number) => (typeof time === 'string' && num(m.precipitation?.[i]) ? [{ time, rain: m.precipitation[i] as number }] : [])) : []
+    out.push({ temp: cur.temperature_2m, code: cur.weather_code, days, ...(hours.length ? { hours } : {}), ...(soon.length ? { soon } : {}),
+      dew: opt(cur.dew_point_2m), visibility: opt(cur.visibility), cloud: opt(cur.cloud_cover), gusts: opt(cur.wind_gusts_10m),
       feels: opt(cur.apparent_temperature), humidity: opt(cur.relative_humidity_2m), wind: opt(cur.wind_speed_10m), dir: opt(cur.wind_direction_10m), pressure: opt(cur.pressure_msl), night: cur.is_day === 0 || undefined })
   }
   return out
@@ -70,10 +73,11 @@ const asked = new Map<string, Promise<Forecast[] | null>>()
 export function loadForecasts(points: { lat: number; lon: number }[] = CITIES): Promise<Forecast[] | null> {
   const q = new URLSearchParams({
     latitude: points.map((c) => c.lat).join(','), longitude: points.map((c) => c.lon).join(','),
-    current: 'temperature_2m,weather_code,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_direction_10m,pressure_msl,is_day',
-    hourly: 'temperature_2m,weather_code,precipitation_probability',
+    current: 'temperature_2m,weather_code,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_direction_10m,pressure_msl,is_day,dew_point_2m,visibility,cloud_cover,wind_gusts_10m',
+    hourly: 'temperature_2m,weather_code,precipitation_probability,precipitation,wind_speed_10m,wind_direction_10m,relative_humidity_2m',
+    minutely_15: 'precipitation', forecast_minutely_15: '9',
     daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,sunrise,sunset,uv_index_max,precipitation_probability_max',
-    timezone: 'Europe/Sarajevo', forecast_days: '7', forecast_hours: '24',
+    timezone: 'Europe/Sarajevo', forecast_days: '10', forecast_hours: '240',
   }).toString()
   const have = asked.get(q)
   if (have) return have

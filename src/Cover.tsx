@@ -12,8 +12,7 @@ import { money, plural, Share } from './covers/ui'
 import type { Ctx, Line, View } from './covers/view'
 import AskPlace from './covers/AskPlace'
 import { ItemExtra, Pic } from './covers/Special'
-import { CityForecast, CityTag, WeatherHero } from './covers/Weather'
-import { CITIES } from './covers/forecast'
+import { CityTag } from './covers/Weather'
 import { link as url, parse, type Route } from './covers/urls'
 import { placeOrder } from './order'
 
@@ -92,23 +91,6 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
 
   let body: React.ReactNode
   if (route.p === 'item' && item && V.Item) body = <V.Item key={item.slug} {...ctx} i={item} />
-  else if (route.p === 'item' && item && item.city !== undefined) body = (
-    <article className="cv-section">
-      {crumbs([[item.cat, link({ p: 'cat', v: item.cat })], [item.name]])}
-      <header className="wx-banner">
-        <img src={`/img/${item.img}.jpg`} alt={item.name} />
-        <div><h1>{item.name}</h1><p>{item.cat} · {CITIES[item.city].alt} m nadmorske visine</p></div>
-      </header>
-      <CityForecast city={item.city} />
-      <section className="cv-block">
-        <h2>O gradu</h2>
-        <p className="cv-lead">{item.intro}</p>
-        <dl className="cv-facts">{item.facts!.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-      </section>
-      <Blocks cover={c.path} blocks={item.blocks} />
-      <section className="cv-section"><h2>Drugi gradovi</h2>{grid(c.items.filter((x) => x !== item).slice(0, 4))}</section>
-    </article>
-  )
   else if (route.p === 'item' && item) body = <ItemPage key={item.slug} i={item} c={c} add={add} crumbs={crumbs([[item.cat, link({ p: 'cat', v: item.cat })], [item.name]])}
     related={grid([...c.items.filter((x) => x.cat === item.cat && x !== item), ...c.items.filter((x) => x.cat !== item.cat)].slice(0, 4))} />
   else if (route.p === 'cat' || route.p === 'search') {
@@ -139,7 +121,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
   else if (V.Home) body = <V.Home {...ctx} />
   else body = (
     <>
-      {c.id === 'weather' ? <WeatherHero link={(v) => link({ p: 'item', v })} /> : <a className="cv-hero" href={link({ p: 'item', v: c.heroSlug })}>
+      <a className="cv-hero" href={link({ p: 'item', v: c.heroSlug })}>
         {find(c.heroSlug)!.img ? <img src={`/img/${find(c.heroSlug)!.img}.jpg`} alt="" /> : <span className="cv-hero-art">{find(c.heroSlug)!.puzzle ? [...find(c.heroSlug)!.cat.toUpperCase()].slice(0, 6).map((l, n) => <span key={n}>{l}</span>) : <Pic i={find(c.heroSlug)!} size={96} />}</span>}
         <span className="cv-hero-text">
           <span className="cv-kicker">{c.kicker}</span>
@@ -147,7 +129,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
           <span className="cv-lead">{c.heroText}</span>
           <span className="cv-cta">{c.cta}</span>
         </span>
-      </a>}
+      </a>
       {c.perks && <ul className="cv-perks">{c.perks.map((p) => <li key={p}>{p}</li>)}</ul>}
       <section className="cv-section"><h2>{c.section}</h2>{grid(c.items)}</section>
       {c.list && (

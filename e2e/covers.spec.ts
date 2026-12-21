@@ -19,8 +19,17 @@ const fake = Array.from({ length: 10 }, (_, n) => ({
     weather_code: [61, 3, 0, 71, 95, 45, 2], temperature_2m_max: [5, 6, 7, 1, 4, 3, 8], temperature_2m_min: [-1, 0, 1, -4, 2, -2, 0],
     precipitation_sum: [4.2, 0, 0, 1.5, 9, 0, 0], wind_speed_10m_max: [12, 8, 5, 20, 30, 4, 9],
   },
+  hourly: {
+    time: Array.from({ length: 48 }, (_, h) => `2026-12-${21 + Math.floor(h / 24)}T${String(h % 24).padStart(2, '0')}:00`),
+    temperature_2m: Array.from({ length: 48 }, (_, h) => 2 + (h % 7)), weather_code: Array.from({ length: 48 }, (_, h) => (h % 5 ? 3 : 61)),
+    precipitation_probability: Array(48).fill(20), precipitation: Array.from({ length: 48 }, (_, h) => (h % 5 ? 0 : 0.6)),
+  },
 }))
-const withForecast = (page: Page) => page.route(FORECAST_URL, (r) => r.fulfill({ json: fake }))
+const air = Array.from({ length: 10 }, (_, n) => ({ current: { european_aqi: 25 + n * 7, pm2_5: 9, pm10: 14, nitrogen_dioxide: 8, ozone: 40, sulphur_dioxide: 2 }, hourly: { time: ['2026-12-21T12:00'], european_aqi: [25] } }))
+const withForecast = async (page: Page) => {
+  await page.route(FORECAST_URL, (r) => r.fulfill({ json: fake }))
+  await page.route('**/air-quality-api.open-meteo.com/**', (r) => r.fulfill({ json: r.request().url().includes('%2C') ? air : air[0] }))
+}
 
 const covers = [
   { name: 'weather', hash: '/grad/sarajevo/', h1: 'Sarajevo', brand: 'Vremenar' },
@@ -62,7 +71,7 @@ test.use({ serviceWorkers: 'block' })
 test('weather: a forecast table for seven days, and the cards on the home page show the temperature', async ({ page }) => {
   await withForecast(page)
   await page.goto('/grad/sarajevo/')
-  await expect(page.getByRole('heading', { name: 'Prognoza za sedam dana' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Prognoza za deset dana' })).toBeVisible()
   const rows = page.locator('.cv-week tbody tr')
   await expect(rows).toHaveCount(7)
   await expect(rows.first()).toContainText('Danas')
@@ -72,6 +81,26 @@ test('weather: a forecast table for seven days, and the cards on the home page s
   await expect(page.locator('.cv-card').first().locator('.cv-temp')).toHaveText('3°')
   await expect(page.locator('.cv-card')).toHaveCount(10)
   await expect(page.locator('.cv-card img')).toHaveCount(10)
+})
+
+test('weather: every page in the menu has its own address and shows its part', async ({ page }) => {
+  await withForecast(page)
+  await page.goto('/grad/')
+  for (const [name, path, seen] of [['Po satu', 'po-satu', 'Sat po sat'], ['10 dana', 'deset-dana', 'Deset dana: Sarajevo'], ['Karta', 'karta', 'Šta pokazuje karta'], ['Zrak', 'kvalitet-zraka', 'Zašto je zimi gore'], ['Gradovi', 'gradovi', 'Jug']]) {
+    await page.locator('.cv-nav').getByRole('link', { name, exact: true }).click()
+    await expect(page).toHaveURL(new RegExp(`/grad/stranica/${path}/$`))
+    await expect(page.getByRole('heading', { name: seen, exact: true })).toBeVisible()
+  }
+  await page.locator('.cv-nav').getByRole('link', { name: 'Zrak', exact: true }).click()
+  await expect(page.locator('.wx-air tbody tr')).toHaveCount(10)
+})
+
+test('weather: a saved city stays saved', async ({ page }) => {
+  await withForecast(page)
+  await page.goto('/grad/zenica/')
+  await page.getByRole('button', { name: 'Sačuvaj grad' }).click()
+  await page.goto('/grad/')
+  await expect(page.locator('.wx-saved')).toContainText('Zenica')
 })
 
 test('weather: with the location allowed, the home page shows the weather where the visitor is', async ({ page, context }) => {
