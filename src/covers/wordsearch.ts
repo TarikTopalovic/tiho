@@ -25,7 +25,7 @@ const notes: Record<string, Note> = {
         ['KAJSIJA', 'Cvjeta među prvima, zato neke godine nema nijedne. Kad rodi, džem od kajsija skuha se brzo i ostane narandžast ako se ne pretjera s vatrom.'],
         ['GROŽĐE', 'Kod nas najčešće s čardaka iznad avlije. Jedna loza uz južni zid davala je hlad cijelo ljeto i nekoliko kila grožđa u septembru.'],
       ]),
-      text('Kako smo je složili', 'U ovoj mreži ima jedna sitna zamka: TREŠNJA i VIŠNJA dijele zadnja tri slova, pa oko lako stane na pogrešnoj. Kad nađete ŠNJ, pogledajte šta je ispred, prije nego dodirnete. Slično je sa Š i Ž: u brzini se čitaju kao S i Z, a ovdje su posebna slova i posebna polja.', 'Prosječno vrijeme koje nam javljaju čitaoci je između četiri i deset minuta. Nema sata na ekranu, namjerno. Ova se rješava uz kafu, ne protiv nje.'),
+      text('Kako smo je složili', 'U ovoj mreži ima jedna sitna zamka: TREŠNJA i VIŠNJA dijele zadnja tri slova, pa oko lako stane na pogrešnoj. Kad nađete ŠNJ, pogledajte šta je ispred, prije nego dodirnete. Slično je sa Š i Ž: u brzini se čitaju kao S i Z, a ovdje su posebna slova i posebna polja.', 'Prosječno vrijeme koje nam javljaju čitaoci je između četiri i deset minuta. Sat iznad mreže broji od prvog dodira, ali ga ne morate gledati. Ova se rješava uz kafu, ne protiv nje.'),
     ],
   },
   'voce-2': {
@@ -360,7 +360,7 @@ const home: Block[] = [
   text('Teme koje imamo', 'Voće je počelo prvo, jer se tako uči čitati i ne može se pogriješiti: svako zna šta je kruška. Uz sorte smo dodali šumske plodove, južno voće s pijace i poslove oko voćnjaka.', 'Gradovi BiH su za one koji vole kartu. Sedam mreža vodi od Neuma do Orašja i od Bihaća do Višegrada, a uz svaku piše po nešto o mjestu. Životinje idu od dvorišta do visokih stijena, pa do bare i livade.'),
   table('Koliko će vam trebati', ['Težina', 'Šta je drugačije', 'Obično traje'], [
     ['Lako', 'prva mreža u temi, poznate riječi', '4 do 8 minuta'], ['Srednje', 'više dijeljenih slova', '8 do 12 minuta'], ['Teško', 'slične riječi i gusto ukrštanje', '10 do 20 minuta'],
-  ], 'Procjene po onome što nam javljaju čitaoci. Niko ne mjeri vrijeme, pa ni mi.'),
+  ], 'Procjene po onome što nam javljaju čitaoci. Sat na ekranu je tu samo za vaš lični rekord.'),
   text('Otkud osmosmjerke', 'Zagonetka u kojoj se riječi traže u mreži slova vezuje se za Normana E. Gibata, koji ju je objavio 1. marta 1968. u listu Selenby Digest u gradu Norman, u Oklahomi. Učiteljima se svidjela, počeli su je umnožavati za časove i tako je krenula dalje.', 'Ima i starijih tragova: španski sastavljač zagonetki Pedro Ocón de Oro objavljivao je, kako se navodi, slične „supe od slova“ i ranije. Kod nas je ime osmosmjerka došlo od osam smjerova u kojima riječ može ići, i teško je smisliti tačnije.'),
   cards('Pet navika dobrih rješavača', [
     ['Red po red', 'Ne skačite po mreži. Jedan prolaz odozgo nadolje za prvo slovo jedne riječi.'],
@@ -376,14 +376,31 @@ const home: Block[] = [
     ['Rasim O.', 'Fali mi tema o alatima. Ako je napravite, obećavam da ću je riješiti dvaput.', 'Maglaj, septembar 2026.'],
   ]),
   faq('Pitaju nas', [
-    ['Mogu li odštampati osmosmjerku?', 'Stranicu možete štampati iz preglednika. Upute za štampanu verziju i kako napraviti svoju su na stranici Za učitelje i roditelje.'],
-    ['Pamti li se dokle sam došao?', 'Ne. Kad zatvorite ili osvježite stranicu, mreža je opet prazna, ali ista.'],
+    ['Mogu li odštampati osmosmjerku?', 'Možete. Dugme „Isprintaj“ ispod mreže daje list za papir i olovku. Vlastitu mrežu složite na stranici Napravi svoju.'],
+    ['Pamti li se dokle sam došao?', 'Pronađene riječi ne. Kad zatvorite ili osvježite stranicu, mreža je opet prazna, ali ista. Pamte se samo vaša najbolja vremena, i to na vašem uređaju.'],
     ['Zašto su riječi svaki put na istom mjestu?', 'Tako možete nastaviti razgovor s nekim ko rješava istu i reći mu da pogleda gornji desni ugao.'],
     ['Hoće li biti novih tema?', 'Volimo dodati više mreža u postojeće tri nego otvarati teme koje ne možemo puniti.'],
   ]),
 ]
 
 const pages: { slug: string; title: string; blocks: Block[] }[] = [
+  { slug: 'dnevna', title: 'Osmosmjerka dana', blocks: [
+    text('Jedna za danas', 'Svaki dan stavljamo jednu osmosmjerku naprijed, istu za sve. Sutra dolazi druga, a ako danas riješiš barem jednu, tvoj niz dana raste.', 'Niz i najbolja vremena pamte se samo na tvom uređaju. Nema naloga ni prijave, i niko drugi ih ne vidi.'),
+  ] },
+  { slug: 'teme', title: 'Teme', blocks: [
+    text('Kako biramo teme', 'Riječi uzimamo iz svakodnevnog života: s pijace, sa karte Bosne i Hercegovine i iz dvorišta. Svaka tema ima više mreža, od kojih su prve lakše, a zadnje gušće ukrštene.'),
+  ] },
+  { slug: 'napravi', title: 'Napravi svoju osmosmjerku', blocks: [
+    steps('Kako do dobre mreže', [
+      ['Jedna tema', 'Riječi koje nešto veže, kao imena iz porodice ili stvari iz učionice, zabavnije su od nasumičnih.'],
+      ['Različite dužine', 'Dvije duže i nekoliko kratkih riječi daju mrežu koja nije ni prelaka ni preteška.'],
+      ['Bez razmaka', 'Dvije riječi napiši spojeno ili svaku za sebe.'],
+      ['Isprintaj', 'Dugme „Isprintaj“ ispod mreže daje čist list za papir i olovku.'],
+    ]),
+  ] },
+  { slug: 'statistika', title: 'Moji rezultati', blocks: [
+    text('Šta se broji', 'Vrijeme počinje od prvog dodira mreže i staje kad nađeš zadnju riječ. Za svaku osmosmjerku čuvamo samo najbolje vrijeme. Dugme za brisanje uklanja sve s ovog uređaja.'),
+  ] },
   { slug: 'kako-rjesavati', title: 'Kako rješavati brže', blocks: [
     text('Prvo o strpljenju', 'Osmosmjerka nije takmičenje, i niko ne gleda preko ramena. Ipak, ako volite da ide brže, ima nekoliko navika koje smo skupili od sebe i od onih koji nam pišu. Ne morate ih sve primijeniti. Dovoljna je jedna.'),
     steps('Postupak za mrežu od deset redova', [
@@ -498,7 +515,7 @@ export const wordsearch: Cover = {
     'Svaka osmosmjerka ima jednu temu: voće, gradove naše zemlje, životinje. Riječi su obične, svakodnevne i pisane našim pismom, sa č, ć, š, ž i đ.',
     'Kako radimo: prvo popis riječi, zatim program rasporedi slova, a onda neko od nas riješi mrežu od početka do kraja prije objave. Ako se u punilu slučajno pojavi ružna riječ, mijenjamo broj iz kojeg se mreža slaže i pravimo novu.',
     'Uz mreže pišemo bilješke o riječima koje se traže. Nekad je to recept, nekad nešto o gradu ili ptici. Ako nađete netačnost, ispravit ćemo je, jer nam je draže da neko zna bolje nego da greška ostane godinama.',
-    'Nema sata, bodova ni ljestvica. Znamo da neke igre tjeraju na brzinu, ali mi smo ovo pravili za ljude koji sjednu da se odmore. Koga ometa telefon, neka odštampa mrežu i uzme olovku.',
+    'Nema bodova ni javnih ljestvica. Sat je tu za one koji vole nadmašiti sebe, a ko se sjeo da se odmori, neka ga zaboravi. Koga ometa telefon, neka odštampa mrežu i uzme olovku.',
     'Nema reklama ni naloga. Otvorite, riješite, zatvorite. Ako ste nam zaradili jednu nervozu i dva osmijeha, posao je urađen.',
   ] },
   footer: '© 2026 Slovolov. Sva prava zadržana.',

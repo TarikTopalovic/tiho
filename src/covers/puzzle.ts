@@ -25,7 +25,7 @@ export function rng(seed: number) {
 
 /** Puts every word in the grid (long words first, crossing only where letters agree). Throws when one cannot fit,
  *  so a bad word list fails the unit test instead of silently shipping a puzzle with a missing word. */
-export function makePuzzle(words: string[], size: number, seed: number): Puzzle {
+export function makePuzzle(words: string[], size: number, seed: number, dirs: number[][] = DIRS): Puzzle {
   const rand = rng(seed)
   const grid: string[][] = Array.from({ length: size }, () => Array(size).fill(''))
   const placed: Placed[] = Array(words.length)
@@ -34,7 +34,7 @@ export function makePuzzle(words: string[], size: number, seed: number): Puzzle 
     const ls = letters(words[i])
     let done = false
     for (let t = 0; t < 600 && !done; t++) {
-      const [dr, dc] = DIRS[Math.floor(rand() * 8)]
+      const [dr, dc] = dirs[Math.floor(rand() * dirs.length)]
       const r = Math.floor(rand() * size), c = Math.floor(rand() * size)
       const er = r + dr * (ls.length - 1), ec = c + dc * (ls.length - 1)
       if (er < 0 || er >= size || ec < 0 || ec >= size) continue

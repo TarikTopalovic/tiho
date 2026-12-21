@@ -11,7 +11,7 @@ import { view as wordsearchView } from './covers/wordsearch.view'
 import { money, plural, Share } from './covers/ui'
 import type { Ctx, Line, View } from './covers/view'
 import AskPlace from './covers/AskPlace'
-import { ItemExtra, Pic } from './covers/Special'
+import { Pic } from './covers/Special'
 import { CityTag } from './covers/Weather'
 import { link as url, parse, type Route } from './covers/urls'
 import { placeOrder } from './order'
@@ -222,7 +222,6 @@ function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item
           )}
         </div>
       </div>
-      <ItemExtra i={i} />
       {i.sections?.map((s) => {
         const L = s.ordered ? 'ol' : 'ul'
         return <section key={s.title} className="cv-block"><h2>{s.title}</h2><L className={s.ordered ? 'cv-steps' : 'cv-bullets'}>{s.items.map((x) => <li key={x}>{x}</li>)}</L></section>
