@@ -1,7 +1,13 @@
 // The everyday sites Tiho hides behind. A different one shows on each visit, so the page never looks like
 // the same "special" site twice. Typing the secret word into any cover's search opens the help.
 import credits from '../credits.json'
-import type { Block } from './Blocks'
+import creditsRecipe from './credits-recipe.json'
+import creditsPizza from './credits-pizza.json'
+import creditsBoutique from './credits-boutique.json'
+import creditsWeather from './credits-weather.json'
+import creditsWordsearch from './credits-wordsearch.json'
+import creditsFootball from './credits-football.json'
+import type { Block } from './types'
 import { boutique } from './boutique'
 import { football } from './football'
 import { pizza } from './pizza'
@@ -54,5 +60,4 @@ export function pickCover(hash = ''): Cover {
 }
 
 // Photo authors: one file per cover (credits-<id>.json) next to the shared one.
-const more = import.meta.glob<Record<string, Credit>>('./credits-*.json', { eager: true, import: 'default' })
-export const allCredits: Record<string, Credit> = Object.assign({}, credits, ...Object.values(more))
+export const allCredits: Record<string, Credit> = { ...credits, ...creditsRecipe, ...creditsPizza, ...creditsBoutique, ...creditsWeather, ...creditsWordsearch, ...creditsFootball }
