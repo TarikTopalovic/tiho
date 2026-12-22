@@ -8,8 +8,7 @@ self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()))
 
 self.addEventListener('fetch', (e) => {
   const req = e.request
-  const url = new URL(req.url)
-  if (req.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return // answers of the server are never saved
+  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return
   if (req.mode === 'navigate') {
     // Pages: the network first, so a new version arrives at once; the saved copy of the page (or of the start page) when offline.
     e.respondWith(fetch(req).then((res) => {
@@ -21,7 +20,7 @@ self.addEventListener('fetch', (e) => {
   // Files have content hashes in their names, so a saved copy is always right (ignoreVary: the page saves its first files
   // itself, src/main.tsx, without the Origin header a module script sends, and a Vary: Origin answer would not match).
   e.respondWith(caches.match(req, { ignoreVary: true }).then((hit) => hit || fetch(req).then((res) => {
-    if (res.ok) { const copy = res.clone(); e.waitUntil(caches.open(CACHE).then((c) => c.put(req, copy))) }
+    if (res.ok && !/no-store/.test(res.headers.get('cache-control'))) { const copy = res.clone(); e.waitUntil(caches.open(CACHE).then((c) => c.put(req, copy))) }
     return res
   })))
 })
