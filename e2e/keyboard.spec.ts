@@ -55,7 +55,7 @@ test('the whole door and journey works with the keyboard alone', async ({ page }
   await page.locator('h1').focus()
   expect((await tabs(page, 1, 'Shift+Tab'))[0].text).toBe('Izlaz')
   expect((await tabs(page, 1, 'Shift+Tab'))[0].tag).toBe('select')
-  expect((await tabs(page, 1, 'Shift+Tab'))[0].text).toBe('Tiho')
+  expect((await tabs(page, 1, 'Shift+Tab'))[0].text).toBe('Početna') // the help's home button: no name on her screen
 
   // Enter on "No" opens the menu; its rows are reached top to bottom, each with a ring
   await page.getByRole('button', { name: 'Ne, ne trenutno' }).focus()
