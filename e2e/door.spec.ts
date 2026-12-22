@@ -93,7 +93,7 @@ test('the help hides while the window is not in front, and comes back', async ({
   await page.goto('/')
   await search(page, door)
   // The sign-up page is a page of the cover, so it stays; what was typed on it does not show.
-  const place = page.getByLabel('Adresa')
+  const place = page.locator('.su').getByLabel('Adresa')
   await place.fill('Zenica')
   await page.evaluate(() => dispatchEvent(new Event('blur')))
   await expect(place).toHaveCSS('color', 'rgba(0, 0, 0, 0)')
