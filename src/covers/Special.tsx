@@ -4,7 +4,10 @@ import { useMemo, useRef, useState } from 'react'
 import type { Item } from '.'
 import { describe } from './forecast'
 import Icon from './Icons'
+import CalcTool from './CalcTool'
+import CalendarMonth from './CalendarMonth'
 import { cellsOf, line, makePuzzle, wordAt, type Cell } from './puzzle'
+import SudokuBoard from './SudokuBoard'
 import { deg, useForecasts } from './useForecasts'
 
 /** The picture of an item that has no photo: its icon, and for a city the current weather. */
@@ -77,5 +80,8 @@ function PuzzleGame({ p }: { p: NonNullable<Item['puzzle']> }) {
 /** What a page adds under its text, by kind of item. */
 export function ItemExtra({ i }: { i: Item }) {
   if (i.puzzle) return <PuzzleGame key={i.slug} p={i.puzzle} />
+  if (i.sudoku) return <SudokuBoard key={i.slug} {...i.sudoku} />
+  if (i.calc) return <CalcTool key={i.slug} kind={i.calc} />
+  if (i.month !== undefined) return <CalendarMonth key={i.slug} month={i.month} />
   return null
 }

@@ -1,10 +1,10 @@
 import type { Cover } from '.'
 
 export const football: Cover = {
-  id: 'football', path: 'clanak', title: 'Dvanaesti igrač – blog o fudbalu iz BiH', icon: '⚽', brand: 'Dvanaesti igrač', tagline: 'Blog o fudbalu iz Bosne i Hercegovine',
+  id: 'football', path: 'clanak', title: 'Dvanaesti igrač – blog o fudbalu iz BiH', brand: 'Dvanaesti igrač', tagline: 'Blog o fudbalu iz Bosne i Hercegovine',
   cats: ['Historija', 'Igrači', 'Pravila', 'Za djecu'], unit: ['članak', 'članka', 'članaka'],
-  kicker: 'Sjeverna Amerika 2026.', hero: 'Ljeto koje nismo spavali: Zmajevi na Svjetskom prvenstvu 2026.', heroSlug: 'zmajevi-2026', cta: 'Pročitaj članak',
-  heroText: 'Penali u Cardiffu i Zenici, bod protiv Kanade, tri gola Kataru i prvi put u nokaut fazi. Sve po redu, dok još pamtimo detalje.',
+  shell: 'portal', mark: ['12', '#12703a', '#fff'],
+  hero: { slug: 'zmajevi-2026', title: 'Ljeto koje nismo spavali: Zmajevi na Svjetskom prvenstvu 2026.', text: 'Penali u Cardiffu i Zenici, bod protiv Kanade, tri gola Kataru i prvi put u nokaut fazi. Sve po redu, dok još pamtimo detalje.', cta: 'Pročitaj članak' },
   section: 'Najnoviji članci', search: 'Traži članak, igrača ili klub…',
   items: [
     {

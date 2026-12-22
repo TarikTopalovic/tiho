@@ -1006,13 +1006,12 @@ const pages: NonNullable<Cover['pages']> = [
 ]
 
 export const recipe: Cover = {
-  id: 'recipe', path: 'recept', title: 'Domaća kuhinja – recepti kao kod nane', icon: '🥧', brand: 'Domaća kuhinja', tagline: 'Recepti kao kod nane',
+  id: 'recipe', path: 'recept', title: 'Domaća kuhinja – recepti kao kod nane', brand: 'Domaća kuhinja', tagline: 'Recepti kao kod nane',
   cats: ['Pite', 'Glavna jela', 'Peciva', 'Kolači', 'Napici'], unit: ['recept', 'recepta', 'recepata'],
-  kicker: 'Recept sedmice', hero: 'Zeljanica kao nekad', heroSlug: 'zeljanica', cta: 'Pogledaj recept',
-  heroText: 'Tanke jufke, svježi sir i mladi špinat. Korak po korak, s naninim trikom za hrskave rubove.',
+  shell: 'blog', mark: ['D', '#a8431f', '#fff', true],
+  hero: { slug: 'zeljanica', title: 'Zeljanica kao nekad', text: 'Tanke jufke, svježi sir i mladi špinat. Korak po korak, s naninim trikom za hrskave rubove.', cta: 'Pogledaj recept' },
   section: 'Najnoviji recepti', search: 'Traži recept ili sastojak…',
   items: [...pite, ...glavna, ...peciva, ...kolaci, ...napici],
-  perks: ['Svi recepti isprobani u našoj kuhinji', 'Novi recept svake sedmice', 'Recepte šalju i čitaoci'],
   home, pages,
   catText: {
     'Pite': 'Pite su kod nas glavna stvar i razlog što ova stranica uopće postoji. Zeljanica, sirnica, krompiruša i Burek prave se od istih kora, a razlikuju se po filu i po tome koliko strpljenja imate. Sve se peku u tankoj tepsiji na visokoj temperaturi i obavezno odmaraju pod krpom. Ako radite prvi put, krenite od krompiruše, najteže ju je pokvariti.',

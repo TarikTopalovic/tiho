@@ -67,7 +67,7 @@ const items: Item[] = [
       quotes('Recenzije', [['Ena S.', 'Prala sam ih šest puta i đon se drži.', 'august 2026.'], ['Naida F.', 'Idu uz haljine i uz trenerku, zato su mi najnošenije.', 'juni 2026.'], ['Mia Đ.', 'Pertle su kratke za moj način vezanja, zamijenila sam ih dužim.', 'juli 2026.']]),
       text('Kome ne bismo preporučili', 'Ako cijeli dan hodate po betonu, tanki đon će se osjetiti u petama. Tada uzmite par s debljim uloškom ili umetnite gelski. I ko ih nosi bez čarapa, neka ih pere češće i mijenja uloške jednom godišnje, miris je najčešći razlog zbog kojeg patike završe u kanti prije vremena.'),
     ] }),
-  item({ slug: 'torba-smeda', img: 'handbag', name: 'Kožna torba Smeđa', cat: 'Torbe', price: 189, desc: 'Ručni rad, prirodna koža.',
+  item({ slug: 'torba-smeda', img: 'boutique-torba', name: 'Kožna torba Smeđa', cat: 'Torbe', price: 189, desc: 'Ručni rad, prirodna koža.',
     intro: 'Torba za svaki dan, šivena ručno od prirodno štavljene kože. S godinama dobija lijepu patinu. Pravi je majstor koji u radionici radi sam i mjesečno nam donese šest do osam komada, pa nas ponekad i mjesec dana nema.',
     facts: [['Materijal', 'prirodna koža'], ['Dimenzije', '30 × 24 × 10 cm'], ['Ručka', 'kratka i dugi remen'], ['Unutra', 'džep na patent i dva otvorena'], ['Šifra', 'LN-3107']],
     blocks: [
@@ -144,7 +144,7 @@ const items: Item[] = [
       quotes('Ko ga nosi', [['Lamija T.', 'Nosim ga preko kose kad kiši, a kožna jakna ostane suha kod vrata.', 'maj 2026.'], ['Senka R.', 'Kupila kao poklon, pa otišla po jedan i za sebe.', 'februar 2026.'], ['Aida K.', 'Boje se nisu pustile na prvom pranju, iako sam strepila.', 'juli 2026.']]),
       faq('Česta pitanja', [['Zašto je na sniženju?', 'Ostale su posljednje boje iz proljetne serije.'], ['Može li se vratiti ako je poklon?', 'Može, 14 dana, uz neoštećenu etiketu.'], ['Koliko je širok raširen?', 'Četrdeset i pet centimetara, dovoljno da prekrije ramena preklopljen jednom.']]),
     ] }),
-  item({ slug: 'poklon-bon', img: 'scarf', name: 'Poklon bon 20 KM', cat: 'Dodaci', price: 20, desc: 'Vrijedi u svim našim prodavnicama.', order: true,
+  item({ slug: 'poklon-bon', img: 'boutique-poklon', name: 'Poklon bon 20 KM', cat: 'Dodaci', price: 20, desc: 'Vrijedi u svim našim prodavnicama.', order: true,
     intro: 'Poklon bon za sve koji ne znaju šta odabrati. Vrijedi godinu dana od dana kupovine. Dobija se na tvrdom papiru, u maloj smeđoj koverti, s rukom ispisanim imenom ako to želite.',
     facts: [['Vrijednost', '20 KM'], ['Vrijedi', '12 mjeseci'], ['Gdje', 'Sarajevo i Zenica'], ['Šifra', 'LN-9020']],
     blocks: [
@@ -333,11 +333,11 @@ const pages: NonNullable<Cover['pages']> = [
 ]
 
 export const boutique: Cover = {
-  id: 'boutique', path: 'proizvod', title: 'LANA – obuća, torbe i dodaci', icon: '👜', brand: 'LANA', tagline: 'Obuća · Torbe · Dodaci',
+  id: 'boutique', path: 'proizvod', title: 'LANA – obuća, torbe i dodaci', brand: 'LANA', tagline: 'Obuća · Torbe · Dodaci',
   strip: 'Jesensko sniženje: do −30% na odabrane modele',
   cats: ['Obuća', 'Torbe', 'Odjeća', 'Dodaci'], unit: ['proizvod', 'proizvoda', 'proizvoda'],
-  kicker: 'Jesen / Zima 2026', hero: 'Nova kolekcija je stigla', heroSlug: 'cizme', cta: 'Pogledaj kolekciju',
-  heroText: 'Kožne čizme, tople torbe i šalovi u bojama jeseni. Besplatna dostava iznad 100 KM.',
+  shell: 'shop', mark: ['L', '#151515', '#fff'], place: 'Dozvoli lokaciju da ti kažemo kad paket stiže do tebe.',
+  hero: { slug: 'cizme', title: 'Nova kolekcija je stigla', text: 'Kožne čizme, tople torbe i šalovi u bojama jeseni. Besplatna dostava iznad 100 KM.', cta: 'Pogledaj kolekciju' },
   section: 'Izdvojeno', search: 'Traži proizvod…', items, home, pages,
   catText: {
     'Obuća': 'Četiri modela koja smo ove sezone zadržali: čizme na vezanje, gležnjače, mokasine i platnene patike. Brojevi od 36 do 41. Sve smo ih nosili prije nego što su stigle na policu, i za svaku znamo gdje može žuljati. Ako se dvoumite između dva broja, pogledajte dužinu uloška u opisu ili dođite da probate s čarapama koje nosite.',
@@ -345,7 +345,7 @@ export const boutique: Cover = {
     'Odjeća': 'Odjeće držimo malo i biramo komade koji traju: vuneni kaput s prugama i debeli džemper s pletenicama. Veličine od XS do XL, s mjerama samog komada u opisu. Oba se njeguju pažljivo, kaput na hemijskom, džemper ručno i sušenjem na ravnom.',
     Dodaci: 'Sitnice koje prave razliku i najčešći su poklon: šalovi od svile, šešir, sat, naočale, kaiševi, rukavice i poklon bon. Većinu od ovoga spakujemo u smeđi papir s trakom bez doplate. Za kožne stvari vrijedi isto pravilo kao za torbe, tanka mast jednom godišnje.',
   },
-  perks: ['Besplatna dostava iznad 100 KM', 'Povrat u roku od 14 dana', 'Plaćanje pouzećem'],
+  info: { lines: ['Besplatna dostava iznad 100 KM', 'Povrat u roku od 14 dana', 'Plaćanje pouzećem'] },
   about: { title: 'O nama', text: [
     'LANA je mala porodična radnja koja od 2015. bira obuću, torbe i dodatke koji traju više od jedne sezone. Otvorile smo je u Sarajevu, Nada i Amra, majka i kćerka, a ime je po Nadinoj baki, koja je imala jedan par cipela za svadbe i njegovala ga trideset godina.',
     'Svaki komad prije prodaje sami isprobamo. Ako vam nešto ne odgovara, vraćate ga u roku od 14 dana bez objašnjenja.',

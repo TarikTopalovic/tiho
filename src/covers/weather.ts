@@ -508,10 +508,10 @@ const pages: { slug: string; title: string; blocks: Block[] }[] = [
 ]
 
 export const weather: Cover = {
-  id: 'weather', path: 'grad', title: 'Vremenar – vrijeme u Bosni i Hercegovini', icon: '⛅', brand: 'Vremenar', tagline: 'Vrijeme za cijelu Bosnu i Hercegovinu',
+  id: 'weather', path: 'grad', title: 'Vremenar – vrijeme u Bosni i Hercegovini', brand: 'Vremenar', tagline: 'Vrijeme za cijelu Bosnu i Hercegovinu',
   cats: ['Sjever', 'Centar', 'Jug'], unit: ['grad', 'grada', 'gradova'],
-  kicker: 'Prognoza za sedam dana', hero: 'Vrijeme u Sarajevu', heroSlug: 'sarajevo', cta: 'Pogledaj prognozu',
-  heroText: 'Temperatura, padavine i vjetar za narednih sedam dana. Prognoze se osvježavaju svaki put kad otvoriš stranicu.',
+  shell: 'tool', mark: ['V', '#0b5ea8', '#fff'], place: 'Dozvoli lokaciju i vidi prognozu tačno za mjesto na kojem si.',
+  hero: { slug: 'sarajevo', title: 'Vrijeme u Sarajevu', text: 'Temperatura, padavine i vjetar za narednih sedam dana. Prognoze se osvježavaju svaki put kad otvoriš stranicu.', cta: 'Pogledaj prognozu' },
   section: 'Gradovi', search: 'Traži grad…',
   items: CITIES.map((c, city) => {
     const d = cities[c.slug]

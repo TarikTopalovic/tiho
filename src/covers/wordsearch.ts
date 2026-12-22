@@ -480,10 +480,10 @@ const items: Item[] = sets.map(([cat, name, words], i) => {
 })
 
 export const wordsearch: Cover = {
-  id: 'wordsearch', path: 'osmosmjerka', title: 'Slovolov – osmosmjerke za svaki dan', icon: '🔤', brand: 'Slovolov', tagline: 'Osmosmjerke za svaki dan',
+  id: 'wordsearch', path: 'osmosmjerka', title: 'Slovolov – osmosmjerke za svaki dan', brand: 'Slovolov', tagline: 'Osmosmjerke za svaki dan',
   cats: ['Voće', 'Gradovi BiH', 'Životinje'], unit: ['osmosmjerka', 'osmosmjerke', 'osmosmjerki'],
-  kicker: 'Osmosmjerka dana', hero: 'Voće: pronađi svih osam riječi', heroSlug: 'voce-1', cta: 'Igraj odmah',
-  heroText: 'Jabuka, kruška, šljiva… Riječi se kriju u svim smjerovima. Za ovu osmosmjerku ti treba desetak minuta i malo strpljenja.',
+  shell: 'tool', mark: ['S', '#c2321f', '#fff'],
+  hero: { slug: 'voce-1', title: 'Osmosmjerka dana: voće', text: 'Riječi se kriju u svim smjerovima, i unazad. Za ovu ti treba desetak minuta.', cta: 'Igraj' },
   section: 'Sve osmosmjerke', search: 'Traži osmosmjerku ili temu…',
   items, home, pages,
   catText: {

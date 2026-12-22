@@ -28,7 +28,7 @@ export default function Blocks({ blocks, cover }: { blocks?: Block[]; cover: str
         })}</div>
       </>}
       {b.type === 'gallery' && <div className="cv-gallery">{b.items.map(([img, cap]) => <figure key={img + cap}><img src={`/img/${img}.jpg`} alt={cap} loading="lazy" /><figcaption>{cap}</figcaption></figure>)}</div>}
-      {b.type === 'quotes' && <ul className="cv-quotes">{b.items.map(([who, text, meta]) => <li key={who + text}><p>{text}</p><small>{who}{meta && ` · ${meta}`}</small></li>)}</ul>}
+      {b.type === 'quotes' && <ul className="cv-quotes">{b.items.map(([who, text, meta]) => <li key={who + text} className={meta === 'odgovor' ? 'reply' : undefined}><b>{who}</b>{meta && meta !== 'odgovor' && <small>{meta}</small>}<p>{text}</p></li>)}</ul>}
     </section>
   ))
 }

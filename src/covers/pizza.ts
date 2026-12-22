@@ -62,7 +62,7 @@ const items: Item[] = [
       ]),
     ],
   }),
-  pie('capricciosa', 'capricciosa', 'Capricciosa', 12, 'Šunka, gljive, artičoke, masline.', 'gluten, mlijeko',
+  pie('capricciosa', 'pizza-parcad', 'Capricciosa', 12, 'Šunka, gljive, artičoke, masline.', 'gluten, mlijeko',
     ['pelat', 'mozzarella', 'pileća šunka', 'šampinjoni', 'artičoke iz ulja', 'crne masline bez koštica'], {
     intro: 'Capricciosa je klasik koji svaka pizzerija pravi malo drugačije, pa i mi. Kod nas ima pet stvari preko pelata i nijedna nije tu reda radi. Artičoke i masline daju slano-kiselu notu koju druge pizze na meniju nemaju.',
     blocks: [
@@ -603,18 +603,18 @@ pages.find((p) => p.slug === 'pitanja')!.blocks.push(text('Još jedno koje čuje
 pages.find((p) => p.slug === 'kontakt')!.blocks.push(text('Zaboravljene stvari', 'Kišobrane, kape i jednu dječiju cipelu čuvamo iza pulta mjesec dana. Poslije toga ih damo dalje.'))
 
 export const pizza: Cover = {
-  id: 'pizza', path: 'jelo', title: 'Pizzeria Bašta – pizza iz krušne peći', icon: '🍕', brand: 'Pizzeria Bašta', tagline: 'Pizza iz krušne peći',
+  id: 'pizza', path: 'jelo', title: 'Pizzeria Bašta – pizza iz krušne peći', brand: 'Pizzeria Bašta', tagline: 'Pizza iz krušne peći',
   strip: 'Utorkom i četvrtkom: dvije velike pizze, treća gratis',
   cats: ['Pizze', 'Tjestenina', 'Deserti'], unit: ['jelo', 'jela', 'jela'],
-  kicker: 'Ponuda dana', hero: 'Dvije pizze, treća gratis', heroSlug: 'margherita', cta: 'Pogledaj ponudu',
-  heroText: 'Svaki utorak i četvrtak. Tijesto odmara 48 sati, a peć gori na bukovim drvima.',
+  shell: 'local', mark: ['B', '#c8102e', '#fff'], place: 'Dozvoli lokaciju da vidimo dostavljamo li do tebe.',
+  hero: { slug: 'margherita', title: 'Dvije pizze, treća gratis', text: 'Svaki utorak i četvrtak. Tijesto odmara 48 sati, a peć gori na bukovim drvima.', cta: 'Naruči' },
   section: 'Meni', search: 'Traži jelo…', items, home, pages,
   catText: {
     Pizze: 'Sve pizze, osim calzona, pravimo u tri veličine: 26, 32 i 42 cm. Tijesto je isto za sve i odmaralo je dva dana, a peče se oko minut i po na bukovoj vatri. Cijena na kartici je za malu. Srednja je 4 KM više, porodična 9 KM. Ako se dvoumite, za dvoje uzmite porodičnu napola.',
     Tjestenina: 'Tri jela od tijesta koje nije pizza, i sva tri pravimo sami. Listove za lazanje i trake razvlačimo ujutro, njoke utorkom, četvrtkom i subotom. Porcije su pošteno velike i kuhaju se po narudžbi, pa računajte na deset do dvadeset minuta. Parmezan donosimo posebno.',
     Deserti: 'Dva deserta i nijedan kupljen gotov. Tiramisu se slaže dan ranije, panna cotta također, pa kad nestanu do večeri, novih nema do sutra. Voće na panna cotti ide po sezoni. Za rođendane pravimo tiramisu u velikoj posudi, uz narudžbu dva dana unaprijed.',
   },
-  perks: ['Dostava po gradu 30–45 min', 'Krušna peć na bukova drva', 'Otvoreno svaki dan 10–23 h'],
+  info: { hours: [['Svaki dan', '10–23 h'], ['Posljednja dostava', '22.30 h']], lines: ['Dostava po gradu 30 do 45 minuta', 'Krušna peć na bukova drva'] },
   list: { title: 'Pića', rows: [['Domaći sok od bazge 0,3 l', '3,50 KM'], ['Limunada s mentom 0,4 l', '4,00 KM'], ['Coca-Cola 0,33 l', '3,00 KM'], ['Kisela voda 0,25 l', '2,50 KM'], ['Voda 0,75 l', '3,00 KM'], ['Espresso', '2,00 KM'], ['Turska kafa', '2,00 KM']] },
   about: { title: 'O nama', text: [
     'Pizzeria Bašta radi od 2011. godine. Tijesto pravimo svaki dan od italijanskog brašna tip 00 i ostavljamo ga da odmara 48 sati. Sir je s lokalnih farmi, a pelat stiže iz Italije. Peć je na bukova drva, pa svaka pizza ima malo dima i hrskave rubove.',

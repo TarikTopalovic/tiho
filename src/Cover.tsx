@@ -2,25 +2,31 @@ import { useEffect, useState } from 'react'
 import Blocks from './covers/Blocks'
 // Each cover's own styles for the long sections. Imported here, not in the data files: the server reads those in plain Node.
 import './covers/boutique.css'
+import './covers/calc.css'
+import './covers/calendar.css'
 import './covers/football.css'
 import './covers/pizza.css'
 import './covers/recipe.css'
+import './covers/sudoku.css'
 import './covers/weather.css'
 import './covers/wordsearch.css'
+import './covers/shells/shells.css'
 import { allCredits, type Cover as C, type Item } from './covers'
 import AskPlace from './covers/AskPlace'
-import { ItemExtra, Pic } from './covers/Special'
-import { CityForecast, CityTag, WeatherHero } from './covers/WeatherParts'
 import { CITIES } from './covers/forecast'
-import { link as url, parse, type Route } from './covers/urls'
+import { SHELLS } from './covers/shells'
+import { money, plural } from './covers/shells/format'
+import { Crumbs, Pic, type Kit } from './covers/shells/kit'
+import { ItemExtra } from './covers/Special'
+import { link as url, parse } from './covers/urls'
+import { CityForecast } from './covers/WeatherParts'
 import { placeOrder } from './order'
 
-// A small, real-looking site: every link goes somewhere and every page has its own address (#/...),
-// title and Back button, the way a normal recipe blog or web shop behaves.
+// A small, real-looking site: every link goes somewhere and every page has its own address, title and Back button.
+// This file is what all covers share (the address, the basket, the search that is also the door, and the pages
+// every site has); how a page is laid out is up to the cover's shell (covers/shells): a blog, a shop, a local
+// business, a portal or a tool.
 const norm = (s: string) => s.trim().toLowerCase()
-const money = (n: number) => n.toFixed(2).replace('.', ',') + ' KM'
-const plural = (n: number, [one, few, many]: [string, string, string]) =>
-  `${n} ${n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many}`
 const words = (i: Item) => [i.name, i.desc, i.cat, i.intro, ...(i.puzzle?.words ?? []), ...(i.sections ?? []).flatMap((s) => s.items)].join(' ').toLowerCase()
 
 type Line = { key: string; item: Item; opt?: string; unit: number; qty: number }
@@ -35,8 +41,8 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
   const [q, setQ] = useState('')
   const [cart, setCart] = useState<Line[]>(() => (typeof sessionStorage === 'undefined' ? [] : saved(c)))
   useEffect(() => { if (cart.length) sessionStorage.setItem('korpa-' + c.id, JSON.stringify(cart)); else sessionStorage.removeItem('korpa-' + c.id) }, [cart, c])
-  const link = (r: Route) => url(c.path, r)
   const find = (slug: string) => c.items.find((i) => i.slug === slug)
+  const S = SHELLS[c.shell]
 
   const item = route.p === 'item' ? find(route.v) : undefined
   const info = route.p === 'info' ? c.pages?.find((x) => x.slug === route.v) : undefined
@@ -55,7 +61,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
     if (door === 'open') setQ('')
     // 'unchecked': the help file didn't load, so this may be the word. A search would write it into the address bar,
     // the title and the history, so nothing happens; the next try loads the file again.
-    else if (door === 'search') location.assign(link({ p: 'search', v }))
+    else if (door === 'search') location.assign(url(c.path, { p: 'search', v }))
   }
 
   function add(i: Item, opt?: { name: string; add?: number }) {
@@ -64,49 +70,42 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
       ? cs.map((l) => (l.key === key ? { ...l, qty: l.qty + 1 } : l))
       : [...cs, { key, item: i, opt: opt?.name, unit: (i.price ?? 0) + (opt?.add ?? 0), qty: 1 }])
   }
-  const count = cart.reduce((n, l) => n + l.qty, 0)
 
-  // plain render helpers (not components), so typing in the search doesn't remount the grid
-  const card = (i: Item) => (
-    <a className="cv-card" key={i.slug} href={link({ p: 'item', v: i.slug })}>
-      <span className="cv-card-img">{i.img ? <img src={`/img/${i.img}.jpg`} alt={i.name} loading="lazy" /> : <Pic i={i} />}{i.city !== undefined && <CityTag city={i.city} />}{i.badge && <span className="cv-badge">{i.badge}</span>}</span>
-      <span className="cv-card-body">
-        <span className="cv-card-name">{i.name}</span>
-        {i.price != null
-          ? <span className="cv-price">{money(i.price)}{i.old && <s>{money(i.old)}</s>}</span>
-          : <span className="cv-card-meta">{i.meta}{i.rating != null && ` · ★ ${i.rating.toFixed(1).replace('.', ',')}`}</span>}
-        <span className="cv-card-desc">{i.desc}</span>
-      </span>
-    </a>
-  )
-  const grid = (items: Item[]) => <div className="cv-grid">{items.map(card)}</div>
-  const crumbs = (trail: [string, string?][]) => (
-    <nav className="cv-crumbs" aria-label="Putanja">
-      <a href={link({ p: 'home' })}>Početna</a>
-      {trail.map(([t, h]) => <span key={t}><span aria-hidden="true">/</span>{h ? <a href={h}>{t}</a> : <span>{t}</span>}</span>)}
-    </nav>
-  )
+  // The pieces every page shares; `body` (this address's page) is added once it is known, below.
+  const k: Kit = {
+    c, route, find, link: (r) => url(c.path, r), count: cart.reduce((n, l) => n + l.qty, 0), add: (i) => add(i), body: null, credits: photos.length > 0,
+    ask: c.place ? <AskPlace text={c.place} /> : null,
+    search: (
+      <form className="cv-search" role="search" method="dialog" onSubmit={submit}>
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={c.search} aria-label={c.search} autoComplete="off" enterKeyHint="search" />
+        <button type="submit" aria-label="Traži">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m20 20-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+        </button>
+      </form>
+    ),
+  }
+  const crumbs = (trail: [string, string?][]) => <Crumbs k={k} trail={trail} />
+  const related = (i: Item) => [...c.items.filter((x) => x.cat === i.cat && x !== i), ...c.items.filter((x) => x.cat !== i.cat)].slice(0, 4)
 
-  let body: React.ReactNode
-  if (route.p === 'item' && item && item.city !== undefined) body = (
+  let body: React.ReactNode = null
+  if (item && item.city !== undefined) body = (
     <article className="cv-section">
-      {crumbs([[item.cat, link({ p: 'cat', v: item.cat })], [item.name]])}
+      {crumbs([[item.cat, k.link({ p: 'cat', v: item.cat })], [item.name]])}
       <header className="wx-banner">
         <img src={`/img/${item.img}.jpg`} alt={item.name} />
-        <div><h1>{item.name}</h1><p>{item.cat} · {CITIES[item.city].alt} m nadmorske visine</p></div>
+        <div><h1>{item.name}</h1><p>{item.cat}, {CITIES[item.city].alt} m nadmorske visine</p></div>
       </header>
       <CityForecast city={item.city} />
       <section className="cv-block">
         <h2>O gradu</h2>
         <p className="cv-lead">{item.intro}</p>
-        <dl className="cv-facts">{item.facts!.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <dl className="cv-facts">{item.facts!.map(([f, v]) => <div key={f}><dt>{f}</dt><dd>{v}</dd></div>)}</dl>
       </section>
       <Blocks cover={c.path} blocks={item.blocks} />
-      <section className="cv-section"><h2>Drugi gradovi</h2>{grid(c.items.filter((x) => x !== item).slice(0, 4))}</section>
+      <section className="cv-section"><h2>Drugi gradovi</h2><S.List k={k} items={c.items.filter((x) => x !== item).slice(0, 4)} /></section>
     </article>
   )
-  else if (route.p === 'item' && item) body = <ItemPage key={item.slug} i={item} c={c} add={add} crumbs={crumbs([[item.cat, link({ p: 'cat', v: item.cat })], [item.name]])}
-    related={grid([...c.items.filter((x) => x.cat === item.cat && x !== item), ...c.items.filter((x) => x.cat !== item.cat)].slice(0, 4))} />
+  else if (item) body = <ItemPage key={item.slug} i={item} c={c} add={add} crumbs={crumbs([[item.cat, k.link({ p: 'cat', v: item.cat })], [item.name]])} related={<S.List k={k} items={related(item)} />} />
   else if (route.p === 'cat' || route.p === 'search') {
     const list = route.p === 'cat' ? c.items.filter((i) => i.cat === route.v) : c.items.filter((i) => words(i).includes(norm(route.v)))
     body = (
@@ -117,7 +116,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
           <span className="cv-count">{plural(list.length, c.unit)}</span>
         </div>
         {route.p === 'cat' && c.catText?.[route.v] && <p className="cv-prose">{c.catText[route.v]}</p>}
-        {list.length ? grid(list) : <p className="cv-none">Nema rezultata. Probaj drugu riječ ili pogledaj <a href={link({ p: 'home' })}>sve {c.unit[2]}</a>.</p>}
+        {list.length ? <S.List k={k} items={list} /> : <p className="cv-none">Nema rezultata. Probaj drugu riječ ili pogledaj <a href={k.link({ p: 'home' })}>sve {c.unit[2]}</a>.</p>}
       </section>
     )
   } else if (route.p === 'about') body = (
@@ -128,76 +127,12 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
     <section className="cv-section cv-prose">
       {crumbs([['Fotografije']])}<h1>Fotografije</h1>
       <p>Fotografije su s Wikimedia Commons, pod slobodnim licencama.</p>
-      <ul className="cv-credits">{photos.map(([img, name]) => { const k = allCredits[img]; return k && <li key={img}><a href={k.url} rel="noreferrer noopener" target="_blank">{name}</a><span>{k.author} · {k.license}</span></li> })}</ul>
+      <ul className="cv-credits">{photos.map(([img, name]) => { const f = allCredits[img]; return f && <li key={img}><a href={f.url} rel="noreferrer noopener" target="_blank">{name}</a><span>{f.author}, {f.license}</span></li> })}</ul>
     </section>
   )
   else if (route.p === 'cart' && c.shop) body = <CartPage c={c} cart={cart} setCart={setCart} crumbs={crumbs([['Korpa']])} onDoor={onDoor} />
-  else body = (
-    <>
-      {c.id === 'weather' ? <WeatherHero link={(v) => link({ p: 'item', v })} /> : <a className="cv-hero" href={link({ p: 'item', v: c.heroSlug })}>
-        {find(c.heroSlug)!.img ? <img src={`/img/${find(c.heroSlug)!.img}.jpg`} alt="" /> : <span className="cv-hero-art">{find(c.heroSlug)!.puzzle ? [...find(c.heroSlug)!.cat.toUpperCase()].slice(0, 6).map((l, n) => <span key={n}>{l}</span>) : <Pic i={find(c.heroSlug)!} size={96} />}</span>}
-        <span className="cv-hero-text">
-          <span className="cv-kicker">{c.kicker}</span>
-          <span className="cv-h1">{c.hero}</span>
-          <span className="cv-lead">{c.heroText}</span>
-          <span className="cv-cta">{c.cta}</span>
-        </span>
-      </a>}
-      {c.perks && <ul className="cv-perks">{c.perks.map((p) => <li key={p}>{p}</li>)}</ul>}
-      <section className="cv-section"><h2>{c.section}</h2>{grid(c.items)}</section>
-      {c.list && (
-        <section className="cv-section">
-          <h2>{c.list.title}</h2>
-          <ul className="cv-list">{c.list.rows.map(([a, b]) => <li key={a}><span>{a}</span><b>{b}</b></li>)}</ul>
-        </section>
-      )}
-      <Blocks cover={c.path} blocks={c.home} />
-      <section className="cv-about"><h2>{c.about.title}</h2><p>{c.about.text[0]}</p><a href={link({ p: 'about' })}>Pročitaj više</a></section>
-    </>
-  )
 
-  return (
-    <div className={`cover c-${c.id}`}>
-      {c.strip && <div className="cv-strip">{c.strip}</div>}
-      <header className="cv-head">
-        <div className="cv-bar">
-          <a className="cv-brand" href={link({ p: 'home' })}>{c.brand}</a>
-          <span className="cv-tag">{c.tagline}</span>
-          {c.shop && (
-            <a className="cv-cart" href={link({ p: 'cart' })} aria-label={`Korpa, ${count}`}>
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" d="M5 8h14l-1.2 11H6.2zM9 8a3 3 0 0 1 6 0" /></svg>
-              {count > 0 && <span className="cv-dot">{count}</span>}
-            </a>
-          )}
-        </div>
-        <nav className="cv-nav">
-          {c.cats.map((n) => <a key={n} href={link({ p: 'cat', v: n })} className={route.p === 'cat' && route.v === n ? 'on' : ''}>{n}</a>)}
-          <a href={link({ p: 'about' })} className={route.p === 'about' ? 'on' : ''}>O nama</a>
-        </nav>
-        <form className="cv-search" role="search" method="dialog" onSubmit={submit}>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={c.search} aria-label={c.search} autoComplete="off" enterKeyHint="search" />
-          <button type="submit" aria-label="Traži">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m20 20-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
-          </button>
-        </form>
-      </header>
-
-      <main className="cv-main">
-        <AskPlace text={c.id === 'weather' ? 'Dozvoli lokaciju i vidi prognozu tačno za mjesto na kojem si.' : 'Dozvoli lokaciju da ti prikažemo sadržaj za tvoj kraj.'} />
-        {body}
-      </main>
-
-      <footer className="cv-foot">
-        <div className="cv-foot-cols">
-          <div className="cv-foot-brand"><b>{c.brand}</b><span>{c.tagline}</span><span>{c.about.text[0]}</span></div>
-          <nav aria-label="Kategorije"><b>Kategorije</b>{c.cats.map((n) => <a key={n} href={link({ p: 'cat', v: n })}>{n}</a>)}</nav>
-          <nav aria-label="Popularno"><b>Popularno</b>{c.items.slice(0, 6).map((i) => <a key={i.slug} href={link({ p: 'item', v: i.slug })}>{i.name}</a>)}</nav>
-          <nav aria-label="Informacije"><b>Informacije</b><a href={link({ p: 'about' })}>O nama</a>{c.pages?.map((p) => <a key={p.slug} href={link({ p: 'info', v: p.slug })}>{p.title}</a>)}{photos.length > 0 && <a href={link({ p: 'photos' })}>Fotografije</a>}</nav>
-        </div>
-        <div className="cv-foot-end"><span>{c.footer}</span><a href={link({ p: 'home' })}>Početna stranica</a></div>
-      </footer>
-    </div>
-  )
+  return <div className={`cover c-${c.id} sh-${c.shell}`}><S.Page k={{ ...k, body }} /></div>
 }
 
 function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item, o?: { name: string; add?: number }) => void; crumbs: React.ReactNode; related: React.ReactNode }) {
@@ -205,28 +140,34 @@ function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item
   const [added, setAdded] = useState(false)
   const [shared, setShared] = useState('')
   const o = i.options?.values[opt]
+  const play = !!(i.puzzle || i.sudoku || i.calc || i.month !== undefined) // a page that is a game or a tool shows that, not a picture
   return (
     <article className="cv-section">
       {crumbs}
-      <div className={`cv-item${i.puzzle ? ' solo' : ''}`}>
-        {i.img ? <img className="cv-item-img" src={`/img/${i.img}.jpg`} alt={i.name} /> : !i.puzzle && <span className="cv-item-img cv-item-art"><Pic i={i} size={96} /></span>}
+      <div className={`cv-item${play && !i.img ? ' solo' : ''}`}>
+        {i.img ? <img className="cv-item-img" src={`/img/${i.img}.jpg`} alt={i.name} /> : !play && <span className="cv-item-img cv-item-art"><Pic i={i} /></span>}
         <div className="cv-item-info">
           {i.badge && <span className="cv-chip">{i.badge}</span>}
           <h1>{i.name}</h1>
-          {i.by && <p className="cv-byline">{i.rating != null && `★ ${i.rating.toFixed(1).replace('.', ',')} (${i.reviews} ocjena) · `}{i.by} · {i.date}</p>}
+          {(i.by || i.date) && (
+            <p className="cv-byline">
+              {i.by && <span>{i.by}</span>}{i.date && <span>{i.date}</span>}{c.shell === 'portal' && i.meta && <span>{i.meta}</span>}
+              {i.rating != null && <span>Ocjena {i.rating.toFixed(1).replace('.', ',')} od 5 ({i.reviews} ocjena)</span>}
+            </p>
+          )}
           {i.price != null && <p className="cv-price big">{money(i.price + (o?.add ?? 0))}{i.old && <s>{money(i.old)}</s>}</p>}
           {i.intro && <p className="cv-lead">{i.intro}</p>}
-          {i.facts && <dl className="cv-facts">{i.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+          {i.facts && <dl className="cv-facts">{i.facts.map(([f, v]) => <div key={f}><dt>{f}</dt><dd>{v}</dd></div>)}</dl>}
           {i.options && (
             <fieldset className="cv-opts">
               <legend>{i.options.label}</legend>
               <div>{i.options.values.map((v, n) => <button type="button" key={v.name} className={n === opt ? 'on' : ''} aria-pressed={n === opt} onClick={() => setOpt(n)}>{v.name}</button>)}</div>
             </fieldset>
           )}
-          {c.shop && (
+          {c.shop && i.price != null && (
             <div className="cv-buy">
               <button type="button" className="cv-cta" onClick={() => { add(i, o); setAdded(true) }}>{c.shop.add}</button>
-              {added && <a href={url(c.path, { p: 'cart' })}>✓ {c.shop.added}. Pogledaj korpu</a>}
+              {added && <a href={url(c.path, { p: 'cart' })}>{c.shop.added}. Pogledaj korpu</a>}
             </div>
           )}
         </div>
@@ -244,7 +185,7 @@ function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item
       )}
       <Blocks cover={c.path} blocks={i.blocks} />
       {i.tip && <aside className="cv-tip"><b>Savjet</b><p>{i.tip}</p></aside>}
-      <section className="cv-section"><h2>{c.shop ? 'Možda vam se svidi' : 'Probajte i ovo'}</h2>{related}</section>
+      <section className="cv-section cv-related"><h2>{c.shop ? 'Možda vam se svidi' : c.shell === 'blog' ? 'Slične objave' : c.shell === 'portal' ? 'Pročitajte i' : 'Pogledajte i'}</h2>{related}</section>
     </article>
   )
 }

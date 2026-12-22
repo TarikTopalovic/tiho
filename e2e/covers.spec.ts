@@ -51,7 +51,7 @@ for (const c of covers) {
     await page.getByRole('link', { name: 'O nama', exact: true }).first().click()
     await expect(page.getByRole('heading', { level: 1, name: 'O nama' })).toBeVisible()
     await page.getByRole('link', { name: c.brand, exact: true }).first().click()
-    await expect(page.locator('.cv-card').first()).toBeVisible()
+    await expect(page.locator(`main a[href^="/${c.hash.split('/')[1]}/"]`).first()).toBeVisible() // the home page lists the site's pages
   })
 }
 
@@ -69,9 +69,9 @@ test('weather: a forecast table for seven days, and the cards on the home page s
   await expect(rows.first()).toContainText('Kiša')
   await expect(rows.nth(1)).toContainText('uto')
   await page.getByRole('link', { name: 'Vremenar', exact: true }).first().click()
-  await expect(page.locator('.cv-card').first().locator('.cv-temp')).toHaveText('3°')
-  await expect(page.locator('.cv-card')).toHaveCount(10)
-  await expect(page.locator('.cv-card img')).toHaveCount(10)
+  await expect(page.locator('.tl-card').first().locator('.cv-temp')).toHaveText('3°')
+  await expect(page.locator('.tl-card')).toHaveCount(10)
+  await expect(page.locator('.tl-card img')).toHaveCount(10)
 })
 
 test('weather: with the location allowed, the home page shows the weather where the visitor is', async ({ page, context }) => {
@@ -90,13 +90,21 @@ test('weather: with the location allowed, the home page shows the weather where 
   expect(asked).toContain('43.35') // rounded to about a kilometre before it leaves
 })
 
+test('a blog, a portal or a puzzle site never asks for the location', async ({ page }) => {
+  for (const path of ['/recept/', '/clanak/', '/osmosmjerka/']) {
+    await page.goto(path)
+    await expect(page.getByRole('searchbox')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Dozvoli lokaciju' })).toHaveCount(0)
+  }
+})
+
 test('the location question: "not now" is remembered, and a refusal is explained', async ({ page }) => {
   await page.addInitScript(() => { navigator.geolocation.getCurrentPosition = (_ok, no) => no!({ code: 1 } as GeolocationPositionError) })
   await withForecast(page)
   await page.goto('/grad/')
   await page.getByRole('button', { name: 'Moja lokacija' }).click()
   await expect(page.getByText('Lokacija nije dozvoljena.')).toBeVisible()
-  await page.goto('/recept/')
+  await page.goto('/proizvod/') // a shop asks, for the delivery; a recipe blog never does (below)
   await page.getByRole('button', { name: 'Ne sada' }).click()
   await expect(page.getByRole('button', { name: 'Dozvoli lokaciju' })).toHaveCount(0)
   await page.goto('/jelo/')
@@ -110,7 +118,7 @@ test('weather: blocked network shows the notice and never breaks the page, and T
   await expect(page.getByText('Prognoza trenutno nije dostupna')).toBeVisible()
   await expect(page.getByRole('heading', { level: 1, name: 'Mostar' })).toBeVisible()
   await page.getByRole('link', { name: 'Vremenar', exact: true }).first().click() // the home page survives it too
-  await expect(page.locator('.cv-card')).toHaveCount(10)
+  await expect(page.locator('.tl-card')).toHaveCount(10)
   await page.getByRole('link', { name: 'Mostar' }).first().click()
   await expect(page.getByText('Prognoza trenutno nije dostupna')).toBeVisible()
   await search(page, 'zzzz')
@@ -139,7 +147,7 @@ test('football blog: photos are credited, text articles have an icon card', asyn
   expect(await page.locator('img.cv-item-img').evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true)
   await page.getByRole('link', { name: 'Fotografije' }).click()
   expect(await page.locator('.cv-credits li').count()).toBeGreaterThanOrEqual(5)
-  await expect(page.getByText('Oldelpaso · CC BY-SA 3.0')).toBeVisible()
+  await expect(page.getByText('Oldelpaso, CC BY-SA 3.0')).toBeVisible()
   await page.goto('/clanak/ofsajd/')
   await expect(page.locator('.cv-item-art svg')).toBeVisible()
 })
@@ -232,7 +240,7 @@ test('no cover scrolls sideways on the narrowest phone', async ({ page }) => {
   for (const hash of ['/grad/banja-luka/', '/grad/', '/osmosmjerka/zivotinje-3/', '/kategorija/Za djecu/', '/clanak/zmajevi-2014/']) {
     await page.goto('about:blank')
     await page.goto(hash)
-    await expect(page.locator('.cv-main')).toBeVisible()
+    await expect(page.locator('main')).toBeVisible()
     await page.waitForTimeout(150)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), hash).toBe(true)
   }

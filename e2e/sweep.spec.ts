@@ -21,8 +21,7 @@ const SIZES: [number, number][] = [
 ]
 // In Firefox and WebKit: the extremes and one of each class, so each engine meets small, medium, large and short screens.
 const OTHER_ENGINES = new Set(['320x568', '375x667', '932x430', '568x320', '768x1024', '1024x768', '1280x720', '1920x1080', '3440x1440', '3840x2160'])
-const COVERS: [string, string][] = [['recept', 'Domaća kuhinja'], ['jelo', 'Pizzeria Bašta'], ['proizvod', 'LANA'], ['grad', 'Vremenar'],
-  ['osmosmjerka', 'Slovolov'], ['clanak', 'Dvanaesti igrač']]
+const COVERS: [string, string][] = [['recept', 'Domaća kuhinja'], ['jelo', 'Pizzeria Bašta'], ['proizvod', 'LANA'], ['grad', 'Vremenar'], ['osmosmjerka', 'Slovolov'], ['clanak', 'Dvanaesti igrač'], ['uzorak', 'Petlja po petlja'], ['savjet', 'Kod nas u kući'], ['vrt', 'Bašta na terasi'], ['izlet', 'Izlet BiH'], ['lektira', 'Školska polica'], ['buket', 'Zumbul'], ['igracka', 'Vrtuljak'], ['tekstil', 'Platno'], ['usluga', 'Krojačka radnja Mirsada'], ['frizura', 'Salon Zora'], ['torta', 'Torte Aida'], ['sudoku', 'Kockica'], ['kalkulator', 'Računaj'], ['kalendar', 'Kalendarko']]
 const SHOTS = process.env.SWEEP_SHOTS
 test.use({ serviceWorkers: 'block' }) // page.route cannot see what a service worker fetches (WebKit), and no test may reach the real weather service
 
@@ -73,7 +72,7 @@ for (const [w, h] of SIZES) {
     for (const [c, brand] of COVERS) {
       await page.goto('about:blank') // a new page load: the cover is chosen at load, a hash change alone keeps the old one
       await page.goto('/' + c + '/')
-      await expect(page.locator('.cv-brand')).toHaveText(brand)
+      await expect(page.getByRole('link', { name: brand, exact: true }).first()).toBeVisible()
       await expect(page.getByRole('searchbox')).toBeVisible()
       await stop('cover-' + c, false)
     }
@@ -163,8 +162,9 @@ test('landscape notch: the cover and the help stay clear of the side insets', as
   await page.setViewportSize({ width: 844, height: 390 })
   await page.goto('/recept/')
   await (await context.newCDPSession(page)).send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 0, left: 59, bottom: 21, right: 59 } })
-  await expect(page.locator('.cv-brand')).toBeVisible()
-  expect((await page.locator('.cv-brand').boundingBox())!.x).toBeGreaterThanOrEqual(59)
+  const brand = page.getByRole('link', { name: 'Domaća kuhinja', exact: true }).first()
+  await expect(brand).toBeVisible()
+  expect((await brand.boundingBox())!.x).toBeGreaterThanOrEqual(59)
   const box = page.getByRole('searchbox')
   await box.fill(door)
   await box.press('Enter')
