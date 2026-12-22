@@ -72,7 +72,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
         <span className="cv-card-name">{i.name}</span>
         {i.price != null
           ? <span className="cv-price">{money(i.price)}{i.old && <s>{money(i.old)}</s>}</span>
-          : <span className="cv-card-meta">{i.meta}{i.rating != null && ` · ★ ${i.rating.toFixed(1).replace('.', ',')}`}</span>}
+          : <span className="cv-card-meta">{i.meta}{i.rating != null && ` · ★\u00a0${i.rating.toFixed(1).replace('.', ',')}`}</span>}
         <span className="cv-card-desc">{i.desc}</span>
       </span>
     </a>

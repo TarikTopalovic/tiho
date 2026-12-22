@@ -308,6 +308,11 @@ ul { padding: 0; list-style: none; }
 .c-boutique .cv-brand { margin-inline-end: 0; padding-inline-start: .32em; }
 .cv-grid-words { gap: 0; }
 @media (max-width: 759px) { .cv-head { grid-template-columns: minmax(0, 1fr); } }
+/* a tablet has no room for the name, the menu and the search on one row: the menu gets its own */
+@media (min-width: 760px) and (max-width: 1199px) {
+  .cv-head { grid-template-columns: 1fr minmax(220px, 300px); row-gap: var(--s1); }
+  .cv-nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; gap: 0 var(--s5); }
+}
 
 /* ---------- the long sections (covers/Blocks.tsx); each cover restyles them in covers/<id>.css ---------- */
 .cv-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
