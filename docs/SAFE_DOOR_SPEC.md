@@ -49,7 +49,7 @@ must also be in the cover's tenant file (`"partners": ["https://partner.example"
 3. A full-screen overlay opens above everything (`position: fixed`, highest z-index, outside `<body>`) with
    `role="dialog"` and `aria-modal="true"`. The page behind is made `inert` and cannot be scrolled.
 4. The overlay holds one `iframe` whose `src` is `data-help` and nothing else (the word is not in any address), with
-   `referrerpolicy="no-referrer"`, `allow="microphone; camera"` (the diary's voice notes and photos) and a `sandbox` of
+   `referrerpolicy="no-referrer"`, `allow="microphone; camera; geolocation"` (the diary's voice notes and photos, the place in a report) and a `sandbox` of
    `allow-scripts allow-same-origin allow-forms allow-downloads allow-modals` (same-origin here means the cover's own origin,
    never the host's).
 5. **No history.** The script MUST NOT call `pushState`, change `location` or the hash, or navigate the frame after it is

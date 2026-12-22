@@ -50,7 +50,7 @@
     out.style.cssText = 'flex:none;min-height:56px;border:0;background:#b3261e;color:#fff;font:700 20px/1 system-ui,sans-serif;cursor:pointer'
     var frame = document.createElement('iframe')
     frame.setAttribute('referrerpolicy', 'no-referrer') // the cover must not learn which site the visitor came from
-    frame.setAttribute('allow', 'microphone; camera') // the diary's voice notes and photos
+    frame.setAttribute('allow', 'microphone; camera; geolocation') // the diary's voice notes and photos, the place in a report
     frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-downloads allow-modals')
     frame.style.cssText = 'flex:1;width:100%;border:0'
     frame.src = url.href // set before it is attached: the frame's first load replaces about:blank and adds no history entry

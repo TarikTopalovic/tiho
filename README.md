@@ -1,17 +1,18 @@
 # Tiho
 
 A hidden help website for people suffering domestic violence in Bosnia and Herzegovina.
-CS412 Web Application Development project (Tarik, Eman, Hanan). TypeScript + React + Vite, no backend.
+CS412 Web Application Development project (Tarik, Eman, Hanan). TypeScript + React + Vite, with a small server (`server/`) that runs on Cloudflare (`hosting/`).
 
 ## How it works
 - **Cover:** to anyone looking, it is an ordinary site. Each visit shows a different one: a recipe blog with full recipes, a pizzeria with a menu, sizes and a cart, a shoe-and-accessories boutique with product pages, sizes, sale prices and a cart, a weather site (live 7-day forecasts for ten cities from Open-Meteo, no key needed), a word-search puzzle site (puzzles generated from a seed, played by tapping the first and last letter) or a football fan blog. Every link works and every page has its own address (`#/recept/zeljanica`), tab title and Back button. Reloading a deep link keeps the same site. Checkout shows a normal "online orders temporarily off" notice.
 - **Secret door:** type `kamilica` into the cover's search box and press Enter. The help opens. The URL, tab title and icon stay the cover's, and nothing goes into the browser history.
+- **Report:** with a server, the first thing behind the door is a page that looks like the site's own newsletter or "10% off" sign-up. What is typed there (what happened, address, location, contact, up to 3 photos) goes to the team's panel, which names the nearest police unit and its direct number. "Već imaš nalog?" opens the rest of the help.
 - **Help:** tap-to-call emergency and SOS lines (122, 124, 1265, 1264, SOS Red Line Sarajevo), safe houses, free legal aid, a safety-plan checklist (not saved anywhere) and basic rights. Available in Bosnian, English and Arabic (RTL).
-- **Encrypted diary:** notes and photos kept as evidence. They are encrypted in the browser with AES-256-GCM, using a key derived from the user's PIN (PBKDF2-SHA256, 600k iterations), and stored only in IndexedDB on the device. A wrong PIN cannot decrypt anything, and a forgotten PIN cannot be recovered. Photos keep their original bytes (EXIF date) as evidence. "Report (PDF)" prints all entries for a lawyer or the police.
+- **Encrypted diary:** notes and photos kept as evidence. They are encrypted in the browser with AES-256-GCM, using a key derived from the user's PIN (PBKDF2-SHA256, 600k iterations), and stored only in IndexedDB on the device. A wrong PIN cannot decrypt anything, and a forgotten PIN cannot be recovered. Photos keep their original bytes (EXIF date) as evidence. "Report (PDF)" prints all entries for a lawyer or the police. The diary shows entries by day, week or month, and exports all of it, or one period, as a ZIP with a folder per period, or hands it to the e-mail app for the chosen police unit.
 - **Hide everything:** the red Exit button or the Esc key go back to a fresh cover and lock the diary. So do switching to another app or tab, and 5 minutes of inactivity.
 
 ## Server (optional)
-A small Node server (`server/`, see `server/README.md`) adds, only when the help is built with its address (`TIHO_API`): a silent SOS and check-in timer that texts a trusted person (also triggered from the cover: order "Pizza Mama", "Poklon bon 20 KM", or share the chamomile-tea recipe), end-to-end encrypted chat with counselors, an AI helper, NGO-maintained phone numbers (`/admin/`), time-stamps for diary entries and a cloud backup of the diary whose key is split 2-of-3. Without a server every one of these screens is hidden and nothing else changes.
+A small Node server (`server/`, see `server/README.md`) adds, only when the help is built with its address (`tenants/tiho.json` "api" or `TIHO_API`): the reports and the team's panel (`/admin/`), a silent SOS and check-in timer that texts a trusted person (also triggered from the cover: order "Pizza Mama", "Poklon bon 20 KM", or share the chamomile-tea recipe), end-to-end encrypted chat with counselors, an AI helper, NGO-maintained phone numbers (`/admin/`), time-stamps for diary entries and a cloud backup of the diary whose key is split 2-of-3. Without a server every one of these screens is hidden and nothing else changes.
 
 ## Run
 ```
