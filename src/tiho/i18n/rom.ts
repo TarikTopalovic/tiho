@@ -12,13 +12,18 @@ const rom: Partial2<Text> = {
     checked: 'E numere thaj e zakonija dikhle 20 decembar 2026 pe stranice e institucijengere thaj e organizacijengere korkore.',
     auto: 'Akava prevodo kerdo e mašinaha thaj još nijek Rom ni dikhlja le. Te nešto na haljoves, vićin 1265 (ano Republika Srpska 1264).',
     next: 'Aver korak',
+    or: 'Vaj:',
+    home: 'Početna',
   },
   home: {
     safe: 'Adaj san sigurno.',
     lead: 'Nane tiri greška thaj tu na san korkori. Adaj si numere save pomožin, plan e sigurnostiko thaj tiro šifririmo dnevniko.',
     q: 'Si tu akana ano opasnost?',
     yes: 'Va, trubul man pomoć akana',
+    yesHint: 'Hitna numere thaj so te keres odma',
     no: 'Na, na akana',
+    noHint: 'Savetija, tire prava, plan thaj dnevniko',
+    quick: 'Sigo dži',
   },
   danger: {
     lead: 'Te šaj, vićin e policija. O vićipen si badava thaj kerel buti bi krediti.',
@@ -29,7 +34,7 @@ const rom: Partial2<Text> = {
       'Kana o pharipen nakhel, e SOS linija pomožinel te arakhes than ano sigurno kher.',
     ],
   },
-  groups: { understand: 'Te haljos', plan: 'Plan', evidence: 'Dokaza', talk: 'Te vakeres', others: 'Aver manušenge' },
+  groups: { help: 'Trubul man pomoć', understand: 'Te haljos so ačhol', protect: 'Arakh tut', others: 'Aver manušenge' },
   items: {
     danger: ['Pomoć akana', 'Hitna numere thaj so te keres odma'],
     abuse: ['Si akava nasilje?', 'Štar forme e nasiljeske, e primerenca'],

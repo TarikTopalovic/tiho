@@ -12,13 +12,18 @@ const en: Text = {
     checked: 'Numbers and laws checked on 20 Dec 2026 on the institutions’ and organisations’ own pages.',
     auto: 'This translation was made by machine and has not yet been checked by a native speaker. If anything is unclear, call 1265 (1264 in Republika Srpska).',
     next: 'Next step',
+    or: 'Or:',
+    home: 'Start',
   },
   home: {
     safe: 'You are safe here.',
-    lead: 'It is not your fault and you are not alone. Here are numbers that help, a safety plan and your encrypted diary.',
+    lead: 'It is not your fault and you are not alone. Answer one question and we will show you what to do next.',
     q: 'Are you in danger right now?',
     yes: 'Yes, I need help now',
+    yesHint: 'Emergency numbers and what to do right away',
     no: 'No, not right now',
+    noHint: 'Advice, your rights, a plan and your diary',
+    quick: 'Go straight to',
   },
   danger: {
     lead: 'If you can, call the police. The call is free and works without credit.',
@@ -29,7 +34,7 @@ const en: Text = {
       'When the danger has passed, the SOS line helps you get into a safe house.',
     ],
   },
-  groups: { understand: 'Understand', plan: 'Plan', evidence: 'Evidence', talk: 'Talk', others: 'For others' },
+  groups: { help: 'I need help', understand: 'Understand what is happening', protect: 'Protect yourself', others: 'For others' },
   items: {
     danger: ['Help now', 'Emergency numbers and what to do right away'],
     abuse: ['Is this abuse?', 'Four forms of violence, with examples'],
