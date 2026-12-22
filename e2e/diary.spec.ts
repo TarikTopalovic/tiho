@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { pastSignUp } from './help.ts'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { door } from './tenant.ts'
@@ -8,7 +9,7 @@ async function openHelp(page: Page) {
   const box = page.getByRole('searchbox')
   await box.fill(door)
   await box.press('Enter')
-  await expect(page.getByRole('heading', { name: 'Ovdje si na sigurnom.' })).toBeVisible()
+  await pastSignUp(page)
 }
 const startsWith = (s: string) => new RegExp('^' + s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64')
@@ -110,4 +111,39 @@ test('a voice note is recorded, saved and can be played', async ({ page, browser
   await expect(page.getByText('0 × slika · 1 × glasovna bilješka')).toBeVisible()
   await page.getByRole('button', { name: 'Spremi' }).click()
   await expect(page.locator('audio[src^="blob:"]')).toHaveCount(1)
+})
+
+test('the diary by day, week and month, and one export with everything in folders', async ({ page }) => {
+  await newDiary(page, '123456')
+  const add = async (text: string, when: string, file?: { name: string; mimeType: string; buffer: Buffer }) => {
+    await page.getByRole('button', { name: 'Novi zapis' }).click()
+    await page.getByLabel('Kada').fill(when)
+    await page.getByLabel('Šta se desilo').fill(text)
+    if (file) await page.locator('input[type=file][multiple]').setInputFiles(file)
+    await page.getByRole('button', { name: 'Spremi' }).click()
+    await expect(page.getByText(text)).toBeVisible()
+  }
+  await add('ponedjeljak', '2026-09-14T08:00', { name: 'p.png', mimeType: 'image/png', buffer: png })
+  await add('nedjelja', '2026-09-20T21:30', { name: 'v.mp4', mimeType: 'video/mp4', buffer: Buffer.from('not a real video') })
+  await add('drugi mjesec', '2026-10-02T09:15')
+  const periods = page.locator('.period h3')
+  await expect(periods).toHaveCount(3)
+  await page.getByText('Sedmica', { exact: true }).click()
+  await expect(periods).toHaveText([/^28\. 9\. 2026\. – 4\. 10\. 2026\. · 1 /, /^14\. 9\. 2026\. – 20\. 9\. 2026\. · 2 /])
+  await page.getByText('Mjesec', { exact: true }).click()
+  await expect(periods).toHaveCount(2)
+  await expect(page.locator('video')).toHaveCount(1)
+
+  await page.getByRole('button', { name: 'Izvezi sve' }).click()
+  await expect(page.getByText('NIJE šifriran')).toBeVisible() // said before the file exists
+  const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Preuzmi sve u jednom fajlu' }).click()])
+  expect(file.suggestedFilename()).toMatch(/^kuhinja-\d{4}-\d\d-\d\d\.zip$/)
+  const names = readFileSync(await file.path(), 'latin1')
+  for (const n of ['izvjestaj.html', '2026-09/2026-09-14 08.00 slika 1.png', '2026-09/2026-09-20 21.30 video 1.mp4', 'drugi mjesec']) expect(names).toContain(n)
+
+  await page.getByLabel('Pošalji policiji').selectOption('MUP Tuzlanskog kantona')
+  await expect(page.getByText('kontakt@muptk.ba')).toBeVisible()
+  await page.getByLabel('Pošalji policiji').selectOption('Policijska uprava Bijeljina') // publishes no e-mail
+  await expect(page.getByText(/nema objavljen e-mail/)).toBeVisible()
+  await expect(page.locator('.export a[href^="tel:"]')).toBeVisible()
 })

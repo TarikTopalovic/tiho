@@ -1,0 +1,23 @@
+[
+  {"id":"usk","name":"MUP Unsko-sanskog kantona","phone":"+387 37 224 224","kind":"centrala","email":null,"source":"https://mupusk.gov.ba/contact-us/","checked":"2026-12-22"},
+  {"id":"pk","name":"MUP Posavskog kantona","phone":"+387 31 712 544","kind":"dežurna služba","email":"mup@zp.gov.ba","source":"https://www.fmup.gov.ba/v2/stranica.php?idstranica=35","checked":"2026-12-22"},
+  {"id":"tk","name":"MUP Tuzlanskog kantona","phone":"+387 35 365 365","kind":"centrala","email":"kontakt@muptk.ba","source":"https://muptk.ba/kontakt","checked":"2026-12-22"},
+  {"id":"zdk","name":"MUP Zeničko-dobojskog kantona","phone":"+387 32 283 017","kind":"dežurna služba","email":"mupzdk@mupzdk.gov.ba","source":"https://www.fmup.gov.ba/v2/stranica.php?idstranica=37","checked":"2026-12-22"},
+  {"id":"bpk","name":"MUP Bosansko-podrinjskog kantona","phone":"+387 38 225 450","kind":"dežurna služba","email":"policijamup@bpkg.gov.ba","source":"https://www.fmup.gov.ba/v2/stranica.php?idstranica=38","checked":"2026-12-22"},
+  {"id":"sbk","name":"MUP Srednjobosanskog kantona","phone":"+387 30 518 245","kind":"dežurna služba","email":"uprava.policije@sbk-ksb.gov.ba","source":"https://www.fmup.gov.ba/v2/stranica.php?idstranica=39","checked":"2026-12-22"},
+  {"id":"hnk","name":"MUP Hercegovačko-neretvanskog kantona","phone":"+387 36 383 232","kind":"dežurna služba","email":"operativni@muphnk.ba","source":"https://www.muphnk.ba/bs/kontakt","checked":"2026-12-22"},
+  {"id":"zhk","name":"MUP Zapadnohercegovačkog kantona","phone":"+387 39 830 803","kind":"centrala","email":"upravapolicije@mupzzh.ba","source":"https://mupzzh.gov.ba/kontakt/","checked":"2026-12-22"},
+  {"id":"ks","name":"MUP Kantona Sarajevo","phone":"+387 33 286 804","kind":"dežurna služba","email":"122@mup.ks.gov.ba","source":"https://mup.ks.gov.ba/sektorunif/operkomuncentar","checked":"2026-12-22"},
+  {"id":"k10","name":"MUP Kantona 10","phone":"+387 34 201 900","kind":"centrala","email":"info@mupk10.gov.ba","source":"https://www.mupk10.gov.ba/kontakti","checked":"2026-12-22"},
+  {"id":"bl","name":"Policijska uprava Banja Luka","phone":"+387 51 337 100","kind":"centrala","email":null,"source":"https://mup.vladars.rs/lat/ministarstvo/publ","checked":"2026-12-22"},
+  {"id":"gr","name":"Policijska uprava Gradiška","phone":"+387 51 813 522","kind":"centrala","email":null,"source":"https://mup.vladars.rs/lat/ministarstvo/pugr","checked":"2026-12-22"},
+  {"id":"pd","name":"Policijska uprava Prijedor","phone":"+387 52 232 811","kind":"centrala","email":null,"source":"https://mup.vladars.rs/lat/ministarstvo/pupd","checked":"2026-12-22"},
+  {"id":"mg","name":"Policijska uprava Mrkonjić Grad","phone":"+387 50 211 042","kind":"centrala","email":null,"source":"https://mup.vladars.rs/lat/ministarstvo/pumg","checked":"2026-12-22"},
+  {"id":"do","name":"Policijska uprava Doboj","phone":"+387 53 209 100","kind":"centrala","email":null,"source":"https://mup.vladars.rs/lat/ministarstvo/pudo","checked":"2026-12-22"},
+  {"id":"bn","name":"Policijska uprava Bijeljina","phone":"+387 55 235 100","kind":"centrala","email":null,"source":"https://mup.vladars.rs/lat/ministarstvo/pubn","checked":"2026-12-22"},
+  {"id":"zv","name":"Policijska uprava Zvornik","phone":"+387 56 233 100","kind":"centrala","email":null,"source":"https://mup.vladars.rs/lat/ministarstvo/puzv","checked":"2026-12-22"},
+  {"id":"is","name":"Policijska uprava Istočno Sarajevo","phone":"+387 57 204 100","kind":"centrala","email":null,"source":"https://mup.vladars.rs/lat/ministarstvo/puis","checked":"2026-12-22"},
+  {"id":"fo","name":"Policijska uprava Foča","phone":"+387 58 210 907","kind":"centrala","email":null,"source":"https://mup.vladars.rs/lat/ministarstvo/pufo","checked":"2026-12-22"},
+  {"id":"tb","name":"Policijska uprava Trebinje","phone":"+387 59 279 100","kind":"centrala","email":null,"source":"https://mup.vladars.rs/lat/ministarstvo/putb","checked":"2026-12-22"},
+  {"id":"bd","name":"Policija Brčko distrikta","phone":"+387 49 233 200","kind":"centrala","email":"brcko@policijabdbih.gov.ba","source":"https://policijabdbih.gov.ba/index.php/bs/kontakt-bs","checked":"2026-12-22"}
+]

@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync, rmSync } from 'node:fs'
 import { preview, type PreviewServer } from 'vite'
 import { tenant as running } from '../scripts/tenant.ts'
+import { pastSignUp } from './help.ts'
 
 // One NGO, one build: TENANT=example-ngo makes a build that opens with that NGO's own word, not the default one,
 // and whose contact list starts in that NGO's country. The default build is tested by every other spec.
@@ -37,7 +38,7 @@ test("a build for another NGO opens with its own word, starts in its country, an
   expect(ngo.door).not.toBe(DEFAULT_DOOR)
   expect(running.id).toBe('tiho') // this test process itself runs with the default tenant
   const url = server.resolvedUrls!.local[0]
-  const help = page.getByRole('heading', { name: 'Ovdje si na sigurnom.' })
+  const help = page.getByRole('button', { name: 'Već imaš nalog?' })
   await page.goto(url)
   await search(page, DEFAULT_DOOR)
   await expect(page).toHaveURL(/\/pretraga\/\?q=/) // only an ordinary search here
@@ -45,6 +46,7 @@ test("a build for another NGO opens with its own word, starts in its country, an
   await page.goto(url)
   await search(page, ngo.door)
   await expect(help).toBeVisible()
+  await pastSignUp(page)
   await page.getByRole('button', { name: 'Ne, ne trenutno' }).click()
   await page.getByRole('button', { name: /^Svi brojevi/ }).first().click()
   await expect(page.getByLabel('Država')).toHaveValue(ngo.country)

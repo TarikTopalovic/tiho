@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { pastSignUp } from './help.ts'
 import { readFileSync } from 'node:fs'
 
 // The clothes shop (LANA): wish list, sizes, filters, remembered views, the extra pages. Each test gets a clean browser, so nothing is remembered.
@@ -16,7 +17,7 @@ test('home: the nav, the sections of the reference and the door in the search', 
   const box = page.getByRole('searchbox')
   await box.fill(door)
   await box.press('Enter')
-  await expect(page.getByRole('heading', { name: 'Ovdje si na sigurnom.' })).toBeVisible()
+  await pastSignUp(page)
 })
 
 test('wish list: a heart on a card counts in the header, lists the item and survives a reload', async ({ page }) => {

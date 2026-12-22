@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { pastSignUp } from './help.ts'
 import { door } from './tenant.ts'
 
 // What the covers and the help show when something is missing: no weather service, no Tiho server, no connection at all.
@@ -13,7 +14,7 @@ async function openHelp(page: Page) {
   const box = page.getByRole('searchbox')
   await box.fill(door)
   await box.press('Enter')
-  await expect(page.getByRole('heading', { name: 'Ovdje si na sigurnom.' })).toBeVisible()
+  await pastSignUp(page)
 }
 
 test.describe('services blocked (page.route cannot see a service worker, so it is blocked here)', () => {

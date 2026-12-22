@@ -1,21 +1,12 @@
-// The NGO admin pages: sign in, the phone-number lines of your organisation, the audit log (admins), and the counselor
-// chat. Built apart from the cover and the help (vite.admin.config.ts) and served by the server under /admin/.
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { Channel, newPair, safetyCode, sessionKeys } from '../src/tiho/chatcrypto'
+// The team's workspace: sign in, the sidebar, and the start page. Built apart from the covers and the help
+// (vite.admin.config.ts) and served by the server under /admin/. Laid out like a Notion workspace on purpose: the team knows it.
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import Chats, { type ChatList } from './Chats'
+import Lines, { stale, type Line } from './Lines'
+import Reports, { titleOf, type Report } from './Reports'
+import { Log, Settings, Team } from './Team'
+import { ago, call, Empty, Icon, Page, Tag, type Me } from './ui'
 import './admin.css'
-
-type Me = { email: string; name: string; org: string; role: 'admin' | 'ngo' }
-type Line = { id: number; country: string; cat: string; key: string; num: string; name: Record<string, string>; note: Record<string, string>; checked_on: string; org: string }
-const CATS = ['urgent', 'sos', 'houses', 'legal', 'children', 'lgbti']
-const COUNTRIES = ['bih', 'srb', 'hrv', 'cg']
-const STALE_DAYS = 90
-
-async function call<T>(method: string, path: string, body?: unknown): Promise<T> {
-  const r = await fetch(path, { method, headers: body === undefined ? {} : { 'content-type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) })
-  if (!r.ok) throw new Error(String(r.status))
-  return (r.status === 204 ? undefined : await r.json()) as T
-}
-const today = () => new Date().toISOString().slice(0, 10)
 
 function Login({ onIn }: { onIn: (m: Me) => void }) {
   const [email, setEmail] = useState('')
@@ -24,226 +15,152 @@ function Login({ onIn }: { onIn: (m: Me) => void }) {
   async function go(e: React.FormEvent) {
     e.preventDefault()
     setErr('')
-    try { onIn(await call<Me>('POST', '/api/admin/login', { email, password })) } catch (x) { setErr((x as Error).message === '429' ? 'Too many attempts. Wait ten minutes.' : 'Wrong e-mail or password.') }
+    try { onIn(await call<Me>('POST', '/api/admin/login', { email, password })) } catch (x) { setErr((x as Error).message === '429' ? 'Previše pokušaja. Sačekajte deset minuta.' : (x as Error).message === '401' ? 'Pogrešan e-mail ili lozinka.' : 'Server se ne javlja. Pokušajte ponovo.') }
   }
   return (
-    <main>
-      <form onSubmit={go} aria-label="Sign in">
-        <h1>Sign in</h1>
+    <main className="login">
+      <form className="fields" onSubmit={go} aria-label="Prijava">
+        <h1>Prijava za tim</h1>
         <label>E-mail<input type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
-        <label>Password<input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required /></label>
+        <label>Lozinka<input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required /></label>
         {err && <p className="err" role="alert">{err}</p>}
-        <button className="primary">Sign in</button>
+        <button className="primary">Prijavi se</button>
       </form>
     </main>
   )
 }
 
-const blank = (org: string): Omit<Line, 'id'> => ({ country: 'bih', cat: 'sos', key: '', num: '', name: { bs: '', en: '' }, note: { bs: '', en: '' }, checked_on: today(), org })
-
-function Lines({ me }: { me: Me }) {
-  const [lines, setLines] = useState<Line[]>([])
-  const [form, setForm] = useState<(Omit<Line, 'id'> & { id?: number }) | null>(null)
-  const [err, setErr] = useState('')
-  const load = useCallback(() => call<Line[]>('GET', '/api/admin/lines').then(setLines), [])
-  useEffect(() => { load() }, [load])
-
-  async function save(e: React.FormEvent) {
-    e.preventDefault()
-    if (!form) return
-    setErr('')
-    try {
-      await call(form.id ? 'PUT' : 'POST', form.id ? `/api/admin/lines/${form.id}` : '/api/admin/lines', form)
-      setForm(null)
-      load()
-    } catch { setErr('Not saved. Check the number (digits, spaces and +), a name, and the key (letters and digits only).') }
-  }
-  const checked = (l: Line) => call('PUT', `/api/admin/lines/${l.id}`, { ...l, checked_on: today() }).then(load)
-  const del = (l: Line) => confirm(`Delete ${l.num}?`) && call('DELETE', `/api/admin/lines/${l.id}`).then(load)
-  const set = (k: 'name' | 'note', lang: string, v: string) => setForm((f) => f && { ...f, [k]: { ...f[k], [lang]: v } })
-  const [now] = useState(() => Date.now())
-  const stale = (l: Line) => now - Date.parse(l.checked_on) > STALE_DAYS * 86_400_000
-
-  return (
-    <>
-      <p>These numbers replace the help's bundled numbers for the same key, and are added when the key is new. Keep "checked on" current: re-check each number and press "Checked today".</p>
-      <button className="primary" onClick={() => { setForm(blank(me.org)); setErr('') }}>Add a number</button>
-      {form && (
-        <form onSubmit={save} aria-label="Line">
-          <div className="pair">
-            <label>Country<select value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value })}>{COUNTRIES.map((c) => <option key={c}>{c}</option>)}</select></label>
-            <label>Category<select value={form.cat} onChange={(e) => setForm({ ...form, cat: e.target.value })}>{CATS.map((c) => <option key={c}>{c}</option>)}</select></label>
-            <label>Number<input value={form.num} onChange={(e) => setForm({ ...form, num: e.target.value })} required /></label>
-            <label>Key (to replace a bundled number, e.g. sosFbih)<input value={form.key} onChange={(e) => setForm({ ...form, key: e.target.value })} /></label>
-          </div>
-          <div className="pair">
-            <label>Name (Bosnian)<input value={form.name.bs ?? ''} onChange={(e) => set('name', 'bs', e.target.value)} /></label>
-            <label>Name (English)<input value={form.name.en ?? ''} onChange={(e) => set('name', 'en', e.target.value)} /></label>
-            <label>Note (Bosnian)<input value={form.note.bs ?? ''} onChange={(e) => set('note', 'bs', e.target.value)} /></label>
-            <label>Note (English)<input value={form.note.en ?? ''} onChange={(e) => set('note', 'en', e.target.value)} /></label>
-            <label>Checked on<input type="date" value={form.checked_on} onChange={(e) => setForm({ ...form, checked_on: e.target.value })} /></label>
-            {me.role === 'admin' && <label>Organisation<input value={form.org} onChange={(e) => setForm({ ...form, org: e.target.value })} /></label>}
-          </div>
-          {err && <p className="err" role="alert">{err}</p>}
-          <div><button className="primary">Save</button> <button type="button" onClick={() => setForm(null)}>Cancel</button></div>
-        </form>
-      )}
-      <table>
-        <thead><tr><th>Number</th><th>Name</th><th>Country · category</th><th>Checked</th><th /></tr></thead>
-        <tbody>
-          {lines.map((l) => (
-            <tr key={l.id}>
-              <td>{l.num}</td>
-              <td>{l.name.bs || l.name.en}<br /><small>{l.org} · {l.key}</small></td>
-              <td>{l.country} · {l.cat}</td>
-              <td className={stale(l) ? 'old' : ''}>{l.checked_on}</td>
-              <td>
-                <button onClick={() => checked(l)}>Checked today</button> <button onClick={() => { setForm(l); setErr('') }}>Edit</button> <button onClick={() => del(l)}>Delete</button>
-              </td>
-            </tr>
-          ))}
-          {!lines.length && <tr><td colSpan={5}>No numbers yet.</td></tr>}
-        </tbody>
-      </table>
-    </>
-  )
-}
-
-function Audit() {
-  const [rows, setRows] = useState<{ id: number; user: string; action: string; target: string; at: number }[]>([])
-  useEffect(() => { call<typeof rows>('GET', '/api/admin/audit').then(setRows) }, [])
-  return (
-    <table>
-      <thead><tr><th>When</th><th>Who</th><th>What</th><th>Target</th></tr></thead>
-      <tbody>{rows.map((r) => <tr key={r.id}><td>{new Date(r.at).toLocaleString()}</td><td>{r.user}</td><td>{r.action}</td><td>{r.target}</td></tr>)}</tbody>
-    </table>
-  )
-}
-
-// ---- chat: this browser holds the counselor's private keys (IndexedDB), the server never sees them ----
-const keyDb = () => new Promise<IDBDatabase>((ok, fail) => {
-  const r = indexedDB.open('tiho-admin', 1)
-  r.onupgradeneeded = () => r.result.createObjectStore('keys')
-  r.onsuccess = () => ok(r.result)
-  r.onerror = () => fail(r.error)
-})
-const keyGet = async (id: string) => { const d = await keyDb(); return new Promise<{ priv: JsonWebKey; pub: string } | undefined>((ok) => { const r = d.transaction('keys').objectStore('keys').get(id); r.onsuccess = () => ok(r.result) }) }
-const keyPut = async (id: string, v: unknown) => { const d = await keyDb(); return new Promise<void>((ok) => { const t = d.transaction('keys', 'readwrite'); t.objectStore('keys').put(v, id); t.oncomplete = () => ok() }) }
-
-type Poll = { claimed: boolean; cpub: string | null; messages: { n: number; from: 'v' | 'c'; iv: string; data: string }[] }
-
-function Conversation({ id, vpub, onClose }: { id: string; vpub: string; onClose: () => void }) {
-  const [msgs, setMsgs] = useState<{ n: number; from: string; text: string }[]>([])
-  const [code, setCode] = useState('')
-  const [text, setText] = useState('')
-  const [note, setNote] = useState('')
-  const [ready, setReady] = useState(false)
-  const [stopped, setStopped] = useState(false) // mirrors `broken` for the screen
-  const chan = useRef<Channel | null>(null)
-  const last = useRef(0)
-  const broken = useRef(false)
-
-  useEffect(() => {
-    let live = true
-    async function poll() {
-      if (broken.current) return
-      try {
-        if (!chan.current) {
-          const k = await keyGet(id)
-          if (!k) { setNote('The key for this chat is not in this browser.'); broken.current = true; setStopped(true); return }
-          chan.current = new Channel('c', await sessionKeys(k.priv, vpub, id))
-          setCode(await safetyCode(vpub, k.pub))
-        }
-        const r = await call<Poll>('GET', `/api/admin/chats/${id}/messages?after=${last.current}`)
-        const add: { n: number; from: string; text: string }[] = []
-        for (const x of r.messages) {
-          const t = await chan.current.open(x.from, x.iv, x.data)
-          if (t === null) { broken.current = true; setStopped(true); setNote('A message did not open: the conversation may have been tampered with. Stop it.'); break }
-          add.push({ n: x.n, from: x.from, text: t })
-          last.current = x.n
-        }
-        if (live && add.length) setMsgs((o) => [...o, ...add])
-        if (live) setReady(true)
-      } catch { if (live) setNote('The chat has ended or was deleted.') }
+/** Two short tones, only for an urgent report. The browser plays them once the page has been clicked. */
+function beep() {
+  try {
+    const a = new AudioContext()
+    for (const [at, hz] of [[0, 660], [0.22, 880]]) {
+      const o = a.createOscillator(), g = a.createGain()
+      o.frequency.value = hz; g.gain.value = 0.15
+      o.connect(g).connect(a.destination); o.start(a.currentTime + at); o.stop(a.currentTime + at + 0.16)
     }
-    poll()
-    const t = setInterval(poll, 3000)
-    return () => { live = false; clearInterval(t) }
-  }, [id, vpub])
+    setTimeout(() => a.close(), 1000)
+  } catch { /* no sound on this device */ }
+}
 
-  async function send(e: React.FormEvent) {
-    e.preventDefault()
-    if (!chan.current || !text.trim() || broken.current) return
-    const body = text.trim()
-    setText('')
-    await call('POST', `/api/admin/chats/${id}/messages`, { ...(await chan.current.seal(body)), from: 'c' })
-  }
-  async function del() { if (confirm('Delete this chat for both sides?')) { await call('DELETE', `/api/admin/chats/${id}`).catch(() => {}); onClose() } }
+const useHash = () => useSyncExternalStore((f) => { addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, () => location.hash)
+type Key = 'pregled' | 'prijave' | 'razgovori' | 'brojevi' | 'tim' | 'dnevnik' | 'postavke'
+const PAGES: { key: Key; emoji: string; name: string; admin?: boolean }[] = [
+  { key: 'pregled', emoji: '🏠', name: 'Pregled' },
+  { key: 'prijave', emoji: '📥', name: 'Prijave', admin: true },
+  { key: 'razgovori', emoji: '💬', name: 'Razgovori' },
+  { key: 'brojevi', emoji: '☎️', name: 'Brojevi' },
+  { key: 'tim', emoji: '👥', name: 'Tim', admin: true },
+  { key: 'dnevnik', emoji: '🕓', name: 'Dnevnik rada', admin: true },
+  { key: 'postavke', emoji: '⚙️', name: 'Postavke' },
+]
+
+function Workspace({ me, onOut }: { me: Me; onOut: () => void }) {
+  const admin = me.role === 'admin'
+  const [tab, id] = useHash().replace(/^#\/?/, '').split('/')
+  const pages = PAGES.filter((p) => admin || !p.admin)
+  const page = pages.find((p) => p.key === tab) ?? pages[0]
+  const [menu, setMenu] = useState(false)
+  const [reports, setReports] = useState<Report[] | null>(null)
+  const [chats, setChats] = useState<ChatList>({ waiting: [], mine: [] })
+  const [lines, setLines] = useState<Line[]>([])
+  const [offline, setOffline] = useState(false)
+  const [sound, setSound] = useState(() => localStorage.getItem('sound') !== 'off')
+  const known = useRef<Set<number> | null>(null)
+
+  const loadReports = useCallback(async () => {
+    if (!admin) return
+    try {
+      const list = await call<Report[]>('GET', '/api/admin/reports')
+      if (known.current && list.some((r) => r.urgency === 'now' && !known.current!.has(r.id)) && localStorage.getItem('sound') !== 'off') beep()
+      known.current = new Set(list.map((r) => r.id))
+      setReports(list); setOffline(false)
+    } catch { setOffline(true) }
+  }, [admin])
+  const loadChats = useCallback(() => call<ChatList>('GET', '/api/admin/chats').then(setChats).catch(() => {}), [])
+  const loadLines = useCallback(() => call<Line[]>('GET', '/api/admin/lines').then(setLines).catch(() => {}), [])
+  // ponytail: asks every five seconds; server-sent events if the team ever grows past a few open panels.
+  useEffect(() => {
+    const go = () => { loadReports(); loadChats() }
+    go(); loadLines()
+    const t = setInterval(go, 5000)
+    return () => clearInterval(t)
+  }, [loadReports, loadChats, loadLines])
+
+  const fresh = (reports ?? []).filter((r) => r.status === 'new')
+  const count: Partial<Record<Key, number>> = { prijave: fresh.length, razgovori: chats.waiting.length }
+  const all = fresh.length + chats.waiting.length
+  useEffect(() => { document.title = (all ? `(${all}) ` : '') + page.name }, [all, page.name])
+  const openReport = useCallback((n?: number) => { location.hash = '/prijave' + (n === undefined ? '' : '/' + n) }, [])
 
   return (
-    <section>
-      <div><button onClick={onClose}>Back</button> <button onClick={del}>Delete chat</button></div>
-      <p>Safety code: <code>{code}</code> — if you want to be sure nobody is intercepting this chat, compare this code with the person by phone. It must be the same on their side.</p>
-      <ul className="msgs" aria-live="polite">{msgs.map((m) => <li key={m.n} className={m.from === 'c' ? 'me' : ''}>{m.text}</li>)}</ul>
-      {note && <p className="err" role="alert">{note}</p>}
-      {ready && !stopped && (
-        <form onSubmit={send}><label>Message<textarea rows={2} value={text} onChange={(e) => setText(e.target.value)} /></label><button className="primary" disabled={!text.trim()}>Send</button></form>
-      )}
-    </section>
+    <div className="shell">
+      <header className="top">
+        <button type="button" className="ghost" aria-expanded={menu} onClick={() => setMenu(!menu)}><Icon n="menu" />Meni{all ? <span className="count">{all}</span> : null}</button>
+        <span>{page.name}</span>
+      </header>
+      {menu && <div className="side-back" onClick={() => setMenu(false)} />}
+      <nav className={'side' + (menu ? ' open' : '')} aria-label="Stranice">
+        <p className="who"><span className="avatar" aria-hidden="true">{(me.name || me.email)[0].toUpperCase()}</span><span><b>{me.name || me.email}</b><br /><span className="muted">{me.org}</span></span></p>
+        {pages.map((p) => <a key={p.key} href={'#/' + p.key} aria-current={p.key === page.key ? 'page' : undefined} onClick={() => setMenu(false)}><span aria-hidden="true">{p.emoji}</span>{p.name}{count[p.key] ? <span className="count" aria-label={`${count[p.key]} čeka`}>{count[p.key]}</span> : null}</a>)}
+      </nav>
+      <main>
+        {offline && <p className="offline" role="alert">Nema veze sa serverom. Nove prijave se ne vide dok se veza ne vrati.</p>}
+        {page.key === 'pregled' && <Home me={me} fresh={fresh} reports={reports} chats={chats} old={lines.filter((l) => stale(l)).length} open={openReport} />}
+        {page.key === 'prijave' && <Reports me={me} list={reports} reload={loadReports} open={openReport} id={id ? Number(id) : undefined} />}
+        {page.key === 'razgovori' && <Chats list={chats} reload={loadChats} />}
+        {page.key === 'brojevi' && <Lines me={me} lines={lines} reload={loadLines} />}
+        {page.key === 'tim' && <Team me={me} />}
+        {page.key === 'dnevnik' && <Log />}
+        {page.key === 'postavke' && <Settings me={me} sound={sound} onSound={(on) => { localStorage.setItem('sound', on ? 'on' : 'off'); setSound(on); if (on) beep() }} onOut={onOut} />}
+      </main>
+    </div>
   )
 }
 
-function Chats() {
-  const [list, setList] = useState<{ waiting: { id: string; created: number }[]; mine: { id: string; vpub: string; last: number }[] }>({ waiting: [], mine: [] })
-  const [open, setOpen] = useState<{ id: string; vpub: string } | null>(null)
-  const load = useCallback(() => call<typeof list>('GET', '/api/admin/chats').then(setList).catch(() => {}), [])
-  useEffect(() => { load(); const t = setInterval(load, 5000); return () => clearInterval(t) }, [load])
-
-  async function claim(id: string) {
-    const pair = await newPair()
-    await keyPut(id, { priv: pair.priv, pub: pair.pub }) // stored first: a claim without the key could never be read
-    try {
-      const r = await call<{ vpub: string }>('PUT', `/api/admin/chats/${id}/claim`, { pub: pair.pub })
-      setOpen({ id, vpub: r.vpub })
-    } catch { alert('Someone else took this chat.') }
-    load()
-  }
-  if (open) return <Conversation id={open.id} vpub={open.vpub} onClose={() => { setOpen(null); load() }} />
+function Home({ me, fresh, reports, chats, old, open }: { me: Me; fresh: Report[]; reports: Report[] | null; chats: ChatList; old: number; open: (id: number) => void }) {
+  const h = new Date().getHours()
+  const mine = (reports ?? []).filter((r) => r.assignee === me.id && r.status !== 'done' && r.status !== 'new')
+  const row = (r: Report) => <button type="button" key={r.id} className="line" onClick={() => open(r.id)}>{r.urgency === 'now' ? <Tag c="red">Odmah</Tag> : r.urgency === 'today' ? <Tag c="orange">Danas</Tag> : <Tag c="gray">Nije hitno</Tag>}<span className="grow cut">{titleOf(r)}</span><span className="muted">{ago(r.created)}</span></button>
+  const order = (a: Report, b: Report) => ['now', 'today', 'later'].indexOf(a.urgency) - ['now', 'today', 'later'].indexOf(b.urgency) || a.created - b.created
   return (
-    <>
+    <Page emoji="🏠" title={`${h < 10 ? 'Dobro jutro' : h < 18 ? 'Dobar dan' : 'Dobro veče'}${me.name ? ', ' + me.name.split(' ')[0] : ''}`}>
       <section>
-        <h2>Waiting</h2>
-        {list.waiting.map((w) => <div key={w.id}>Waiting since {new Date(w.created).toLocaleTimeString()} <button className="primary" onClick={() => claim(w.id)}>Take this chat</button></div>)}
-        {!list.waiting.length && <p>Nobody is waiting.</p>}
+        <h2>Čeka na odgovor</h2>
+        {[...fresh].sort(order).map(row)}
+        {chats.waiting.map((w) => <a key={w.id} className="line" href="#/razgovori"><Tag c="red">Razgovor</Tag><span className="grow cut">Neko čeka da mu se javite</span><span className="muted">{ago(w.created)}</span></a>)}
+        {!!old && <a className="line" href="#/brojevi"><Tag c="yellow">Brojevi</Tag><span className="grow cut">Nije provjereno duže od tri mjeseca</span><span className="muted">{old}</span></a>}
+        {!fresh.length && !chats.waiting.length && !old && <Empty>Ništa ne čeka.</Empty>}
       </section>
-      <section>
-        <h2>Your chats</h2>
-        {list.mine.map((m) => <div key={m.id}>Last message {new Date(m.last).toLocaleString()} <button onClick={() => setOpen({ id: m.id, vpub: m.vpub })}>Open</button></div>)}
-        {!list.mine.length && <p>No chats yet. A chat is deleted 24 hours after its last message.</p>}
-      </section>
-    </>
+      {!!mine.length && <section><h2>Vaše prijave u radu</h2>{mine.sort(order).map(row)}</section>}
+      {me.role === 'admin' && (
+        <section>
+          <h2>Kad stigne prijava</h2>
+          <details open><summary>Prije nego što se javite osobi</summary><ul>
+            <li>Pogledajte „Javljanje”. Ako piše „Samo poruka”, ne zovite: zvuk telefona može je odati.</li>
+            <li>U poruci ne spominjite nasilje, policiju ni ovu stranicu. Pišite kao prodavnica ili pretplata, dok osoba sama ne potvrdi da može govoriti.</li>
+            <li>Ako piše „Ne javljati se”, radite samo s onim što je napisano.</li>
+          </ul></details>
+          <details><summary>Kad treba policija</summary><ul>
+            <li>Broj 122 spaja s policijom tamo gdje ste vi. U prijavi je direktan broj policije koja je najbliža osobi.</li>
+            <li>Pritisnite „Kopiraj podatke” i pročitajte ih dežurnom: adresa, lokacija, šta se desilo, smije li se zvati.</li>
+            <li>Recite dežurnom ako osoba ne želi da se vidi da je zvala.</li>
+            <li>Poslije poziva pritisnite „Policija je pozvana”, da drugi iz tima ne zovu isti slučaj.</li>
+          </ul></details>
+          <details><summary>Kad je slučaj završen</summary><ul>
+            <li>Stavite status „Završena”. Prijava se sama briše poslije 90 dana, zajedno sa slikama.</li>
+          </ul></details>
+        </section>
+      )}
+    </Page>
   )
 }
 
 export default function App() {
   const [me, setMe] = useState<Me | null | undefined>(undefined)
-  const [tab, setTab] = useState<'lines' | 'chats' | 'audit'>('lines')
   useEffect(() => { call<Me>('GET', '/api/admin/me').then(setMe, () => setMe(null)) }, [])
+  useEffect(() => { const out = () => setMe(null); addEventListener('signed-out', out); return () => removeEventListener('signed-out', out) }, [])
   if (me === undefined) return null
   if (!me) return <Login onIn={setMe} />
-  const tabs: ['lines' | 'chats' | 'audit', string][] = [['lines', 'Numbers'], ['chats', 'Chats'], ...(me.role === 'admin' ? [['audit', 'Audit log'] as ['audit', string]] : [])]
-  return (
-    <main>
-      <nav>
-        {tabs.map(([k, label]) => <button key={k} aria-current={tab === k ? 'page' : undefined} onClick={() => setTab(k)}>{label}</button>)}
-        <span className="grow" />
-        <span>{me.name} · {me.org}</span>
-        <button onClick={async () => { await call('POST', '/api/admin/logout', {}); setMe(null) }}>Sign out</button>
-      </nav>
-      {tab === 'lines' && <Lines me={me} />}
-      {tab === 'chats' && <Chats />}
-      {tab === 'audit' && <Audit />}
-    </main>
-  )
+  return <Workspace me={me} onOut={async () => { await call('POST', '/api/admin/logout', {}).catch(() => {}); location.hash = ''; setMe(null) }} />
 }
-

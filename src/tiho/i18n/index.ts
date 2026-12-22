@@ -19,8 +19,10 @@ export const LANGS: { id: Lang; label: string; rtl?: boolean; auto?: boolean }[]
   { id: 'rom', label: 'Romani', auto: true },
 ]
 
-export type Screen = 'home' | 'danger' | 'menu' | 'abuse' | 'risk' | 'rights' | 'plan' | 'leave' | 'phone' | 'diary' | 'contacts' | 'others' | 'friend'
+export type Screen = 'signup' | 'home' | 'danger' | 'menu' | 'abuse' | 'risk' | 'rights' | 'plan' | 'leave' | 'phone' | 'diary' | 'contacts' | 'others' | 'friend'
   | 'statement' | 'settings' | 'sos' | 'chat' | 'ask'
+/** The screens that are topics with a name of their own; the first ones are not. */
+export type Topic = Exclude<Screen, 'signup' | 'home' | 'menu'>
 export type Region = 'fbih' | 'rs' | 'bd'
 export type Country = 'bih' | 'srb' | 'hrv' | 'cg'
 export type Cat = 'urgent' | 'sos' | 'houses' | 'legal' | 'children' | 'lgbti'
@@ -38,14 +40,20 @@ type DiaryKey =
   | 'printBtn' | 'printNote' | 'audioNote' | 'photoNote'
   | 'stamp' | 'stampHint' | 'cloud' | 'cloudHint' | 'cloudMake' | 'cloudShares' | 'cloudSharesHint' | 'cloudCopy' | 'cloudCopied' | 'cloudDelete' | 'cloudDeleted'
   | 'cloudRecover' | 'cloudRecoverHint' | 'cloudPaste' | 'cloudGo' | 'cloudBad' | 'cloudFail' | 'cloudOk'
+  | 'sortBy' | 'byDay' | 'byWeek' | 'byMonth' | 'exportAll' | 'exportOne' | 'exportTitle' | 'exportEverything' | 'exportDone' | 'zipBtn'
+  | 'policeWhich' | 'policePick' | 'policeMail' | 'policeBtn' | 'policeNoMail' | 'policeAttach' | 'policeHint' | 'takeVideo' | 'videoNote' | 'tooBig'
   | 'evidence' | 'evidenceLead' | 'evidenceWarnTitle' | 'evidenceWarn' | 'evidenceGo' | 'evidenceCancel' | 'evidenceBusy' | 'evidenceDone' | 'evidenceFail'
 
 export type Text = {
   ui: { exit: string; exitHint: string; back: string; menu: string; lang: string; call: string; checked: string; auto: string; next: string; or: string; home: string }
+  signup: Record<'title' | 'lead' | 'name' | 'nameHint' | 'contact' | 'how' | 'message' | 'call' | 'none' | 'place' | 'placeHint' | 'placeWhy' | 
+    'locate' | 'locating' | 'located' | 'locateFail' | 'remove' | 'need' | 'needHint' | 'when' | 'now' | 'today' | 'later' | 'nowHint' | 
+    'photo' | 'photoBad' | 'send' | 'sending' | 'empty' | 'fail' | 'many' | 'sentTitle' | 'sent' | 'sentQuiet' | 'urgent' | 'back' | 
+    'more' | 'account', string>
   home: { safe: string; lead: string; q: string; yes: string; yesHint: string; no: string; noHint: string; quick: string }
   danger: { lead: string; tips: string[] }
   groups: { help: string; understand: string; protect: string; others: string }
-  items: Record<Exclude<Screen, 'home' | 'menu'>, Pair>
+  items: Record<Topic, Pair>
   abuse: { lead: string; forms: Section[]; any: string; none: string; note: string }
   risk: { lead: string; qs: string[]; yes: string; no: string; any: string; none: string; source: string }
   rights: { lead: string; regions: Record<Region, { name: string; points: string[]; law: string }>; note: string }

@@ -9,7 +9,7 @@ async function search(page: Page, q: string) {
   await box.fill(q)
   await box.press('Enter')
 }
-const help = (page: Page) => page.getByRole('heading', { name: 'Ovdje si na sigurnom.' })
+const help = (page: Page) => page.getByRole('button', { name: 'Već imaš nalog?' }) // on the first page behind the door (src/tiho/SignUp.tsx)
 
 test('an ordinary search stays on the cover', async ({ page }) => {
   await page.goto('/')

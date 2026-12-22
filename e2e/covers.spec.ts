@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 
 // The three covers without a recipe, a menu or a shop: weather, word search, football blog.
 const { door } = JSON.parse(readFileSync('tenants/tiho.json', 'utf8')) as { door: string }
-const help = (page: Page) => page.getByRole('heading', { name: 'Ovdje si na sigurnom.' })
+const help = (page: Page) => page.getByRole('button', { name: 'Već imaš nalog?' }) // on the first page behind the door (src/tiho/SignUp.tsx)
 async function search(page: Page, q: string) {
   const box = page.getByRole('searchbox')
   await box.fill(q)

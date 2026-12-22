@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { pastSignUp } from './help.ts'
 import { door } from './tenant.ts'
 
 // Keyboard only: from the cover's search box through the door, the menu and a topic, back out, and Esc. Focus must always
@@ -37,7 +38,7 @@ async function openByKeyboard(page: Page) {
   expect(n, 'the cover search box is reachable by Tab').toBeLessThan(30)
   await page.keyboard.type(door)
   await page.keyboard.press('Enter')
-  await expect(page.getByRole('heading', { name: 'Ovdje si na sigurnom.' })).toBeVisible()
+  await pastSignUp(page)
 }
 
 test('the whole door and journey works with the keyboard alone', async ({ page }) => {
@@ -55,7 +56,7 @@ test('the whole door and journey works with the keyboard alone', async ({ page }
   await page.locator('h1').focus()
   expect((await tabs(page, 1, 'Shift+Tab'))[0].text).toBe('Izlaz')
   expect((await tabs(page, 1, 'Shift+Tab'))[0].tag).toBe('select')
-  expect((await tabs(page, 1, 'Shift+Tab'))[0].text).toBe('Tiho')
+  expect((await tabs(page, 1, 'Shift+Tab'))[0].text).toBe('Domaća kuhinja') // the cover's own name
 
   // Enter on "No" opens the menu; its rows are reached top to bottom, each with a ring
   await page.getByRole('button', { name: 'Ne, ne trenutno' }).focus()

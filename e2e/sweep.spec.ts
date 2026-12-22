@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { pastSignUp } from './help.ts'
 import { mkdirSync } from 'node:fs'
 import { door } from './tenant.ts'
 
@@ -82,7 +83,7 @@ for (const [w, h] of SIZES) {
     const box = page.getByRole('searchbox')
     await box.fill(door)
     await box.press('Enter')
-    await expect(page.getByRole('heading', { name: 'Ovdje si na sigurnom.' })).toBeVisible()
+    await pastSignUp(page)
     await stop('help-home')
     const back = page.locator('.back')
 
@@ -143,7 +144,7 @@ test('sweep languages at 320 wide', async ({ page }, info) => {
   const box = page.getByRole('searchbox')
   await box.fill(door)
   await box.press('Enter')
-  await expect(page.getByRole('heading', { name: 'Ovdje si na sigurnom.' })).toBeVisible()
+  await pastSignUp(page)
   const options = await page.locator('.t-lang select option').evaluateAll((o) => o.map((x) => (x as HTMLOptionElement).value))
   for (const lang of options) {
     await page.locator('.t-lang select').selectOption(lang)
@@ -168,7 +169,7 @@ test('landscape notch: the cover and the help stay clear of the side insets', as
   const box = page.getByRole('searchbox')
   await box.fill(door)
   await box.press('Enter')
-  await expect(page.getByRole('heading', { name: 'Ovdje si na sigurnom.' })).toBeVisible()
+  await pastSignUp(page)
   expect((await page.locator('.t-logo').boundingBox())!.x).toBeGreaterThanOrEqual(59)
   const exit = (await page.locator('.exit').boundingBox())!
   expect(exit.x + exit.width).toBeLessThanOrEqual(844 - 59)

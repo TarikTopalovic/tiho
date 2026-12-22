@@ -1,4 +1,5 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test'
+import { pastSignUp } from './help.ts'
 import { readFileSync } from 'node:fs'
 
 // The server features end to end: the real server (SMS to the console, a fake time-stamp authority and a fake Anthropic API
@@ -14,7 +15,7 @@ async function openHelp(page: Page) {
   const box = page.getByRole('searchbox')
   await box.fill(door)
   await box.press('Enter')
-  await expect(page.getByRole('heading', { name: 'Ovdje si na sigurnom.' })).toBeVisible()
+  await pastSignUp(page)
 }
 const menu = async (page: Page) => { await openHelp(page); await page.getByRole('button', { name: 'Ne, ne trenutno' }).click() }
 const topic = (page: Page, name: string) => page.getByRole('button', { name: startsWith(name) }).first().click()
@@ -132,18 +133,27 @@ test('the check-in survives leaving the help: coming back shows it running', asy
 async function adminLogin(page: Page, email: string, password = PASSWORD) {
   await page.goto(`${SERVER}/admin/`)
   await page.getByLabel('E-mail').fill(email)
-  await page.getByLabel('Password').fill(password)
-  await page.getByRole('button', { name: 'Sign in' }).click()
+  await page.getByLabel('Lozinka').fill(password)
+  await page.getByRole('button', { name: 'Prijavi se' }).click()
+}
+
+/** Opens a page of the workspace: on a phone the sidebar is behind the menu button. */
+async function side(page: Page, name: string) {
+  await expect(page.locator('.shell')).toBeVisible()
+  const menu = page.getByRole('button', { name: /^Meni/ })
+  if (await menu.isVisible()) await menu.click()
+  await page.locator('.side a', { hasText: name }).click()
+  await expect(page.locator('.side a', { hasText: name })).toHaveAttribute('aria-current', 'page')
 }
 
 test('admin: a wrong password is refused, a right one signs in, and sign-out works', async ({ page }) => {
   await adminLogin(page, 'ngo@e2e.test', 'not the password')
-  await expect(page.getByText('Wrong e-mail or password.')).toBeVisible()
+  await expect(page.getByText('Pogrešan e-mail ili lozinka.')).toBeVisible()
   await adminLogin(page, 'ngo@e2e.test')
-  await expect(page.getByRole('button', { name: 'Numbers' })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Audit log' })).toHaveCount(0) // admins only
-  await page.getByRole('button', { name: 'Sign out' }).click()
-  await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible()
+  await side(page, 'Postavke')
+  for (const n of ['Prijave', 'Tim', 'Dnevnik rada']) await expect(page.locator('.side a', { hasText: n })).toHaveCount(0) // the team only
+  await page.getByRole('button', { name: 'Odjavi se' }).click()
+  await expect(page.getByRole('heading', { name: 'Prijava za tim' })).toBeVisible()
 })
 
 test('admin: a line added in /admin shows in the help\'s contacts, is edited, marked checked, and deleted', async ({ page, context }) => {
@@ -151,14 +161,15 @@ test('admin: a line added in /admin shows in the help\'s contacts, is edited, ma
   const phone = `033 ${n.slice(0, 3)} ${n.slice(3)}`
   const name = `Probna linija ${n}`
   await adminLogin(page, 'ngo@e2e.test')
-  await page.getByRole('button', { name: 'Add a number' }).click()
-  await page.getByLabel('Number', { exact: true }).fill(phone)
-  await page.getByLabel('Name (Bosnian)').fill(name)
-  await page.getByLabel('Checked on').fill('2020-01-01')
-  await page.getByRole('button', { name: 'Save', exact: true }).click()
-  const row = page.getByRole('row', { name: new RegExp(name) })
+  await side(page, 'Brojevi')
+  await page.getByRole('button', { name: 'Dodaj broj' }).click()
+  await page.getByLabel('Broj', { exact: true }).fill(phone)
+  await page.getByLabel('Naziv (bosanski)').fill(name)
+  await page.getByLabel('Provjeren dana').fill('2020-01-01')
+  await page.getByRole('button', { name: 'Sačuvaj', exact: true }).click()
+  const row = page.locator('tbody tr', { hasText: name })
   await expect(row).toBeVisible()
-  await expect(row.getByRole('cell', { name: '2020-01-01' })).toHaveClass('old') // overdue for a re-check
+  await expect(row.getByText('1. 1. 2020.')).toHaveClass('tag red') // overdue for a re-check
 
   const help = await context.newPage()
   await menu(help)
@@ -168,21 +179,108 @@ test('admin: a line added in /admin shows in the help\'s contacts, is edited, ma
   await expect(help.locator('a[href="tel:122"]').first()).toBeVisible() // the bundled numbers are still there
   await help.close()
 
-  await row.getByRole('button', { name: 'Checked today' }).click()
-  await expect(row.getByRole('cell', { name: new Date().toISOString().slice(0, 10) })).toBeVisible()
-  await row.getByRole('button', { name: 'Edit' }).click()
-  await page.getByLabel('Name (Bosnian)').fill(name + ' B')
-  await page.getByRole('button', { name: 'Save', exact: true }).click()
-  await expect(page.getByRole('row', { name: new RegExp(name + ' B') })).toBeVisible()
+  await row.getByRole('button', { name: 'Provjeren danas' }).click()
+  await expect(row.locator('.tag.green')).toBeVisible()
+  await row.getByRole('button', { name: 'Uredi' }).click()
+  await page.getByLabel('Naziv (bosanski)').fill(name + ' B')
+  await page.getByRole('button', { name: 'Sačuvaj', exact: true }).click()
+  await expect(page.locator('tbody tr', { hasText: name + ' B' })).toBeVisible()
   page.on('dialog', (d) => d.accept())
-  await page.getByRole('row', { name: new RegExp(name + ' B') }).getByRole('button', { name: 'Delete' }).click()
+  await page.locator('tbody tr', { hasText: name + ' B' }).getByRole('button', { name: 'Obriši' }).click()
   await expect(page.getByText(name)).toHaveCount(0)
 })
 
 test('admin: only an admin sees the audit log', async ({ page }) => {
   await adminLogin(page, 'admin@e2e.test')
-  await page.getByRole('button', { name: 'Audit log' }).click()
-  await expect(page.getByRole('cell', { name: 'login' }).first()).toBeVisible()
+  await side(page, 'Dnevnik rada')
+  await expect(page.getByText('Prijava u panel').first()).toBeVisible()
+})
+
+test('a report behind the "newsletter" reaches the team, with its photo, its place and the police nearest to it', async ({ page, context, browserName }) => {
+  const word = 'stan-' + Math.floor(Math.random() * 1e9)
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64')
+  if (browserName !== 'firefox') await context.grantPermissions(['geolocation']) // Firefox: the address alone
+  await context.setGeolocation({ latitude: 44.5384, longitude: 18.6671, accuracy: 21 })
+  await page.goto('/proizvod/')
+  await page.getByRole('searchbox').fill(door)
+  await page.getByRole('searchbox').press('Enter')
+
+  // Over a shoulder it is this shop: its own header, footer, title and a discount, and no word about what it is for.
+  await expect(page.getByRole('heading', { level: 1, name: '10% popusta na prvu kupovinu' })).toBeFocused()
+  await expect(page.locator('.su .cv-brand')).toHaveText('LANA')
+  await expect(page).toHaveTitle(/LANA/)
+  expect(await page.locator('.su').innerText()).not.toMatch(/nasilj|polici|sigurn|pomoć|122|Tiho/i)
+
+  await page.getByRole('button', { name: 'Prijavi se' }).click()
+  await expect(page.getByText('Upiši bar adresu, kontakt ili šta ti treba.')).toBeVisible()
+  await page.getByLabel('Ime').fill('Amra')
+  await page.getByLabel('Telefon ili e-mail').fill('061 000 001')
+  await page.getByLabel('Adresa').fill('Husinskih rudara 12, ' + word + ', Tuzla')
+  if (browserName !== 'firefox') await expect(page.getByText('Lokacija je dodana')).toBeVisible() // allowed before, so it is there without a tap
+  await page.getByLabel('Šta ti treba?').fill('Zaključala sam se u sobu.')
+  await page.getByText('Odmah', { exact: true }).click()
+  await page.locator('.su input[type=file]').setInputFiles({ name: 'p.png', mimeType: 'image/png', buffer: png })
+  await expect(page.locator('.su-photos img')).toHaveCount(1)
+  await page.getByRole('button', { name: 'Prijavi se' }).click()
+  await expect(page.getByRole('heading', { name: 'Prijava je stigla' })).toBeVisible()
+  await page.getByRole('button', { name: 'Nazad na stranicu' }).click()
+  await expect(page.locator('.su')).toHaveCount(0)
+  await expect(page.getByRole('searchbox')).toBeVisible()
+
+  const team = await context.newPage()
+  await adminLogin(team, 'admin@e2e.test')
+  await side(team, 'Prijave')
+  const row = team.locator('tbody tr', { hasText: word })
+  await expect(row).toContainText('Odmah')
+  await expect(row).toContainText('Samo poruka')
+  await row.getByRole('button', { name: 'Amra' }).click()
+  const peek = team.getByRole('dialog')
+  await expect(peek.getByText('Zaključala sam se u sobu.')).toBeVisible()
+  await expect(peek.getByRole('heading', { name: 'MUP Tuzlanskog kantona' })).toBeVisible()
+  await expect(peek.locator('a[href="tel:+38735365365"]')).toBeVisible()
+  await expect.poll(() => peek.locator('.shots img').evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0)
+  await peek.getByRole('button', { name: 'Policija je pozvana' }).click()
+  await expect(peek.getByText('pozvana policija: MUP Tuzlanskog kantona')).toBeVisible()
+  await expect(peek.locator('.pick', { hasText: 'Kod policije' })).toBeVisible()
+  await peek.getByLabel('Nova bilješka').fill('Patrola je na putu.')
+  await peek.getByRole('button', { name: 'Sačuvaj bilješku' }).click()
+  await expect(peek.getByText('Patrola je na putu.')).toBeVisible()
+  await team.keyboard.press('Escape')
+  await expect(peek).toHaveCount(0)
+  await expect(row).toContainText('Kod policije')
+})
+
+test('when a report cannot be sent, the page says so and keeps what was written', async ({ page }) => {
+  await page.route('**/api/signup', (r) => r.abort())
+  await page.goto('/recept/')
+  await page.getByRole('searchbox').fill(door)
+  await page.getByRole('searchbox').press('Enter')
+  await page.getByLabel('Adresa').fill('Zenica')
+  await page.getByRole('button', { name: 'Prijavi se' }).click()
+  await expect(page.getByRole('alert')).toContainText('Prijava nije poslana.')
+  await expect(page.getByLabel('Adresa')).toHaveValue('Zenica')
+})
+
+test('admin: the team makes an account, and its owner changes the password', async ({ page, browser }) => {
+  const mail = `nova${Math.floor(Math.random() * 1e9)}@e2e.test`
+  await adminLogin(page, 'admin@e2e.test')
+  await side(page, 'Tim')
+  await page.getByRole('button', { name: 'Dodaj osobu' }).click()
+  await page.getByLabel('Ime', { exact: true }).fill('Nova Osoba')
+  await page.getByLabel('E-mail').fill(mail)
+  const first = await page.getByLabel('Početna lozinka').inputValue()
+  expect(first).toMatch(/^[a-z2-9]{16}$/)
+  await page.getByRole('button', { name: 'Sačuvaj', exact: true }).click()
+  await expect(page.getByText(mail)).toBeVisible()
+
+  const other = await browser.newPage()
+  await adminLogin(other, mail, first)
+  await side(other, 'Postavke')
+  await other.getByLabel('Trenutna lozinka').fill(first)
+  await other.getByLabel('Nova lozinka').fill('moja-nova-lozinka')
+  await other.getByRole('button', { name: 'Promijeni lozinku' }).click()
+  await expect(other.getByText('Lozinka je promijenjena.')).toBeVisible()
+  await other.close()
 })
 
 // ---- chat: two browsers. The counselor takes the newest waiting chat, so this runs in one project only. ----
@@ -197,9 +295,9 @@ test('a person and a counselor talk end to end, and the server never holds the w
   await expect(p.getByText('Čekamo savjetnicu.')).toBeVisible()
 
   await adminLogin(c, 'ngo@e2e.test')
-  await c.getByRole('button', { name: 'Chats' }).click()
-  await c.getByRole('button', { name: 'Take this chat' }).last().click()
-  await expect(c.getByText(/Safety code:/)).toBeVisible()
+  await side(c, 'Razgovori')
+  await c.getByRole('button', { name: 'Preuzmi razgovor' }).last().click()
+  await expect(c.getByText(/Sigurnosni kod:/)).toBeVisible()
   await expect(p.getByText(/Sigurnosni kod/)).toBeVisible({ timeout: 15_000 })
   const code = (await p.locator('code').first().textContent())!.trim()
   expect(code).toMatch(/^\d{5}( \d{5}){4}$/)
@@ -208,8 +306,8 @@ test('a person and a counselor talk end to end, and the server never holds the w
   await p.getByLabel('Napiši poruku').fill('Trebam razgovor, tajna-riječ-123')
   await p.getByRole('button', { name: 'Pošalji', exact: true }).click()
   await expect(c.getByText('Trebam razgovor, tajna-riječ-123')).toBeVisible({ timeout: 15_000 })
-  await c.getByLabel('Message').fill('Tu sam, čujem te.')
-  await c.getByRole('button', { name: 'Send' }).click()
+  await c.getByLabel('Poruka').fill('Tu sam, čujem te.')
+  await c.getByRole('button', { name: 'Pošalji', exact: true }).click()
   await expect(p.getByText('Tu sam, čujem te.')).toBeVisible({ timeout: 15_000 })
 
   // The server holds only ciphertext: nothing it returns contains the words.

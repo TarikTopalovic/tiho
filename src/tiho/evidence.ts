@@ -59,7 +59,7 @@ export async function keyFingerprint(k: JsonWebKey) {
   return (await sha256(enc.encode(canon({ crv: k.crv, kty: k.kty, x: k.x, y: k.y })))).slice(0, 32).match(/.{4}/g)!.join(' ')
 }
 
-const filesOf = (e: Entry): Media[] => [...e.photos, ...(e.audio ?? [])]
+const filesOf = (e: Entry): Media[] => [...e.photos, ...(e.video ?? []), ...(e.audio ?? [])]
 
 /** Builds the signed bundle. `bytesOf` returns a photo's or recording's original bytes.
  *  ponytail: built in memory, fine for a diary of hundreds of photos; stream it if diaries ever get huge. */

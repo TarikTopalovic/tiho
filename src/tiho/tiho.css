@@ -1,4 +1,4 @@
-/* Tiho (help + diary). Injected only when the help opens (src/tiho/index.tsx); the spacing scale (--s1..--s7, --r1,
+/* The help and the diary. Injected only when the help opens (src/tiho/index.tsx); the spacing scale (--s1..--s7, --r1,
    --r2, --tap) and the base rules come from the cover's src/index.css, which is always loaded. Calm and plain on
    purpose: a person in danger reads this on a phone, maybe in a hurry, maybe in the dark. */
 .tiho {
@@ -6,7 +6,7 @@
   --danger: #b3261e; --danger-dark: #8f1d17; --danger-soft: #fbeceb; --warn-soft: #fdf5e3; --warn-line: #ecd9a8; --warn-ink: #5b4310;
   min-height: 100dvh; background: var(--bg); color: var(--ink); caret-color: var(--accent); accent-color: var(--accent);
 }
-.tiho ::selection { background: #cfe3da; color: var(--ink); }
+.tiho ::selection { background: color-mix(in srgb, var(--accent) 25%, #fff); color: var(--ink); }
 .tiho :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 /* Urdu is set in a Nastaliq face on many devices: its letters stack and need more line height than Latin or Naskh. */
 .tiho[lang='ur'] :is(h1, h2, h3, p, li, label, a, button, summary, small, span) { line-height: 1.9; }
@@ -54,7 +54,7 @@
 .item-text span { font-size: 14px; color: var(--muted); }
 .group, .next { display: grid; gap: var(--s2); }
 /* The one next step a topic suggests: it looks like the thing to press */
-.cta { display: flex; align-items: center; gap: var(--s3); width: 100%; min-height: 72px; padding: var(--s3) var(--s4); border: 0; border-radius: var(--r2); background: var(--accent); color: #fff; text-align: start; box-shadow: 0 3px 10px rgb(47 107 90 / .28); }
+.cta { display: flex; align-items: center; gap: var(--s3); width: 100%; min-height: 72px; padding: var(--s3) var(--s4); border: 0; border-radius: var(--r2); background: var(--accent); color: #fff; text-align: start; box-shadow: 0 3px 10px rgb(23 32 29 / .2); }
 .cta .item-text b { font-size: 18px; }
 .cta .item-text span { color: #fff; opacity: .9; }
 .or { padding-inline: var(--s1); font-size: 14px; color: var(--muted); }
@@ -129,6 +129,12 @@
 .center { text-align: center; }
 .chip { display: inline-block; padding: 2px var(--s2); border-radius: 999px; background: var(--soft); color: var(--accent); font-size: 14px; font-weight: 600; }
 .entries { display: grid; gap: var(--s3); }
+.period { display: flex; flex-direction: column; gap: var(--s2); }
+.period h3 { font-size: 16px; }
+.by { justify-content: space-between; }
+.by .seg { margin: 0; border: 0; }
+.video { display: block; width: 100%; max-height: 70vh; border-radius: var(--r1); background: #000; }
+span.video { aspect-ratio: 16 / 9; }
 .entry-text { white-space: pre-wrap; overflow-wrap: anywhere; }
 .tiho code { overflow-wrap: anywhere; } /* a 64-digit fingerprint or a key fingerprint must not widen the page on a phone */
 .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--s2); }
@@ -151,11 +157,11 @@
   .btn.danger:hover { border-color: var(--danger-dark); background: var(--danger-dark); }
   .btn:not(.primary):not(.danger):hover { background: var(--soft); }
   .item:hover { background: var(--soft); }
-  .cta:hover { background: #24564a; }
+  .cta:hover { background: color-mix(in srgb, var(--accent) 85%, #000); }
   .answer:not(.danger):hover, .bar-home:hover { background: var(--soft); }
   .answer.danger:hover, .bar-help:hover { border-color: var(--danger-dark); background: var(--danger-dark); }
   .line:hover { border-color: var(--accent); }
-  .btn.primary:hover { background: #24564a; }
+  .btn.primary:hover { background: color-mix(in srgb, var(--accent) 85%, #000); }
 }
 @media (min-width: 560px) {
   .choice { grid-template-columns: 1fr 1fr; }
@@ -179,3 +185,54 @@
 .chat li.me .entry-text { color: inherit; }
 .shares { display: grid; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
 .shares code { display: block; padding: var(--s2) var(--s3); border: 1px solid var(--line); border-radius: var(--r2); background: var(--soft); font-size: 13px; overflow-wrap: anywhere; user-select: all; }
+
+/* The sign-up page (SignUp.tsx). It sits inside the cover's own classes, so colours, fonts and corners are the site's. */
+.su-card { position: relative; display: flex; flex-direction: column; margin-block: var(--s5) var(--s7); border: 1px solid var(--line); border-radius: var(--round); background: var(--card); overflow: hidden; }
+.su-card.plain { width: 100%; max-width: 640px; margin-inline: auto; }
+.su-photo { width: 100%; height: 144px; object-fit: cover; }
+.su-x { position: absolute; inset-block-start: var(--s2); inset-inline-end: var(--s2); display: flex; align-items: center; justify-content: center; width: var(--tap); height: var(--tap); padding: 0; border: 0; border-radius: 50%; background: var(--card); color: var(--ink); }
+.su-form { display: flex; flex-direction: column; gap: var(--s4); padding: var(--s5) var(--s4); }
+.su h1 { font: 700 28px/1.2 var(--title); text-wrap: balance; }
+.plain h1 { padding-inline-end: var(--s7); }
+.su h1:focus { outline: none; }
+.su-lead { margin-block-start: calc(-1 * var(--s2)); color: var(--muted); }
+.su-form > label:not(.su-btn), .su-two label { display: flex; flex-direction: column; gap: var(--s1); font-size: 14px; font-weight: 600; }
+.su-form input:not([type=radio], [type=file]), .su-form textarea { width: 100%; min-height: 48px; padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: var(--round); background: var(--card); color: var(--ink); font-size: 16px; font-weight: 400; }
+.su-form textarea { resize: vertical; }
+.su-form ::placeholder { color: var(--muted); opacity: 1; }
+.su-two { display: flex; flex-direction: column; gap: var(--s4); }
+.su-choice { min-width: 0; margin: 0; padding: 0; border: 0; }
+.su-choice legend { padding: 0 0 var(--s1); font-size: 14px; font-weight: 600; }
+.su-choice > div { display: flex; gap: var(--s2); }
+.su-choice label { position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: var(--s1) var(--s2); border: 1px solid var(--line); border-radius: var(--round); font-size: 14px; line-height: 1.2; text-align: center; cursor: pointer; }
+.su-choice label.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.su-choice label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.su-choice input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.su-btn { position: relative; display: flex; align-items: center; justify-content: center; gap: var(--s2); width: 100%; min-height: 48px; padding: 0 var(--s4); border: 1px solid var(--line); border-radius: var(--round); background: var(--soft); color: var(--ink); font-size: 16px; font-weight: 600; cursor: pointer; }
+.su-btn:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.su-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.su-loc { margin-block-start: calc(-1 * var(--s2)); }
+.su-loc:has(span) { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); min-height: 48px; padding-inline: var(--s4); border: 1px solid var(--accent); border-radius: var(--round); }
+.su-loc span { display: flex; align-items: center; gap: var(--s2); font-weight: 600; }
+.su-small { margin-block-start: calc(-1 * var(--s2)); font-size: 14px; color: var(--muted); }
+.su-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); }
+.su-photos li { position: relative; }
+.su-photos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--round); }
+.su-photos button { position: absolute; inset-block-start: 0; inset-inline-end: 0; display: flex; align-items: center; justify-content: center; width: var(--tap); height: var(--tap); padding: 0; border: 0; background: var(--card); color: var(--ink); }
+.su-err { font-weight: 600; color: #b3261e; }
+.su-form .cv-cta { width: 100%; min-height: 52px; justify-content: center; }
+.su-link { min-height: var(--tap); padding: 0; border: 0; background: none; font-size: 14px; font-weight: 600; text-align: start; text-decoration: underline; text-underline-offset: 3px; }
+.su-end { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+.su-lang { display: inline-flex; align-items: center; gap: var(--s1); min-width: 0; color: var(--muted); }
+.su-lang select { min-width: 0; min-height: var(--tap); border: 0; background: none; color: var(--ink); font-size: 14px; }
+.su-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* the picture a phone takes for its app switcher: the page, without anything written on it */
+.su-veiled :is(input, textarea) { color: transparent !important; } .su-veiled .su-photos { visibility: hidden; }
+@media (min-width: 900px) {
+  .su-card:not(.plain) { flex-direction: row; }
+  .su-photo { flex: 1 1 0; min-width: 0; height: auto; }
+  .su-form { flex: 1 1 0; min-width: 0; padding: var(--s6); }
+  .su h1 { font-size: 36px; }
+  .su-card:not(.plain) h1 { padding-inline-end: var(--s7); }
+  .su-two { flex-direction: row; } .su-two label { flex: 1 1 0; min-width: 0; }
+}

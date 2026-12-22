@@ -12,12 +12,14 @@ const DB = 'kuhinja-cache'
 const S = { meta: 'postavke', entries: 'recepti', media: 'slike' } as const // v1 called them meta, entries, photos
 const ITER = 600_000
 
-/** A photo or voice note. sha256 is the fingerprint of the original bytes, taken when saved (v1 photos lack it). */
+/** A photo, video or voice note. sha256 is the fingerprint of the original bytes, taken when saved (v1 photos lack it). */
 export type Media = { id: string; name: string; type: string; sha256?: string }
 /** An RFC 3161 time-stamp of the entry's hash (src/tiho/stamp.ts): proof from an independent authority that it existed then. */
 export type Stamp = { sha256: string; token: string; time: string; tsa: string }
-export type Entry = { id: string; at: string; kind: string; text: string; photos: Media[]; audio?: Media[]; stamp?: Stamp }
-const mediaOf = (e: Entry) => [...e.photos, ...(e.audio ?? [])]
+export type Entry = { id: string; at: string; kind: string; text: string; photos: Media[]; audio?: Media[]; video?: Media[]; stamp?: Stamp }
+export const mediaOf = (e: Entry) => [...e.photos, ...(e.video ?? []), ...(e.audio ?? [])]
+/** ponytail: a file is encrypted in one piece in memory; encrypt in chunks if longer videos are needed. */
+export const MAX_FILE = 100_000_000
 type Sealed = { iv: Uint8Array<ArrayBuffer>; data: ArrayBuffer }
 type Salt = Uint8Array<ArrayBuffer>
 
@@ -233,7 +235,7 @@ export async function list(key: CryptoKey): Promise<Entry[]> {
 
 const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('')
 
-/** Saves an entry (new or changed) with any new photos and voice notes (audio/* files go to `audio`). */
+/** Saves an entry (new or changed) with any new photos, videos and voice notes. */
 export async function save(key: CryptoKey, e: Entry, files: Blob[] = []) {
   for (const f of files) {
     const id = crypto.randomUUID()
@@ -241,6 +243,7 @@ export async function save(key: CryptoKey, e: Entry, files: Blob[] = []) {
     await put(S.media, id, await seal(key, bytes)) // original bytes: a photo keeps its own date/EXIF as evidence
     const m: Media = { id, name: f instanceof File ? f.name : '', type: f.type || 'image/jpeg', sha256: hex(await crypto.subtle.digest('SHA-256', bytes)) }
     if (m.type.startsWith('audio/')) (e.audio ??= []).push(m)
+    else if (m.type.startsWith('video/')) (e.video ??= []).push(m)
     else e.photos.push(m)
   }
   await put(S.entries, e.id, await seal(key, enc(e)))

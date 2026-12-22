@@ -58,6 +58,7 @@ export function createUser(db: DatabaseSync, u: { email: string; role: 'admin' |
 
 // ---- requests ----
 const publicUrl = () => new URL(process.env.PUBLIC_URL ?? 'http://localhost:8787')
+export const isLocal = () => ['localhost', '127.0.0.1'].includes(publicUrl().hostname)
 /** A state-changing admin request must come from the admin pages themselves: its Origin has to be PUBLIC_URL. */
 export function csrf(c: Ctx) {
   if (c.req.headers.origin !== publicUrl().origin) throw new HttpError(403, 'bad origin')
@@ -78,10 +79,9 @@ export const audit = (db: DatabaseSync, user: number, action: string, target = '
   db.prepare('INSERT INTO audit_log (user, action, target, at) VALUES (?, ?, ?, ?)').run(user, action, target, Date.now())
 
 const setCookie = (c: Ctx, value: string, maxAge: number) => {
-  const local = ['localhost', '127.0.0.1'].includes(publicUrl().hostname)
-  c.res.setHeader('Set-Cookie', `sid=${value}; HttpOnly; SameSite=Strict; Path=/api/admin; Max-Age=${maxAge}${local ? '' : '; Secure'}`)
+  c.res.setHeader('Set-Cookie', `sid=${value}; HttpOnly; SameSite=Strict; Path=/api/admin; Max-Age=${maxAge}${isLocal() ? '' : '; Secure'}`)
 }
-const me = (u: User) => ({ email: u.email, name: u.name, org: u.org, role: u.role })
+const me = (u: User) => ({ id: u.id, email: u.email, name: u.name, org: u.org, role: u.role })
 
 route('POST', '/api/admin/login', async (c) => {
   csrf(c)
@@ -120,6 +120,63 @@ every(10 * 60_000, (db) => {
 route('GET', '/api/admin/audit', (c) => {
   if (requireUser(c).role !== 'admin') throw new HttpError(403, 'admins only')
   return c.db.prepare('SELECT a.id, u.email AS user, a.action, a.target, a.at FROM audit_log a LEFT JOIN users u ON u.id = a.user ORDER BY a.id DESC LIMIT 200').all()
+})
+
+// ---- accounts: only an admin sees and changes them; everyone can change their own password ----
+function requireAdmin(c: Ctx, change = false) {
+  const u = change ? requireUserCsrf(c) : requireUser(c)
+  if (u.role !== 'admin') throw new HttpError(403, 'admins only')
+  return u
+}
+const account = (c: Ctx) => {
+  const x = c.db.prepare('SELECT id, email, name, org, role FROM users WHERE id = ?').get(Number(c.params.id)) as unknown as User | undefined
+  if (!x) throw new HttpError(404, 'not found')
+  return x
+}
+const text = (v: unknown) => (typeof v === 'string' ? v.trim().slice(0, 80) : '')
+const strong = (v: unknown): v is string => typeof v === 'string' && v.length >= MIN_PASSWORD && v.length <= 200
+
+route('GET', '/api/admin/users', (c) => {
+  requireAdmin(c)
+  return c.db.prepare("SELECT u.id, u.email, u.name, u.org, u.role, (SELECT MAX(at) FROM audit_log a WHERE a.user = u.id AND a.action = 'login') AS seen FROM users u ORDER BY u.role, u.name").all()
+})
+route('POST', '/api/admin/users', async (c) => {
+  const u = requireAdmin(c, true)
+  const b = (await c.json<Record<string, unknown>>()) ?? {}
+  if (!strong(b.password)) throw new HttpError(400, 'weak password')
+  const email = text(b.email).toLowerCase()
+  if (c.db.prepare('SELECT 1 FROM users WHERE email = ?').get(email)) throw new HttpError(409, 'that e-mail has an account')
+  try { createUser(c.db, { email, name: text(b.name), org: text(b.org), role: b.role as User['role'], password: b.password }) } catch { throw new HttpError(400, 'bad account') }
+  audit(c.db, u.id, 'user.create', email)
+})
+route('PUT', '/api/admin/users/:id', async (c) => {
+  const u = requireAdmin(c, true), old = account(c)
+  const b = (await c.json<Record<string, unknown>>()) ?? {}
+  const next = { name: text(b.name) || old.name, org: text(b.org) || old.org, role: (b.role ?? old.role) as string }
+  if (!['admin', 'ngo'].includes(next.role)) throw new HttpError(400, 'bad role')
+  if (old.id === u.id && next.role !== 'admin') throw new HttpError(409, 'not your own account') // there is always one admin left
+  if (b.password !== undefined && !strong(b.password)) throw new HttpError(400, 'weak password')
+  c.db.prepare('UPDATE users SET name = ?, org = ?, role = ? WHERE id = ?').run(next.name, next.org, next.role, old.id)
+  if (strong(b.password)) c.db.prepare('UPDATE users SET pw = ? WHERE id = ?').run(hashPw(b.password), old.id)
+  if (old.id !== u.id && (b.password !== undefined || next.role !== old.role || next.org !== old.org)) c.db.prepare('DELETE FROM sessions WHERE user = ?').run(old.id) // signed out everywhere
+  audit(c.db, u.id, b.password === undefined ? 'user.update' : 'user.password', old.email)
+})
+route('DELETE', '/api/admin/users/:id', (c) => {
+  const u = requireAdmin(c, true), old = account(c)
+  if (old.id === u.id) throw new HttpError(409, 'not your own account')
+  c.db.prepare('DELETE FROM users WHERE id = ?').run(old.id) // its sessions go with it
+  audit(c.db, u.id, 'user.delete', old.email)
+})
+route('POST', '/api/admin/password', async (c) => {
+  const u = requireUserCsrf(c)
+  limit('password:' + u.id, 5, 10 * 60_000)
+  const b = (await c.json<Record<string, unknown>>()) ?? {}
+  const { pw } = c.db.prepare('SELECT pw FROM users WHERE id = ?').get(u.id) as { pw: string }
+  if (typeof b.old !== 'string' || !checkPw(b.old, pw)) throw new HttpError(403, 'wrong password')
+  if (!strong(b.password)) throw new HttpError(400, 'weak password')
+  c.db.prepare('UPDATE users SET pw = ? WHERE id = ?').run(hashPw(b.password), u.id)
+  c.db.prepare('DELETE FROM sessions WHERE user = ? AND id_hash != ?').run(u.id, sha(cookie(c, 'sid')!))
+  audit(c.db, u.id, 'password')
 })
 
 // ---- the directory ----

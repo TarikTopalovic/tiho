@@ -1,16 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { hasApi } from './api'
 import { recoverFromCloud } from './cloud'
+import Export from './Export'
 import { stampEntry } from './stamp'
 import { fmtDate, T, type Lang, type Screen, type Text } from './i18n'
 import { I } from './icons'
+import { group, type By } from './period'
 import * as vault from './vault'
 import type { Entry, Media } from './vault'
 
 const nowLocal = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16) }
 const canRecord = typeof MediaRecorder !== 'undefined'
 
-/** A photo or voice note, decrypted only while it is on screen. */
+/** A photo, video or voice note, decrypted only while it is on screen. */
 export function MediaView({ k, m, big }: { k: CryptoKey; m: Media; big?: boolean }) {
   const [url, setUrl] = useState('')
   useEffect(() => {
@@ -20,6 +22,7 @@ export function MediaView({ k, m, big }: { k: CryptoKey; m: Media; big?: boolean
     return () => { live = false; URL.revokeObjectURL(u) } // decrypted bytes never outlive the view
   }, [k, m])
   if (m.type.startsWith('audio/')) return url ? <audio className="audio" controls src={url} /> : <span className="audio" />
+  if (m.type.startsWith('video/')) return url ? <video className="video" controls playsInline src={url} /> : <span className="video" />
   return url ? <img className={big ? 'photo big' : 'photo'} src={url} alt={m.name} /> : <span className={big ? 'photo big' : 'photo'} />
 }
 
@@ -88,6 +91,8 @@ export default function Diary({ lang, k, setK, picking, go }: Props) {
   const [entries, setEntries] = useState<Entry[]>([])
   const [form, setForm] = useState<Form | null>(null)
   const [shares, setShares] = useState('')
+  const [by, setBy] = useState<By>('day')
+  const [out, setOut] = useState<{ title: string; entries: Entry[] } | null>(null) // what is being exported
 
   useEffect(() => { vault.exists().then(setHas) }, [])
   useEffect(() => {
@@ -97,7 +102,7 @@ export default function Diary({ lang, k, setK, picking, go }: Props) {
     return () => { live = false }
   }, [k])
 
-  const lock = () => { setEntries([]); setForm(null); setK(null) }
+  const lock = () => { setEntries([]); setForm(null); setOut(null); setK(null) }
 
   async function enter(e: React.FormEvent) {
     e.preventDefault()
@@ -167,6 +172,7 @@ export default function Diary({ lang, k, setK, picking, go }: Props) {
   async function drop(en: Entry) {
     if (!k || !confirm(t.delAsk)) return
     await vault.remove(en)
+    setOut(null)
     setEntries(await vault.list(k))
   }
 
@@ -177,7 +183,12 @@ export default function Diary({ lang, k, setK, picking, go }: Props) {
     setHas(await vault.exists())
   }
 
-  const addFiles = (list: FileList | null) => { if (form && list?.length) setForm({ ...form, files: [...form.files, ...list] }) }
+  const addFiles = (list: FileList | null) => {
+    if (!form || !list?.length) return
+    const ok = [...list].filter((f) => f.size <= vault.MAX_FILE)
+    setErr(ok.length < list.length ? t.tooBig : '')
+    setForm({ ...form, files: [...form.files, ...ok] })
+  }
 
   if (has === null) return null
 
@@ -242,12 +253,15 @@ export default function Diary({ lang, k, setK, picking, go }: Props) {
             <label className="btn file"><I n="camera" />{t.takePhoto}
               <input type="file" accept="image/*" capture="environment" onClick={() => picking(true)} onChange={(e) => { picking(false); addFiles(e.target.files); e.target.value = '' }} />
             </label>
+            <label className="btn file"><I n="video" />{t.takeVideo}
+              <input type="file" accept="video/*" capture="environment" onClick={() => picking(true)} onChange={(e) => { picking(false); addFiles(e.target.files); e.target.value = '' }} />
+            </label>
             <label className="btn file"><I n="image" />{t.addPhotos}
-              <input type="file" accept="image/*" multiple onClick={() => picking(true)} onChange={(e) => { picking(false); addFiles(e.target.files); e.target.value = '' }} />
+              <input type="file" accept="image/*,video/*" multiple onClick={() => picking(true)} onChange={(e) => { picking(false); addFiles(e.target.files); e.target.value = '' }} />
             </label>
             {canRecord && <Recorder t={t} onDone={(b) => setForm((f) => (f ? { ...f, files: [...f.files, b] } : f))} />}
           </div>
-          {!!form.files.length && <p className="muted" role="status">{n('image/')} × {t.photoNote} · {n('audio/')} × {t.audioNote}</p>}
+          {!!form.files.length && <p className="muted" role="status">{n('image/')} × {t.photoNote} · {n('video/')} × {t.videoNote} · {n('audio/')} × {t.audioNote}</p>}
           <p className="muted">{t.photoHint}</p>
           {canRecord && !decoy && <p className="muted">{t.recordHint}</p>}
           {err && <p className="err" role="alert">{err}</p>}
@@ -264,8 +278,21 @@ export default function Diary({ lang, k, setK, picking, go }: Props) {
       )}
 
       {!entries.length && !form && <p className="muted center">{t.empty}</p>}
+      {!!entries.length && !form && (
+        <div className="row by">
+          <fieldset className="seg"><legend className="sr">{t.sortBy}</legend>{([['day', t.byDay], ['week', t.byWeek], ['month', t.byMonth]] as const).map(([v, name]) => <label key={v} className={by === v ? 'on' : ''}><input type="radio" name="by" checked={by === v} onChange={() => { setBy(v); setOut(null) }} />{name}</label>)}</fieldset>
+          {!decoy && <button type="button" className="btn" onClick={() => setOut({ title: t.exportEverything, entries })}><I n="download" />{t.exportAll}</button>}
+        </div>
+      )}
+      {k && out && !form && <Export key={out.title} k={k} lang={lang} title={out.title} entries={out.entries} by={by} picking={picking} onClose={() => setOut(null)} />}
+      {group(entries, by, lang).map((p) => (
+      <section key={p.key} className="period">
+      <div className="row">
+        <h3 className="grow">{p.label} <span className="muted">· {p.entries.length} {t.count}</span></h3>
+        {!decoy && !form && <button type="button" className="btn small" aria-label={t.exportOne + ': ' + p.label} onClick={() => { setOut({ title: p.label, entries: p.entries }); scrollTo(0, 0) }}><I n="download" size={16} />{t.exportOne}</button>}
+      </div>
       <ul className="entries">
-        {entries.map((en) => (
+        {p.entries.map((en) => (
           <li key={en.id} className="card">
             <div className="row">
               <span className="grow"><b>{fmtDate(en.at)}</b> <span className="chip">{en.kind}</span></span>
@@ -274,10 +301,13 @@ export default function Diary({ lang, k, setK, picking, go }: Props) {
             <p className="entry-text">{en.text}</p>
             {en.stamp && <p className="small">✓ {t.stamp}: {en.stamp.tsa}, {fmtDate(en.stamp.time)}</p>}
             {!!en.photos.length && <div className="photos">{en.photos.map((m) => <MediaView key={m.id} k={k} m={m} />)}</div>}
+            {en.video?.map((m) => <MediaView key={m.id} k={k} m={m} />)}
             {en.audio?.map((m) => <MediaView key={m.id} k={k} m={m} />)}
           </li>
         ))}
       </ul>
+      </section>
+      ))}
 
       {!decoy && !form && (
         <>

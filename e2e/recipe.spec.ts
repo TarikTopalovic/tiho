@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { pastSignUp } from './help.ts'
 import { readFileSync } from 'node:fs'
 
 // The recipe cover's own working parts: servings, ticks, saved, shopping list, cooking mode, comments, the pages.
@@ -184,6 +185,6 @@ async function openDoor(page: Page) {
   const box = page.getByRole('searchbox')
   await box.fill(door)
   await box.press('Enter')
-  await expect(page.getByRole('heading', { name: 'Ovdje si na sigurnom.' })).toBeVisible()
+  await pastSignUp(page)
   expect(decodeURIComponent(page.url())).not.toContain(door)
 }

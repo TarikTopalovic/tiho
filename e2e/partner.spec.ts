@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { doorHash, ITER, newSalt } from '../scripts/door-hash.ts'
+import { pastSignUp } from './help.ts'
 import { door } from './tenant.ts'
 
 // The partner site (partner/, built to dist-partner and served on the next hundred port, so on another origin than the
@@ -8,7 +9,7 @@ import { door } from './tenant.ts'
 const PORT = Number(process.env.E2E_PORT ?? 4273) // same default as playwright.config.ts
 const COVER = `http://localhost:${PORT}/`
 const PARTNER = `http://localhost:${PORT + 100}`
-const help = 'Ovdje si na sigurnom.'
+const help = 'Već imaš nalog?' // on the first page behind the door
 
 const SALT = newSalt()
 const portal = (o: { host?: string; salt?: string; iter?: number } = {}) => {
@@ -17,7 +18,7 @@ const portal = (o: { host?: string; salt?: string; iter?: number } = {}) => {
 }
 const box = (page: Page) => page.getByRole('searchbox', { name: 'Traži vijesti' })
 const overlay = (page: Page) => page.getByRole('dialog')
-const inside = (page: Page) => page.frameLocator('iframe').getByRole('heading', { name: help })
+const inside = (page: Page) => page.frameLocator('iframe').getByRole('button', { name: help })
 async function search(page: Page, q: string) {
   await box(page).fill(q)
   await box(page).press('Enter')
@@ -57,9 +58,9 @@ test.describe('Safe Door in a partner site', () => {
     await search(page, door); await expect(inside(page)).toBeVisible()
     await page.locator('body').press('Escape'); await closed() // the page's own listener
     await search(page, door); await expect(inside(page)).toBeVisible()
-    await page.frameLocator('iframe').getByRole('button', { name: /Izlaz/ }).click(); await closed() // the help's red Exit
+    await page.frameLocator('iframe').getByRole('button', { name: /Izlaz/ }).click(); await closed() // the page's own cross
     await search(page, door); await expect(inside(page)).toBeVisible()
-    await page.frameLocator('iframe').locator('.t-main').click()
+    await page.frameLocator('iframe').locator('.su-lead').click()
     await page.keyboard.press('Escape'); await closed() // the help's own Esc
   })
 
@@ -98,7 +99,7 @@ test.describe('Safe Door in a partner site', () => {
   test('the cover opens the word from nobody: not from #door=, not on a page of its own', async ({ page }) => {
     await page.goto(`${COVER}#door=${door}`)
     await expect(page.getByRole('searchbox')).toBeVisible()
-    await expect(page.getByRole('heading', { name: help })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: help })).toHaveCount(0)
     await page.evaluate(() => postMessage({ door: 'x' }, '*')) // a message to itself is not a parent either
     await expect(page.getByRole('searchbox')).toBeVisible()
   })
@@ -112,7 +113,7 @@ test.describe('Safe Door in a partner site', () => {
     await expect(frame.getByRole('searchbox')).toBeVisible({ timeout: 8000 }) // just the cover
     await page.waitForTimeout(500)
     await expect(inside(page)).toHaveCount(0)
-    await expect(frame.getByRole('heading', { name: help })).toHaveCount(0)
+    await expect(frame.getByRole('button', { name: help })).toHaveCount(0)
   })
 
   test('a listed site that is not the frame\'s parent cannot send the word: a stranger frame in between is ignored', async ({ page }) => {
@@ -121,7 +122,7 @@ test.describe('Safe Door in a partner site', () => {
     await page.evaluate((src) => { const f = document.createElement('iframe'); f.src = src; f.id = 'x'; document.body.append(f) }, COVER)
     const frame = page.frameLocator('#x')
     await expect(frame.getByRole('searchbox')).toBeVisible({ timeout: 8000 }) // nobody answered the hello: the cover appears
-    await expect(frame.getByRole('heading', { name: help })).toHaveCount(0)
+    await expect(frame.getByRole('button', { name: help })).toHaveCount(0)
   })
 })
 
@@ -133,6 +134,7 @@ test.describe('the evidence file and its verifier', () => {
     await page.goto('/')
     await page.getByRole('searchbox').fill(door)
     await page.getByRole('searchbox').press('Enter')
+    await pastSignUp(page)
     await page.getByRole('button', { name: 'Ne, ne trenutno' }).click()
     await page.getByRole('button', { name: /^Dnevnik/ }).first().click()
     await page.getByLabel('PIN (najmanje 6 znakova)').fill('123456')

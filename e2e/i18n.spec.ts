@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { pastSignUp } from './help.ts'
 import { door } from './tenant.ts'
 
 // The four machine-translated languages, on the production build: the right direction, the machine-translation note,
@@ -17,6 +18,11 @@ for (const l of langs) {
     const box = page.getByRole('searchbox')
     await box.fill(door)
     await box.press('Enter')
+    await page.locator('.su-lang select').selectOption(l.id) // the sign-up page first, then the help in the same language
+    await expect(page.locator('.su-card')).toHaveAttribute('dir', l.rtl ? 'rtl' : 'ltr')
+    expect(await noSideScroll(page)).toBe(true)
+    await page.locator('.su-lang select').selectOption('bs')
+    await pastSignUp(page)
     await page.locator('.t-lang select').selectOption(l.id)
     const root = page.locator('.tiho')
     await expect(root).toHaveAttribute('dir', l.rtl ? 'rtl' : 'ltr')

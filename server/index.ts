@@ -102,6 +102,7 @@ import './chats.ts'
 import './ask.ts'
 import './vault.ts'
 import './timestamp.ts'
+import './reports.ts'
 
 if (import.meta.main) {
   const { ready } = start()

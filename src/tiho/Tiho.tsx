@@ -4,9 +4,11 @@ import Ask from './Ask'
 import Chat from './Chat'
 import Diary from './Diary'
 import DiarySettings from './DiarySettings'
-import type { Country, Lang, Screen } from './i18n'
+import { brand, colours } from './dress'
+import type { Country, Lang, Screen, Topic } from './i18n'
 import { LANGS, T } from './i18n'
 import { I } from './icons'
+import SignUp from './SignUp'
 import Sos from './Sos'
 import { Abuse, Contacts, Danger, Friend, Home, Leave, Menu, Others, Phone, Plan, Rights, Risk } from './Journey'
 import Statement from './Statement'
@@ -15,10 +17,12 @@ import { isDecoy } from './vault'
 const IDLE_MS = 5 * 60_000
 declare const __COUNTRY__: Country // the NGO's country (tenants/<id>.json), where the contact list starts
 
-/** The help behind the door: a header with the way out, and one screen at a time. Screens change in memory only, so
+/** The help behind the door: first the sign-up page that hides a report (when there is a server to send it to), then the
+ *  help itself: a header with the way out, and one screen at a time. Screens change in memory only, so
  *  they add nothing to the browser history; the app's own Back button walks back through them. */
 export default function Tiho({ onExit }: { onExit: () => void }) {
-  const [stack, setStack] = useState<Screen[]>(['home'])
+  const [stack, setStack] = useState<Screen[]>([hasApi ? 'signup' : 'home'])
+  const [look] = useState(() => ({ brand: brand(), colours: colours() }))
   const [lang, setLang] = useState<Lang>('bs') // memory only: nothing on the device says a language was picked
   const [key, setKey] = useState<CryptoKey | null>(null)
   const [country, setCountry] = useState<Country>(__COUNTRY__)
@@ -50,7 +54,7 @@ export default function Tiho({ onExit }: { onExit: () => void }) {
 
   // Screens that need the server are hidden without one. Opening the help sends no request at all (see src/door.ts):
   // the AI helper says whether it is available only when someone asks it something.
-  const hide = new Set<Exclude<Screen, 'home' | 'menu'>>()
+  const hide = new Set<Topic>()
   if (!hasApi) { hide.add('chat'); hide.add('ask') }
 
   // A new screen starts at the top, and screen readers start at its heading.
@@ -61,6 +65,8 @@ export default function Tiho({ onExit }: { onExit: () => void }) {
   const t = T[lang]
   const meta = LANGS.find((l) => l.id === lang)!
   const p = { t, go }
+
+  if (screen === 'signup') return <SignUp t={t} lang={lang} setLang={setLang} title={title} veiled={veiled} onExit={onExit} onAccount={() => go('home')} picking={(on) => (picking.current = on)} />
 
   let body
   switch (screen) {
@@ -86,10 +92,10 @@ export default function Tiho({ onExit }: { onExit: () => void }) {
   }
 
   return (
-    <div className={(veiled ? 'tiho veiled' : 'tiho') + (screen !== 'home' ? ' has-bar' : '')} dir={meta.rtl ? 'rtl' : 'ltr'} lang={lang}>
+    <div className={(veiled ? 'tiho veiled' : 'tiho') + (screen !== 'home' ? ' has-bar' : '')} dir={meta.rtl ? 'rtl' : 'ltr'} lang={lang} style={look.colours as React.CSSProperties}>
       <header className="t-head">
         <div className="t-top">
-          <button type="button" className="t-logo" onClick={() => setStack(['home'])}>Tiho</button>
+          <button type="button" className="t-logo" onClick={() => setStack(['home'])}>{look.brand || t.ui.home}</button>
           <label className="t-lang">
             <I n="globe" />
             <span className="sr">{t.ui.lang}</span>

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { pastSignUp } from './help.ts'
 import { door } from './tenant.ts'
 
 async function openHelp(page: Page) {
@@ -6,7 +7,7 @@ async function openHelp(page: Page) {
   const box = page.getByRole('searchbox')
   await box.fill(door)
   await box.press('Enter')
-  await expect(page.getByRole('heading', { name: 'Ovdje si na sigurnom.' })).toBeVisible()
+  await pastSignUp(page)
 }
 const startsWith = (s: string) => new RegExp('^' + s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
 const tel = (page: Page, n: string) => page.locator(`a[href="tel:${n}"]`).first()

@@ -3,10 +3,9 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { api, hasApi } from './api'
 import { LINES, line, mergeLines, type Line, type Remote } from './directory'
-import type { Cat, Country, Lang, Region, Screen, Text } from './i18n'
+import type { Cat, Country, Lang, Region, Screen, Text, Topic } from './i18n'
 import { I } from './icons'
 
-export type Topic = Exclude<Screen, 'home' | 'menu'>
 type P = { t: Text; go: (s: Screen) => void }
 
 /** Tap-to-call rows: number first, so it can be read at a glance. */

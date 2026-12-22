@@ -100,6 +100,7 @@ export default function Statement({ k, lang }: { k: CryptoKey; lang: Lang }) {
               <figcaption className="small">{t.photoNote} · {t.fingerprint}: <code>{m.sha256 ?? '-'}</code></figcaption>
             </figure>
           ))}
+          {en.video?.map((m) => <p key={m.id} className="small">{t.videoNote} · {t.fingerprint}: <code>{m.sha256}</code></p>)}
           {en.audio?.map((m) => <p key={m.id} className="small">{t.audioNote} · {t.fingerprint}: <code>{m.sha256}</code></p>)}
         </article>
       ))}
