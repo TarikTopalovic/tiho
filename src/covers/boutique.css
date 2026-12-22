@@ -1,5 +1,5 @@
 /* The boutique's long pages: a lookbook. Thin rules, spaced capitals, no boxes. */
-.c-boutique .cv-b > p { justify-self: start; }
+.c-boutique .cv-b > p { align-self: start; }
 .c-boutique .cv-table th, .c-boutique .cv-table td { white-space: normal; padding-inline: var(--s1); font-size: 14px; }
 .c-boutique .cv-table thead th { font-weight: 400; letter-spacing: .06em; text-transform: uppercase; }
 .c-boutique .cv-table tbody th { font-weight: 500; }

@@ -1,5 +1,4 @@
 /* The football blog's long pages: a match programme. Condensed italic heads, square corners, a dark green band for pictures. */
-.c-football .cv-section { grid-template-columns: minmax(0, 1fr); }
 .c-football .cv-page h1 { padding-block-end: var(--s3); border-bottom: 6px solid var(--head); }
 .c-football .cv-lead { font-size: 18px; }
 .c-football .cv-facts dd, .c-football .cv-rows dd { font: 700 20px/1.2 var(--title); }

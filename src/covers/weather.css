@@ -116,7 +116,7 @@
   .c-weather .cv-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s4); }
   .c-weather article .cv-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .wx-banner img { aspect-ratio: 3 / 1; }
-  .c-weather .cv-main:has(> .wx-hero) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s6); align-items: start; }
+  .c-weather .cv-main:has(> .wx-hero) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s6); align-items: start; }
   .c-weather .cv-main:has(> .wx-hero) > * { grid-column: 1 / -1; }
   .c-weather .cv-main:has(> .wx-hero) > :is(.cv-b-steps, .cv-b-text, .cv-b-faq) { grid-column: auto; }
 }

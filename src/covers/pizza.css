@@ -16,7 +16,6 @@
 .c-pizza .cv-about { justify-items: center; text-align: center; }
 
 /* ---- the delivery-app parts (pizza.view.tsx) ---- */
-.c-pizza :is(.cv-main, .cv-section) { grid-template-columns: minmax(0, 1fr); }
 .c-pizza .pz-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .c-pizza .pz-link { display: inline-flex; align-items: center; min-height: 40px; font-weight: 700; color: var(--accent); }
 .c-pizza .pz-tag { justify-self: start; align-self: center; padding: 0 var(--s2); border-radius: var(--r1); background: var(--accent); color: #fff; font-size: 14px; font-style: normal; font-weight: 700; }
