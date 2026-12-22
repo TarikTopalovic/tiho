@@ -87,12 +87,14 @@ test('share uses the share sheet, and copies the link without one', async ({ pag
   await page.getByRole('button', { name: 'Podijeli' }).click()
   expect(await page.evaluate(() => (window as unknown as { shared: { title: string; url: string } }).shared)).toEqual({ title: 'Burek', url: page.url() })
   const second = await context.newPage()
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-  await second.addInitScript(() => { Object.defineProperty(navigator, 'share', { value: undefined }) })
+  await second.addInitScript(() => { // only Chromium lets a test read the real clipboard
+    Object.defineProperty(navigator, 'share', { value: undefined })
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t: string) => { (window as unknown as { copied: string }).copied = t } } })
+  })
   await second.goto('/recept/burek/')
   await second.getByRole('button', { name: 'Podijeli' }).click()
   await expect(second.getByText('Link je kopiran.')).toBeVisible()
-  expect(await second.evaluate(() => navigator.clipboard.readText())).toBe(second.url())
+  expect(await second.evaluate(() => (window as unknown as { copied: string }).copied)).toBe(second.url())
 })
 
 test('cooking mode: one step per screen, the screen is kept awake, Escape leaves', async ({ page }) => {
@@ -107,14 +109,14 @@ test('cooking mode: one step per screen, the screen is kept awake, Escape leaves
   await expect(dialog).toBeVisible()
   await expect(dialog).toContainText('Korak 1 od 4')
   await expect(dialog).toContainText('Vodu zagrij do ključanja')
-  expect(await page.evaluate(() => (window as unknown as { locks: number }).locks)).toBeGreaterThan(0)
+  await expect.poll(() => page.evaluate(() => (window as unknown as { locks: number }).locks)).toBeGreaterThan(0)
   await dialog.getByRole('button', { name: 'Dalje' }).click()
   await expect(dialog).toContainText('Korak 2 od 4')
   await dialog.getByRole('button', { name: 'Sastojci' }).click()
   await expect(dialog).toContainText('kamilice')
   await page.keyboard.press('Escape')
   await expect(dialog).toHaveCount(0)
-  expect(await page.evaluate(() => (window as unknown as { released: number }).released)).toBeGreaterThan(0)
+  await expect.poll(() => page.evaluate(() => (window as unknown as { released: number }).released)).toBeGreaterThan(0)
 })
 
 test('the tea recipe keeps its hidden button next to the ordinary share', async ({ page }) => {

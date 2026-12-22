@@ -203,6 +203,7 @@
 .wx-mapbox { padding-block: var(--s5); }
 .wx-mapbox .wx-map { max-width: 640px; }
 .wx-hourly th span { font-size: 14px; }
+@media (max-width: 359px) { .wx-hourly :is(th, td) { padding-inline: var(--s1); } }
 .wx-days { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
 .wx-dot { display: inline-grid; place-items: center; min-width: 40px; height: 28px; border-radius: 999px; color: #fff; }
 .wx-air th a { display: inline-flex; align-items: center; min-height: 40px; }

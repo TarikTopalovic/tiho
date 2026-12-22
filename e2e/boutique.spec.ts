@@ -74,6 +74,7 @@ test('the voucher still orders without a size', async ({ page }) => {
 })
 
 test('list: a size narrows it, the sort orders by price', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 }) // the filters stand open beside the list; on a phone they are a sheet, tested below
   await page.goto('/proizvod/kategorija/obuca/')
   const count = page.getByRole('status').filter({ hasText: /proizvod/ }).first()
   const all = (await count.textContent())!
