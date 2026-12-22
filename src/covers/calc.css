@@ -9,6 +9,8 @@
 .calc-out dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
 .calc-main dd { font-size: 24px; color: var(--accent); }
 .calc-hint, .calc-note { margin: 0; font-size: 14px; }
+.calc-scroll { overflow-x: auto; }
+@media (max-width: 400px) { .calc { padding: var(--s4); } }
 .calc-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
 .calc-table caption { padding-block-end: var(--s2); text-align: start; font-weight: 700; }
 .calc-table th, .calc-table td { padding: var(--s2); border-bottom: 1px solid var(--line); text-align: end; }

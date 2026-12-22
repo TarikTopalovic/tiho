@@ -108,13 +108,15 @@ function Kredit() {
       {l ? (
         <>
           <Out rows={[['Mjesečna rata', fmt(l.pay) + ' KM'], ['Ukupno vraćate', fmt(l.total) + ' KM'], ['Od toga kamata', fmt(l.interest) + ' KM']]} />
-          <table className="calc-table">
-            <caption>Prvih {l.rows.length} mjeseci</caption>
-            <thead><tr><th scope="col">Mjesec</th><th scope="col">Kamata</th><th scope="col">Glavnica</th><th scope="col">Ostaje</th></tr></thead>
-            <tbody>
-              {l.rows.map((x) => <tr key={x.month}><th scope="row">{x.month}</th><td>{fmt(x.interest)}</td><td>{fmt(x.principal)}</td><td>{fmt(x.balance)}</td></tr>)}
-            </tbody>
-          </table>
+          <div className="calc-scroll" role="region" tabIndex={0} aria-label="Prvih šest mjeseci">
+            <table className="calc-table">
+              <caption>Prvih {l.rows.length} mjeseci</caption>
+              <thead><tr><th scope="col">Mjesec</th><th scope="col">Kamata</th><th scope="col">Glavnica</th><th scope="col">Ostaje</th></tr></thead>
+              <tbody>
+                {l.rows.map((x) => <tr key={x.month}><th scope="row">{x.month}</th><td>{fmt(x.interest)}</td><td>{fmt(x.principal)}</td><td>{fmt(x.balance)}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
         </>
       ) : <Hint>Iznos mora biti veći od nule, kamata između 0 i 100, a rok cijeli broj mjeseci do 600.</Hint>}
     </>

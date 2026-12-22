@@ -20,7 +20,7 @@ const items: Item[] = [
     ],
     blocks: [
       text('Kako je pravim',
-        'Biskvit pečem dan prije i ostavim da prenoći, jer svjež ne podnosi krem. Kora se sjedini s kremom tek kad se potpuno ohladi, a poslije toga torta ide u hladnjak na najmanje šest sati. Zbog toga je ne možemo napraviti za isti dan.',
+        'Biskvit pečem dan prije i ostavim da prenoći, jer svjež ne podnosi krem. Kora se sjedini s kremom tek kad se potpuno ohladi, a poslije toga torta ide u hladnjak na najmanje šest sati. Zbog toga je ne mogu napraviti za isti dan.',
         'Preliv od tamne čokolade ostavlja se da se stegne, ali ne do kraja. Kad se torta reže, nož je bolje malo zagrijati u vrućoj vodi, pa komad izlazi ravan.'),
       table('Veličine i cijene', ['Težina', 'Cijena', 'Komada'], [['1 kg', '28 KM', '8–10'], ['1,5 kg', '42 KM', '12–15'], ['2 kg', '56 KM', '16–20'], ['3 kg', '84 KM', '30']], 'Natpis i svijeće: natpis čokoladom 3 KM, svijeće nosite sami.'),
       faq('Pitanja', [
@@ -39,15 +39,15 @@ const items: Item[] = [
       { title: 'Voće po sezonu', items: ['proljeće: jagode, od aprila do juna', 'ljeto: maline, borovnice, breskve', 'jesen: grožđe, šljive, kruške', 'zima: jabuke u karamelu, mandarine'] },
     ],
     blocks: [
-      text('Zašto sezonsko',
-        'Voće iz uvoza ima isti ukus tokom cijele godine, a to znači nikakav. Kad kažete da hoćete jagode u januaru, ja vam to ne mogu napraviti pošteno. Ponudit ću jabuku ili mandarinu, i torta će izgledati lijepo, a imat će ukus.',
+      text('Voće u sezoni',
+        'Voće iz uvoza ima isti ukus tokom cijele godine, a to znači nikakav. Kad kažete da hoćete jagode u januaru, ja vam to ne mogu napraviti pošteno. Ponudit ću vam jabuku ili mandarinu, pa torta možda izgleda skromnije, ali ima ukusa.',
         'Za veća slavlja u ljeto radim i tortu s više vrsta voća na jednoj površini. Sloj želea odozgo drži voće na mjestu pa se komad lijepo reže.'),
       faq('Pitanja', [
         ['Može li kombinacija voća po izboru?', 'Može dok je u sezoni. Napišite šta volite, a ja javim šta je moguće.'],
         ['Koliko izdrži?', 'Dva dana u hladnjaku. Nakon toga voće pusti sok i biskvit omekša previše.'],
       ]),
     ],
-    tip: 'Voćne torte se ne vozaju daleko. Ako idete autom više od pola sata, ponesite hladnu torbu.',
+    tip: 'Voćnu tortu ne treba dugo voziti. Ako idete autom više od pola sata, ponesite hladnu torbu.',
   },
   {
     slug: 'sacher-torta', img: 'cakes-sacher', name: 'Sacher torta', cat: 'Torte', price: 30, desc: 'Čokoladni biskvit, marmelada od kajsije, glazura. Cijena je za 1 kg.',
@@ -59,7 +59,7 @@ const items: Item[] = [
     ],
     blocks: [
       text('O recepturi',
-        'Pravim je po bečkoj recepturi, ali s manje šećera. Original je suh i služi se uz šlag, a ja biskvit pečem tako da ostane vlažniji, pa šlag nije neophodan. Marmeladu za tortu skuhamo u ljeto od kajsija s pijace, i držim u tegli cijelu godinu.',
+        'Pravim je po bečkoj recepturi, ali s manje šećera. Original je suh i služi se uz šlag, a ja biskvit pečem tako da ostane vlažniji, pa šlag nije neophodan. Marmeladu za tortu skuham u ljeto od kajsija s pijace, i držim u tegli cijelu godinu.',
         'Glazura mora da se nanese kad se biskvit potpuno ohladi, inače se skuplja. Zato torta traje nešto duže od ostalih, a ja najavljujem četiri dana.'),
       table('Cijene', ['Težina', 'Cijena', 'Komada'], [['1 kg', '30 KM', '8–10'], ['1,5 kg', '45 KM', '12–15'], ['2 kg', '60 KM', '16–20']]),
     ],
@@ -69,13 +69,13 @@ const items: Item[] = [
     slug: 'torta-s-orasima', img: 'cakes-orasi', name: 'Torta s orasima', cat: 'Torte', price: 27, desc: 'Orahov biskvit i krem od vanilije. Cijena je za 1 kg.',
     options: kg(27),
     facts: fact('27 KM po kg', 'najmanje 3 dana ranije', 'gluten, jaja, mlijeko, orasi', '4 dana u hladnjaku'),
-    intro: 'Mljeveni orasi umjesto brašna u biskvitu, krem od vanilije i čokoladni preliv s polovinama oraha. Torta je gusta i brzo siti, pa komadi mogu biti manji nego kod drugih. Za kuću od osam osoba dovoljna je tortica od 1 kg.',
+    intro: 'Mljeveni orasi umjesto brašna u biskvitu, krem od vanilije i čokoladni preliv s polovinama oraha. Torta je gusta i brzo siti, pa komadi mogu biti manji nego kod drugih. Za osam osoba dovoljna je torta od 1 kg.',
     sections: [
       { title: 'Šta ulazi', items: ['mljeveni orasi, 250 g po kg torte', 'jaja i šećer', 'krem od vanilije i maslaca', 'čokoladni preliv, orasi za ukras'] },
     ],
     blocks: [
       text('Orasi',
-        'Orahe kupujem od jedne porodice iz Bužima, u jesen, u vrećama od 10 kg. Čuvam ih u zamrzivaču i mljevem tek kad ih trebam, jer mljeveni brzo užegnu. Ako vam je ukus torte malo gorak, nije do mene, nego do koštice, pa neke godine bude više, neke manje.',
+        'Orahe kupujem od jedne porodice iz Bužima, u jesen, u vrećama od 10 kg. Čuvam ih u zamrzivaču i mljevem tek kad ih trebam, jer mljeveni brzo užegnu. Ako vam je ukus torte malo gorak, nije do mene nego do oraha, neke godine su gorči, neke manje.',
         'Orasi su alergen. Ako u kući imate nekoga ko ih ne smije jesti, recite mi, pa ću napraviti verziju s keksom umjesto oraha, ali to nije ista torta.'),
       faq('Pitanja', [
         ['Mogu li uz bademe?', 'Mogu, ali cijena je veća za 2 KM po kg. Bademi su skuplji od oraha.'],
@@ -93,11 +93,11 @@ const items: Item[] = [
     ],
     blocks: [
       text('Kokos i vrućina',
-        'Krem sa kokosom se brzo omekša, pa je torta jedina koju ne ostavljam vani na stolu duže od sat vremena. Ako je slavlje u bašti, ponesite je u hladnoj torbi, a komad po komad vadite iz nje. Krem koji se otopi ne vraća se u staro stanje.',
+        'Krem sa kokosom se brzo omekša, pa ovu tortu ne ostavljam vani na stolu duže od sat vremena. Ako je slavlje u bašti, ponesite je u hladnoj torbi, a komad po komad vadite iz nje. Krem koji se otopi ne vraća se u staro stanje.',
         'Ime joj je iz poznate bombone, ali bombone u torti nema. Ukus kokosa i badema dolazi od pravih sastojaka, ne od kupljenih kuglica.'),
       table('Veličine', ['Težina', 'Cijena', 'Komada'], [['1 kg', '29 KM', '8–10'], ['2 kg', '58 KM', '16–20'], ['3 kg', '87 KM', '30']]),
     ],
-    tip: 'Ako slavite u bašti, nosite je u hladnjaku do posljednjeg trenutka.',
+    tip: 'Ako slavite u bašti, držite je u hladnjaku do posljednjeg trenutka.',
   },
   {
     slug: 'djecija-rodjendanska-torta', img: 'cakes-djecija', name: 'Dječija rođendanska torta', cat: 'Za rođendane', price: 30, desc: 'Biskvit, krem od vanilije, ukras po želji. Cijena je za 1 kg.',
@@ -113,7 +113,7 @@ const items: Item[] = [
         'Za osam djece računajte oko 1,5 kg, a ako dolaze i roditelji, 2 kg. Djeca jedu manje nego što mislimo, a odrasli uzimaju dva komada. Ako ostane, torta se može čuvati još jedan dan u hladnjaku, a poslije toga je bolje ne jesti.',
         'Naručuje se najmanje pet dana ranije jer ukrase pravim ručno, a šećerna masa treba da se osuši. Za složeniji ukras, sedam dana.'),
       faq('Pitanja', [
-        ['Mogu li doći po fotografiju?', 'Možete donijeti crtež ili sliku. Ne radim od slike s interneta bez prilagođavanja, jer nikad nije isto.'],
+        ['Mogu li donijeti fotografiju?', 'Možete donijeti crtež ili sliku. Ne radim od slike s interneta bez prilagođavanja, jer nikad nije isto.'],
         ['Radite li bez šećerne mase?', 'Radim. Ukras je tada sa šlagom i voćem, a to je jeftinije.'],
       ]),
     ],
@@ -129,7 +129,7 @@ const items: Item[] = [
     blocks: [
       table('Pakovanje', ['Komada', 'Cijena'], [['12', '24 KM'], ['24', '48 KM'], ['36', '72 KM']], 'Kutija je uračunata u cijenu.'),
       text('Za vrtić i školu',
-        'Mnogi vrtići ne dozvoljavaju slatkiše s orasima i kikirikijem, a ja mafine tako i pravim. Prije nego što naručite, pitajte učiteljicu ili tetu za pravila. Ako treba, napišem sastojke na kartici.',
+        'Mnogi vrtići ne dozvoljavaju slatkiše s orasima i kikirikijem, a ja mafine pravim bez njih. Prije nego što naručite, pitajte učiteljicu ili tetu za pravila. Ako treba, napišem sastojke na kartici.',
         'Mafini se ne drže vani duže od dva sata. Preuzimate ih sat vremena prije događaja.'),
     ],
   },
@@ -142,7 +142,7 @@ const items: Item[] = [
     ],
     blocks: [
       text('Jabuke',
-        'Za tufahije treba čvrsta jabuka koja se ne raspadne u sirupu. Mekana, ona koja je dobra za jelo, kuha se do kaše. Ja uzimam idared ili zlatni delišes, a u jesen i jabuku s našeg Grmeča. Jabuka se kuha samo toliko da omekša, a sirup se preostao gusti i lije preko.',
+        'Za tufahije treba čvrsta jabuka koja se ne raspadne u sirupu. Mekana, ona koja je dobra za jelo, kuha se do kaše. Ja uzimam idared ili zlatni delišes, a u jesen i jabuku s našeg Grmeča. Jabuka se kuha samo toliko da omekša, a ostatak sirupa ukuha se da zgusne i prelije preko jabuka.',
         'Šlag ide sa strane, u posebnoj posudi, jer bi se do posluživanja otopio. Stavite ga tek pred goste.'),
       faq('Pitanja', [
         ['Služe li se tople ili hladne?', 'Hladne. Izvadite ih iz hladnjaka sat prije, ali ne duže.'],
@@ -162,38 +162,38 @@ const items: Item[] = [
     blocks: [
       table('Veličine', ['Tepsija', 'Komada', 'Cijena'], [['25 × 35 cm', 'oko 30', '30 KM'], ['30 × 40 cm', 'oko 40', '40 KM'], ['35 × 45 cm', 'oko 56', '50 KM']], 'Tepsija se vraća, ili platite posudu od aluminija, 3 KM.'),
       text('Sirup',
-        'Najčešća greška kod baklave je vruć sirup na vruću baklavu. Tad se kore razmoče i baklava ne hrskavi. Ja prelijem hladnim sirupom odmah kad izvadim iz pećnice, i ostavljam da odstoji preko noći. Zato se može naručiti samo uz dva dana najave.',
+        'Najčešća greška kod baklave je vruć sirup na vruću baklavu. Tad se kore razmoče i baklava ne hrskavi. Ja prelijem hladnim sirupom odmah kad izvadim iz pećnice, i ostavljam da odstoji preko noći. Zato je treba najaviti tri dana ranije.',
         'Orahe mljevem krupno, da se osjete. Ako volite sitnije, recite pri narudžbi.'),
       faq('Pitanja', [
         ['Koliko traje?', 'Do sedam dana u hladnoj prostoriji, pokrivena. U hladnjak je ne stavljajte, jer očvrsne.'],
         ['Može li posna?', 'Može, s uljem umjesto maslaca. Ukus je malo drugačiji, a baklava suhlja.'],
       ]),
     ],
-    tip: 'Rezati je treba prije posluživanja, a ne na hladno. Nož se zagrije u vrućoj vodi pa kore ne pucaju.',
+    tip: 'Režite je tek pred posluživanje. Nož zagrijan u vrućoj vodi ne lomi kore.',
   },
   {
     slug: 'kolaci-na-komad', img: 'cakes-komad', name: 'Kolači na komad', cat: 'Kolači', price: 1.5, desc: 'Šnite, kocke i kolutići, najmanje 12 komada. Cijena je po komadu.',
     facts: [['Cijena', '1,50 KM po komadu'], ['Narudžba', 'najmanje 2 dana ranije, od 12 komada'], ['Alergeni', 'gluten, jaja, mlijeko, orasi'], ['Čuva se', '3 dana u hladnjaku']],
-    intro: 'Za one koji ne žele cijelu tortu: šnite sa čokoladom, kocke s orasima, kolutići s džemom. Prave se u tepsiji, režu se na komade i slažu u kutiju od 12, 24 ili 36. Dobri su za sastanke, za dženaze, za posjete i za kolače koji se dijele u kancelariji.',
+    intro: 'Za one koji ne žele cijelu tortu: šnite sa čokoladom, kocke s orasima, kolutići s džemom. Prave se u tepsiji, režu se na komade i slažu u kutiju od 12, 24 ili 36. Dobri su za sastanke, za dženaze, za posjete i za kancelariju.',
     sections: [
       { title: 'Šta nudimo', items: ['boem šnita, sa čokoladom i kremom', 'kocke s orasima i vanilijom', 'kolutići s marmeladom', 'orasnice, u sezoni praznika'] },
     ],
     blocks: [
       text('Šta je u kutiji',
         'Pri narudžbi kažete koliko komada hoćete, a ja složim mješavinu: obično po trećinu svakog od tri kolača, ili sve isto, ako tako želite. Kolače režem tog jutra, pa su svježi.',
-        'Boem šnita je najpopularnija i najbrže nestaje. Ako ste u gužvi, naručite sa dva dana najave. Za sve ostalo dovoljna su dva dana.'),
+        'Boem šnita najbrže nestaje, pa nju naručite što ranije.'),
       table('Pakovanje', ['Komada', 'Cijena'], [['12', '18 KM'], ['24', '36 KM'], ['36', '54 KM']]),
     ],
   },
   {
     slug: 'posni-kolaci', img: 'cakes-posni', name: 'Posni kolači', cat: 'Posno', price: 1.2, desc: 'Kocke s jabukom i orasima, bez jaja i mlijeka. Cijena je po komadu.',
     facts: [['Cijena', '1,20 KM po komadu'], ['Narudžba', 'najmanje 2 dana ranije, od 12 komada'], ['Alergeni', 'gluten, orasi'], ['Čuva se', '4 dana, na hladnom']],
-    intro: 'Kocke s jabukom, orasima i cimetom, bez jaja, mlijeka i maslaca. Pravim ih za one koji poste, za Božić i za Uskrs, ali ih jedu i oni kojima mlijeko ne prija. Umjesto jaja koristim razmućenu jabuku i malo sode.',
+    intro: 'Kocke s jabukom, orasima i cimetom, bez jaja, mlijeka i maslaca. Pravim ih za one koji poste, za Božić i za Uskrs, ali ih jedu i oni kojima mlijeko ne prija. Umjesto jaja koristim rendanu jabuku i malo sode.',
     sections: [
       { title: 'Šta ulazi', items: ['brašno, šećer, ulje', 'jabuka, rendana', 'orasi, mljeveni krupno', 'cimet, soda bikarbona'] },
     ],
     blocks: [
-      text('Šta znači posno',
+      text('Posno kod mene',
         'Posno je za nas bez jaja, mlijeka, maslaca i meda. Kad kažem da je kolač posan, mislim na sve četiri stvari. Ako vi poštujete neki stroži post, javite šta ne jedete pa ću provjeriti sastojke prije pečenja.',
         'Kolače pravim u posebnim posudama, ali kuhinja je ista za sve. Ako je neko u kući alergičan, ne mogu to garantovati.'),
       table('Pakovanje', ['Komada', 'Cijena'], [['12', '14 KM'], ['24', '29 KM'], ['36', '43 KM']]),
@@ -257,9 +257,9 @@ export const cakes: Cover = {
   section: 'Cjenovnik', search: 'Traži kolač…', items, home, pages,
   catText: {
     Torte: 'Pet torti koje pravim cijele godine. Cijena je za kilogram, a najmanja torta je 1 kg. Naručuje se najmanje tri dana ranije, jer se biskvit peče dan prije, a krem mora odstajati u hladnjaku. Voćna se mijenja s godišnjim dobom.',
-    Kolači: 'Tufahije, baklava i kolači na komad. Tufahije i kolači na komad naručuju se od 6, odnosno 12 komada. Baklava se prodaje po tepsiji, u tri veličine. Sve je domaće, ručno rađeno, bez gotovih smjesa.',
+    Kolači: 'Tufahije, baklava i kolači na komad. Tufahije i kolači na komad naručuju se od 6, odnosno 12 komada. Baklava se prodaje po tepsiji, u tri veličine. Sve je domaće, bez gotovih smjesa.',
     'Za rođendane': 'Dječija torta s ukrasom i mafini za proslave u vrtićima i školama. Za ukrasnu tortu treba pet dana, za mafine tri. Recite koliko djece i odraslih dolazi, pa ću preporučiti težinu.',
-    Posno: 'Kolači bez jaja, mlijeka, maslaca i meda, za one koji poste. Kuhinja je ista za sve, pa ne mogu garantovati da u njima nema tragova, a alergene napisala sam kod svakog kolača.',
+    Posno: 'Kolači bez jaja, mlijeka, maslaca i meda, za one koji poste. Kuhinja je ista za sve, pa ne mogu garantovati da u njima nema tragova, a alergene sam napisala kod svakog kolača.',
   },
   info: {
     address: 'Bosanska 22, 77000 Bihać',

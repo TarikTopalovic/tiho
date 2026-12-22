@@ -353,7 +353,7 @@ export const reading: Cover = {
       ],
       blocks: [
         { type: 'text', title: 'Tema i ideja', text: [
-          'Tema je odrastanje u teškom vremenu, a uz nju prijateljstvo i hrabrost. Ideja je da djetinjstvo ne smije biti nešto što se skraćuje, i da se o tome mora govoriti.',
+          'Tema je odrastanje u teškom vremenu, a uz nju prijateljstvo i hrabrost. Ćopić pokazuje da rat dječacima brzo oduzima djetinjstvo, a o tome se mora govoriti.',
         ] },
         { type: 'text', title: 'Bilješka o piscu', text: [
           'Branko Ćopić je rođen 1915. u selu Hašani kraj Bosanske Krupe, a umro je 1984. u Beogradu. O Bosanskoj krajini piše kao neko ko je tamo odrastao i poznaje ljude. Napisao je i roman Prolom i priče o Nikoletini Bursaću.',
@@ -363,7 +363,7 @@ export const reading: Cover = {
     {
       slug: 'alisa-u-zemlji-cuda', name: 'Alisa u zemlji čuda', cat: '5. razred', meta: '5 min čitanja', by: 'Safeta H.', date: '4. 10. 2024.',
       desc: 'Lewis Carroll o djevojčici koja pada u zečju rupu.',
-      intro: 'Alisa u zemlji čuda je priča u kojoj ništa nije kako bi trebalo biti. Zgodno je da je učenici čitaju bez žurbe i da se zabavljaju neobičnim rečenicama. Ne tražite ovdje mnogo logike: pisac je namjerno ne ostavlja.',
+      intro: 'Alisa u zemlji čuda je priča u kojoj ništa nije kako bi trebalo biti. Najbolje je čitati je polako i uživati u neobičnim rečenicama. Ne tražite ovdje mnogo logike: pisac je namjerno ne ostavlja.',
       facts: [['Pisac', 'Lewis Carroll'], ['Prvo izdanje', '1865.'], ['Mjesto radnje', 'obala rijeke u Engleskoj i podzemni svijet iz sna'], ['Vrijeme radnje', '19. stoljeće'], ['Preporuka', '5. razred']],
       sections: [
         { title: 'Kratki sadržaj', items: [
@@ -397,7 +397,7 @@ export const reading: Cover = {
     {
       slug: 'hlapic', name: 'Čudnovate zgode šegrta Hlapića', cat: '1–4. razred', meta: '5 min čitanja', by: 'Safeta H.', date: '15. 4. 2023.',
       desc: 'Ivana Brlić-Mažuranić o malom šegrtu koji kreće u svijet.',
-      intro: 'Hlapić je dječak koji uči zanat kod postolara. Šegrt je dječak koji uči posao kod majstora, a u ovoj knjizi to nije lako. Knjiga ima više zgoda, pa je zgodna za čitanje u etapama.',
+      intro: 'Hlapić je šegrt, dječak koji kod postolara uči zanat, a u ovoj knjizi mu nije nimalo lako. Knjiga ima više zgoda, pa je zgodna za čitanje u etapama.',
       facts: [['Pisac', 'Ivana Brlić-Mažuranić'], ['Prvo izdanje', '1913.'], ['Mjesto radnje', 'majstorova radionica i putevi kojima Hlapić luta'], ['Vrijeme radnje', 'početak 20. stoljeća'], ['Preporuka', '4. razred']],
       sections: [
         { title: 'Kratki sadržaj', items: [
@@ -470,8 +470,8 @@ export const reading: Cover = {
   },
   home: [
     { type: 'text', title: 'Kako koristiti stranicu', text: [
-      'Odaberite razred u izborniku ili upišite naslov u polje za pretragu. Svaki tekst ima isti raspored: kratki sadržaj, likovi, tema i ideja, mjesto i vrijeme, bilješka o piscu i pitanja za razgovor.',
-      'Sažeci ne zamjenjuju knjigu. Služe da se prisjetite pročitanog ili da provjerite razumijete li sve.',
+      'Izaberite razred u izborniku ili upišite naslov u pretragu. Svaki sažetak ima isti raspored, pa se brzo snađete.',
+      'Sažeci ne zamjenjuju knjigu, služe da se prisjetite pročitanog.',
     ] },
   ],
 }

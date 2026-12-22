@@ -13,7 +13,7 @@ const item = (i: Item): Item => ({ ...i, sections: [...(i.sections ?? []), { tit
 const items: Item[] = [
   item({ slug: 'plisani-medo', img: 'toys-medo', name: 'Plišani medo', cat: 'Za bebe', price: 29, desc: 'Od 6 mjeseci. Mekan, perivi na 30 °C.',
     options: { label: 'Veličina', values: [{ name: '30 cm' }, { name: '45 cm', add: 16 }] },
-    intro: 'Krem medo s mekanim šapama i vezenim očima, bez plastičnih dugmadi koja se mogu odvojiti. Dovoljno je lagan da ga beba nosi, a dovoljno velik da ga zagrli. Vuna je sintetička, ispuna šuplje vlakno, pa se može prati u mašini.',
+    intro: 'Krem medo s mekanim šapama i vezenim očima, bez plastičnih dugmadi koja se mogu odvojiti. Dovoljno je lagan da ga beba nosi, a dovoljno velik da ga zagrli. Plišana tkanina je sintetička, ispuna šuplje vlakno, pa se može prati u mašini.',
     facts: [['Uzrast', 'od 6 mjeseci'], ['Visina', '30 ili 45 cm'], ['Materijal', 'poliester, ispuna šuplje vlakno'], ['Oči i nos', 'vezeni'], ['Pranje', '30 °C, bez centrifuge']],
     sections: [{ title: 'Pranje', ordered: true, items: ['Stavite medu u vrećicu za veš.', 'Perite na 30 °C, bez omekšivača.', 'Sušite ga na zraku, povremeno ga protresite da se vlakna ne slijepe.', 'Počešljajte ga mekanom četkom kad se osuši.'] }],
     blocks: [
@@ -31,7 +31,7 @@ const items: Item[] = [
       faq('Pitanja', [['Da li zvecka glasno?', 'Blago, kao pijesak u čaši.'], ['Može li u usta?', 'Može, ali ne zamjenjuje grickalicu.']]),
     ] }),
   item({ slug: 'grickalica-zvecka', img: 'toys-grickalica', name: 'Grickalica i zvečka', cat: 'Za bebe', price: 12, desc: 'Od 3 mjeseca. Šarena osmica od mekane gume.',
-    intro: 'Osmica od tri boje gume s rebrastim dijelovima za desni. Beba je hvata objema rukama, a kad ostane bez zubića, grize je uz zadovoljstvo. Može se držati u frižideru, pa je hladna kad zubi bole.',
+    intro: 'Osmica od šarene gume s rebrastim dijelovima za desni. Beba je hvata objema rukama, a kad joj krenu zubi, grize je. Može se držati u frižideru, pa je hladna kad zubi bole.',
     facts: [['Uzrast', 'od 3 mjeseca'], ['Dužina', '14 cm'], ['Materijal', 'guma, bez BPA'], ['Boje', 'plava, ljubičasta, narandžasta, bijela'], ['Pranje', 'toplom vodom']],
     sections: [{ title: 'Kad rastu zubi', items: ['Ohladite je u frižideru pola sata, ne u zamrzivaču.', 'Operite je prije svake upotrebe.', 'Ako se na gumi pojave pukotine, bacite je.'] }],
     blocks: [
@@ -57,7 +57,7 @@ const items: Item[] = [
     sections: [{ title: 'Šta se s njima radi', items: ['Kule, mostovi i ograde.', 'Sortiranje po oblicima i bojama.', 'Brojanje i poređenje visina.', 'Za veće: tvrđave, kuće i putevi po podu.'] }],
     blocks: [
       table('Šta je u setu od 24 komada', ['Oblik', 'Broj'], [['kocka 4 cm', '8'], ['greda 8 cm', '6'], ['stub', '4'], ['trougao', '4'], ['luk', '2']]),
-      text('Kad se kule ruše', 'Prvih tjedana dijete će graditi kule i rušiti ih jer to je najbolji dio igre. Kasnije počne slagati simetrično, pa pravi ogradu i kuću. Do pete godine mnogi prelaze na komplikovane konstrukcije, i tada im treba set od 48 komada.'),
+      text('Kad se kule ruše', 'Prvih sedmica dijete će graditi kule i rušiti ih, jer je to najbolji dio igre. Kasnije počne slagati simetrično, pa pravi ogradu i kuću. Do pete godine mnogi prelaze na komplikovane konstrukcije, i tada im treba set od 48 komada.'),
       faq('Pitanja', [['Čime su bojene?', 'Bojama na vodenoj bazi koje su namijenjene za igračke. Uz kutiju ide potvrda dobavljača.'], ['Mogu li se prati?', 'Brišu se vlažnom krpom, ne potapaju se.']]),
     ] }),
   item({ slug: 'drveni-dvorac', img: 'toys-dvorac', name: 'Drveni dvorac za slaganje', cat: 'Drvene igračke', price: 65, desc: 'Od 4 godine. Kule, most i dvorište od bukve.',
@@ -85,7 +85,7 @@ const items: Item[] = [
     sections: [{ title: 'Kako početi', ordered: true, items: ['Okrenite sve dijelove licem prema gore.', 'Prvo nađite ivice, one imaju ravnu stranu.', 'Složite okvir pa popunite sredinu po bojama.', 'Pogledajte sliku na kutiji kad zapne.'] }],
     blocks: [
       table('Koliko dijelova za koji uzrast', ['Dijelova', 'Uzrast', 'Vrijeme slaganja'], [['24', 'od 3 godine', '10 min'], ['60', 'od 4 godine', '20–30 min'], ['100', 'od 6 godina', '40 min'], ['500', 'od 9 godina', 'nekoliko večeri']]),
-      text('Prvi korak ka većim', 'Slagalicu od šezdeset dijelova većina djece složi sama već poslije drugog puta. To je dobro vrijeme da pređu na stotinu. Kad vidite da im postaje dosadno, ne forsirajte, nego donesite novu.'),
+      text('Kad prerastu šezdeset', 'Slagalicu od šezdeset dijelova većina djece složi sama već poslije drugog puta. To je dobro vrijeme da pređu na stotinu. Kad vidite da im postaje dosadno, ne forsirajte, nego donesite novu.'),
       faq('Pitanja', [['Šta ako se izgubi dio?', 'Pošaljite nam fotografiju kutije i pokušat ćemo nabaviti novi dio.'], ['Može li se zalijepiti?', 'Može, lijepi se posebnim lijepilom za slagalice.']]),
     ] }),
   item({ slug: 'slagalica-1000', img: 'toys-slagalica2', name: 'Slagalica 1000 dijelova', cat: 'Slagalice i igre', price: 24, desc: 'Od 12 godina. Sitna slika grada u bojama.',
@@ -107,7 +107,7 @@ const items: Item[] = [
       faq('Pitanja', [['Imate li veću ploču?', 'Ne, ova je jedina koju naručujemo.'], ['Može li se igrati sa starijim?', 'Može, igra se u svim generacijama.']]),
     ] }),
   item({ slug: 'domine', img: 'toys-domine', name: 'Domine, 28 pločica', cat: 'Slagalice i igre', price: 11, desc: 'Od 6 godina. Bijele pločice, crne tačke.',
-    intro: 'Klasične domine od plastike, u limenoj kutiji. Tačke su utisnute i obojene, pa se ne brišu. Može se igrati kao pravila ili slagati u dugačke lance koji se onda ruše.',
+    intro: 'Klasične domine od plastike, u limenoj kutiji. Tačke su utisnute i obojene, pa se ne brišu. Može se igrati po pravilima ili slagati u dugačke lance koji se onda ruše.',
     facts: [['Uzrast', 'od 6 godina'], ['Pločica', '28'], ['Veličina pločice', '4,5 × 2,2 cm'], ['Materijal', 'plastika'], ['Kutija', 'limena']],
     sections: [{ title: 'Dvije igre', items: ['Pravila: spajate pločice po istom broju tačaka.', 'Lanac: slažete uspravno u nizu i rušite jednim guranjem.'] }],
     blocks: [
@@ -117,7 +117,7 @@ const items: Item[] = [
     ] }),
   item({ slug: 'fudbalska-lopta', img: 'toys-lopta', name: 'Fudbalska lopta', cat: 'Slagalice i igre', price: 19, desc: 'Od 6 godina. Crno-bijela, šivena, za travu i beton.',
     options: { label: 'Veličina', values: [{ name: 'Veličina 3' }, { name: 'Veličina 4' }, { name: 'Veličina 5', add: 4 }] },
-    intro: 'Obična fudbalska lopta, šivena od umjetne kože, za dvorište, školsko igralište i plažu. Nije za utakmice, ali izdrži jedan fudbalski ljetni dan, a ne pukne na prvom betonskom kutu. Dolazi ispuhana, a pumpu možete kupiti kod nas za 6 KM.',
+    intro: 'Obična fudbalska lopta, šivena od umjetne kože, za dvorište, školsko igralište i plažu. Nije za utakmice, ali izdrži cijelo ljeto na betonu i ne puca na prvom ćošku. Dolazi ispuhana, a pumpu možete kupiti kod nas za 6 KM.',
     facts: [['Uzrast', 'od 6 godina'], ['Veličine', '3, 4 ili 5'], ['Materijal', 'umjetna koža, šivena'], ['Težina', '350–420 g'], ['Pritisak', '0,6–0,8 bara']],
     sections: [{ title: 'Koja veličina', items: ['Veličina 3: za djecu od 6 do 8 godina.', 'Veličina 4: od 8 do 12 godina.', 'Veličina 5: od 12 godina i odrasli.'] }],
     blocks: [
@@ -140,7 +140,7 @@ const items: Item[] = [
     sections: [{ title: 'Za školu', items: ['Stavite ime na svaku bojicu, ili bar na kutiju.', 'Za prvi razred kupite dvije kutije, jedna uvijek nestane.', 'Kutiju stavite u torbu uspravno, da se bojice ne lome.'] }],
     blocks: [
       table('Za koji razred', ['Razred', 'Šta treba'], [['predškolsko', '12 voštanih bojica'], ['1. razred', '12 voštanih i 12 drvenih'], ['2. do 4.', '24 drvene i flomasteri']]),
-      text('Gubitak bojica', 'Bojice nestaju. Nađete ih u džepu, u krevetu, u kolima. Zato nije greška kupiti rezervnu kutiju čim počne škola. Kad vam djeca porastu, ostanu vam bojice za neku drugu generaciju.'),
+      text('Gubitak bojica', 'Bojice nestaju. Nađete ih u džepu, u krevetu, u kolima. Zato nije greška kupiti rezervnu kutiju čim počne škola. Pred kraj godine uvijek ostane po koja za mlađeg.'),
       faq('Pitanja', [['Mogu li se naoštriti?', 'Ne, one su voštane i ne zahtijevaju oštrenje.'], ['Kakva je kutija?', 'Bijela, s izrezom za bojice, a poklopac se zatvara pritiskom.']]),
     ] }),
   item({ slug: 'krede-za-asfalt', img: 'toys-krede', name: 'Krede za asfalt, 12 komada', cat: 'Crtanje i pisanje', price: 7, desc: 'Od 3 godine. Debele krede u pastelnim bojama.',
@@ -164,7 +164,7 @@ const items: Item[] = [
 ]
 
 const home: Block[] = [
-  text('Kako birati igračku', 'Na svakoj kutiji piše za koji uzrast je igračka, ali to je samo preporuka. Pitajte nas koliko dijete ima godina i šta voli, pa ćemo reći šta ima smisla. Ako dijete voli graditi, kocke i dvorac; ako voli crtati, bojice i krede. Za sasvim male biramo stvari koje se mogu oprati i staviti u usta.'),
+  text('Kako birati igračku', 'Na svakoj kutiji piše za koji uzrast je igračka, ali to je samo preporuka. Pitajte nas koliko dijete ima godina i šta voli, pa ćemo reći šta ima smisla. Ako dijete voli graditi, uzmite kocke ili dvorac, a ako voli crtati, bojice i krede. Za sasvim male biramo stvari koje se mogu oprati i staviti u usta.'),
   facts('Uzrast na jednom mjestu', [['Od 3 mjeseca', 'zvečke i grickalice'], ['Od 2 godine', 'drvene kocke'], ['Od 3 godine', 'bojice, krede, vlak, ksilofon'], ['Od 5 godina', 'društvene igre'], ['Od 12 godina', 'veće slagalice']]),
 ]
 
@@ -196,7 +196,7 @@ export const toys: Cover = {
   catText: {
     'Za bebe': 'Za najmlađe držimo samo ono što se može staviti u usta, oprati i ne razbiti: plišani medo, zvečka i grickalica. Sve je za uzrast od tri mjeseca naviše, a na svakoj kutiji piše od kada. Ako birate prvi poklon za novorođenče, pitajte nas.',
     'Drvene igračke': 'Drvo držimo zato što dugo traje i nema baterija. Vlak sa šinama, kocke, dvorac od bukve i ksilofon uglavnom dolaze od stolara i malih proizvođača iz regije. Cijena je veća od plastike, ali igračka ostaje mlađem bratu i sestri.',
-    'Slagalice i igre': 'Slagalice od šezdeset do hiljadu dijelova, Čovječe ne ljuti se, domine i lopta. Sve generičko, bez likova iz crtanih filmova i bez licenci. Igre su za dvoje i više, a slagalice za jednog ili cijelu porodicu.',
+    'Slagalice i igre': 'Slagalice od šezdeset do hiljadu dijelova, Čovječe ne ljuti se, domine i lopta. Sve su obične, bez likova iz crtanih filmova i bez licenci. Igre su za dvoje i više, a slagalice za jednog ili cijelu porodicu.',
     'Crtanje i pisanje': 'Bojice, krede i bilježnice za školu i za dvorište. Bojanke držimo u maloj količini i uzimamo ih kad ih ima, pa pitajte na kasi. Početkom školske godine dio ovoga ide na sniženje.',
   },
   info: { address: 'Kralja Tomislava 18, Mostar', hours: [['Ponedjeljak–petak', '9–19 h'], ['Subota', '9–15 h'], ['Nedjelja', 'zatvoreno']], lines: ['Slanje paketa po cijeloj BiH', 'Dostava za Mostar 4 KM, besplatno iznad 80 KM', 'Plaćanje gotovinom ili karticom u radnji', 'Poklon pakovanje besplatno'] },

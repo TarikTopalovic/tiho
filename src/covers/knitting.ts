@@ -193,7 +193,7 @@ const items: Item[] = [
         "title": "Postupak",
         "ordered": true,
         "items": [
-          "Prvo ispleti uzorak 10 × 10 cm da vidiš gustoću. Kapa je u pogrešnoj veličini češće zbog toga nego zbog bilo čega drugog.",
+          "Prvo ispleti uzorak 10 × 10 cm da vidiš gustoću. Kapa najčešće ispadne pogrešne veličine baš zbog toga.",
           "Nabaci 108 petlji na kružne igle, spoji u krug pazeći da se nit ne uvije, i stavi marker.",
           "Pleti rebra 2 desno, 2 lijevo, 7 cm. Ovaj dio se kasnije preklopi na pola, pa ga ne štedi.",
           "Nastavi glatko desno, a na svakih 12 petlji napravi ploču pletenice: 6 petlji u pletenicu, 6 desno.",
@@ -660,7 +660,7 @@ const items: Item[] = [
     "by": "Sabina H.",
     "date": "2. 3. 2026.",
     "desc": "Heklane papuče od dvije niti, za svaku veličinu, iz ormara s ostacima.",
-    "intro": "Svaka koja plete ima kutiju s ostacima koja ne da da se baci ništa. Moja je puna klupaka od po 20 grama. Papuče su najbolji način da to potrošiš, a na kraju još dobiješ nešto što se stvarno nosi.",
+    "intro": "Svaka koja plete ima kutiju s ostacima koja ne da da se baci ništa. Moja je puna klupaka od po 20 grama. Papuče su dobar način da to potrošiš, a na kraju još dobiješ nešto što se stvarno nosi.",
     "facts": [
       [
         "Težina",
@@ -802,7 +802,7 @@ const items: Item[] = [
     "by": "Sabina H.",
     "date": "19. 11. 2025.",
     "desc": "Prsluk s V-izrezom, plete se u krug do pazuha, a onda naprijed-nazad.",
-    "intro": "Prsluk je najlakši početak za onoga ko hoće džemper, jer nema rukava. Pleti ga u krug do pazuha, a onda ga podijeli na prednji i zadnji dio. Mama je takve pravila za zimska jutra, da se nose ispod kaputa.",
+    "intro": "Prsluk je dobar početak za onoga ko hoće džemper, jer nema rukava. Pleti ga u krug do pazuha, a onda ga podijeli na prednji i zadnji dio. Mama je takve pravila za zimska jutra, da se nose ispod kaputa.",
     "facts": [
       [
         "Težina",
@@ -1195,7 +1195,7 @@ const items: Item[] = [
     "by": "Sabina H.",
     "date": "30. 8. 2024.",
     "desc": "Cvijet s pet latica od jednog ostatka vune, za broš, šal ili poklon.",
-    "intro": "Cvijet je najbrži način da naučiš čitati heklanje. Napravi ga za pet minuta, a opet se vidi sve: magični prsten, lančići, polustupići i stupići. Ovi cvjetovi završe na šalovima, kapama, torbama i na zimskom kaputu moje sestre.",
+    "intro": "Cvijet je brz način da naučiš čitati heklanje. Napravi ga za pet minuta, a opet se vidi sve: magični prsten, lančići, polustupići i stupići. Ovi cvjetovi završe na šalovima, kapama, torbama i na zimskom kaputu moje sestre.",
     "facts": [
       [
         "Težina",
@@ -1312,7 +1312,7 @@ const items: Item[] = [
     "by": "Sabina H.",
     "date": "12. 2. 2024.",
     "desc": "Okrugli podmetači od pamuka, devet krugova čvrstih petlji.",
-    "intro": "Podmetači za čaše i šolje najbolji su prvi rad u kružnom heklanju, jer se greška odmah vidi. Pamuk je bolji od vune, jer podnosi pranje na 60 stepeni. Mi ih imamo šest na polici, svaki u drugoj boji.",
+    "intro": "Podmetači za čaše i šolje dobar su prvi rad u kružnom heklanju, jer se greška odmah vidi. Pamuk je bolji od vune, jer podnosi pranje na 60 stepeni. Mi ih imamo šest na polici, svaki u drugoj boji.",
     "facts": [
       [
         "Težina",
@@ -1602,7 +1602,7 @@ const home: NonNullable<Cover['home']> = [
     "title": "Šta se ove sedmice plete",
     "text": [
       "Decembar je i većina nas plete za poklone. Ja sam ove sedmice završila drugi šal za komšinicu, a kapu s pletenicama ću dati sestrinom sinu za Novu godinu. Ako ti je ovo prvi rad, počni sa šalom, a čarape ostavi za januar.",
-      "Objave idu od najnovije, a svaka ima materijal, gustoću ili veličine, korake i greške. Pod svakom je mjesto za komentar. Pitanja čitam navečer, pa odgovor ponekad kasni dan ili dva."
+      "Objave idu od najnovije. Uz svaku su materijal, gustoća, koraci i greške na koje sam naletjela, a pod njom je mjesto za komentar. Pitanja čitam navečer, pa odgovor ponekad kasni dan ili dva."
     ]
   },
   {
@@ -1788,7 +1788,7 @@ export const knitting: Cover = {
   items, home, pages,
   catText: {
   "Pletenje": "Ovdje su stvari koje se pletu iglama: čarape, kape, prsluk. Sve zahtijeva malo više strpljenja nego šal, ali nijedan rad nije težak ako se radi korak po korak. Pročitaj uputu do kraja prije nego uzmeš klupko.",
-  "Heklanje": "Heklanje je brže od pletenja i manje oprašta zbunjenost, ali se greška lako vrati nazad. Podmetači su dobar početak, a dekica traje najduže. Cvjetovi se rade od ostataka.",
+  "Heklanje": "Heklanje ide brže od pletenja, a kad pogriješiš, lako ga razvučeš nazad. Podmetači su dobar početak, a dekica traje najduže. Cvjetovi se rade od ostataka.",
   "Za početnike": "Za one koji tek uče: šal, čitanje sheme i popravka rupe. Nema ništa što ne možeš uraditi za nekoliko večeri, a sve greške su opisane.",
   "Vuna i pribor": "O vuni, iglama i održavanju. Koje igle za koju vunu, kako oprati džemper da se ne skupi i šta napraviti od ostataka."
 },

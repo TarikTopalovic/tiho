@@ -2,6 +2,7 @@
    says only where things go. On a phone every shell keeps the search near the top: it is the door. */
 .cover { --pad: max(var(--s4), calc((100% - 1120px) / 2)); }
 .cover > :is(main, .bl-wrap) { flex: 1; }
+.cover header > *, .cv-search { min-width: 0; } /* a flex or grid item may shrink below its content, so nothing pushes the page wider than the phone */
 .cv-pic-box { position: relative; display: block; }
 .cv-pic-box > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--round); }
 .cv-pic-box > .cv-pic { aspect-ratio: 4 / 3; border-radius: var(--round); background: var(--soft); }
@@ -9,12 +10,13 @@
 .cover :is(h1, h2) a:hover { text-decoration: underline; }
 
 /* blog: masthead over a row of categories; posts and a sidebar */
-.bl-head { display: grid; gap: var(--s3); padding: var(--s5) var(--pad) 0; background: var(--head); color: var(--head-ink); text-align: center; }
+.bl-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); padding-top: var(--s5); background: var(--head); color: var(--head-ink); text-align: center; }
+.bl-mast { padding-inline: var(--pad); }
 .bl-mast { display: grid; gap: var(--s1); justify-items: center; }
 .bl-title { font: 700 clamp(30px, 6vw, 44px)/1.1 var(--title); color: var(--accent); text-decoration: none; }
 .bl-tag { color: var(--muted); }
-.sh-blog .cv-search { justify-self: center; width: min(100%, 460px); }
-.bl-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s4); margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); border-block: 1px solid var(--line); }
+.sh-blog .cv-search { justify-self: center; width: min(calc(100% - 2 * var(--s4)), 460px); }
+.bl-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s4); padding-inline: var(--pad); border-block: 1px solid var(--line); }
 .bl-nav a { display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: var(--s1); font-size: 15px; text-decoration: none; }
 .bl-nav a.on { color: var(--accent); font-weight: 700; }
 .bl-wrap { display: grid; gap: var(--s7); align-content: start; padding: var(--s6) var(--pad) var(--s7); }
@@ -141,7 +143,7 @@
 }
 
 /* portal: date, name, a row of sections; the lead story; sections' headlines and the most read */
-.pt-head { display: grid; background: var(--head); color: var(--head-ink); }
+.pt-head { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--head); color: var(--head-ink); }
 .pt-date { padding: var(--s1) var(--pad); border-bottom: 1px solid var(--head-line); font-size: 13px; opacity: .85; }
 .pt-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); padding: var(--s3) var(--pad); }
 .pt-logo { margin-inline-end: auto; font: 700 clamp(28px, 5vw, 40px)/1 var(--title); text-decoration: none; }

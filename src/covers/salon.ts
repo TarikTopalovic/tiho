@@ -14,14 +14,14 @@ const items: Item[] = [
     slug: 'zensko-sisanje', img: 'salon-skare', name: 'Žensko šišanje', cat: 'Šišanje i feniranje', price: 20, desc: 'Pranje, šišanje i sušenje.',
     options: length(0, 5),
     facts: [['Trajanje', '40–50 min'], ['U cijeni', 'pranje, šišanje, sušenje'], ['Termin', 'dogovara se u salonu'], ['Ispod ramena', '5 KM više']],
-    intro: 'Šišanje počinje razgovorom, ne makazama. Pitamo kako se kosa ponaša kad je operete kod kuće, jer frizura koja izgleda dobro samo u salonu nije frizura. Koristimo ravne makaze za liniju, a za volumen na vrhu tanke, ali ih ne vadimo ako nisu potrebne.',
+    intro: 'Prvo pričamo, pa tek onda režemo. Pitamo kako vam se kosa ponaša kad je operete kod kuće, jer frizura koja valja samo u salonu ne valja. Za liniju koristimo ravne makaze, a tanke samo kad treba skinuti volumen na vrhu.',
     sections: [
       { title: 'Šta radimo', items: ['pranje i kratka masaža glave', 'šišanje na mokru kosu', 'korekcija na suho, kad se kosa osuši', 'sušenje i oblikovanje'] },
       { title: 'Šta donesite', items: ['fotografiju frizure koja vam se sviđa, ako je imate', 'kosu koja nije vezana jače od sat vremena prije dolaska'], ordered: false },
     ],
     blocks: [
       text('Kako biramo dužinu',
-        'Većina žena traži „samo da se malo skrati”. Za nas to znači dva do tri prsta, ne pet. Prije prvog reza pokažemo prstima koliko ćemo odrezati, pa tek onda režemo. Prekratko se desi u svakom salonu, a ne može se vratiti, pa radije režemo oprezno.',
+        'Većina žena traži „samo da se malo skrati”. Za nas to znači dva do tri prsta, ne pet. Prije prvog reza pokažemo prstima koliko ćemo odrezati, pa tek onda režemo. Prekratko se desi u svakom salonu i ne može se vratiti, pa radije režemo oprezno.',
         'Ako kosu puštate, dolazite svakih osam do deset sedmica na sređivanje krajeva. To traje petnaestak minuta i računamo ga kao šišanje bez sušenja, 12 KM.'),
       faq('Česta pitanja', [
         ['Mogu li doći s neopranom kosom?', 'Možete, ali je mi svakako perimo. Šišanje na mokru kosu je tačnije.'],
@@ -45,9 +45,9 @@ const items: Item[] = [
   {
     slug: 'sisanje-za-djecu', img: 'salon-cesalj', name: 'Šišanje za djecu', cat: 'Šišanje i feniranje', price: 10, desc: 'Za djecu do 12 godina.',
     facts: [['Uzrast', 'do 12 godina'], ['Trajanje', '20–25 min'], ['Roditelj', 'može sjediti pored'], ['Podizač na stolici', 'imamo']],
-    intro: 'Djeca do dvanaest godina plaćaju 10 KM, bez obzira da li je šišanje kratko ili dugo. Najveći dio posla nije šišanje nego razgovor, pa dajemo vremena. Ako dijete ne želi sjesti, ne tjeramo ga. Dođite drugi put, nikome se ne žuri.',
+    intro: 'Djeca do dvanaest godina plaćaju 10 KM, bez obzira da li je šišanje kratko ili dugo. Većina posla je u razgovoru s djetetom, pa ne žurimo. Ako dijete ne želi sjesti, ne tjeramo ga. Dođite drugi put, nikome se ne žuri.',
     sections: [
-      { title: 'Kako to ide', items: ['dijete sjedne na podizač, a roditelj pored', 'kosa se ovlaži sprejom, ne pere se', 'šišanje makazama, mašinicu koristimo samo ako dijete želi', 'na kraju češljanje i mali gel, ako je školarac i traži'], ordered: true },
+      { title: 'Kako to ide', items: ['dijete sjedne na podizač, a roditelj pored', 'kosa se ovlaži sprejom, ne pere se', 'šišanje makazama, mašinicu koristimo samo ako dijete želi', 'na kraju češljanje i mali gel, ako je školarac i traži'] },
     ],
     blocks: [
       faq('Pitanja roditelja', [
@@ -56,7 +56,7 @@ const items: Item[] = [
         ['Šišate li bebe?', 'Prvo šišanje, kad je dijete već prohodalo, radimo uz roditelja u krilu. Za to ne naplaćujemo.'],
       ]),
     ],
-    tip: 'Ponesite dijete poslije doručka, ne prije spavanja. Umorno dijete teško sjedi.',
+    tip: 'Dovedite dijete poslije doručka, ne prije spavanja. Umorno dijete teško sjedi.',
   },
   {
     slug: 'feniranje', img: 'salon-feniranje', name: 'Feniranje', cat: 'Šišanje i feniranje', price: 15, desc: 'Pranje i oblikovanje fenom i četkom.',
@@ -77,7 +77,7 @@ const items: Item[] = [
     facts: [['Trajanje', '90–120 min'], ['Cijena', 'od 45 KM, zavisno od dužine'], ['Boje', 'profesionalne, bez amonijaka po želji'], ['Probni uzorak', 'besplatan, na pramenu']],
     intro: 'Farbanje cijele kose jednom bojom radimo od korijena do vrha. Prije nego što počnemo, pokažemo vam kartu boja i napravimo mali pramen iza uha, da vidite kako boja stoji na vašoj kosi, a ne na kartonu. Tamna kosa koja se posvjetljuje traži dva dolaska, to ćemo reći unaprijed.',
     sections: [
-      { title: 'Kako teče', items: ['razgovor o boji i pregled kose', 'miješanje boje, na vašem stolu', 'nanošenje, od korijena prema vrhovima', 'čekanje, 30 do 40 minuta', 'ispiranje, maska i sušenje'], ordered: true },
+      { title: 'Kako teče', items: ['razgovor o boji i pregled kose', 'miješanje boje, na vašem stolu', 'nanošenje, od korijena prema vrhovima', 'čekanje, 30 do 40 minuta', 'ispiranje, maska i sušenje'] },
     ],
     blocks: [
       text('Šta pitamo prije',
@@ -121,9 +121,9 @@ const items: Item[] = [
   {
     slug: 'njega-i-maska', img: 'salon-njega', name: 'Njega i maska', cat: 'Njega', price: 25, desc: 'Dubinska maska s toplotom, 30 minuta.',
     facts: [['Trajanje', '30–40 min'], ['Maska', 'stoji 15–20 min pod toplotom'], ['Preporuka', 'svakih 3–4 sedmice'], ['Uz farbanje', '15 KM umjesto 25 KM']],
-    intro: 'Maska je za kosu koja je suha, ispucala ili je neko vrijeme bila farbana. Operemo je, nanesemo masku i stavimo pod sušilo, da toplota otvori ljuspice i maska uđe dublje. Poslije toga kosa je mekša, a češljanje lakše. Rezultat traje do iduće dvije-tri sedmice.',
+    intro: 'Maska je za kosu koja je suha, ispucala ili je neko vrijeme bila farbana. Operemo je, nanesemo masku i stavimo pod sušilo, da toplota otvori ljuspice i maska uđe dublje. Poslije toga kosa je mekša, a češljanje lakše. Efekat traje dvije do tri sedmice.',
     sections: [
-      { title: 'Kako teče', items: ['pranje šamponom, bez regeneratora', 'nanošenje maske na vlažnu kosu', 'sušilo, 15 do 20 minuta', 'ispiranje mlakom vodom i sušenje'], ordered: true },
+      { title: 'Kako teče', items: ['pranje šamponom, bez regeneratora', 'nanošenje maske na vlažnu kosu', 'sušilo, 15 do 20 minuta', 'ispiranje mlakom vodom i sušenje'] },
     ],
     blocks: [
       text('Kućna njega između dolazaka',
@@ -141,20 +141,20 @@ const items: Item[] = [
     facts: [['Trajanje', '2,5–3 h'], ['Trajanje efekta', '2–3 mjeseca'], ['Poslije', '72 sata bez vode i vezivanja'], ['Cijena', 'od 120 KM']],
     intro: 'Keratinski tretman zagladi kosu i smanji kovrdžanje na nekoliko mjeseci. Ne pretvara kovrdžavu kosu u ravnu, nego je omekša i olabavi. Traje dosta dugo i košta više od ostalih usluga, pa vam pri dolasku objasnimo šta možete očekivati od vaše kose.',
     sections: [
-      { title: 'Kako teče', items: ['pranje dubinskim šamponom', 'nanošenje tretmana na sušeću kosu', 'sušenje fenom', 'pegla na visokoj temperaturi, pramen po pramen', 'ispiranje ili pranje poslije 3 dana, zavisno od proizvoda'], ordered: true },
-      { title: 'Prva tri dana', items: ['kosa se ne pere', 'ne veže se gumicom ni šnalom', 'ne vezuje se iza uha', 'ne ide se na kišu bez kape'] },
+      { title: 'Kako teče', items: ['pranje dubinskim šamponom', 'nanošenje tretmana na vlažnu kosu', 'sušenje fenom', 'pegla na visokoj temperaturi, pramen po pramen', 'ispiranje ili pranje poslije 3 dana, zavisno od proizvoda'] },
+      { title: 'Prva tri dana', items: ['kosa se ne pere', 'ne veže se gumicom ni šnalom', 'ne zadjeva se iza uha', 'ne ide se na kišu bez kape'] },
     ],
     blocks: [
       text('Šta tretman ne radi',
-        'Ne daje volumen, ne zgušnjava tanku kosu i ne popravlja oštećene vrhove. Prerezane vrhove treba odrezati prije, pa često preporučimo šišanje sedam do deset dana ranije. Tretman će sa vremenom izblijediti, ne nestane naglo.',
-        'Na kosi koja je jako posvjetljena radimo tek poslije konzultacije, a negdje ćemo reći da je bolje ne raditi.'),
+        'Ne daje volumen, ne zgušnjava tanku kosu i ne popravlja oštećene vrhove. Prerezane vrhove treba odrezati prije, pa često preporučimo šišanje sedam do deset dana ranije. Tretman s vremenom bledi, ne nestane odjednom.',
+        'Na kosi koja je jako posvjetljena radimo tek poslije konzultacije, a ponekad ćemo reći da je bolje ne raditi.'),
       faq('Pitanja', [
         ['Može li prije farbanje?', 'Farbanje radimo prije, tretman poslije. Nikad obrnuto.'],
         ['Ima li miris?', 'Ima, tokom pegle se osjeti. Provjetrimo prostoriju, ali dođite spremni.'],
         ['Koliko košta održavanje?', 'Poseban šampon bez sulfata, koji kupite gdje želite, i maska jednom u dvije sedmice.'],
       ]),
     ],
-    tip: 'Dolazite sa kosom koja nije vezana dan prije. Vez ostavlja trag koji se na tretmanu vidi.',
+    tip: 'Dođite s kosom koja dan prije nije bila vezana. Gumica ostavlja trag koji se na tretmanu vidi.',
   },
   {
     slug: 'manikir', img: 'salon-manikir', name: 'Manikir', cat: 'Njega', price: 20, desc: 'Oblikovanje noktiju i lak, 40 minuta.',
@@ -164,14 +164,14 @@ const items: Item[] = [
     blocks: [
       table('Cjenovnik', ['Usluga', 'Cijena'], [['Manikir s lakom', '20 KM'], ['Manikir s gel lakom', '30 KM'], ['Samo lak', '10 KM'], ['Skidanje gel laka', '8 KM']]),
       text('Gel lak',
-        'Gel lak drži dvije do tri sedmice bez da se okrzne. Ne skidajte ga sami noktom, jer se uz njega odlijepi i gornji sloj nokta, pa nokat postane tanak i lomljiv. Dođite da vam ga skinemo, 8 KM, pa onda odmorite nokte nekoliko dana ako želite.'),
+        'Gel lak drži dvije do tri sedmice, a da se ne okrzne. Ne skidajte ga sami noktom, jer se uz njega odlijepi i gornji sloj nokta, pa nokat postane tanak i lomljiv. Dođite da vam ga skinemo, 8 KM, pa onda odmorite nokte nekoliko dana ako želite.'),
     ],
   },
   {
     slug: 'svecana-frizura', img: 'salon-svecana', name: 'Svečana frizura', cat: 'Svečano', price: 40, desc: 'Podignuta ili spuštena, za vjenčanje i maturu.',
     options: length(10, 20),
     facts: [['Trajanje', '60–90 min'], ['Cijena', 'od 40 KM'], ['Termin', 'najmanje sedam dana unaprijed'], ['Probna frizura', '30 KM']],
-    intro: 'Podignuta frizura, valovi, punđa ili pletenice za vjenčanje, maturu, krštenje. Radimo je na suhoj, čistoj kosi, a ne na tek opranoj, jer svježe oprana kosa je previše mekana da drži ukosnice. Zato vas zamolimo da kosu operete dan prije, a ne isto jutro.',
+    intro: 'Podignuta frizura, valovi, punđa ili pletenice za vjenčanje, maturu, krštenje. Radimo je na suhoj, čistoj kosi, ne na tek opranoj, jer je takva premekana da bi držala ukosnice. Zato vas molimo da kosu operete dan prije, ne isto jutro.',
     sections: [
       { title: 'Šta donijeti', items: ['fotografiju frizure', 'ukosnice ili ukras za kosu, ako ga imate', 'veo ili kapu, ako ih nosite', 'širok kaput ili haljinu koja se otkopčava naprijed'] },
     ],
@@ -185,15 +185,15 @@ const items: Item[] = [
   },
   {
     slug: 'probna-frizura', img: 'salon-probna', name: 'Probna frizura', cat: 'Svečano', price: 30, desc: 'Probajte frizuru prije velikog dana.',
-    facts: [['Trajanje', '60 min'], ['Cijena', '30 KM'], ['Kad', '2–4 sedmice prije'], ['Ako rezervirate svečanu frizuru', 'oduzima se 10 KM']],
+    facts: [['Trajanje', '60 min'], ['Cijena', '30 KM'], ['Kad', '2–4 sedmice prije'], ['Ako rezervišete svečanu frizuru', 'oduzima se 10 KM']],
     intro: 'Probna frizura je isto što i svečana, samo bez žurbe i bez pritiska. Isprobamo dvije varijante, vi se slikate, pa kod kuće odlučite. Na dan događaja onda znamo šta radimo i koliko to traje.',
     sections: [{ title: 'Šta dobijete', items: ['dvije varijante na istoj glavi', 'procjenu koliko vremena treba na dan', 'savjet za ukrase i boju ukosnica', 'bilješku u salonu, pa pamtimo šta ste izabrali'] }],
     blocks: [
-      text('Zašto probati',
+      text('Čemu proba',
         'Frizura iz časopisa ne izgleda jednako na svakoj kosi. Tanka kosa ne drži jak volumen, kovrdžava ne drži glatku liniju, a svijetla se bolje vidi nego tamna. Probna nam to pokaže bez rizika. Ako vam se ništa ne sviđa, bolje je da to saznate tri sedmice prije, a ne u subotu ujutro.',
         'Ako rezervišete svečanu frizuru na isti dan, probna je 20 KM, a ne 30 KM.'),
       faq('Pitanja', [
-        ['Moram li doći s fotografijom?', 'Ne moramo imati fotografiju, ali jeste lakše. Nacrtajte, ako ne možete naći.'],
+        ['Moram li doći s fotografijom?', 'Ne morate, ali je lakše. Ako je nemate, nacrtajte makar otprilike.'],
         ['Može li se probati isti dan kad i šišanje?', 'Može, ali bolje je prvo šišanje, pa tek onda probna, da kosa bude u konačnom obliku.'],
       ]),
     ],
@@ -244,7 +244,7 @@ export const salon: Cover = {
   },
   about: { title: 'O nama', text: [
     'Salon Zora je mali kvartovski salon u Grbavici sa četiri stolice. Radimo od 2008. godine, a u ovom prostoru od 2014. Većina gošća su stalne, iz zgrada oko nas.',
-    'Počeli smo u iznajmljenom prostoru u Novom Sarajevu, s dvije stolice i jednim sušilom koje je dobijeno od prijateljice. Kad se vlasnica zgrade odlučila prodati, preselili smo u Grbavicu i na stare stolice stavili novu presvlaku. Stolice i sušila koja vidite na fotografijama su iz tog vremena.',
+    'Počeli smo u iznajmljenom prostoru u Novom Sarajevu, s dvije stolice i jednim sušilom koje nam je poklonila prijateljica. Kad je vlasnica odlučila prodati zgradu, preselili smo u Grbavicu i na stare stolice stavili novu presvlaku. Stolice i sušila koja vidite na fotografijama su iz tog vremena.',
     'Radimo u dvije smjene, ujutro i poslijepodne. U salonu je pet žena i jedan frizer, a svaka od nas radi sve usluge osim keratina i pramenova, koje rade dvije najiskusnije.',
     'Cijene mijenjamo jednom godišnje, u januaru, i objavimo ih na vratima i ovdje. Ne tražimo da kupujete proizvode. Ako vam nešto treba, preporučimo gdje je jeftinije.',
     'Ako vam šta nije bilo dobro, javite se u roku od sedam dana i ispravit ćemo, bez naplate.',

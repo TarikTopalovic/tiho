@@ -29,7 +29,7 @@ const notes: Record<string, Note> = {
     ],
   },
   'voce-2': {
-    intro: 'Druga voćna mješa sočno s mirisnim: lubenica i dunja, limun i malina. Riječi su različitih dužina, od pet do osam slova, pa je dobro krenuti od najduže. Kad nju nađete, ostale se gube manje.',
+    intro: 'Druga voćna je mješavina: lubenica i dunja, limun i malina. Riječi imaju od pet do osam slova, pa krenite od najduže, kad nju nađete ostale se lakše nižu.',
     blocks: [
       cards('Od lubenice do banane', [
         ['LUBENICA', 'Dobra se poznaje po žutoj mrlji na mjestu gdje je ležala i po tupom zvuku kad je kucnete. Zelenkasto bijela mrlja znači da je ubrana rano.', '8 slova'],
@@ -41,11 +41,11 @@ const notes: Record<string, Note> = {
         ['DUNJA', 'Sirova je tvrda i trpka, kuhana postaje drugo voće. Stavlja se na ormar da miriše soba, i to je običaj koji se ne objašnjava.', '5 slova'],
         ['BANANA', 'Jedina s popisa koja ovdje ne raste. Ima tri ista slova A na svakom drugom mjestu, pa se u mreži otkrije po ritmu.', '6 slova'],
       ]),
-      text('Mala napomena o smjerovima', 'Neko nam je pisao da je LIMUN tražio deset minuta, a bio mu je napisan od zadnjeg slova prema prvom. To je dozvoljeno i namjerno: svaka riječ može ići u bilo kojem od osam smjerova. Kad zapnete, umjesto prvog slova tražite zadnje.'),
+      text('Smjerovi', 'Neko nam je pisao da je LIMUN tražio deset minuta, a bio mu je napisan od zadnjeg slova prema prvom. To je dozvoljeno i namjerno: svaka riječ može ići u bilo kojem od osam smjerova. Kad zapnete, umjesto prvog slova tražite zadnje.'),
     ],
   },
   'voce-3': {
-    intro: 'Treća voćna nosi devet riječi i posvećena je zimnici. Voće je poznato, ali ih je jedno više i križaju se gušće, pa je označena kao teška. Uz svaku riječ napisali smo šta se od nje u našim kućama sprema za zimu.',
+    intro: 'Treća voćna ima devet riječi, jednu više nego prethodne, pa se slova gušće ukrštaju i zato je teža. Posvećena je zimnici: uz svaku riječ piše šta se od nje u našim kućama sprema za zimu.',
     blocks: [
       table('Šta ide u tegle i kada', ['Plod', 'Najčešće se sprema', 'Kada'], [
         ['KRUŠKA', 'kompot od polovica', 'august i septembar'], ['KAJSIJA', 'džem i sok', 'juli'], ['JAGODA', 'slatko od cijelih plodova', 'kraj maja i juni'],
@@ -60,7 +60,7 @@ const notes: Record<string, Note> = {
         ['Tegle', 'Ohladiti pod vlažnom krpom, sipati u suhe tegle i držati u mraku. Služi se uz čašu hladne vode, kašičica po gostu.'],
       ]),
       text('Gdje ljudi najčešće zapnu', 'Devet riječi u sto polja znači da se slova dijele. Jedno K može pripadati i KRUŠKI i SMOKVI, a jedno A skoro svima. Kad precrtate riječ, polja ostanu obojena, ali to ne znači da su potrošena. Gledajte kroz boju.', 'JABUKA i JAGODA počinju istim slogom JA. Ako se pod prstom ukaže JA, provjerite treće slovo prije nego krenete dalje.'),
-      quotes('Uz ovu nam pišu', [['Sanela G.', 'Riješila sam je dok se kompot hladio. Dunju sam tražila najduže, a stajala je na stolu ispred mene.', 'oktobar 2026.'], ['Zlatko M.', 'Deveta riječ uvijek pobjegne. Kod mene MALINA, svaki put.', 'august 2026.']]),
+      quotes('Komentari', [['Sanela G.', 'Riješila sam je dok se kompot hladio. Dunju sam tražila najduže, a stajala je na stolu ispred mene.', 'oktobar 2026.'], ['Zlatko M.', 'Deveta riječ uvijek pobjegne. Kod mene MALINA, svaki put.', 'august 2026.']]),
     ],
   },
   'voce-4': {
@@ -111,13 +111,13 @@ const notes: Record<string, Note> = {
         ['HURMA', 'Uz iftar, sa čašom vode. Kupuje se u kutijama i nestaje prije nego što se sjetiš da si je kupio.'],
       ]),
       text('Mala bilješka o alergijama', 'Kad pravite kolač za goste, recite ima li u njemu oraha ili lješnika, i kad se ne vide. Jedna rečenica za stolom, a nekome znači mnogo.', 'Za one koji broje slova: u ovoj mreži tražite Ž i Đ jedno uz drugo. Takvog para nema nigdje osim u GROŽĐICI.'),
-      quotes('Sa čitalačke klupe', [['Edina F.', 'Kikiriki sam našla za tri sekunde, badem za tri minute. Ne pitajte.', 'decembar 2026.'], ['Mustafa H.', 'Unuk mi čita slova, ja tražim. Tako ide brže i niko ne spava na kauču.', 'januar 2026.']]),
+      quotes('Komentari', [['Edina F.', 'Kikiriki sam našla za tri sekunde, badem za tri minute. Ne pitajte.', 'decembar 2026.'], ['Mustafa H.', 'Unuk mi čita slova, ja tražim. Tako ide brže i niko ne spava na kauču.', 'januar 2026.']]),
     ],
   },
   'voce-7': {
     intro: 'Ova nije o sortama nego o poslu oko voća: od kalema u rano proljeće do kompota u zimu. Riječi su kratke, ali međusobno slične, pa se treba strpiti.',
     blocks: [
-      steps('Godina u voćnjaku kroz ovih osam riječi', [
+      rows('Osam riječi iz voćnjaka', [
         ['VOĆNJAK', 'Može biti pet stabala iza kuće. Važno je da imaju sunca i da se među njima može proći s korpom i ljestvama.'],
         ['KALEM', 'Grančica plemenite sorte spojena na divlju podlogu. Radi se pred kretanje sokova, oštrim nožem i čistim rukama. Spoj se veže i premaže voskom.'],
         ['CVIJET', 'April je mjesec nade i brige. Jedna noć ispod nule može odnijeti cijelu godinu.'],
@@ -127,15 +127,15 @@ const notes: Record<string, Note> = {
         ['PEKMEZ', 'Šljive, vatra, kazan i cijeli dan. Gotov je kad kašika ostavi trag po dnu koji se ne zatvara.'],
         ['KOMPOT', 'Zimsko piće uz pitu. Voće u tegle, preliti vodom s malo šećera, pa kuhati na pari dvadesetak minuta.'],
       ]),
-      text('Zašto su kratke riječi teže', 'ROD ima tri slova i može se sakriti u bilo kojem kutu. Nađite prvo VOĆNJAK: ima Ć i NJ, kombinaciju koju nijedna druga riječ u mreži nema. Zatim PEKMEZ, zbog Z na kraju. Ostalo dolazi samo.'),
-      quotes('Ko kalemi, taj zna', [['Ramiz Đ.', 'Sin mi je stariju jabuku htio posjeći. Sad na njoj rode tri sorte.', 'mart 2026.'], ['Jelena S.', 'Pekmez kuhamo u dvorištu kod komšinice. Svako donese svoje šljive i svoju stolicu.', 'septembar 2026.']]),
+      text('Kratke riječi', 'ROD ima tri slova i može se sakriti u bilo kojem kutu. Nađite prvo VOĆNJAK: ima Ć i NJ, kombinaciju koju nijedna druga riječ u mreži nema. Zatim PEKMEZ, zbog Z na kraju. Ostalo dolazi samo.'),
+      quotes('Komentari', [['Ramiz Đ.', 'Sin mi je stariju jabuku htio posjeći. Sad na njoj rode tri sorte.', 'mart 2026.'], ['Jelena S.', 'Pekmez kuhamo u dvorištu kod komšinice. Svako donese svoje šljive i svoju stolicu.', 'septembar 2026.']]),
     ],
   },
 
   'gradovi-bih-1': {
     intro: 'Osam gradova koje zna svaki osnovac. Dobra prva geografska: ko ne zna gdje je neki od njih, ispod ima po nekoliko redova o svakom. Imena su pisana bez razmaka, pa Banju Luku tražite kao jednu riječ.',
     blocks: [
-      cards('Osam gradova, osam rijeka i priča', [
+      cards('Osam gradova', [
         ['SARAJEVO', 'Glavni grad na Miljacki. Na Baščaršiji sebilj, a iznad grada Žuta tabija s koje se gleda zalazak. Domaćin Zimskih olimpijskih igara 1984.', 'Miljacka'],
         ['BANJALUKA', 'Grad na Vrbasu s tvrđavom Kastel. U mreži ima devet slova i jedno je od rijetkih imena s J i K tako blizu.', 'Vrbas'],
         ['MOSTAR', 'Stari most je sagrađen 1566, srušen 1993. i obnovljen 2004. godine. Od 2005. je na popisu svjetske baštine.', 'Neretva'],
@@ -157,12 +157,12 @@ const notes: Record<string, Note> = {
         ['LIVNO', 'jugozapad', 'livanjski sir'], ['VISOKO', 'centar', 'kožarski zanat i rijeka Bosna'],
       ]),
       text('Jajce, malo duže', 'U Jajcu se Pliva obrušava u Vrbas vodopadom koji se vidi s glavne ceste. Nešto uzvodno su Plivska jezera i mali drveni mlinovi na sitnim kanalima, među najfotografisanijim prizorima u zemlji. Grad pamti i drugo zasjedanje AVNOJ-a, u novembru 1943. godine.'),
-      steps('Redoslijed koji nam se pokazao dobrim', [
+      rows('Odakle početi', [
         ['Imena s rijetkim slovom', 'GORAŽDE ima Ž, PRIJEDOR dva suglasnika na početku. Te upadaju u oči.'],
         ['Dugačke', 'BIJELJINA ima devet slova i JE pa LJ. Teško ju je promašiti kad se ukaže prvi slog.'],
         ['Kratke na kraju', 'JAJCE i DOBOJ se najčešće kriju po dijagonali.'],
       ]),
-      quotes('Ko je odakle', [['Dženana K.', 'Mama je iz Livna pa sam nju zvala da gleda. Našla je samo Livno i vratila se ručku.', 'mart 2026.'], ['Boris T.', 'Svaki put tražim Doboj zadnji, a tamo sam rođen.', 'juni 2026.']]),
+      quotes('Komentari', [['Dženana K.', 'Mama je iz Livna pa sam nju zvala da gleda. Našla je samo Livno i vratila se ručku.', 'mart 2026.'], ['Boris T.', 'Svaki put tražim Doboj zadnji, a tamo sam rođen.', 'juni 2026.']]),
     ],
   },
   'gradovi-bih-3': {
@@ -176,7 +176,7 @@ const notes: Record<string, Note> = {
         ['BUGOJNO', 'U gornjem toku Vrbasa, okruženo planinama. Polazna tačka za izlete prema Kupresu i Raduši.'],
         ['STOLAC', 'Na Bregavi. U blizini je Radimlja, nekropola stećaka, koji su kao baština upisani na UNESCO-ov popis 2016.'],
         ['GRADAČAC', 'Iznad grada stoji stara gradina s kulom Husein-kapetana Gradaščevića. Kraj je poznat i po šljivama.'],
-        ['MAGLAJ', 'Stari grad i džamije u dolini rijeke Bosne. Ime kao da najavljuje jutra u dolini.'],
+        ['MAGLAJ', 'Stari grad i džamije u dolini rijeke Bosne.'],
       ]),
       text('Zamke', 'GRADAČAC ima osam slova i tri puta slovo A. Ljudi ga često vide od kraja prema početku i ne prepoznaju. Tražite par ČA. KONJIC i ZVORNIK imaju NJ odnosno RN, pa se isplati pogledati svako N u mreži i osam polja oko njega.'),
     ],
@@ -184,7 +184,7 @@ const notes: Record<string, Note> = {
   'gradovi-bih-4': {
     intro: 'Hercegovačka. Od mora u Neumu do jezera oko Bileće i Jablanice. Puna je slova J i U, koja se lijepo nadovezuju jedno na drugo.',
     blocks: [
-      cards('Jug u osam riječi', [
+      cards('Hercegovina i jug', [
         ['NEUM', 'Jedini grad Bosne i Hercegovine na moru. Kratak naziv, ali tri samoglasnika od četiri slova.'],
         ['ČAPLJINA', 'U donjem toku Neretve. Nedaleko je Hutovo blato, močvara u koju ptice selice svraćaju na put.'],
         ['LJUBUŠKI', 'U blizini je vodopad Kravica na Trebižatu, ljeti pun kupača, u proljeće pun vode.'],
@@ -195,34 +195,34 @@ const notes: Record<string, Note> = {
         ['JABLANICA', 'Jezero na Neretvi i mnogi stajališni restorani uz cestu koji peku jagnjetinu na ražnju.'],
       ]),
       text('Uz mrežu', 'LJUBUŠKI počinje sa LJ, i to su dva polja. Ako tražite samo J, nećete pogriješiti, ali krenite od U jer ih ima dva u istoj riječi. NEUM se zna sakriti unutar slučajnih slova, pa ga ne tražite po sluhu nego po redovima.'),
-      quotes('Putnici pišu', [['Amina Š.', 'Ovu rješavamo u autu na putu za Neum, dok muž vozi. Signal nestane, stranica ostane.', 'juli 2026.'], ['Goran V.', 'Nevesinje sam našao unazad i tri puta provjerio da ne varam.', 'april 2026.']]),
+      quotes('Komentari', [['Amina Š.', 'Ovu rješavamo u autu na putu za Neum, dok muž vozi. Signal nestane, stranica ostane.', 'juli 2026.'], ['Goran V.', 'Nevesinje sam našao unazad i tri puta provjerio da ne varam.', 'april 2026.']]),
     ],
   },
   'gradovi-bih-5': {
-    intro: 'Krajina, Posavina i dio sjevera. Kratko KLJUČ i BUŽIM uz duže GRADIŠKA i SREBRENIK. Mreža je ispunjena do ruba, pa ne preskačite krajnje redove.',
+    intro: 'Krajina, Posavina i dio sjevera: kratki KLJUČ i BUŽIM uz duže GRADIŠKA i SREBRENIK. Mreža je puna do ruba, pa ne preskačite krajnje redove.',
     blocks: [
       table('Osam mjesta i njihove vode', ['Mjesto', 'Uz šta leži', 'Za upamtiti'], [
         ['KLJUČ', 'Sana', 'stari grad na stijeni'], ['BUŽIM', 'Krajina', 'ostaci stare tvrđave'], ['DRVAR', 'Unac', 'šume i hladna voda'], ['GRADIŠKA', 'Sava', 'prelaz preko rijeke'],
         ['DERVENTA', 'Ukrina', 'mirna posavska varoš'], ['MODRIČA', 'Bosna', 'blizu ušća u Savu'], ['ORAŠJE', 'Sava', 'ravnica i vrbe'], ['SREBRENIK', 'sjeveroistok', 'tvrđava na strmoj stijeni'],
       ]),
-      text('Zašto je tvrđava u Srebreniku posebna', 'Stoji na uskoj stijeni s provalijom sa tri strane, a do nje vodi drveni most. Spada među najstarije sačuvane utvrde u Bosni i vrijedi penjanja, makar samo zbog pogleda na Majevicu. Ponesite cipele koje ne klize.'),
-      steps('Kad ne ide', [
+      text('Tvrđava u Srebreniku', 'Stoji na uskoj stijeni s provalijom sa tri strane, a do nje vodi drveni most. Spada među najstarije sačuvane utvrde u Bosni i vrijedi penjanja, makar samo zbog pogleda na Majevicu. Ponesite cipele koje ne klize.'),
+      rows('Kad ne ide', [
         ['Pogledajte uglove', 'Duge riječi često počinju u uglu i idu dijagonalno.'],
         ['Potražite Č i Ž', 'KLJUČ i BUŽIM imaju po jedno rijetko slovo.'],
         ['Okrenite smjer', 'Čitajte red zdesna nalijevo. Mnoge riječi tada same iskoče.'],
       ]),
-      quotes('Iz Krajine i okoline', [['Almir B.', 'Bužim u osmosmjerki, prvi put u životu. Snimio sam ekran i poslao raji.', 'maj 2026.'], ['Tanja R.', 'Gradiška mi je bila najlakša jer živim tamo, a Ključ najteži.', 'februar 2026.']]),
+      quotes('Komentari', [['Almir B.', 'Bužim u osmosmjerki, prvi put u životu. Snimio sam ekran i poslao raji.', 'maj 2026.'], ['Tanja R.', 'Gradiška mi je bila najlakša jer živim tamo, a Ključ najteži.', 'februar 2026.']]),
     ],
   },
   'gradovi-bih-6': {
-    intro: 'Istočna i sjeveroistočna Bosna. Imena s OL, AD i ICE na kraju vole se ukrstiti. Najduže su VLASENICA i VIŠEGRAD, od njih krenite.',
+    intro: 'Istočna i sjeveroistočna Bosna, od Drine do Spreče. Najduže su VLASENICA i VIŠEGRAD, pa od njih krenite.',
     blocks: [
       rows('Od Drine do Spreče', [
         ['VIŠEGRAD', 'Most Mehmed-paše Sokolovića, građen u 16. stoljeću, od 2007. je na popisu svjetske baštine. O njemu je Andrić napisao roman Na Drini ćuprija.'],
         ['FOČA', 'Na ušću Ćehotine u Drinu. Odatle se kreće na splavarenje Tarom.'],
         ['ROGATICA', 'Na padinama ispod Romanije, među pašnjacima i šumama.'],
         ['VLASENICA', 'Brdski gradić u istočnoj Bosni, sa svježim ljetima.'],
-        ['OLOVO', 'Poznato po toploj vodi i banji u dolini. Ime čuva uspomenu na staro rudarenje.'],
+        ['OLOVO', 'Gradić u dolini Stupčanice, među šumama. Ime čuva uspomenu na staro rudarenje olova.'],
         ['KLADANJ', 'Šume Konjuha i izvor koji zovu Muška voda, o kojem se pričaju priče.'],
         ['ŽIVINICE', 'Kraj Tuzle, ovdje je i tuzlanski aerodrom.'],
         ['LUKAVAC', 'Industrijski grad uz jezero Modrac, omiljeno među ribolovcima.'],
@@ -234,7 +234,7 @@ const notes: Record<string, Note> = {
   'gradovi-bih-7': {
     intro: 'Srednja Bosna i Rama. Manja mjesta s dugim zanatskim pamćenjem: rudari, kovači, banje. Teža je od ostalih jer se imena slično završavaju.',
     blocks: [
-      steps('Obilazak po redu, kao da se vozite', [
+      rows('Srednja Bosna i Rama', [
         ['KAKANJ', 'Rudnik uglja i cementara uz rijeku Bosnu, grad navikao na smjene.'],
         ['VAREŠ', 'Stari rudarski grad. U planinama iznad njega su ostaci Bobovca, kraljevskog grada srednjovjekovne Bosne.'],
         ['KISELJAK', 'Ime dolazi od kisele, mineralne vode po kojoj je kraj poznat.'],
@@ -244,7 +244,7 @@ const notes: Record<string, Note> = {
         ['BUSOVAČA', 'Mala varoš u istoj dolini, među brdima prekrivenim voćnjacima.'],
         ['PROZOR', 'Uz Ramsko jezero, koje izgleda kao da ga je neko razlio među zelene brežuljke.'],
       ]),
-      text('Gdje pazite', 'VITEZ i PROZOR imaju Z, KREŠEVO i VAREŠ dijele REŠ i ŠE. Nemojte precrtavati prije nego provjerite cijelu riječ. Ako vam igra ne prizna par dodira, niste dodirnuli kraj baš te riječi nego susjedno polje.'),
+      text('Gdje pazite', 'VITEZ i PROZOR imaju Z, a KREŠEVO i VAREŠ dijele REŠ. Nemojte precrtavati prije nego provjerite cijelu riječ. Ako vam igra ne prizna par dodira, niste dodirnuli kraj baš te riječi nego susjedno polje.'),
     ],
   },
 
@@ -283,14 +283,14 @@ const notes: Record<string, Note> = {
   'zivotinje-3': {
     intro: 'Domaće dvorište. Riječi su poznate, ali gusto složene: mnogo slova K i A, pa se oko lako vara. Zato je ova označena kao teška.',
     blocks: [
-      steps('Jutro u avliji, redom kojim se hrane', [
+      rows('U avliji', [
         ['PATKA', 'Prva viče. Treba joj voda dovoljno duboka da opere kljun i oči, makar korito.'], ['GUSKA', 'Čuva dvorište bolje od psa i pamti ko joj se zamjerio.'],
         ['ĆURKA', 'Traži prostor i suho sklonište. Mladi su joj osjetljivi na vlagu.'], ['KRAVA', 'Muze se dvaput dnevno, u isto vrijeme. Ne voli promjene.'],
         ['OVCA', 'Ide gdje i ostale. Šiša se u kasno proljeće.'], ['KOZA', 'Popne se na sve, pa i na auto. Brsti grm prije trave.'],
         ['KONJ', 'Spava i stojeći. Kopita traže čišćenje i potkivača.'], ['MAGARAC', 'Nije tvrdoglav nego oprezan: stane kad nije siguran u put.'],
       ]),
       text('Na popisu su KONJ i KOZA', 'Počinju s KO, a KONJ se završava na NJ, koje ima dva polja. Kad nađete KO, ne dodirujte odmah: pogledajte treće slovo. Isto vrijedi za KRAVA i PATKA, koje se obje završavaju na VA odnosno KA.'),
-      quotes('Uz ovu nam pišu', [['Hamza Č.', 'Magaraca sam našao odmah, patku tražio dvadeset minuta. Poslije mi je rekla žena.', 'februar 2026.'], ['Ljilja N.', 'Nana je sve znala po imenima, pa je dodala da fali mačka.', 'august 2026.']]),
+      quotes('Komentari', [['Hamza Č.', 'Magaraca sam našao odmah, patku tražio dvadeset minuta. Poslije mi je rekla žena.', 'februar 2026.'], ['Ljilja N.', 'Nana je sve znala po imenima, pa je dodala da fali mačka.', 'august 2026.']]),
     ],
   },
   'zivotinje-4': {
@@ -303,7 +303,7 @@ const notes: Record<string, Note> = {
         ['KUKAVICA', 'Jaje polaže u tuđe gnijezdo. Njen glas se broji kao znak da je proljeće stiglo.'], ['ČVORAK', 'Imitira glasove, pa i zvonjavu. U jesen leti u jatima koja mijenjaju oblik.'],
       ]),
       text('Hranilica, ako je postavljate', 'Zimi stavljajte neslane sjemenke, na mjesto do kojeg mačka ne doskoči, i ne prestajte usred mraza, jer su se ptice već navikle. U proljeće prestanite postepeno. Posudu s vodom mijenjajte, a zimi provjerite da se nije zaledila.'),
-      steps('Za rješavanje', [['LASTAVICA', 'Krenite od nje, najduža je.'], ['DJETLIĆ', 'Traži se po Ć na kraju i DJ na početku.'], ['SOVA i RODA', 'Kratke, obično se pokažu posljednje.']]),
+      rows('Za rješavanje', [['LASTAVICA', 'Krenite od nje, najduža je.'], ['DJETLIĆ', 'Traži se po Ć na kraju i DJ na početku.'], ['SOVA i RODA', 'Kratke, obično se pokažu posljednje.']]),
     ],
   },
   'zivotinje-5': {
@@ -313,9 +313,9 @@ const notes: Record<string, Note> = {
         ['PASTRMKA', 'hladne brze rijeke', 'crvene tačke'], ['ŠARAN', 'mirne i tople vode', 'brkovi uz usta'], ['SOM', 'duboke rijeke', 'velika glava i dugi brkovi'], ['ŠTUKA', 'bare i spore rijeke', 'duga njuška i oštri zubi'],
         ['LIPLJEN', 'čiste planinske rijeke', 'visoko leđno peraje'], ['ŽABA', 'bare i potoci', 'večernji koncert'], ['RAK', 'čisti potoci', 'hoda i unazad'], ['MLADICA', 'Una, Drina i druge čiste rijeke', 'najveća među pastrmkama'],
       ]),
-      text('Mladica, riječna kraljica', 'Kod nas je zovu i glavatica u rođačkom smislu, ali nisu isto: glavatica je pastrmka Neretve. Mladica živi u hladnim brzim rijekama, može narasti preko metra i sporo se obnavlja, pa je zaštićuju lovostajem. Ko ide na vodu, neka provjeri pravila ribolovačkog društva prije nego zabaci.'),
-      steps('Tihi način rješavanja', [['Š prije svega', 'ŠARAN i ŠTUKA imaju Š na početku. Nađite sva Š i pogledajte okolo.'], ['Tri slova', 'SOM i RAK ostavite za kraj.'], ['Unazad', 'PASTRMKA se često pojavi od kraja prema početku, pa potražite AKM.']]),
-      quotes('Sa obale', [['Faruk Z.', 'Lipljena sam ulovio jednom i pustio ga. Ovdje sam ga bar zadržao.', 'juni 2026.'], ['Ivana D.', 'Sin je rekao da rak nije riba. U pravu je, i ne fali nam ništa.', 'juli 2026.']]),
+      text('Mladica', 'Kod nas je zovu i glavatica u rođačkom smislu, ali nisu isto: glavatica je pastrmka Neretve. Mladica živi u hladnim brzim rijekama, može narasti preko metra i sporo se obnavlja, pa je zaštićuju lovostajem. Ko ide na vodu, neka provjeri pravila ribolovačkog društva prije nego zabaci.'),
+      rows('Tihi način rješavanja', [['Š prije svega', 'ŠARAN i ŠTUKA imaju Š na početku. Nađite sva Š i pogledajte okolo.'], ['Tri slova', 'SOM i RAK ostavite za kraj.'], ['Unazad', 'PASTRMKA se često pojavi od kraja prema početku, pa potražite AKM.']]),
+      quotes('Komentari', [['Faruk Z.', 'Lipljena sam ulovio jednom i pustio ga. Ovdje sam ga bar zadržao.', 'juni 2026.'], ['Ivana D.', 'Sin je rekao da rak nije riba. U pravu je, i ne fali nam ništa.', 'juli 2026.']]),
     ],
   },
   'zivotinje-6': {
@@ -327,7 +327,7 @@ const notes: Record<string, Note> = {
         ['SKAKAVAC', 'Pjeva trljajući noge o krila. Toplije večeri znače brži ritam.'], ['SVITAC', 'Svijetli da bi našao par. Sve ih je manje gdje ima jake ulične rasvjete.'],
         ['PAUK', 'Nije kukac: ima osam nogu. Mreža mu je lakša i jača nego što izgleda.'], ['PUŽ', 'Kućicu nosi sa sobom i izlazi poslije kiše.'],
       ]),
-      text('Kad djeca pitaju smiju li dirati', 'Gledati da, hvatati u teglu nakratko i s rupicama na poklopcu, pa pustiti gdje su nađeni. Pčelu i bumbara ne dirati. Puža prenijeti sa staze u travu je mala usluga koju djeca pamte.'),
+      text('Dirati ili ne', 'Gledati da, hvatati u teglu nakratko i s rupicama na poklopcu, pa pustiti gdje su nađeni. Pčelu i bumbara ne dirati. Puža prenijeti sa staze u travu je mala usluga koju djeca pamte.'),
       faq('Sitna pitanja', [['Zašto Ž u PUŽ?', 'Jer bez kvačice dobijete PUZ. U mreži su Z i Ž dva različita slova.'], ['Ima li svitaca u gradu?', 'Ima ih po zapuštenim baštama i uz potoke, gdje je noću mrak.']]),
     ],
   },
@@ -350,37 +350,10 @@ const notes: Record<string, Note> = {
 }
 
 const home: Block[] = [
-  steps('Kako se igra na ekranu', [
-    ['Izaberite osmosmjerku', 'S popisa gore ili kroz teme. Prva u svakoj temi je lakša.'],
-    ['Pročitajte popis riječi', 'Pročitajte ga dvaput. Oko kasnije prepozna ono što je jezik već izgovorio.'],
-    ['Dodirnite prvo slovo', 'Polje se uokviri. Ako ste pogriješili, dodirnite ga ponovo.'],
-    ['Dodirnite zadnje slovo', 'Ako su na ravnoj liniji i čine riječ s popisa, cijela riječ se oboji i precrta.'],
-    ['Na računaru', 'Strelicama se krećete po mreži, Enter ili razmak biraju slovo, a Escape poništava izbor.'],
-  ]),
   text('Teme koje imamo', 'Voće je počelo prvo, jer se tako uči čitati i ne može se pogriješiti: svako zna šta je kruška. Uz sorte smo dodali šumske plodove, južno voće s pijace i poslove oko voćnjaka.', 'Gradovi BiH su za one koji vole kartu. Sedam mreža vodi od Neuma do Orašja i od Bihaća do Višegrada, a uz svaku piše po nešto o mjestu. Životinje idu od dvorišta do visokih stijena, pa do bare i livade.'),
   table('Koliko će vam trebati', ['Težina', 'Šta je drugačije', 'Obično traje'], [
     ['Lako', 'prva mreža u temi, poznate riječi', '4 do 8 minuta'], ['Srednje', 'više dijeljenih slova', '8 do 12 minuta'], ['Teško', 'slične riječi i gusto ukrštanje', '10 do 20 minuta'],
   ], 'Procjene po onome što nam javljaju čitaoci. Niko ne mjeri vrijeme, pa ni mi.'),
-  text('Otkud osmosmjerke', 'Zagonetka u kojoj se riječi traže u mreži slova vezuje se za Normana E. Gibata, koji ju je objavio 1. marta 1968. u listu Selenby Digest u gradu Norman, u Oklahomi. Učiteljima se svidjela, počeli su je umnožavati za časove i tako je krenula dalje.', 'Ima i starijih tragova: španski sastavljač zagonetki Pedro Ocón de Oro objavljivao je, kako se navodi, slične „supe od slova“ i ranije. Kod nas je ime osmosmjerka došlo od osam smjerova u kojima riječ može ići, i teško je smisliti tačnije.'),
-  cards('Pet navika dobrih rješavača', [
-    ['Red po red', 'Ne skačite po mreži. Jedan prolaz odozgo nadolje za prvo slovo jedne riječi.'],
-    ['Rijetka slova', 'Ž, Š, Č, Ć, Đ i Z upadaju u oči. Krenite od riječi koje ih imaju.'],
-    ['Dupla slova', 'Dva ista slova jedno uz drugo nađu se brže nego dva različita.'],
-    ['Dijagonale na kraju', 'Kad ostanu dvije riječi, gotovo uvijek su ukoso.'],
-    ['Odmor', 'Pogledajte kroz prozor minutu. Kad se vratite, riječ stoji na sredini kao da je tu cijelo vrijeme.'],
-  ]),
-  quotes('Iz pisama čitalaca', [
-    ['Nura H.', 'Rješavam ih u čekaonici kod zubara. Više nisam sigurna da li me nervira bušilica ili ona jedna riječ koja fali.', 'Sarajevo, januar 2026.'],
-    ['Dino K.', 'Sa djedom igram gradove. On zna gdje su, ja ih brže vidim.', 'Bugojno, mart 2026.'],
-    ['Lana M.', 'Učiteljica sam u nižim razredima. Životinje prikažem na tabli, djeca se javljaju redom.', 'Tuzla, maj 2026.'],
-    ['Rasim O.', 'Fali mi tema o alatima. Ako je napravite, obećavam da ću je riješiti dvaput.', 'Maglaj, septembar 2026.'],
-  ]),
-  faq('Pitaju nas', [
-    ['Mogu li odštampati osmosmjerku?', 'Stranicu možete štampati iz preglednika. Upute za štampanu verziju i kako napraviti svoju su na stranici Za učitelje i roditelje.'],
-    ['Pamti li se dokle sam došao?', 'Ne. Kad zatvorite ili osvježite stranicu, mreža je opet prazna, ali ista.'],
-    ['Zašto su riječi svaki put na istom mjestu?', 'Tako možete nastaviti razgovor s nekim ko rješava istu i reći mu da pogleda gornji desni ugao.'],
-    ['Hoće li biti novih tema?', 'Volimo dodati više mreža u postojeće tri nego otvarati teme koje ne možemo puniti.'],
-  ]),
 ]
 
 const pages: { slug: string; title: string; blocks: Block[] }[] = [
@@ -401,7 +374,7 @@ const pages: { slug: string; title: string; blocks: Block[] }[] = [
     text('I jedan savjet o ekranu', 'Ako su vam slova sitna, okrenite telefon uspravno i uvećajte prikaz u pregledniku. Na tabletu mreža staje ugodno uz popis, pa se oči manje šetaju gore dolje.', 'Uveče smanjite svjetlinu. Osmosmjerka traži da dugo gledate u isti kvadrat, a blještavo bijela pozadina to brzo naplati suzenjem očiju.'),
   ] },
   { slug: 'za-ucitelje-i-roditelje', title: 'Za učitelje i roditelje', blocks: [
-    text('Zašto na času', 'Osmosmjerka tjera dijete da slovo po slovo prati riječ i da razlikuje Č od Ć, Ž od Z. Radi i kao smirivanje poslije odmora, i kao uvod u temu: prije sata o gradovima, mreža s gradovima.', 'Ne ocjenjujte brzinu. Djeca koja sporije čitaju tada odustanu, a cilj je da uživaju u pronalaženju.'),
+    text('Osmosmjerka na času', 'Osmosmjerka tjera dijete da slovo po slovo prati riječ i da razlikuje Č od Ć, Ž od Z. Radi i kao smirivanje poslije odmora, i kao uvod u temu: prije sata o gradovima, mreža s gradovima.', 'Ne ocjenjujte brzinu. Djeca koja sporije čitaju tada odustanu, a cilj je da uživaju u pronalaženju.'),
     steps('Napravite svoju na papiru', [
       ['Tema i riječi', 'Šest do osam riječi iz iste teme, nijedna duža od stranice mreže.'],
       ['Mreža', 'Na karo papiru nacrtajte kvadrat 10 puta 10.'],
@@ -418,6 +391,13 @@ const pages: { slug: string; title: string; blocks: Block[] }[] = [
   ] },
   { slug: 'pravila-i-slova', title: 'Pravila i naša slova', blocks: [
     text('Pravila na jednom mjestu', 'Riječ u mreži ide u pravoj liniji: vodoravno, okomito ili dijagonalno, i to u oba smjera. Ne prelama se i ne skreće. Dvije riječi mogu dijeliti slovo ako je ono isto na tom mjestu.', 'Riječ je pronađena kad dodirnete njeno prvo i zadnje slovo, bilo kojim redom. Tada se oboji i precrta na popisu. Igra je gotova kad su precrtane sve.'),
+    steps('Kako se igra na ekranu', [
+      ['Izaberite osmosmjerku', 'S popisa gore ili kroz teme. Prva u svakoj temi je lakša.'],
+      ['Pročitajte popis riječi', 'Pročitajte ga dvaput. Oko kasnije prepozna ono što je jezik već izgovorio.'],
+      ['Dodirnite prvo slovo', 'Polje se uokviri. Ako ste pogriješili, dodirnite ga ponovo.'],
+      ['Dodirnite zadnje slovo', 'Ako su na ravnoj liniji i čine riječ s popisa, cijela riječ se oboji i precrta.'],
+      ['Na računaru', 'Strelicama se krećete po mreži, Enter ili razmak biraju slovo, a Escape poništava izbor.'],
+    ]),
     table('Slova o koja se ljudi spotiču', ['Slovo', 'U mreži', 'Primjer'], [
       ['Č i Ć', 'po jedno polje, različiti', 'ČVORAK, ĆURKA'], ['Š i Ž', 'po jedno polje', 'ŠARAN, ŽABA'], ['Đ', 'jedno polje', 'GROŽĐE'],
       ['LJ', 'dva polja: L pa J', 'BIJELJINA'], ['NJ', 'dva polja: N pa J', 'TREBINJE'], ['DŽ', 'dva polja: D pa Ž', 'NARANDŽA'],
@@ -428,10 +408,11 @@ const pages: { slug: string; title: string; blocks: Block[] }[] = [
   ] },
   { slug: 'kako-nastaje', title: 'Kako nastaje jedna osmosmjerka', blocks: [
     text('Od kafe do mreže', 'Sve počinje popisom na papiru. Neko predloži temu, ostali dodaju riječi dok ne bude petnaest, pa brišemo one koje su preduge, previše slične ili ih niko mlađi od šezdeset ne poznaje. Ostane osam ili devet.', 'Zatim riječi ubacimo u program koji ih sam rasporedi, od najduže prema najkraćoj. Ako neka ne stane, program javi i mi mijenjamo popis. Mreža se nikad ne objavi s riječju koja nedostaje.'),
-    steps('Šta provjeravamo prije objave', [['Pravopis', 'Svaka kvačica, naročito Č i Ć u imenima mjesta.'], ['Dvije iste', 'Da jedna riječ nije sakrivena unutar druge na popisu.'], ['Čitljivost', 'Na najmanjem telefonu koji imamo u kući.'], ['Probni rješavač', 'Nečija mama ili komšija. Ako gunđa duže od dvadeset minuta, ublažimo.']]),
+    rows('Šta provjeravamo prije objave', [['Pravopis', 'Svaka kvačica, naročito Č i Ć u imenima mjesta.'], ['Dvije iste', 'Da jedna riječ nije sakrivena unutar druge na popisu.'], ['Čitljivost', 'Na najmanjem telefonu koji imamo u kući.'], ['Probni rješavač', 'Nečija mama ili komšija. Ako gunđa duže od dvadeset minuta, ublažimo.']]),
     table('Mreže u brojkama', ['Tema', 'Broj mreža', 'Riječi po mreži'], [['Voće', '7', '8 ili 9'], ['Gradovi BiH', '7', '8'], ['Životinje', '7', '8']]),
-    text('Zašto samo tri teme', 'Voljeli bismo alate, jela i stara zanimanja. Ali svaka tema traži da uz riječi napišemo i nešto tačno i vrijedno čitanja, a to traje. Radije sporo i kako treba. Kad budemo imali dovoljno bilješki, dodat ćemo mreže tamo gdje nam ponestane ideja posljednje.'),
-    quotes('Probni rješavači o svom poslu', [['Sead A.', 'Meni daju prije svih. Ako ja nađem sve, kažu da je lako. Nisam siguran kako da to shvatim.', 'april 2026.'], ['Mirela J.', 'Vratila sam mrežu jer je u njoj bila riječ koju nikad niko nije izgovorio.', 'oktobar 2026.']]),
+    text('Otkud osmosmjerke', 'Zagonetka u kojoj se riječi traže u mreži slova vezuje se za Normana E. Gibata, koji ju je objavio 1. marta 1968. u listu Selenby Digest u gradu Norman, u Oklahomi. Učiteljima se svidjela, počeli su je umnožavati za časove i tako je krenula dalje.', 'Ima i starijih tragova: španski sastavljač zagonetki Pedro Ocón de Oro objavljivao je, kako se navodi, slične „supe od slova“ i ranije. Kod nas je ime osmosmjerka došlo od osam smjerova u kojima riječ može ići, i teško je smisliti tačnije.'),
+    text('Tri teme', 'Voljeli bismo alate, jela i stara zanimanja. Ali svaka tema traži da uz riječi napišemo i nešto tačno i vrijedno čitanja, a to traje. Radije sporo i kako treba. Kad budemo imali dovoljno bilješki, dodat ćemo mreže tamo gdje nam ponestane ideja posljednje.'),
+    quotes('Komentari', [['Sead A.', 'Meni daju prije svih. Ako ja nađem sve, kažu da je lako. Nisam siguran kako da to shvatim.', 'april 2026.'], ['Mirela J.', 'Vratila sam mrežu jer je u njoj bila riječ koju nikad niko nije izgovorio.', 'oktobar 2026.']]),
   ] },
   { slug: 'privatnost', title: 'Privatnost i kolačići', blocks: [
     text('Kratko i jasno', 'Slovolov nema registraciju, prijavu ni komentare, i ne tražimo vaše ime da biste igrali. Nema reklama, nema alata koji vas prate po drugim stranicama i nema biltena.', 'Ono što označite u mreži ostaje samo na ekranu dok je stranica otvorena. Ne šalje se nikuda i nestaje kad je zatvorite.'),
@@ -496,10 +477,10 @@ export const wordsearch: Cover = {
     'Priča je kratka. Jedna od nas je godinama izrezivala osmosmjerke iz novina za svoju majku, koja ih je rješavala crvenom olovkom i čuvala u kutiji od keksa. Kad su novine prestale stizati, napravili smo joj nekoliko mreža sami. Prve su imale greške i riječi koje niko nije mogao naći jer ih nije ni bilo.',
     'Danas stranicu vodi nas dvoje uz pomoć šire rodbine. Jedno smišlja teme i piše bilješke o riječima, drugo se brine da mreža radi na svakom telefonu. Probni rješavači su komšija koji gunđa, učiteljica koja hvata pravopis i jedna nana koja nam kaže kad je nešto presitno.',
     'Svaka osmosmjerka ima jednu temu: voće, gradove naše zemlje, životinje. Riječi su obične, svakodnevne i pisane našim pismom, sa č, ć, š, ž i đ.',
-    'Kako radimo: prvo popis riječi, zatim program rasporedi slova, a onda neko od nas riješi mrežu od početka do kraja prije objave. Ako se u punilu slučajno pojavi ružna riječ, mijenjamo broj iz kojeg se mreža slaže i pravimo novu.',
+    'Kako radimo: prvo popis riječi, zatim program rasporedi slova, a onda neko od nas riješi mrežu od početka do kraja prije objave. Ako se u popuni slučajno pojavi ružna riječ, mijenjamo broj iz kojeg se mreža slaže i pravimo novu.',
     'Uz mreže pišemo bilješke o riječima koje se traže. Nekad je to recept, nekad nešto o gradu ili ptici. Ako nađete netačnost, ispravit ćemo je, jer nam je draže da neko zna bolje nego da greška ostane godinama.',
     'Nema sata, bodova ni ljestvica. Znamo da neke igre tjeraju na brzinu, ali mi smo ovo pravili za ljude koji sjednu da se odmore. Koga ometa telefon, neka odštampa mrežu i uzme olovku.',
-    'Nema reklama ni naloga. Otvorite, riješite, zatvorite. Ako ste nam zaradili jednu nervozu i dva osmijeha, posao je urađen.',
+    'Nema reklama ni naloga. Otvorite, riješite, zatvorite. Ako vam je osmosmjerka donijela deset mirnih minuta, to nam je dovoljno.',
   ] },
   footer: '© 2026 Slovolov. Sva prava zadržana.',
 }

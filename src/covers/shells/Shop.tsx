@@ -16,7 +16,7 @@ function Product({ i, k }: { i: Item; k: Kit }) {
         <span className="sp-name">{i.name}</span>
         {i.price != null && <span className="sp-price">{money(i.price)}{i.old && <s>{money(i.old)}</s>}</span>}
       </a>
-      {k.c.shop && i.price != null && <button type="button" className="sp-add" onClick={() => { k.add(i); setAdded(true) }}>{added ? k.c.shop.added : k.c.shop.add}</button>}
+      {k.c.shop && i.price != null && <button type="button" className="sp-add" onClick={() => { k.add(i); setAdded(true) }}>{added ? k.c.shop.added : k.c.shop.add}<span className="sr-only">: {i.name}</span></button>}
     </div>
   )
 }

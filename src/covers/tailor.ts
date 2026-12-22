@@ -7,14 +7,13 @@ const faq = (title: string, items: [string, string][]): Block => ({ type: 'faq',
 const table = (title: string, head: string[], rows: string[][], note?: string): Block => ({ type: 'table', title, head, rows, note })
 const gallery = (title: string, items: [string, string][]): Block => ({ type: 'gallery', title, items })
 
-const steps = (...s: string[]) => ({ title: 'Kako teče', items: s, ordered: true })
 const bring = (...s: string[]) => ({ title: 'Šta ponijeti', items: s })
 
 const items: Item[] = [
   { slug: 'skracivanje-pantalona', img: 'tailor-metar', name: 'Skraćivanje pantalona', cat: 'Prepravke', price: 8, desc: 'Običan porub, porub s manžetom, farmerke.',
     intro: 'Ovo radim najčešće, i na ovome se najbolje vidi zna li neko raditi. Pantalone mjerim na vama, s cipelama u kojima ćete ih nositi, jer dužina zavisi od obuće više nego što ljudi misle. Kod odijela porub šijem ručno, da šav ne ostavi liniju na tkanini.',
     facts: [['Cijena', 'od 8 do 15 KM'], ['Rok', 'isti dan ako ih donesete do 11 h, inače sutra'], ['Ponesite', 'pantalone i cipele u kojima ih nosite'], ['Porub', 'običan 8 KM, s manžetom 12 KM'], ['Farmerke', '15 KM, s originalnim porubom']],
-    sections: [bring('pantalone, opeglane ako možete', 'cipele ili sličnu obuću, ne papuče', 'ako su pantalone nove, dugme ili etiketa s mjerom'), steps('Obučete pantalone s cipelama', 'Označim dužinu kredom i pribodem', 'Zašijem dok čekate ili dođete poslije', 'Opeglam i pregledam šavove')],
+    sections: [bring('pantalone, opeglane ako možete', 'cipele ili sličnu obuću, ne papuče', 'ako su pantalone nove, dugme ili etiketa s mjerom')],
     blocks: [
       table('Cjenovnik poruba', ['Vrsta', 'Cijena', 'Napomena'], [['Običan porub', '8 KM', 'mašinski, isti konac'], ['S manžetom', '12 KM', 'manžeta 3 do 4 cm'], ['Odijelo, ručni porub', '12 KM', 'bez vidljivog šava'], ['Farmerke, original porub', '15 KM', 'zadržavam stari porub']], 'Cijena je za obje nogavice.'),
       text('Koliko se može skratiti',
@@ -27,7 +26,7 @@ const items: Item[] = [
   { slug: 'suzavanje-pantalona', img: 'tailor-igle', name: 'Sužavanje pantalona i hlača', cat: 'Prepravke', price: 15, desc: 'Nogavice, struk ili oboje, i za odijelo.',
     intro: 'Sužavam po šavu, tako da se linija pantalona ne mijenja. Moram vidjeti ima li u šavu rezerve, pa pogledam prije nego što se dogovorimo za cijenu. Ako je šav već podrezan, ne mogu raditi, i to kažem odmah.',
     facts: [['Cijena', 'od 15 do 25 KM'], ['Rok', 'dva do tri dana'], ['Ponesite', 'pantalone; za odijelo i sako'], ['Nogavice', 'od koljena naniže 15 KM'], ['Struk i sjedalo', '25 KM']],
-    sections: [bring('pantalone, dobro bi bilo opeglane', 'ako ih sužavate zbog mršavljenja, probajte ih prije nego dođete', 'za odijelo ponesite i sako, da se složi linija'), steps('Obučete pantalone, pribodem na vama', 'Pogledam rezervu u šavovima', 'Dogovorimo cijenu', 'Rasparam, suzim, opeglam')],
+    sections: [bring('pantalone, dobro bi bilo opeglane', 'ako ih sužavate zbog mršavljenja, probajte ih prije nego dođete', 'za odijelo ponesite i sako, da se složi linija')],
     blocks: [
       table('Cjenovnik', ['Šta sužavamo', 'Cijena'], [['Nogavice od koljena naniže', '15 KM'], ['Cijela nogavica od struka', '20 KM'], ['Struk, straga', '18 KM'], ['Struk i sjedalo', '25 KM']]),
       text('Šta ne mogu',
@@ -39,7 +38,7 @@ const items: Item[] = [
   { slug: 'prepravka-sakoa', img: 'tailor-skare', name: 'Prepravka sakoa', cat: 'Prepravke', price: 20, desc: 'Rukavi, bokovi i dužina.',
     intro: 'Sako se prepravlja teže od pantalona, i zato ga radim samo u dane kad imam mir. Rukavi se skraćuju s ruba ili od ramena, zavisno od toga ima li funkcionalnih dugmadi. Bokove sužavam po unutrašnjem šavu, a ramena ne dirajem, jer to nije prepravka nego novo šivenje.',
     facts: [['Cijena', 'od 20 do 60 KM'], ['Rok', 'tri do pet dana'], ['Ponesite', 'sako, i košulju koju nosite ispod'], ['Rukavi', '20 KM, 30 KM s funkcionalnim dugmadima'], ['Bokovi', '35 KM']],
-    sections: [bring('sako i košulju ispod', 'ako nosite sat, ponesite ga, rukav se mjeri do ručnog zgloba', 'rezervno dugme, ako ga imate'), steps('Obučete sako preko košulje', 'Pribodem rukave i bokove na vama', 'Rasparam, skratim, opeglam', 'Provjera i probanje')],
+    sections: [bring('sako i košulju ispod', 'ako nosite sat, ponesite ga, rukav se mjeri do ručnog zgloba', 'rezervno dugme, ako ga imate')],
     blocks: [
       table('Cjenovnik', ['Šta radimo', 'Cijena', 'Rok'], [['Skraćivanje rukava', '20 KM', '3 dana'], ['Skraćivanje s funkcionalnim dugmadima', '30 KM', '4 dana'], ['Sužavanje bokova', '35 KM', '4 dana'], ['Rukavi i bokovi zajedno', '60 KM', '5 dana']], 'Skraćivanje sakoa u ramenima ne radim.'),
       text('Funkcionalna dugmad',
@@ -48,9 +47,9 @@ const items: Item[] = [
     ] },
 
   { slug: 'porub-suknja', img: 'tailor-maneken', name: 'Porub na suknji', cat: 'Prepravke', price: 10, desc: 'Skraćivanje ili novi porub, i šlicevi.',
-    intro: 'Suknja se skraćuje na vama, uz cipele i tijelom koje stoji uspravno. Kod plisirane i kroz šlic pazim da se linija nabora ne prekine. Šifon i svilu porubljujem ručno, jer mašina povuče tkaninu.',
+    intro: 'Suknju skraćujem na vama, u cipelama, dok stojite uspravno. Kod plisirane suknje i kod šlica pazim da se linija nabora ne prekine. Šifon i svilu porubljujem ručno, jer mašina povuče tkaninu.',
     facts: [['Cijena', 'od 10 do 18 KM'], ['Rok', 'isti dan ili sutra'], ['Ponesite', 'suknju i cipele s kojima ćete je nositi'], ['Običan porub', '10 KM'], ['Šlic ili zaobljen rub', '14 KM']],
-    sections: [bring('suknju, opeglanu', 'cipele s petom kakvu nosite', 'za tanku tkaninu navedite koja je'), steps('Obučete suknju i stanete uspravno', 'Označim dužinu kredom oko cijelog struka', 'Zašijem, mašinski ili ručno', 'Opeglam rub')],
+    sections: [bring('suknju, opeglanu', 'cipele s petom kakvu nosite', 'za tanku tkaninu navedite koja je')],
     blocks: [
       table('Cjenovnik', ['Vrsta', 'Cijena'], [['Običan, pravi rub', '10 KM'], ['Šlic ili zaobljen rub', '14 KM'], ['Šifon, svila, ručni porub', '18 KM'], ['Plisirana suknja', '18 KM']]),
       text('O dužini',
@@ -61,7 +60,7 @@ const items: Item[] = [
   { slug: 'zamjena-patentnog-zatvaraca', img: 'tailor-patent', name: 'Zamjena patentnog zatvarača', cat: 'Popravke', price: 10, desc: 'Hlače, suknje, jakne i kaputi.',
     intro: 'Patent često zapne na jednom mjestu, ali tek kad ga vidim znam da li je popravljiv ili treba novi. Ako je pukao jedan zubac, rijetko je vrijedno popravke, bolje je staviti novi. Patente držim u radnji u najčešćim dužinama i bojama.',
     facts: [['Cijena', 'od 10 do 20 KM'], ['Rok', 'do dva sata za hlače, dva dana za jakne i kapute'], ['Ponesite', 'komad, i stari patent ako ga imate'], ['Patent u radnji', 'od 3 do 8 KM'], ['Duga jakna ili kaput', '20 KM']],
-    sections: [bring('komad na kome je patent', 'ako imate, isti ili sličan patent za dužinu i boju', 'kaput ili jaknu ako se patent kači na postavu'), steps('Pogledam patent i tkaninu', 'Dogovorimo dužinu i boju', 'Rasparam stari, ušijem novi', 'Probamo da radi glatko')],
+    sections: [bring('komad na kome je patent', 'ako imate, isti ili sličan patent za dužinu i boju', 'kaput ili jaknu ako se patent kači na postavu')],
     blocks: [
       table('Cjenovnik', ['Komad', 'Rad', 'Patent'], [['Hlače, suknja', '10 KM', '3 KM'], ['Jakna, duks', '15 KM', '5 KM'], ['Kaput, dugi', '20 KM', '8 KM'], ['Torba, jastuk', '10 KM', '3 KM']], 'Patent iz radnje se računa posebno.'),
       text('Zašto patent zapne',
@@ -73,7 +72,7 @@ const items: Item[] = [
   { slug: 'popravka-postave-kaputa', img: 'tailor-postava', name: 'Popravka postave kaputa', cat: 'Popravke', price: 35, desc: 'Pocijepana postava, rukavi, zamjena cijele.',
     intro: 'Postava se najčešće pocijepa ispod pazuha i po šavu na leđima, jer tu trpi najviše. Ako je pocijepan samo jedan šav, preštepam ga za 35 KM. Ako je postava propala u cijelosti, mijenjam je i radim tri puta duže.',
     facts: [['Cijena', 'od 35 do 70 KM'], ['Rok', 'pet do sedam dana'], ['Ponesite', 'kaput, i komad postave ako imate'], ['Jedan šav', '35 KM'], ['Cijela postava', '70 KM, plus materijal']],
-    sections: [bring('kaput', 'komad postave ili obrubna etiketa ako je ima', 'ako je zimski, recite da li je s uloškom'), steps('Pogledam kaput i postavu', 'Dogovorimo šta se radi: šav, rukavi ili cijela', 'Rasparam i ušijem novu postavu', 'Probamo na vama')],
+    sections: [bring('kaput', 'komad postave ili obrubna etiketa ako je ima', 'ako je zimski, recite da li je s uloškom')],
     blocks: [
       table('Cjenovnik', ['Šta radimo', 'Cijena'], [['Popravak jednog šava', '35 KM'], ['Zamjena postave u rukavima', '45 KM'], ['Zamjena postave u tijelu', '55 KM'], ['Cijela postava', '70 KM']], 'Tkanina za postavu računa se posebno, oko 6 KM po metru.'),
       text('Koja postava',
@@ -85,7 +84,7 @@ const items: Item[] = [
   { slug: 'krpljenje', img: 'tailor-krpljenje', name: 'Krpljenje', cat: 'Popravke', price: 5, desc: 'Rupe na džemperu, čarapama, laktovima.',
     intro: 'Kad se rupa pojavi na vunenom džemperu ili čarapi, nije kraj. Krpim ručno, na drvenom jajetu, tako da zakrpa ima istu strukturu kao pletivo oko nje. Ako imate ostatak vune, donesite je. Ako nemate, tražim najbližu boju.',
     facts: [['Cijena', 'od 5 do 15 KM'], ['Rok', 'isti dan do tri dana'], ['Ponesite', 'komad i ostatak vune ili tkanine'], ['Čarapa', '5 KM'], ['Džemper, lakat', '10 do 15 KM']],
-    sections: [bring('komad s rupom, opran', 'ostatak vune ili konca, ako imate', 'za džemper recite sastav: vuna, pamuk ili akril'), steps('Pogledam rupu i okolinu', 'Provjerim ima li još tankih mjesta', 'Pletem preko rupe na drvenom jajetu', 'Prepeglam preko vlažne krpe')],
+    sections: [bring('komad s rupom, opran', 'ostatak vune ili konca, ako imate', 'za džemper recite sastav: vuna, pamuk ili akril')],
     blocks: [
       table('Cjenovnik', ['Komad', 'Cijena'], [['Čarapa, mala rupa', '5 KM'], ['Džemper, rupa do 3 cm', '10 KM'], ['Džemper, rupa do 6 cm', '15 KM'], ['Pamučna zakrpa na laktu', '8 KM']]),
       text('Šta se može, a šta ne',
@@ -95,7 +94,7 @@ const items: Item[] = [
     ] },
 
   { slug: 'popravka-savova', img: 'tailor-konac', name: 'Popravka šavova i dugmadi', cat: 'Popravke', price: 3, desc: 'Raspuknut šav, otpalo dugme, ušica.',
-    intro: 'Sitni poslovi koji ne traju dugo, a nikome ne padne na pamet da bi to bilo vrijedno ići kod krojača. Dugme prišijem za tri minuta, a šav za deset. Mnogi donesu košulju ujutro i uzmu je na povratku s posla.',
+    intro: 'Sitni poslovi koji ne traju dugo, pa se mnogima čini da nisu za krojača. Jesu. Dugme prišijem za tri minuta, a šav za deset. Mnogi donesu košulju ujutro i uzmu je na povratku s posla.',
     facts: [['Cijena', 'od 3 do 8 KM'], ['Rok', 'dok čekate ili isti dan'], ['Ponesite', 'komad i dugme ako ga imate'], ['Dugme', '3 KM, svako sljedeće 1 KM'], ['Šav', 'od 5 do 8 KM']],
     sections: [bring('komad kojem je potrebna popravka', 'dugme ili konac iste boje ako ih imate')],
     blocks: [
@@ -106,9 +105,9 @@ const items: Item[] = [
     ] },
 
   { slug: 'suknja-po-mjeri', img: 'tailor-suknja', name: 'Suknja po mjeri', cat: 'Šivanje po mjeri', price: 60, desc: 'Prava, A-linija ili plisirana.',
-    intro: 'Suknju krojim prema vašim mjerama, ne prema broju s etikete. Biram tkaninu s vama, uzimam mjere i pravim jednu probu prije nego što završim. Suknja je najlakši komad za početak, a najteže ju je pogoditi u struku.',
-    facts: [['Cijena', 'od 60 do 90 KM, bez tkanine'], ['Rok', 'sedam do deset dana'], ['Ponesite', 'tkaninu ili izaberite u radnji; omiljenu suknju kao uzorak'], ['Tkanina', 'oko 1,5 do 2 m'], ['Probe', 'jedna, a po potrebi dvije']],
-    sections: [bring('tkaninu, ili je biramo u radnji', 'suknju koja vam dobro stoji, kao uzorak', 'cipele u kojima ćete je nositi'), steps('Mjere: struk, bokovi, dužina', 'Izaberemo model i tkaninu', 'Krojim i šijem, proba kad je grubo gotova', 'Završni rub i peglanje')],
+    intro: 'Suknju krojim prema vašim mjerama, ne prema broju s etikete. Biram tkaninu s vama, uzimam mjere i pravim jednu probu prije nego što završim. Suknja je najlakši komad za početak, samo je u struku najteže pogoditi.',
+    facts: [['Cijena', 'od 60 do 90 KM, bez tkanine'], ['Rok', 'sedam do deset dana'], ['Ponesite', 'tkaninu ili izaberite u radnji; omiljenu suknju kao uzorak'], ['Tkanina', 'oko 1,2 do 2,5 m'], ['Probe', 'jedna, a po potrebi dvije']],
+    sections: [bring('tkaninu, ili je biramo u radnji', 'suknju koja vam dobro stoji, kao uzorak', 'cipele u kojima ćete je nositi')],
     blocks: [
       table('Cjenovnik', ['Model', 'Cijena', 'Tkanina'], [['Prava suknja', '60 KM', 'oko 1,2 m'], ['A-linija', '70 KM', 'oko 1,5 m'], ['Plisirana suknja', '90 KM', 'oko 2,5 m'], ['S podstavom', '+15 KM', 'plus postava']], 'Tkanina se računa posebno, najčešće 8 do 25 KM po metru.'),
       text('Šta tačno uzimam',
@@ -119,19 +118,19 @@ const items: Item[] = [
   { slug: 'haljina-po-mjeri', img: 'tailor-masina', name: 'Haljina po mjeri', cat: 'Šivanje po mjeri', price: 110, desc: 'Jednostavna haljina za svadbu, posao ili slavlje.',
     intro: 'Haljinu šijem uz dvije probe i ne mogu je raditi na brzinu, pa je rok dvije do tri sedmice. Najčešće su svadbe i mature, pa se zakazuje mjesec dana unaprijed.',
     facts: [['Cijena', 'od 110 do 160 KM, bez tkanine'], ['Rok', 'dvije do tri sedmice'], ['Probe', 'dvije'], ['Ponesite', 'tkaninu, cipele, ako je moguće i donje rublje'], ['Zakazivanje', 'u radnji, mjesec unaprijed za svadbe']],
-    sections: [bring('tkaninu s računom, ako ste je kupili', 'cipele za proslavu', 'donje rublje koje ćete nositi ispod', 'sliku modela ili haljinu koja vam se sviđa'), steps('Razgovaramo o modelu i tkanini', 'Uzmem mjere', 'Prva proba na grubo prešivenom kroju', 'Druga proba, završni rub i peglanje')],
+    sections: [bring('tkaninu s računom, ako ste je kupili', 'cipele za proslavu', 'donje rublje koje ćete nositi ispod', 'sliku modela ili haljinu koja vam se sviđa')],
     blocks: [
       table('Cjenovnik', ['Model', 'Cijena', 'Tkanina'], [['Jednostavna, bez rukava', '110 KM', 'oko 2 m'], ['S rukavima', '130 KM', 'oko 2,5 m'], ['Duga, za svečanost', '160 KM', 'oko 3,5 m']], 'Podstava se računa posebno.'),
       text('Šta preporučujem',
         'Za prvu haljinu po mjeri uzmite jednostavan model: ravan struk, bez puno ukrasa. Što je model komplikovaniji, to je veća šansa da nešto ne sjedne kako treba. Kažem odmah ako model nije za mene.',
         'Tkaninu kupite tek kad se dogovorimo za model. Neke tkanine traže više materijala ili posebne igle, pa je dobro znati to unaprijed.'),
-      faq('Pitanja', [['Može li se haljina narediti za dva dana?', 'Ne mogu. Ako je prepravka, da. Ako je novo šivenje, ne.'], ['Šijete li vjenčanice?', 'Ne. Radim obične i svečane haljine, ne vjenčanice.']]),
+      faq('Pitanja', [['Može li se haljina naručiti za dva dana?', 'Ne mogu. Ako je prepravka, da. Ako je novo šivenje, ne.'], ['Šijete li vjenčanice?', 'Ne. Radim obične i svečane haljine, ne vjenčanice.']]),
     ] },
 
   { slug: 'zavjese-po-mjeri', img: 'tailor-zavjese', name: 'Zavjese po mjeri', cat: 'Kućni tekstil', price: 12, desc: 'Šivenje po mjeri prozora, štanga ili šina.',
     intro: 'Zavjese šijem od tkanine koju izaberete ili donesete. Cijena je po metru širine gotove zavjese, ne po metru tkanine. Sve što trebam je tačna mjera prozora i vrsta karnerice, a ostalo riješimo u radnji.',
     facts: [['Cijena', 'od 12 do 20 KM po metru širine'], ['Rok', 'pet do sedam dana'], ['Ponesite', 'mjere prozora i tkaninu'], ['Nabor', 'dva puta širina prozora'], ['Dužina', 'do poda ili do klupice']],
-    sections: [bring('širinu karnerice, ne prozora', 'visinu od štange do poda ili klupice', 'tkaninu, ili se dogovorimo da je izaberete u radnji', 'fotografiju prozora, ako mjere ne možete uzeti sami'), steps('Donesete mjere i tkaninu', 'Izračunam količinu i nabor', 'Šijem i podrubim na traženu dužinu', 'Preuzmete u radnji')],
+    sections: [bring('širinu karnerice, ne prozora', 'visinu od štange do poda ili klupice', 'tkaninu, ili se dogovorimo da je izaberete u radnji', 'fotografiju prozora, ako mjere ne možete uzeti sami')],
     blocks: [
       table('Cjenovnik po metru širine', ['Vrsta', 'Cijena', 'Napomena'], [['Ravna traka', '12 KM', 'bez nabora'], ['Nabor, traka za kukice', '15 KM', 'najčešće'], ['Karike ili omče', '18 KM', 'za štangu'], ['Dvostruka s postavom', '20 KM', 'teže zavjese']], 'Tkanina se računa posebno. Za nabor treba tkanina široka dva puta koliko i prozor.'),
       text('Kako mjeriti',
@@ -143,7 +142,7 @@ const items: Item[] = [
   { slug: 'navlake-za-jastuke', img: 'tailor-tkanina', name: 'Navlake i jastučnice po mjeri', cat: 'Kućni tekstil', price: 8, desc: 'Jastučnice, navlake za jorgan, čaršafi.',
     intro: 'Kad vam ne odgovara gotova veličina, jastučnicu ili navlaku sašijem tačno za vaš jastuk. Najčešće su nestandardni madraci i stari jorgani, kojima gotove navlake ne dolaze. Tkaninu možete donijeti ili izabrati u radnji.',
     facts: [['Cijena', 'od 8 do 25 KM'], ['Rok', 'tri do četiri dana'], ['Ponesite', 'jastuk ili jorgan i tkaninu'], ['Jastučnica', '8 KM'], ['Navlaka za jorgan', '25 KM']],
-    sections: [bring('jastuk, jorgan ili madrac koji se oblaže', 'tkaninu, oprano i ispeglano', 'po želji patent ili dugme'), steps('Izmjerim jastuk ili jorgan', 'Izaberemo zatvaranje: patent, dugme ili preklop', 'Šijem i pregledam šavove', 'Proba na jastuku')],
+    sections: [bring('jastuk, jorgan ili madrac koji se oblaže', 'tkaninu, oprano i ispeglano', 'po želji patent ili dugme')],
     blocks: [
       table('Cjenovnik', ['Komad', 'Cijena', 'Tkanina'], [['Jastučnica, jednostavna', '8 KM', 'oko 0,6 m'], ['Jastučnica s patentom', '12 KM', 'oko 0,6 m'], ['Čaršaf po mjeri', '20 KM', 'oko 3 m'], ['Navlaka za jorgan', '25 KM', 'oko 4 m']], 'Tkanina se računa posebno.'),
       text('Zašto po mjeri',

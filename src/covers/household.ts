@@ -1198,7 +1198,7 @@ const items: Item[] = [
     "by": "Lamija H.",
     "date": "28. 1. 2025.",
     "desc": "Koliko dugo traje jedna spužva i kako je držati čistom između dva pranja.",
-    "intro": "Kuhinjska spužva je najprljavija stvar u kuhinji, jer je stalno vlažna i puna ostataka hrane. Zato je ne treba čuvati dugo. Naša mama bi je promijenila čim zamiriše, a mi smo naučile još nekoliko pravila.",
+    "intro": "Kuhinjska spužva je među najprljavijim stvarima u kuhinji, jer je stalno vlažna i puna ostataka hrane. Zato je ne treba čuvati dugo. Naša mama bi je promijenila čim zamiriše, a mi smo naučile još nekoliko pravila.",
     "facts": [
       [
         "Zamjena",
@@ -1570,7 +1570,7 @@ const home: NonNullable<Cover['home']> = [
     "type": "text",
     "title": "Šta radimo ovih dana",
     "text": [
-      "Decembar je kod nas mjesec prozora i ormara. Lamija je jučer oprala kuhinjske zavjese, a Emina je pospremila špajz prije Nove godine. Ako ti treba samo jedna stvar, počni od prozora, jer se u decembru najbrže vidi razlika.",
+      "Decembar je kod nas mjesec prozora i ormara. Lamija je jučer oprala kuhinjske zavjese, a Emina je pospremila špajz prije Nove godine. Ako ti treba samo jedna stvar, počni od prozora, jer se razlika odmah vidi.",
       "Savjeti su poredani od najnovijeg, a pod svakim je mjesto za komentar. Pitanja čitamo obje, pa odgovara ona koja prva stigne."
     ]
   },
@@ -1736,7 +1736,7 @@ export const household: Cover = {
   catText: {
   "Čišćenje": "Ovdje su poslovi koji se rade jednom ili dvaput godišnje: rerna, prozori i mrlje. Treba nam malo sredstava i puno strpljenja. Nijedan savjet ne traži posebnu opremu.",
   "Pranje i peglanje": "Pranje zavjesa i jastuka i peglanje košulje. Uz svaki članak je tablica s temperaturom i načinom sušenja, jer se najčešće pogriješi pri sušenju.",
-  "Kuhinja": "Kamenac, spužve i frižider: tri stvari koje se najbrže zaborave, a najbrže osjete. Sve se radi običnom vodom i s nekoliko jeftinih sredstava.",
+  "Kuhinja": "Kamenac, spužve i frižider. Lako se zaborave, a prvo se osjete. Sve se radi običnom vodom i s nekoliko jeftinih sredstava.",
   "Organizacija": "Ormar, špajz i moljci. Ništa se ne mora kupovati novo, dovoljno je smisliti redoslijed i držati ga se."
 },
   about: {

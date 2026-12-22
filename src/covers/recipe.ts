@@ -61,12 +61,12 @@ const pite: Item[] = [
       ] },
     ],
     blocks: [
-      { type: 'text', title: 'Meso je pola posla', text: [
+      { type: 'text', title: 'Meso za burek', text: [
         'U mesnici tražimo junetinu od plećke, jednom mljevenu, na krupniju rešetku. Posve posno meso daje suhe zalogaje koji se mrve. Ako mesar ima samo posno, umiješaj kašiku otopljenog maslaca u fil.',
         'Neki dodaju paradajz pire, mrkvu ili papriku. Probali smo, nije loše, ali to je onda neka druga pita. Jedino što katkad dodamo jeste prstohvat aleve paprike za boju.',
         'Fil se pravi neposredno prije motanja. Kad meso s lukom odstoji preko noći, luk omekša, pusti sok i kore se raskvase prije nego što stignu u rernu.',
       ] },
-      { type: 'faq', title: 'Pitanja koja nam najčešće stižu', items: [
+      { type: 'faq', title: 'Pitanja o bureku', items: [
         ['Mogu li meso propržiti unaprijed?', 'Možeš, ali nemoj. Prženo meso se u pečenju osuši, a sirovo pusti sok u kore. Četrdeset minuta na 220 °C mu je sasvim dovoljno jer je traka tanka.'],
         ['Zašto mi se dno ne zapeče?', 'Najčešće je tepsija debela ili je rešetka previsoko. U tankoj emajliranoj tepsiji dno porumeni bez muke.'],
         ['Koliko mesa na koliko kora?', 'Na 500 g kora ide od 500 do 700 g mesa. Više od toga se teško mota i ne ispeče se ravnomjerno.'],
@@ -84,7 +84,7 @@ const pite: Item[] = [
   },
   {
     slug: 'krompirusa', img: 'recipe-krompirusa', name: 'Krompiruša', cat: 'Pite', meta: '70 min · Lako', by: 'Selma', date: '24. 11. 2026.', rating: 4.8, reviews: 103,
-    desc: 'Pita s krompirom, lukom i puno bibera. Najjeftinija nedjeljna večera.',
+    desc: 'Pita s krompirom, lukom i puno bibera. Jeftina nedjeljna večera.',
     intro: 'Kad u kući nema ničeg, ima krompira. Krompiruša se radi za sitne pare, miriše cijelim stanom i djeca je jedu bez pregovora. Jedina prava tajna je biber, i to više nego što misliš da treba.',
     facts: [['Priprema', '70 min'], ['Porcije', '6'], ['Težina', 'Lako'], ['Tepsija', 'pravougaona 30 × 40 cm'], ['Rerna', '220 °C']],
     sections: [
@@ -116,7 +116,7 @@ const pite: Item[] = [
         ['6 osoba', '500 g', '900 g', '2 glavice', '30 × 40 cm'],
         ['10 osoba', '1 kg', '1,8 kg', '4 glavice', 'dvije tepsije'],
       ] },
-      { type: 'quotes', title: 'Šta kažu kod kuće i u komentarima', items: [
+      { type: 'quotes', title: 'Komentari', items: [
         ['Dženana P.', 'Studentski recept broj jedan. Uz jogurt traje za dvije večere.', '26. 11. 2026.'],
         ['Nermin O.', 'Luk nisam pržio, stavio sam sirov, i meni je bilo dobro.', '29. 11. 2026.'],
         ['Domaća kuhinja', 'Može i sirov, samo ga isjeci sasvim sitno. Pržen je slađi i ne škripi pod zubima.', 'odgovor'],
@@ -142,12 +142,12 @@ const pite: Item[] = [
       ] },
     ],
     blocks: [
-      { type: 'text', title: 'Sir, i zašto baš on', text: [
+      { type: 'text', title: 'Koji sir', text: [
         'Dobar svježi sir treba da bude bijel, malo kiselkast i da se raspada na grudve. Ako je vodenast, ostavi ga sat vremena u cjedilu obloženom gazom, pa će fil biti gušći.',
         'Kajmak nije obavezan, ali sirnica bez njega je nekako tiha. Ako ga nemaš, dvije kašike omekšalog maslaca rade pola posla. Feta nije zamjena za sav sir, preslana je. Pola fete i pola nemasnog svježeg sira daje lijep rezultat.',
         'Peršun i mladi luk idu u fil kad ga ima u bašči. Nana Hajra to ne priznaje i kaže da je to onda zelena sirnica.',
       ] },
-      { type: 'table', title: 'Preljev na kraju: tri varijante', head: ['Preljev', 'Kakva bude pita', 'Kada'], rows: [
+      { type: 'table', title: 'Preljevi za sirnicu', head: ['Preljev', 'Kakva bude pita', 'Kada'], rows: [
         ['Mlijeko i jaje', 'sočna, meka, teža', 'kad se jede odmah'],
         ['Samo vrela voda', 'lakša, hrskavija', 'kad se nosi na izlet'],
         ['Pavlaka i malo vode', 'kremasta po vrhu', 'kad je sir posan'],
@@ -199,12 +199,12 @@ const glavna: Item[] = [
         'Ako volimo tamniju, gušću sarmu, zadnjih pola sata dodamo zapršku: kašiku ulja, kašiku brašna i kašičicu aleve paprike, kratko na vatri, pa u lonac. Lonac tada samo protreseš, nikako ne miješaš kašikom.',
         'Suho meso iz sušare kod nas se prvo kratko prokuha, pogotovo ako je jako dimljeno, jer cijeli lonac preuzme miris.',
       ] },
-      { type: 'faq', title: 'Najčešće dileme', items: [
+      { type: 'faq', title: 'Pitanja o sarmi', items: [
         ['Mogu li u ekspres loncu?', 'Može, oko 45 minuta od trenutka kad zapišti. Ali okus nije isti, kupus ne stigne da se spoji s mesom.'],
         ['Zašto mi riža ostane tvrda?', 'Voda nije prekrivala sarme ili si prerano ugasio. Riži treba tekućina i vrijeme. Dodaj tople vode i kuhaj još pola sata.'],
         ['Koliko dana stoji?', 'U frižideru četiri dana, a zamrzava se do tri mjeseca, u posudi s malo soka.'],
       ] },
-      { type: 'quotes', title: 'Ko je probao', items: [
+      { type: 'quotes', title: 'Komentari', items: [
         ['Emir T.', 'Sat vremena potapanja je spasilo stvar, kupus mi je bio slan do neba.', '20. 10. 2026.'],
         ['Zlata M.', 'Na dno stavim i koju krišku jabuke. Ne pitajte, probajte.', '2. 11. 2026.'],
         ['Domaća kuhinja', 'Jabuka daje blagu slatkoću, čuli smo za to. Stavljamo je u idući lonac.', 'odgovor'],
@@ -273,7 +273,7 @@ const glavna: Item[] = [
         'Riža mora ostati pola sirova kad je motaš. Ako se skuha do kraja u tavi, sarma na kraju bude kaša.',
         'Od istog fila pune se paprike. Ako ti ostane fila, nemoj ga bacati, puni dvije paprike i stavi ih na vrh lonca.',
       ] },
-      { type: 'table', title: 'Tri fila, ista šerpa', head: ['Fil', 'Dodatak na osnovnu smjesu', 'Kuhanje'], rows: [
+      { type: 'table', title: 'Fil za posnu sarmu', head: ['Fil', 'Dodatak na osnovnu smjesu', 'Kuhanje'], rows: [
         ['Osnovni', 'riža i mrkva', '50 min'],
         ['S orasima', '80 g mljevenih oraha', '50 min'],
         ['S gljivama', '300 g šampinjona', '45 min'],
@@ -472,7 +472,7 @@ const kolaci: Item[] = [
   {
     slug: 'tufahije', img: 'tufahije', name: 'Tufahije', cat: 'Kolači', meta: '60 min · Lako', by: 'Selma', date: '23. 9. 2026.', rating: 4.9, reviews: 155,
     desc: 'Kuhane jabuke punjene orasima, sa šlagom.',
-    intro: 'Najdraži bosanski desert. Biraj čvrste, kisele jabuke da se ne raspadnu u agdi. Samo ime dolazi od arapske riječi tuffah, što znači jabuka, i stiglo je k nama s osmanskom kuhinjom.',
+    intro: 'Desert koji se kod nas traži za svaki praznik. Biraj čvrste, kisele jabuke da se ne raspadnu u agdi. Samo ime dolazi od arapske riječi tuffah, što znači jabuka, i stiglo je k nama s osmanskom kuhinjom.',
     facts: [['Priprema', '60 min'], ['Porcije', '6'], ['Težina', 'Lako'], ['Agda', '1 l vode na 500 g šećera'], ['Hlađenje', '2 h']],
     sections: [
       { title: 'Sastojci', items: ['6 čvrstih kiselih jabuka (ajdared, grani smit)', '500 g šećera', '1 l vode', '1 limun', '150 g mljevenih oraha', '2 kašike šećera za fil', '200 ml slatke pavlake', '6 višanja iz kompota'] },
@@ -491,7 +491,7 @@ const kolaci: Item[] = [
         ['Grani smit', 'vrlo čvrsta, kisela', 'odlična za fil'],
         ['Zlatni delišes', 'omekša brzo', 'skrati na 8 minuta'],
         ['Jonagold', 'sočna, raspada se', 'nije za tufahije'],
-        ['Domaća kiseljača', 'kad je ima', 'najljepša od svih'],
+        ['Domaća kiseljača', 'kad je ima', 'naš izbor kad je ima'],
       ] },
       { type: 'text', title: 'Agda koja ostane', text: [
         'Agdu nemoj prosipati. Procijedi je, ulij u staklenku i drži u frižideru do dvije sedmice. Dobra je za palačinke, a razrijeđena hladnom vodom daje sok koji djeca vole.',
@@ -589,7 +589,7 @@ const kolaci: Item[] = [
       { type: 'quotes', title: 'Komentari', items: [
         ['Indira B.', 'Uz agdu sam stavila koru narandže. Dobro je.', '14. 9. 2026.'],
         ['Senad R.', 'Napravio sam ih s djecom, oblikovali smo ih o rende i svi su htjeli svoje.', '20. 9. 2026.'],
-        ['Domaća kuhinja', 'To je najljepši dio posla. Samo pazite da male ruke ne dotaknu vruću agdu.', 'odgovor'],
+        ['Domaća kuhinja', 'To je zabavan dio posla. Samo pazite da male ruke ne dotaknu vruću agdu.', 'odgovor'],
       ] },
     ],
   },
@@ -640,8 +640,8 @@ const napici: Item[] = [
   },
   {
     slug: 'bosanska-kahva', img: 'recipe-kahva', name: 'Bosanska kahva', cat: 'Napici', meta: '15 min · Lako', by: 'Merima iz Tuzle', date: '19. 12. 2026.', rating: 5.0, reviews: 126,
-    desc: 'Kahva iz džezve, s pjenom, rahat lokumom i vremenom za razgovor.',
-    intro: 'Bosanska kahva se ne pije nego se sjedi uz nju. Od kahve iz džezve razlikuje je redoslijed: prvo proključa voda, pa se kahva zalijeva, a ne obrnuto. Kod nas nikad nema samo jedna šolja.',
+    desc: 'Kahva iz džezve s pjenom, uz rahat lokum.',
+    intro: 'Kahvu kod nas ne ispijamo u prolazu, uz nju se sjedne. Redoslijed je ono što je pravi: prvo proključa voda, pa se kahva zalije, a ne obrnuto. I jedna šolja nikad nije jedna.',
     facts: [['Priprema', '15 min'], ['Porcije', '4 fildžana'], ['Težina', 'Lako'], ['Kahva', 'sitno mljevena'], ['Posuda', 'džezva od 400 ml']],
     sections: [
       { title: 'Sastojci', items: ['400 ml hladne vode', '4 pune kašičice sitno mljevene kahve', 'kocke šećera po želji', 'rahat lokum uz kahvu', 'malo hladne vode u čaši za svakoga'] },
@@ -729,45 +729,9 @@ const home: NonNullable<Cover['home']> = [
     'Recepti su poredani od najnovijih, a svaki ima komentare na kraju. Tamo odgovaramo na pitanja, pa prije nego što pišete pogledajte da li je neko već pitao isto. Najčešće je jeste, i to o dnu koje nije porumenilo.',
   ] },
   { type: 'cards', title: 'Vodiči iz kuhinje', intro: 'Stvari koje ne stanu u jedan recept, a treba ih znati.', items: [
-    { title: 'Jufka od nule', meta: 'Brašno, voda, strpljenje', text: 'Kako se mijesi, koliko odmara i kako se razvlači na stolnjaku, i šta raditi kad pukne.', img: 'recipe-tijesto', href: '#/stranica/jufka' },
-    { title: 'Mjere bez vage', meta: 'Šolja, kašika, rerna', text: 'Koliko grama stane u kašiku brašna i šolju šećera, i kako se čita naša rerna.', img: 'recipe-orasi', href: '#/stranica/mjere' },
+    { title: 'Jufka od nule', meta: 'Tijesto i razvlačenje', text: 'Kako se mijesi, koliko odmara i kako se razvlači na stolnjaku, i šta raditi kad pukne.', img: 'recipe-tijesto', href: '#/stranica/jufka' },
+    { title: 'Mjere bez vage', meta: 'Mjere i stepeni', text: 'Koliko grama stane u kašiku brašna i šolju šećera, i kako se čita naša rerna.', img: 'recipe-orasi', href: '#/stranica/mjere' },
     { title: 'Šta je kad u sezoni', meta: 'Mjesec po mjesec', text: 'Od mladog špinata u martu do kiselog kupusa u decembru.', img: 'recipe-spinat', href: '#/stranica/sezona' },
-  ] },
-  { type: 'table', title: 'Koliko traje, ako se pitate šta stignete', head: ['Recept', 'Aktivni rad', 'Ukupno', 'Za koga'], rows: [
-    ['Uštipci', '20 min', '90 min', 'vikend doručak'],
-    ['Sirnica', '25 min', '65 min', 'večera u sedmici'],
-    ['Krompiruša', '30 min', '70 min', 'kad je prazan frižider'],
-    ['Zeljanica', '35 min', '75 min', 'nedjeljni ručak'],
-    ['Begova čorba', '40 min', '90 min', 'gosti'],
-    ['Sarma', '45 min', '3 h', 'zimski ručak'],
-    ['Bosanski lonac', '25 min', '4 h', 'dan s puno posla'],
-    ['Baklava', '50 min', '2 h i noć', 'Bajram'],
-  ], note: 'Aktivni rad je vrijeme koje stvarno provedete uz sto, ostalo se kuha samo.' },
-  { type: 'steps', title: 'Kako nastaje jedan recept na ovoj stranici', items: [
-    ['Neko ga donese', 'Nana iz sjećanja, komšinica s papirićem ili čitalac u komentaru. Obično piše „malo ovoga, malo onoga“.'],
-    ['Skuhamo ga dvaput', 'Prvi put po sjećanju, drugi put s vagom i satom, da zapišemo prave brojke.'],
-    ['Probamo na ukućanima', 'Ako djeca ne pitaju za još, pitamo šta nije u redu. Ponekad i treba treći pokušaj.'],
-    ['Zapišemo ga običnim jezikom', 'Bez preskakanja, s napomenom gdje se najčešće pogriješi.'],
-  ] },
-  { type: 'gallery', title: 'Iz naše špajze i bašče', items: [
-    ['recipe-kupus', 'Kupus iz bačve, početak zime'],
-    ['recipe-aleva', 'Aleva paprika, kupujemo manje pakete'],
-    ['recipe-tijesto', 'Tijesto koje je dobro odmorilo'],
-    ['recipe-orasi', 'Orasi za baklavu, iz prošle berbe'],
-    ['recipe-spinat', 'Mladi špinat za zeljanicu'],
-    ['recipe-dzezva', 'Džezva koja radi prekovremeno'],
-  ] },
-  { type: 'quotes', title: 'Čitaoci pišu', items: [
-    ['Lejla M.', 'Ovo je prva stranica na kojoj sam našla zašto mi dno pite ostaje bijelo, a ne samo da ga treba peći duže.', 'Zeljanica'],
-    ['Adnan S.', 'Kao muškarac koji kuha za porodicu vikendom, hvala na koracima bez pretpostavke da sve znam.', 'Burek'],
-    ['Zlata M.', 'Pratim vas od jedne sarme. Jabuka na dnu lonca je sada kod nas pravilo.', 'Sarma u kiselom kupusu'],
-    ['Sabina F.', 'Zova se ne propušta. Sokovi iz trgovine više ne ulaze u kuću ljeti.', 'Sok od zove'],
-  ] },
-  { type: 'faq', title: 'Kratko pitano, kratko odgovoreno', items: [
-    ['Koristite li margarin?', 'U baklavi i hurmašicama ne. U pitama ulje, najčešće suncokretovo.'],
-    ['Imate li recepte bez jaja?', 'Posna sarma, krompiruša bez preljeva od pavlake i burek nemaju jaja u smjesi.'],
-    ['Zašto nema fotografija svakog koraka?', 'Zato što nam ruke budu u tijestu. Radije to dobro opišemo.'],
-    ['Objavljujete li novi recept svake sedmice?', 'Trudimo se. Nekad zakasnimo zbog Bajrama, a nekad zbog toga što kahva potraje.'],
   ] },
 ]
 
@@ -799,6 +763,16 @@ const pages: NonNullable<Cover['pages']> = [
       'Termometar za rernu košta manje od jedne tepsije baklave koja je izgorjela. Ako se vaše pite redovno ne peku kao u receptu, prvo provjerite rernu, pa tek onda sumnjajte u kore.',
       'Ventilator pomaže da se peče ravnomjerno, ali suši gornje kore. Kad ga koristimo, smanjimo temperaturu za dvadeset stepeni i skratimo pečenje za koju minutu.',
     ] },
+    { type: 'table', title: 'Koliko traje koji recept', head: ['Recept', 'Aktivni rad', 'Ukupno', 'Za koga'], rows: [
+      ['Uštipci', '20 min', '90 min', 'vikend doručak'],
+      ['Sirnica', '25 min', '65 min', 'večera u sedmici'],
+      ['Krompiruša', '30 min', '70 min', 'kad je prazan frižider'],
+      ['Zeljanica', '35 min', '75 min', 'nedjeljni ručak'],
+      ['Begova čorba', '40 min', '90 min', 'gosti'],
+      ['Sarma', '45 min', '3 h', 'zimski ručak'],
+      ['Bosanski lonac', '25 min', '4 h', 'dan s puno posla'],
+      ['Baklava', '50 min', '2 h i noć', 'Bajram'],
+    ], note: 'Aktivni rad je vrijeme koje stvarno provedete uz sto, ostalo se kuha samo.' },
     { type: 'facts', title: 'Tepsije i lonci koje spominjemo', rows: [['Okrugla mala', '24 cm, za dvoje'], ['Okrugla velika', '32 do 34 cm, za šest'], ['Pravougaona', '30 × 40 cm'], ['Lonac za sarmu', 'od 6 litara'], ['Džezva', '400 ml, za četiri fildžana']] },
     { type: 'faq', title: 'O mjerama', items: [
       ['Šta ako nemam tepsiju te veličine?', 'Manja znači deblja pita i duže pečenje, veća tanju i kraće. Razlika od dva centimetra ne mijenja ništa bitno.'],
@@ -807,7 +781,7 @@ const pages: NonNullable<Cover['pages']> = [
     ] },
   ] },
   { slug: 'jufka', title: 'Jufka od nule', blocks: [
-    { type: 'text', title: 'Tri sastojka i jedan stol', text: [
+    { type: 'text', title: 'Šta treba za jufku', text: [
       'Domaća jufka nije nauka, ali nije ni nešto što uspije iz prve. Treba meko brašno s dovoljno glutena, mlaka voda, malo soli i kašika ulja. Ostalo su ruke i vrijeme. Prva jufka obično ima rupe kao staro ribarsko platno, a četvrta je već uredna.',
       'Za tepsiju od 34 centimetra zamijesite 500 g brašna, oko 300 ml mlake vode, 1 kašičicu soli i 2 kašike ulja. Tijesto mora biti mekano i glatko, da se ne lijepi za sto. Mijesite ga deset minuta, to je najmanje.',
     ] },
@@ -831,9 +805,9 @@ const pages: NonNullable<Cover['pages']> = [
       'Ko nema mira za sat vremena čekanja neka uzme kupovne kore, i to je sasvim u redu. Domaća jufka se isplati za Burek i zeljanicu, gdje se razlika osjeti u svakom zalogaju. Za sirnicu s mnogo preljeva razlika je manja.',
       'Jufke se mogu napraviti dan ranije i čuvati smotane u krpi u frižideru, ali prije motanja neka stoje pola sata na sobnoj temperaturi.',
     ] },
-    { type: 'quotes', title: 'Naši pokušaji i vaši', items: [
-      ['Mirela D.', 'Treći put mi je jufka bila cijela. Prva dva sam je lijepila kao zakrpe i pita je ipak bila dobra.', 'o jufki'],
-      ['Domaća kuhinja', 'Zakrpljena jufka se u pečenju ne vidi. To je najljepša stvar u vezi s pitom.', 'odgovor'],
+    { type: 'quotes', title: 'Komentari', items: [
+      ['Mirela D.', 'Treći put mi je jufka bila cijela. Prva dva sam je lijepila kao zakrpe i pita je ipak bila dobra.', '2. 12. 2026.'],
+      ['Domaća kuhinja', 'Zakrpljena jufka se u pečenju ne vidi. Pita sve oprosti.', 'odgovor'],
     ] },
   ] },
   { slug: 'sezona', title: 'Sezonski kalendar', blocks: [
@@ -860,6 +834,14 @@ const pages: NonNullable<Cover['pages']> = [
       'Zovu sušimo za čaj, a od svježe pravimo sirup. Kamilicu beremo u junu, kad je cvijet otvoren, i ostavljamo na papiru u hladu.',
     ] },
     { type: 'gallery', title: 'Po mjesecima', items: [['recipe-spinat', 'Mart i špinat'], ['recipe-zova', 'Maj i zova'], ['recipe-kupus', 'Novembar i kupus']] },
+    { type: 'gallery', title: 'Iz naše špajze i bašče', items: [
+      ['recipe-kupus', 'Kupus iz bačve, početak zime'],
+      ['recipe-aleva', 'Aleva paprika, kupujemo manje pakete'],
+      ['recipe-tijesto', 'Tijesto koje je dobro odmorilo'],
+      ['recipe-orasi', 'Orasi za baklavu, iz prošle berbe'],
+      ['recipe-spinat', 'Mladi špinat za zeljanicu'],
+      ['recipe-dzezva', 'Džezva koja radi prekovremeno'],
+    ] },
     { type: 'faq', title: 'Pitali ste o sezoni', items: [
       ['Mogu li smrznuti špinat za pitu?', 'Možete, ali ga odmrznite i iscijedite do kraja. Količina: 400 g smrznutog umjesto 500 g svježeg.'],
       ['Gdje nabaviti zovu u gradu?', 'Uz rubove naselja i pored rijeka, ali dalje od ceste. Ako niste sigurni koja je biljka, zamolite nekog ko zna.'],
@@ -880,6 +862,12 @@ const pages: NonNullable<Cover['pages']> = [
       ['Koja tepsija je najbolja za pite?', 'Tanka metalna ili emajlirana. Staklena i keramička griju sporije pa dno ostane bijelo.'],
       ['Šta ako nemam oklagiju?', 'Flaša od sirupa, puna vode i zatvorena, radi iznenađujuće dobro.'],
       ['Kako se čisti zagorjela šerpa?', 'Nalijte vodu s dvije kašike sode bikarbone, prokuhajte i ostavite da se ohladi preko noći.'],
+    ] },
+    { type: 'faq', title: 'Još sitnica', items: [
+      ['Koristite li margarin?', 'U baklavi i hurmašicama ne. U pitama ulje, najčešće suncokretovo.'],
+      ['Imate li recepte bez jaja?', 'Posna sarma, krompiruša bez preljeva od pavlake i burek nemaju jaja u smjesi.'],
+      ['Zašto nema fotografija svakog koraka?', 'Zato što nam ruke budu u tijestu. Radije to dobro opišemo.'],
+      ['Objavljujete li novi recept svake sedmice?', 'Trudimo se. Nekad zakasnimo zbog Bajrama, a nekad zbog toga što kahva potraje.'],
     ] },
     { type: 'faq', title: 'O stranici', items: [
       ['Kako da sačuvam recept?', 'Dodajte stranicu u zabilješke u pregledniku ili ga prepišite u svesku. Mi i dalje pišemo u svesku.'],
@@ -904,11 +892,8 @@ const pages: NonNullable<Cover['pages']> = [
       ['Greška u receptu', 'čim vidimo', 'ispravljamo odmah'],
       ['Saradnja i oglasi', 'obično ne odgovaramo', 'ne primamo oglase'],
     ] },
-    { type: 'steps', title: 'Kako napisati dobro pitanje', items: [
-      ['Koji recept', 'Ime recepta i korak na kojem ste zapeli.'],
-      ['Šta ste mijenjali', 'Drugo brašno, drugi sir, manja tepsija, sve je bitno.'],
-      ['Šta se desilo', 'Opišite šta ste vidjeli, npr. „dno bijelo, vrh taman“.'],
-      ['Kakva rerna', 'Električna ili na drva, s ventilatorom ili bez.'],
+    { type: 'text', title: 'Kako napisati pitanje', text: [
+      'Navedite ime recepta i korak na kojem ste zapeli, pa šta ste mijenjali: drugo brašno, drugi sir, manju tepsiju, sve je bitno. Opišite šta ste vidjeli, npr. „dno bijelo, vrh taman“, i kakvu rernu imate, električnu ili na drva, s ventilatorom ili bez.',
     ] },
     { type: 'facts', title: 'Naš ritam', rows: [['Novi recepti', 'petkom'], ['Pregled komentara', 'nedjeljom navečer'], ['Za Bajram', 'pauza od sedam dana'], ['Ljeti', 'svaka druga sedmica']] },
     { type: 'faq', title: 'O porukama', items: [
@@ -926,12 +911,9 @@ const pages: NonNullable<Cover['pages']> = [
       'Dobar dio onoga što ovdje stoji stigao je od čitalaca. Neko pošalje naninu hurmašicu, neko sir koji se pravi u njegovom selu, a mi to prokuhamo i zapišemo tako da može svako. Ako imate recept koji ne postoji u knjigama, rado ćemo ga probati.',
       'Ime autora objavljujemo onako kako želite, najčešće ime i prvo slovo prezimena, ili samo grad. Puno prezime i adresu nemojte slati, ne trebaju nam.',
     ] },
-    { type: 'steps', title: 'Šta nam treba', items: [
-      ['Naziv i porijeklo', 'Kako ga zovete i ko ga je kod vas pravio.'],
-      ['Sastojci s mjerama', 'I „od oka“ je dobro, samo napišite koliko otprilike.'],
-      ['Koraci', 'Redom kako radite, s vatrom i vremenima.'],
-      ['Jedna caka', 'Ono što ne piše u receptu, a bez čega ne uspije.'],
-      ['Slika, ako imate', 'Samo slika jela, bez ljudi na njoj.'],
+    { type: 'text', title: 'Šta nam treba', text: [
+      'Napišite kako se jelo zove i ko ga je kod vas pravio. Sastojke s mjerama, a i „od oka“ je dobro, samo napišite koliko otprilike. Zatim korake redom kako radite, s vatrom i vremenima.',
+      'Dodajte jednu caku, ono što ne piše u receptu, a bez čega ne uspije. Slika jela je dobrodošla, samo bez ljudi na njoj.',
     ] },
     { type: 'table', title: 'Šta objavljujemo, a šta ne', head: ['Objavljujemo', 'Ne objavljujemo'], rows: [
       ['porodične recepte', 'prepisane iz drugih knjiga'],
@@ -943,11 +925,6 @@ const pages: NonNullable<Cover['pages']> = [
       'Prvo ga pročitamo i pitamo ako nešto nije jasno. Zatim ga skuhamo kod kuće dvaput, drugi put s vagom. Ako bude dobar, dobit će svoju stranicu s vašim imenom. Ako ne uspije, javimo vam šta nam je ispalo pa zajedno popravimo.',
       'To sve traje. Ponekad i dva mjeseca, ako je recept sezonski i čeka svoje voće. Zato nemojte brinuti ako se ne pojavi odmah.',
       'Slanjem recepta dajete nam dozvolu da ga objavimo na ovoj stranici, preformulišemo i dodamo savjete. Recept ostaje i vaš, naravno, i možete ga dijeliti gdje god želite.',
-    ] },
-    { type: 'quotes', title: 'Kako je to prošlo kod drugih', items: [
-      ['Hatidža B.', 'Nisam mislila da će moj sir od komšinice ikoga zanimati. A vidi sad.', 'o sirnici'],
-      ['Refik H.', 'Poslao sam savjet o dolmi i paprici u istom loncu, i dodali su ga.', 'o sogan dolmi'],
-      ['Domaća kuhinja', 'Svaki komentar koji nas nešto nauči ostane uz recept.', 'odgovor'],
     ] },
   ] },
   { slug: 'privatnost', title: 'Privatnost i kolačići', blocks: [
@@ -1017,7 +994,7 @@ export const recipe: Cover = {
     'Pite': 'Pite su kod nas glavna stvar i razlog što ova stranica uopće postoji. Zeljanica, sirnica, krompiruša i Burek prave se od istih kora, a razlikuju se po filu i po tome koliko strpljenja imate. Sve se peku u tankoj tepsiji na visokoj temperaturi i obavezno odmaraju pod krpom. Ako radite prvi put, krenite od krompiruše, najteže ju je pokvariti.',
     'Glavna jela': 'Ovdje su jela na kašiku i ona koja se kuhaju satima: sarma, sogan dolma, begova čorba i bosanski lonac. Većina je sutradan bolja nego prvi dan, pa se isplati kuhati više. Posna sarma je za dane bez mesa, a ona se jede i hladna.',
     'Peciva': 'Somun i uštipci su dva tijesta koja trpe malo nemara, ali ne i hladnu vodu ni žurbu pri dizanju. Oba su mekša nego što mislite da bi trebala biti, i oba su najbolja topla. Za njih ne treba ništa posebno osim brašna, kvasca i sata vremena.',
-    'Kolači': 'Kolači s agdom su bajramski i svakodnevni istovremeno: tufahije, baklava i hurmašice. Pravilo je isto za sve, jedno vruće, drugo hladno. Planirajte dan ranije, jer većina treba da upije preko noći.',
+    'Kolači': 'Kolače s agdom pravimo i za Bajram i za obične dane: tufahije, baklavu i hurmašice. Pravilo je za sve isto, jedno vruće, drugo hladno. Planirajte dan ranije, jer većina treba da upije preko noći.',
     'Napici': 'Kahva iz džezve, čaj od kamilice i sirup od zove. Ovdje nema ničeg komplikovanog, samo par brojeva koje vrijedi znati: koliko dugo da stoji, koliko vode i kada skloniti s vatre.',
   },
   about: { title: 'O nama', text: [

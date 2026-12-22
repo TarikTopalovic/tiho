@@ -4,7 +4,7 @@ export const football: Cover = {
   id: 'football', path: 'clanak', title: 'Dvanaesti igrač – blog o fudbalu iz BiH', brand: 'Dvanaesti igrač', tagline: 'Blog o fudbalu iz Bosne i Hercegovine',
   cats: ['Historija', 'Igrači', 'Pravila', 'Za djecu'], unit: ['članak', 'članka', 'članaka'],
   shell: 'portal', mark: ['12', '#12703a', '#fff'],
-  hero: { slug: 'zmajevi-2026', title: 'Ljeto koje nismo spavali: Zmajevi na Svjetskom prvenstvu 2026.', text: 'Penali u Cardiffu i Zenici, bod protiv Kanade, tri gola Kataru i prvi put u nokaut fazi. Sve po redu, dok još pamtimo detalje.', cta: 'Pročitaj članak' },
+  hero: { slug: 'zmajevi-2026', title: 'Zmajevi na Svjetskom prvenstvu 2026.', text: 'Penali u Cardiffu i Zenici, bod protiv Kanade, tri gola Kataru i prvi put u nokaut fazi. Sve po redu, dok još pamtimo detalje.', cta: 'Pročitaj članak' },
   section: 'Najnoviji članci', search: 'Traži članak, igrača ili klub…',
   items: [
     {
@@ -30,15 +30,15 @@ export const football: Cover = {
         { type: 'table', title: 'Sve četiri utakmice na turniru', head: ['Utakmica', 'Grad', 'Datum', 'Rezultat'], rows: [
           ['Kanada – BiH', 'Toronto', '12. 6.', '1:1'], ['Švicarska – BiH', 'Inglewood', '18. 6.', '4:1'], ['BiH – Katar', 'Seattle', '24. 6.', '3:1'], ['SAD – BiH', 'Santa Clara', '1. 7.', '2:0'],
         ], note: 'Datumi su po lokalnom vremenu domaćina. Kod nas je većina utakmica počinjala kasno uveče ili poslije ponoći.' },
-        { type: 'text', title: 'Utakmica koju nismo dobili, a pamtimo je', text: [
+        { type: 'text', title: 'SAD u šesnaestini finala', text: [
           'U šesnaestini finala domaćin SAD bio je bolji sa 2:0 i tu se priča završila. Ne bismo se pravili pametni: protivnik je bio brži na krilima, a mi smo već u drugom poluvremenu izgledali potrošeno. Četiri utakmice u dvadeset dana, uz duga putovanja s jedne obale na drugu, ostave trag.',
           'Ipak, razlika u odnosu na 2014. je velika. Tada smo bili sretni što smo tu, a ovog ljeta se poslije poraza od Švicarske po grupama na telefonima računalo koliko nam bodova treba. To je druga vrsta očekivanja i mislimo da je zdrava.',
           'Posebna priča je mlada generacija. Alajbegović je s 18 godina i 276 dana postao jedan od najmlađih strijelaca u historiji svjetskih prvenstava, a u avgustu je potpisao za Juventus. Ako ga povrede zaobiđu, o njemu ćemo pisati još dugo.',
         ] },
-        { type: 'quotes', title: 'Gdje ste gledali? Javili ste nam', items: [
-          ['Nermin K.', 'Penale protiv Italije nisam gledao. Stajao sam u hodniku i slušao komšije. Četiri puta su vikali i znao sam.', 'Zenica'],
-          ['Lejla M.', 'Budila sam sina od devet godina za Katar. Zaspao je na poluvremenu, ali u školi priča da je gledao sve.', 'Tuzla'],
-          ['Zlatko P.', 'Gledali smo Kanadu na platnu ispred mjesne zajednice. Donijeli smo stolice od kuće kao nekad.', 'okolina Mostara'],
+        { type: 'quotes', title: 'Komentari', items: [
+          ['Nermin K.', 'Penale protiv Italije nisam gledao. Stajao sam u hodniku i slušao komšije. Četiri puta su vikali i znao sam.', '19. 12. 2026.'],
+          ['Lejla M.', 'Budila sam sina od devet godina za Katar. Zaspao je na poluvremenu, ali u školi priča da je gledao sve.', '21. 12. 2026.'],
+          ['Zlatko P.', 'Gledali smo Kanadu na platnu ispred mjesne zajednice. Donijeli smo stolice od kuće kao nekad.', '21. 12. 2026.'],
         ] },
         { type: 'gallery', title: 'Slike s puta', items: [
           ['football-huddle', 'Dogovor u krugu pred utakmicu u Zenici, novembar 2026.'],
@@ -84,10 +84,10 @@ export const football: Cover = {
           ['Gdje je igrao na terenu?', 'Najčešće kao drugi napadač, ali i iza špica ili na lijevom krilu. Imao je dobar udarac i bio opasan u skoku.'],
           ['Je li još neki selektor BiH vodio ekipu na Mundijalu?', 'Jeste, Safet Sušić 2014. u Brazilu. Barbarez je drugi.'],
         ] },
-        { type: 'quotes', title: 'Čitaoci o Barbarezu', items: [
-          ['Edin F.', 'Živio sam u Hamburgu kad je igrao. Djeca su nosila njegov broj, i ona koja nisu znala gdje je Bosna. Poslije bi me na poslu pitali za Mostar, pa sam im crtao kartu na salveti.', 'Hamburg'],
-          ['Suada R.', 'Nisam vjerovala u njega kao selektora i to sam glasno govorila. Povlačim, ali samo pola, zbog one izmjene protiv Švicarske.', 'Mostar'],
-          ['Kemal B.', 'Najviše mi se sviđa što poslije poraza ne traži krivca među igračima. To se vidi i na njima.', 'Kakanj'],
+        { type: 'quotes', title: 'Komentari', items: [
+          ['Edin F.', 'Živio sam u Hamburgu kad je igrao. Djeca su nosila njegov broj, i ona koja nisu znala gdje je Bosna. Poslije bi me na poslu pitali za Mostar, pa sam im crtao kartu na salveti.', '10. 12. 2026.'],
+          ['Suada R.', 'Nisam vjerovala u njega kao selektora i to sam glasno govorila. Povlačim, ali samo pola, zbog one izmjene protiv Švicarske.', '13. 12. 2026.'],
+          ['Kemal B.', 'Najviše mi se sviđa što poslije poraza ne traži krivca među igračima. To se vidi i na njima.', '16. 12. 2026.'],
         ] },
       ],
       tip: 'Barbarezov put je dobar odgovor djetetu koje misli da je sve propalo ako ga sa četrnaest ne pozovu u veliku školu fudbala. Ljudi sazrijevaju različitom brzinom.',
@@ -125,17 +125,17 @@ export const football: Cover = {
           ['Koliko je golova BiH dala na turniru?', 'Četiri: jedan Argentini i tri Iranu.'],
           ['Je li BiH ranije igrala na velikom takmičenju?', 'Nije, ni na Svjetskom ni na Evropskom prvenstvu. Igrači iz BiH jesu, ali u dresu Jugoslavije.'],
         ] },
-        { type: 'quotes', title: 'Juni 2014. po vašim porukama', items: [
-          ['Almir S.', 'Radio sam treću smjenu i Argentinu slušao na telefonu u džepu. Kad je Ibišević dao gol, poslovođa je ugasio traku na minut i niko nije pitao zašto.', 'Zenica'],
-          ['Nejra K.', 'Imala sam osam godina. Sjećam se da mi je amidža nacrtao zastavu na obrazu i da sam zaspala prije poluvremena. Obraz je ujutro bio na jastuku.', 'Cazin'],
-          ['Damir L.', 'Poništeni gol protiv Nigerije još me nervira. Vratio sam snimak možda dvadeset puta, kao da će se ovaj put priznati.', 'Sarajevo'],
-          ['Hatidža M.', 'Nisam pratila fudbal ni prije ni poslije, ali taj mjesec sam znala sva imena. Komšiluk je bio kao jedna kuća.', 'Gradačac'],
+        { type: 'quotes', title: 'Komentari', items: [
+          ['Almir S.', 'Radio sam treću smjenu i Argentinu slušao na telefonu u džepu. Kad je Ibišević dao gol, poslovođa je ugasio traku na minut i niko nije pitao zašto.', '5. 12. 2026.'],
+          ['Nejra K.', 'Imala sam osam godina. Sjećam se da mi je amidža nacrtao zastavu na obrazu i da sam zaspala prije poluvremena. Obraz je ujutro bio na jastuku.', '8. 12. 2026.'],
+          ['Damir L.', 'Poništeni gol protiv Nigerije još me nervira. Vratio sam snimak možda dvadeset puta, kao da će se ovaj put priznati.', '11. 12. 2026.'],
+          ['Hatidža M.', 'Nisam pratila fudbal ni prije ni poslije, ali taj mjesec sam znala sva imena. Komšiluk je bio kao jedna kuća.', '14. 12. 2026.'],
         ] },
       ],
       tip: 'Ako tražite snimke, krenite od posljednja dva gola protiv Irana. Tu se najbolje vidi kako je ta ekipa znala igrati kad joj se skine teret.',
     },
     {
-      slug: 'bilino-polje', img: 'football-bilino', name: 'Bilino polje: stadion na kojem se protivnik osjeća tijesno', cat: 'Historija', meta: '5 min čitanja', by: 'Mirza B.', date: '27. 11. 2026.',
+      slug: 'bilino-polje', img: 'football-bilino', name: 'Bilino polje u Zenici', cat: 'Historija', meta: '5 min čitanja', by: 'Mirza B.', date: '27. 11. 2026.',
       desc: 'Zeničke tribine uz samu liniju i zašto ih reprezentacija voli.',
       intro: 'Ko je jednom stajao na Bilinom polju zna o čemu pričamo. Nema atletske staze, tribine su uz teren, a kornerska zastavica je na par koraka od prvog reda. Za reprezentaciju je to godinama bio dom, a 31. marta 2026. tu je izbačena Italija.',
       facts: [['Otvoren', '1972.'], ['Kapacitet', '13.694 sjedećih'], ['Domaćin', 'NK Čelik'], ['Oblik', 'pravougaoni, engleski']],
@@ -164,9 +164,9 @@ export const football: Cover = {
           ['football-bilinopano', 'Pogled na istočnu tribinu za vrijeme ligaške utakmice'],
           ['football-huddle', 'Reprezentacija u krugu, Zenica 2026.'],
         ] },
-        { type: 'quotes', title: 'Zeničani kažu', items: [
-          ['Samir D.', 'Moj dedo je nosio cigle kad se gradilo, bar tako kaže. Ne znam je li istina, ali mu ne smijem proturječiti.', 'Zenica'],
-          ['Azra H.', 'Stanujem blizu i po buci znam rezultat prije nego ga vidim na telefonu.', 'Zenica'],
+        { type: 'quotes', title: 'Komentari', items: [
+          ['Samir D.', 'Moj dedo je nosio cigle kad se gradilo, bar tako kaže. Ne znam je li istina, ali mu ne smijem proturječiti.', '29. 11. 2026.'],
+          ['Azra H.', 'Stanujem blizu i po buci znam rezultat prije nego ga vidim na telefonu.', '2. 12. 2026.'],
         ] },
         { type: 'text', title: 'Prva utakmica i kasniji gosti', text: [
           'Stadion je praktično otvoren evropskim finalom: 4. oktobra 1972. Čelik je na novom Bilinom polju igrao revanš finala Mitropa kupa protiv Fiorentine i uzeo trofej drugu godinu zaredom. Godinu ranije isti kup osvojen je na neutralnom terenu, u Goriziji. Stariji Zeničani vole reći da novi dom teško da je mogao bolje početi.',
@@ -227,9 +227,9 @@ export const football: Cover = {
           'Posebno izdvajamo 1988. godinu. Borac je tada igrao u drugoj ligi, a pod trenerom Husnijom Fazlićem osvojio je Kup Jugoslavije. Nijednom drugom drugoligašu to nije pošlo za rukom dok je to takmičenje postojalo.',
           'Veležu su zlatne godine osamdesete. Mladi Meho Kodro tek je ulazio u prvi tim, a Sergej Barbarez se upisao u njegovu školu. Kasnije je klub ostao bez starog stadiona, dva puta ispadao iz lige i vratio se, a 2022. osvojio je Kup BiH.',
         ] },
-        { type: 'quotes', title: 'Iz naših gradova', items: [
-          ['Muhamed Z.', 'U Tuzli ne možete reći „samo Sloboda”. Sloboda je dedo, babo i ja, a sad i mala, iako ona još misli da je to park.', 'Tuzla'],
-          ['Vesna T.', 'Otac je 1988. išao na finale. Šal s te utakmice stoji u ormaru i niko ga ne smije prati.', 'Banja Luka'],
+        { type: 'quotes', title: 'Komentari', items: [
+          ['Muhamed Z.', 'U Tuzli ne možete reći „samo Sloboda”. Sloboda je dedo, babo i ja, a sad i mala, iako ona još misli da je to park.', '23. 11. 2026.'],
+          ['Vesna T.', 'Otac je 1988. išao na finale. Šal s te utakmice stoji u ormaru i niko ga ne smije prati.', '26. 11. 2026.'],
         ] },
         { type: 'text', title: 'Šta još želimo dopuniti', text: [
           'Ovaj spisak nije potpun i ne pravi se da jeste. Fale nam klubovi iz manjih mjesta koji imaju skoro stotinu godina, a nemaju ni stranicu na internetu. Ako je vaš takav, pošaljite nam godinu i nešto čime se to može potvrditi.',
@@ -267,9 +267,9 @@ export const football: Cover = {
         { type: 'table', title: 'Kad skratiti, a kad produžiti', head: ['Situacija', 'Šta radimo'], rows: [
           ['Ispod pet stepeni', 'Duže trčanje i više kretanja, bez stajanja u redu'], ['Vrućina preko 30 stepeni', 'Kraće zagrijavanje u hladu, pauza za vodu poslije svake vježbe'], ['Djeca dolaze sa sporta iz škole', 'Preskočiti dio trčanja, zadržati ravnotežu i dodavanja'], ['Prva utakmica poslije raspusta', 'Sve po redu i bez sprintova na hladno'],
         ] },
-        { type: 'quotes', title: 'Roditelji s ograde', items: [
-          ['Haris Č.', 'Ja sam mislio da je zagrijavanje gubljenje vremena dok nisam vidio kako se mali raduje igri „led i vatra”.', 'Sarajevo'],
-          ['Emina B.', 'Kod nas je problem voda. Flaša se vrati puna svaki put.', 'Bihać'],
+        { type: 'quotes', title: 'Komentari', items: [
+          ['Haris Č.', 'Ja sam mislio da je zagrijavanje gubljenje vremena dok nisam vidio kako se mali raduje igri „led i vatra”.', '16. 11. 2026.'],
+          ['Emina B.', 'Kod nas je problem voda. Flaša se vrati puna svaki put.', '19. 11. 2026.'],
         ] },
         { type: 'faq', title: 'Pitanja iz svlačionice', items: [
           ['Treba li djeci statičko istezanje prije treninga?', 'Kod malih ne insistiramo. Prije igre radije radimo istezanje u pokretu, a mirno istezanje ostavimo za kraj.'],
@@ -321,9 +321,9 @@ export const football: Cover = {
           'Trećeg septembra 2026. Džeko je objavio da će utakmica Lige nacija sa Švedskom biti njegova posljednja za državni tim. Drugog oktobra izašao je u 62. minuti, a saigrači i protivnici napravili su mu špalir. Ko nije imao knedlu u grlu, taj gleda neki drugi sport.',
           'Devetnaest godina prošlo je od debija do tog izlaska s terena. U međuvremenu je zabio protiv velikih i malih, promašio i neke koje ne bi smio, nosio traku dvanaest godina i dva puta nas odveo na Mundijal. Teško je zamisliti napad bez njega, a mlađi će morati.',
         ] },
-        { type: 'quotes', title: 'Za kraj, od vas', items: [
-          ['Armin H.', 'Sin mi se zove Edin. Žena kaže da je po dedi, i jeste, ali dedo je pristao da se malo dijeli.', 'Ilidža'],
-          ['Zehra P.', 'Nikad nisam vidjela da neko toliko mirno stoji pred penal, pa i kad promaši.', 'Živinice'],
+        { type: 'quotes', title: 'Komentari', items: [
+          ['Armin H.', 'Sin mi se zove Edin. Žena kaže da je po dedi, i jeste, ali dedo je pristao da se malo dijeli.', '14. 11. 2026.'],
+          ['Zehra P.', 'Nikad nisam vidjela da neko toliko mirno stoji pred penal, pa i kad promaši.', '17. 11. 2026.'],
         ] },
       ],
       tip: 'Mladi napadači od Džeke mogu naučiti jednu stvar koju je lako reći, a teško uraditi: kad ne ide, i dalje dolazi na lopte u šesnaestercu.',
@@ -375,7 +375,7 @@ export const football: Cover = {
       tip: 'Najbolji način da dijete nauči pravila je da gleda utakmicu s nekim ko ih zna objasniti bez vikanja na sudiju.',
     },
     {
-      slug: 'kontrola-lopte', icon: 'ball', name: 'Pet vježbi za kontrolu lopte kod kuće', cat: 'Za djecu', meta: '5 min čitanja', by: 'Amela S.', date: '2. 11. 2026.',
+      slug: 'kontrola-lopte', icon: 'ball', name: 'Vježbe za kontrolu lopte kod kuće', cat: 'Za djecu', meta: '5 min čitanja', by: 'Amela S.', date: '2. 11. 2026.',
       desc: 'Za vježbu je dovoljna lopta i malo prostora u dvorištu.',
       intro: 'Kontrola lopte se uči ponavljanjem, a ne objašnjavanjem. Pet vježbi ispod radimo s djecom od šest godina pa naviše, i sve se mogu raditi u dvorištu, garaži ili na parkingu ispred zgrade dok nema auta. Trebaju vam lopta, zid i nekoliko plastičnih boca.',
       facts: [['Potrebno', 'lopta, zid, 5 boca'], ['Trajanje', '15–20 minuta'], ['Uzrast', 'od 6 godina']],
@@ -398,12 +398,12 @@ export const football: Cover = {
           ['Ponedjeljak', 'zid i slalom', '15'], ['Srijeda', 'žongliranje i prvi dodir', '15'], ['Petak', 'kvadrat i zid slabijom nogom', '20'], ['Vikend', 'igra s drugarima, bez mjerenja', 'koliko hoće'],
         ] },
         { type: 'text', title: 'Slabija noga', text: [
-          'Skoro svako dijete ima nogu koju izbjegava. Mi kažemo: slabija noga nije kazna, nego igračka koju još nisi naučio. Ako na kraju svake vježbe doda samo pet dodira tom nogom, do proljeća se vidi razlika.',
+          'Skoro svako dijete ima nogu koju izbjegava. Mi kažemo: slabija noga je samo noga s kojom još nisi vježbao. Ako na kraju svake vježbe doda samo pet dodira tom nogom, do proljeća se vidi razlika.',
           'Ne ispravljajte sve odjednom. Danas gledajte gdje mu stoji stopalo pored lopte, sljedeći put koljeno iznad lopte. Kad se ispravlja pet stvari, dijete ne popravi nijednu.',
         ] },
-        { type: 'quotes', title: 'Od mladih čitalaca (uz dozvolu roditelja)', items: [
-          ['Harun, 9 godina', 'Došao sam do dvanaest žonglera. Babo kaže da je on mogao trideset, ali neće da pokaže.', 'Visoko'],
-          ['Ilma, 10 godina', 'Zid je najbolji jer uvijek vrati loptu.', 'Konjic'],
+        { type: 'quotes', title: 'Komentari', items: [
+          ['Harun, 9 godina', 'Došao sam do dvanaest žonglera. Babo kaže da je on mogao trideset, ali neće da pokaže.', '4. 11. 2026.'],
+          ['Ilma, 10 godina', 'Zid je najbolji jer uvijek vrati loptu.', '7. 11. 2026.'],
         ] },
         { type: 'faq', title: 'Kad zapne', items: [
           ['Dijete stalno gleda u loptu. Kako da digne glavu?', 'Ne vičite „gledaj gore”. Dignite ruku s nekoliko prstiju dok vodi loptu i neka vam kaže broj. Glava se digne sama.'],
@@ -423,8 +423,8 @@ export const football: Cover = {
       tip: 'Radije vježbaj petnaest minuta svaki dan nego sat vremena jednom sedmično.',
     },
 {
-      slug: 'miralem-pjanic', img: 'pjanic', name: 'Miralem Pjanić: igrač koji vidi igru', cat: 'Igrači', meta: '5 min čitanja', by: 'Dino K.', date: '30. 10. 2026.',
-      desc: 'Kako je dječak iz Tuzle postao jedan od najboljih izvođača slobodnih udaraca.',
+      slug: 'miralem-pjanic', img: 'pjanic', name: 'Miralem Pjanić, vezni igrač iz Tuzle', cat: 'Igrači', meta: '5 min čitanja', by: 'Dino K.', date: '30. 10. 2026.',
+      desc: 'Od dječaka iz Tuzle do Juventusa i Barcelone.',
       intro: 'Miralem Pjanić rođen je 1990. u Tuzli, a porodica se preselila u Luksemburg dok je bio sasvim mali. Tamo je naučio fudbal, u Francuskoj postao profesionalac, a u Italiji jedan od najboljih veznih igrača Evrope. Kopačke je okačio 2025. godine.',
       facts: [['Rođen', '2. 4. 1990.'], ['Pozicija', 'vezni igrač'], ['Za BiH', '115 nastupa, 18 golova'], ['Karijera', '2007–2025']],
       sections: [
@@ -450,7 +450,7 @@ export const football: Cover = {
           ['Udarac', 'Unutrašnji dio hrpta stopala ispod sredine lopte, pa noga nastavi prema gore i preko tijela.'],
           ['Ponavljanje', 'Deset udaraca iz istog mjesta, zapiši koliko ih je preko zida i u okvir. Tek onda pomjeri loptu.'],
         ] },
-        { type: 'text', title: 'Zašto smo ga voljeli gledati', text: [
+        { type: 'text', title: 'Kako je igrao', text: [
           'Pjanić nije bio najbrži ni najjači na terenu, a rijetko je izgubio loptu. Prije nego što je primi, već zna gdje će s njom. To djeci pokazujemo kad kažu da nisu dovoljno visoka.',
           'Njegove slobodne udarce mnogi ubrajaju među najbolje u novijoj historiji. Najviše volimo one s ivice šesnaesterca, gdje golman stoji dobro, a lopta svejedno prođe.',
           'Za reprezentaciju smo ponekad htjeli da bude hrabriji u posljednjem pasu, a on je igrao sigurno ono što ekipa traži. Vjerovatno je imao pravo.',
@@ -463,12 +463,12 @@ export const football: Cover = {
           ['Igra li još?', 'Ne. Poslije CSKA iz Moskve 2025. godine završio je igračku karijeru.'],
           ['Zašto je odrastao u Luksemburgu?', 'Porodica se tamo preselila dok je bio sasvim mali, pa je prve treninge imao u klubu iz Schifflangea.'],
         ] },
-        { type: 'quotes', title: 'Šta pamtite o Pjaniću', items: [
-          ['Lana Š.', 'Ja sam iz Tuzle i imali smo u razredu troje koji su se kleli da su mu rodbina. Bar dvoje je lagalo.', 'Tuzla'],
-          ['Vedran A.', 'Bio sam na tribini kad je pogodio iz slobodnjaka. Čovjek pored mene, potpuni stranac, poljubio me u čelo.', 'Sarajevo'],
-          ['Amir Đ.', 'Gledao sam ga u Torinu 2017. Dva sata hladnoće, a on cijelo vrijeme igra kao da mu je toplo i da nikud ne žuri.', 'Italija'],
+        { type: 'quotes', title: 'Komentari', items: [
+          ['Lana Š.', 'Ja sam iz Tuzle i imali smo u razredu troje koji su se kleli da su mu rodbina. Bar dvoje je lagalo.', '1. 11. 2026.'],
+          ['Vedran A.', 'Bio sam na tribini kad je pogodio iz slobodnjaka. Čovjek pored mene, potpuni stranac, poljubio me u čelo.', '4. 11. 2026.'],
+          ['Amir Đ.', 'Gledao sam ga u Torinu 2017. Dva sata hladnoće, a on cijelo vrijeme igra kao da mu je toplo i da nikud ne žuri.', '7. 11. 2026.'],
         ] },
-        { type: 'text', title: 'Šta mladi mogu uzeti od njega', text: [
+        { type: 'text', title: 'Za mlade igrače', text: [
           'Prije nego mu lopta dođe, Pjanić je već pogledao preko ramena, i to po nekoliko puta. Ta navika ne traži ni snagu ni visinu. Na treningu je vježbamo tako da trener iza leđa diže prste, a igrač mora reći broj prije prvog dodira.',
           'Druga stvar je strpljenje s jednostavnim pasom. Ne mora svaka lopta biti ona zbog koje tribina ustane.',
         ] },
@@ -502,10 +502,10 @@ export const football: Cover = {
           'Ne može se pisati o derbiju bez Asima Ferhatovića. Rođen 1933, za Sarajevo je zaigrao kao mladić 1952. i ostao do 1967, osim kratkog boravka u Fenerbahçeu. Dao je 198 golova u 422 utakmice, a u sezoni 1963/64. bio najbolji strijelac jugoslavenske lige s 19.',
           'Kad se oprostio, novine su napisale „Jedan je Hase!”. Stadion na Koševu danas nosi njegovo ime, a o njemu je i Zabranjeno pušenje snimilo pjesmu „Nedjelja kad je otišao Hase”.',
         ] },
-        { type: 'quotes', title: 'Iz dvije kuće', items: [
-          ['Kenan S.', 'Moj brat je za Sarajevo. Na dan derbija ručamo odvojeno, majka se ljuti, a sutra sve po starom.', 'Sarajevo, Grbavica'],
-          ['Alma V.', 'Prvi put sam išla s ocem na Koševo. Ne sjećam se rezultata, sjećam se da mi je kupio košpice.', 'Sarajevo'],
-          ['Nihad T.', 'Gledam iz Malmöa. Svaki derbi mi vrati miris pečenih kestena ispred stadiona, iako ga vjerovatno izmišljam.', 'Švedska'],
+        { type: 'quotes', title: 'Komentari', items: [
+          ['Kenan S.', 'Moj brat je za Sarajevo. Na dan derbija ručamo odvojeno, majka se ljuti, a sutra sve po starom.', '30. 10. 2026.'],
+          ['Alma V.', 'Prvi put sam išla s ocem na Koševo. Ne sjećam se rezultata, sjećam se da mi je kupio košpice.', '2. 11. 2026.'],
+          ['Nihad T.', 'Gledam iz Malmöa. Svaki derbi mi vrati miris pečenih kestena ispred stadiona, iako ga vjerovatno izmišljam.', '5. 11. 2026.'],
         ] },
         { type: 'table', title: 'Dva kluba, uporedo', head: ['Stavka', 'Željezničar', 'Sarajevo'], rows: [
           ['Osnovan', '1921.', '1946.'], ['Boja', 'plava', 'bordo i bijela'], ['Stadion', 'Grbavica', 'Koševo'], ['Prvak Jugoslavije', '1972.', '1967. i 1985.'], ['Titule Premijer lige', '5', '4'],
@@ -548,7 +548,7 @@ export const football: Cover = {
         { type: 'table', title: 'Situacije s tribine', head: ['Šta se vidi', 'Presuda'], rows: [
           ['Napadač stoji sam iza odbrane, ali lopta ide drugom', 'Nema prekršaja dok se ne umiješa'], ['Stoji ispred golmana i zaklanja mu pogled', 'Ofsajd, ometa protivnika'], ['Odbija se od stative do njega, bio je u ofsajdu kod udarca', 'Ofsajd, stekao prednost'], ['Primi loptu iz auta duboko iza odbrane', 'Sve čisto'], ['Krene iz svoje polovine dok saigrač dodaje', 'Sve čisto'],
         ] },
-        { type: 'text', title: 'Zašto zastavica kasni', text: [
+        { type: 'text', title: 'Zastavica kasni', text: [
           'Na utakmicama s video-provjerom asistenti često čekaju da se akcija završi pa tek onda podignu zastavicu. Razlog je jednostavan: ako zvižduk prekine napad koji je bio čist, to se ne može popraviti. Ako se čeka, gol se može poništiti naknadno. Nervira, ali ima smisla.',
           'Kod djece mi to ne radimo. Na treningu sudi onaj ko vidi, a ako se ne slažemo, lopta se vraća nazad i igra se dalje. Poenta je da djeca nauče gledati liniju, a ne da se uče prepirati.',
           'Roditelje uz teren molimo da ne presuđuju, jer se ukoso s desetak metara linija ne vidi kako treba.',
@@ -575,8 +575,8 @@ export const football: Cover = {
       tip: 'Kad nisi siguran, posmatraj asistenta, a ne loptu. On stalno prati liniju posljednje odbrane.',
     },
 {
-      slug: 'safet-susic', img: 'susic', name: 'Safet Sušić: čarobnjak iz Sarajeva', cat: 'Igrači', meta: '5 min čitanja', by: 'Redakcija', date: '18. 10. 2026.',
-      desc: 'Najpoznatiji bosanskohercegovački fudbaler prošlog vijeka i selektor reprezentacije.',
+      slug: 'safet-susic', img: 'susic', name: 'Safet Sušić, Pape', cat: 'Igrači', meta: '5 min čitanja', by: 'Redakcija', date: '18. 10. 2026.',
+      desc: 'Fudbaler iz Zavidovića, kasnije selektor reprezentacije.',
       intro: 'Safet Sušić, svima Pape, rođen je 1955. u Zavidovićima. Igrao je za FK Sarajevo i Paris Saint-Germain, gdje ga navijači pamte kao jednog od najboljih koje su ikad imali. Kasnije je kao selektor odveo reprezentaciju na prvi Mundijal. Malo ko je u našem fudbalu dva puta ostavio takav trag.',
       facts: [['Rođen', '13. 4. 1955.'], ['Za Jugoslaviju', '54 nastupa, 21 gol'], ['Za PSG', '344 utakmice'], ['Selektor BiH', '2009–2014']],
       sections: [
@@ -605,9 +605,9 @@ export const football: Cover = {
         { type: 'gallery', title: 'Iz pariškog perioda', items: [
           ['football-susicpsg', 'Sušić s loptom protiv Juventusa, Kup pobjednika kupova, novembar 1983.'],
         ] },
-        { type: 'quotes', title: 'Stariji čitaoci se sjećaju', items: [
-          ['Fadil O.', 'Na Koševu sam ga gledao kao dječak. Kad je dobio loptu, cijela tribina je ustala prije nego je išta uradio.', 'Sarajevo'],
-          ['Senad R.', 'Radio sam u Francuskoj osamdesetih. Kad su čuli odakle sam, odmah su spominjali Sušića, pa sam dva dana bio glavni na poslu.', 'Zavidovići'],
+        { type: 'quotes', title: 'Komentari', items: [
+          ['Fadil O.', 'Na Koševu sam ga gledao kao dječak. Kad je dobio loptu, cijela tribina je ustala prije nego je išta uradio.', '20. 10. 2026.'],
+          ['Senad R.', 'Radio sam u Francuskoj osamdesetih. Kad su čuli odakle sam, odmah su spominjali Sušića, pa sam dva dana bio glavni na poslu.', '23. 10. 2026.'],
         ] },
         { type: 'faq', title: 'Pitanja o Papetu', items: [
           ['Je li Sušić igrao za reprezentaciju BiH?', 'Nije. Igrao je za reprezentaciju Jugoslavije, jer je BiH tada bila njen dio. Za BiH je bio selektor.'],
@@ -624,7 +624,7 @@ export const football: Cover = {
     },
     {
       slug: 'zeljo-1985', img: 'football-grbavica', name: 'Željo 1985: tri minute do finala Kupa UEFA', cat: 'Historija', meta: '6 min čitanja', by: 'Mirza B.', date: '9. 10. 2026.',
-      desc: 'Najbolja evropska sezona jednog bosanskohercegovačkog kluba.',
+      desc: 'Evropska sezona Željezničara koja je stala u polufinalu.',
       intro: 'Pitajte bilo kojeg starijeg navijača Željezničara za 24. april 1985. i vidjet ćete kako se zamisli. Grbavica puna, 2:0 protiv Videotona, i samo nekoliko minuta do finala protiv Real Madrida. A onda gol u 87. minuti. Ovo je priča o ekipi koja je ipak otišla dalje nego iko od nas prije i poslije nje.',
       facts: [['Takmičenje', 'Kup UEFA 1984/85.'], ['Trener', 'Ivica Osim'], ['Domet', 'polufinale'], ['Ukupno s Videotonom', '3:4']],
       sections: [
@@ -648,9 +648,9 @@ export const football: Cover = {
         { type: 'table', title: 'Željo u sezoni 1984/85, kolo po kolo', head: ['Protivnik', 'Ukupno', 'Ishod'], rows: [
           ['Sliven', '5:2', 'prolaz'], ['Sion', '3:2', 'prolaz'], ['Universitatea Craiova', '4:2', 'prolaz'], ['Dinamo Minsk', '3:1', 'prolaz'], ['Videoton', '3:4', 'eliminacija'],
         ] },
-        { type: 'quotes', title: 'Bili smo tamo', items: [
-          ['Mustafa K.', 'Poslije Csuhayevog gola nastala je takva tišina da sam čuo tramvaj s druge strane Miljacke.', 'Sarajevo'],
-          ['Ljubica M.', 'Muž je došao kući i nije htio večerati. To se u našem braku desilo jednom.', 'Hrasno'],
+        { type: 'quotes', title: 'Komentari', items: [
+          ['Mustafa K.', 'Poslije Csuhayevog gola nastala je takva tišina da sam čuo tramvaj s druge strane Miljacke.', '11. 10. 2026.'],
+          ['Ljubica M.', 'Muž je došao kući i nije htio večerati. To se u našem braku desilo jednom.', '14. 10. 2026.'],
         ] },
         { type: 'gallery', title: 'Grbavica nekad i sad', items: [
           ['football-grbavica60', 'Naselje Grbavica šezdesetih godina, sa stare razglednice'],
@@ -662,7 +662,7 @@ export const football: Cover = {
           ['Postoje li snimci?', 'Postoje dijelovi prijenosa i kratki sažeci. Kvalitet je onakav kakav je bio televizor tih godina, ali se tribina vidi sasvim dovoljno.'],
           ['Šta je bilo s Osimom poslije?', 'Godinu kasnije preuzeo je reprezentaciju Jugoslavije i s njom stigao do četvrtfinala Mundijala 1990.'],
         ] },
-        { type: 'text', title: 'Zašto se to više neće lako ponoviti', text: [
+        { type: 'text', title: 'Danas je teže', text: [
           'Tada su najbolji igrači iz Jugoslavije rijetko odlazili vani prije kraja dvadesetih, pa je klub mogao godinama graditi istu ekipu. Danas talentovan dječak ode s osamnaest ili ranije, i trener svako ljeto slaže sve ispočetka.',
           'To ne znači da je nemoguće. Zrinjski je 2023. pokazao da naš klub može u grupnu fazu i uzeti bodove jačima od sebe. Od grupne faze do polufinala je dug put, ali bar znamo da vrata nisu zaključana.',
           'Mirza, koji ovo piše, te večeri nije bio na stadionu. Priču zna od oca, koji je svaki put ispriča malo drugačije, ali kraj je uvijek isti.',
@@ -671,7 +671,7 @@ export const football: Cover = {
       tip: 'Ako imate u porodici nekoga ko je bio na stadionu te večeri, snimite mu priču. Ta generacija polako odlazi, a detalji se gube.',
     },
     {
-      slug: 'ivica-osim', icon: 'trophy', name: 'Ivica Osim: trener kojeg su slušali od Grbavice do Japana', cat: 'Igrači', meta: '6 min čitanja', by: 'Emir H.', date: '2. 10. 2026.',
+      slug: 'ivica-osim', icon: 'trophy', name: 'Ivica Osim, od Grbavice do Japana', cat: 'Igrači', meta: '6 min čitanja', by: 'Emir H.', date: '2. 10. 2026.',
       desc: 'Od matematike i driblinga do selektora Jugoslavije i Japana.',
       intro: 'Ivica Osim, Švabo, rođen je u Sarajevu 6. maja 1941, a umro 1. maja 2022. Bio je odličan igrač, ali ga većina nas pamti kao trenera i kao čovjeka koji je u dvije rečenice mogao reći više nego drugi u satu.',
       facts: [['Rođen', '6. 5. 1941.'], ['Umro', '1. 5. 2022.'], ['Za Jugoslaviju', '16 nastupa, 8 golova'], ['Studirao', 'matematiku']],
@@ -690,7 +690,7 @@ export const football: Cover = {
         ] },
       ],
       blocks: [
-        { type: 'text', title: 'Zašto ga zovu učiteljem', text: [
+        { type: 'text', title: 'Učitelj', text: [
           'Osim je tražio da igrači misle i trče u isto vrijeme. Trening mu je bio pun vježbi u kojima se pravila mijenjaju u hodu, pa niko ne može igrati napamet. U Japanu su po njemu pisali knjige, a mlađi treneri i danas prepričavaju njegove odgovore na konferencijama.',
           'Od aprila 2011. do kraja 2012. bio je predsjednik komiteta koji je vodio naš savez dok je BiH bila suspendovana iz međunarodnih takmičenja. Malo ko drugi bi mogao okupiti sve oko istog stola.',
           'Kad je 1992. dao ostavku na mjesto selektora, uradio je to teška srca. Reprezentacija je tada važila za jednu od jačih ekipa koje su se kvalifikovale za Euro.',
@@ -702,13 +702,13 @@ export const football: Cover = {
           ['Je li Osim bio igrač Sarajeva?', 'Nije. U Sarajevu je igrao samo za Željezničar, gdje je i počeo trenersku karijeru.'],
           ['Ko mu je sin u fudbalu?', 'Amar Osim, koji je igrao, a kasnije postao uspješan trener.'],
         ] },
-        { type: 'quotes', title: 'Uspomene čitalaca', items: [
-          ['Hamdija S.', 'Sina sam prvi put odveo na Grbavicu na utakmicu omladinaca. Od tada pita kad idemo opet, a ja se pravim da mi je teško.', 'Sarajevo'],
-          ['Faruk B.', 'Živimo u Grazu. Ovdje ga ljudi spominju s osmijehom i dan-danas, a kad kažemo da smo iz Sarajeva, razgovor traje duže.', 'Graz'],
-          ['Nusret A.', 'Njegove izjave nisu bile za naslove, trebalo ih je dvaput pročitati. Tek onda skontaš da te lijepo izribao.', 'Zenica'],
+        { type: 'quotes', title: 'Komentari', items: [
+          ['Hamdija S.', 'Sina sam prvi put odveo na Grbavicu na utakmicu omladinaca. Od tada pita kad idemo opet, a ja se pravim da mi je teško.', '4. 10. 2026.'],
+          ['Faruk B.', 'Živimo u Grazu. Ovdje ga ljudi spominju s osmijehom i dan-danas, a kad kažemo da smo iz Sarajeva, razgovor traje duže.', '7. 10. 2026.'],
+          ['Nusret A.', 'Njegove izjave nisu bile za naslove, trebalo ih je dvaput pročitati. Tek onda skontaš da te lijepo izribao.', '10. 10. 2026.'],
         ] },
         { type: 'text', title: 'Osim i Grbavica', text: [
-          'Za Željine navijače on nije samo trener iz jedne dobre decenije. To je čovjek koji je na Grbavici počeo kao dječak iz željezničarske porodice, otac mu je radio kao mašinista na željeznici, i koji se klubu vraćao i kad je imao mnogo veće adrese.',
+          'Željini navijači ga ne pamte samo po jednoj dobroj deceniji. Na Grbavici je počeo kao dječak iz željezničarske porodice, otac mu je radio kao mašinista na željeznici, a klubu se vraćao i kad je imao mnogo veće adrese.',
           'Kad danas gledamo ekipe koje vole loptu i ne boje se igrati iz odbrane, često se sjetimo njegovih. Imale su manje novca od protivnika, a nisu se tako ponašale.',
         ] },
         { type: 'text', title: 'Matematičar na klupi', text: [
@@ -756,14 +756,14 @@ export const football: Cover = {
           ['Saigrač uleti u kazneni prostor prije udarca i ne dira loptu?', 'Sudija reaguje samo ako je to imalo uticaja na ishod.'],
           ['Može li se penal dodati saigraču?', 'Može, ako lopta ide naprijed, a saigrač uđe u prostor tek nakon udarca.'],
         ] },
-        { type: 'text', title: 'Šta se dešava u glavi', text: [
-          'Penal nije samo tehnika. Od sredine terena do bijele tačke ima četrdesetak metara i to je najduža šetnja u fudbalu. Golman tu nema šta izgubiti, svi očekuju gol, a izvođač nosi cijelu tribinu na leđima.',
+        { type: 'text', title: 'U glavi izvođača', text: [
+          'Kod penala je tehnika tek pola posla. Do bijele tačke se ide dugo, golman tu nema šta izgubiti, svi očekuju gol, a izvođač nosi cijelu tribinu na leđima.',
           'Zato treneri savjetuju rutinu: ista namještena lopta, isti broj koraka, jedan duboki udah i udarac bez gledanja u golmana. Rutina ne garantuje gol, ali ne ostavlja mjesta za predomišljanje.',
           'Kad dijete promaši, prvo što treba čuti od vas je da je imalo hrabrosti stati na tačku. Analiza može sutra, a može i nikad.',
         ] },
-        { type: 'quotes', title: 'Vaši penali', items: [
-          ['Sead M.', 'Na turniru mjesnih zajednica promašio sam odlučujući penal 1996. Komšija me i danas pozdravlja sa „kud si ono gledao”.', 'Lukavac'],
-          ['Ajla K.', 'Kćerka brani na golu i kaže da najviše voli penale, jer ako primi, niko nije ljut na nju. Ima deset godina i već sve razumije.', 'Brčko'],
+        { type: 'quotes', title: 'Komentari', items: [
+          ['Sead M.', 'Na turniru mjesnih zajednica promašio sam odlučujući penal 1996. Komšija me i danas pozdravlja sa „kud si ono gledao”.', '24. 9. 2026.'],
+          ['Ajla K.', 'Kćerka brani na golu i kaže da najviše voli penale, jer ako primi, niko nije ljut na nju. Ima deset godina i već sve razumije.', '27. 9. 2026.'],
         ] },
         { type: 'text', title: 'Vježba za trening', text: [
           'Podijelite gol trakom na tri dijela. Svako dijete prije zaleta tiho kaže treneru koji dio gađa. Bod se dobija samo za pogođen dio, a ne za bilo kakav gol. Golmani u istoj vježbi uče čekati udarac umjesto da se unaprijed bace.',
@@ -807,9 +807,9 @@ export const football: Cover = {
           ['football-korner', 'Kornerska zastavica'],
           ['football-loptamreza', 'Lopte iza gola, obavezan prizor poslije svakog treninga'],
         ] },
-        { type: 'quotes', title: 'Iskustva roditelja', items: [
-          ['Sanela D.', 'Kupila sam kopačke za travu, a oni treniraju na vještačkoj. Poslije mjesec dana čepovi k’o olovke.', 'Banja Luka'],
-          ['Elvir J.', 'Broj tri je pravo otkriće. Mala ga napokon zaustavi, a ne pobjegne mu pod auto.', 'Travnik'],
+        { type: 'quotes', title: 'Komentari', items: [
+          ['Sanela D.', 'Kupila sam kopačke za travu, a oni treniraju na vještačkoj. Poslije mjesec dana čepovi k’o olovke.', '13. 9. 2026.'],
+          ['Elvir J.', 'Broj tri je pravo otkriće. Mala ga napokon zaustavi, a ne pobjegne mu pod auto.', '16. 9. 2026.'],
         ] },
         { type: 'steps', title: 'Kako probamo kopačke u prodavnici', items: [
           ['Poslije podne', 'Noge su tada malo veće nego ujutro, pa nećete kupiti tijesne.'],
@@ -863,15 +863,6 @@ export const football: Cover = {
 /*LIST*/
   ] },
   home: [
-    { type: 'table', title: 'Klubovi o kojima najviše pišemo', head: ['Klub', 'Od', 'Stadion', 'PL'], rows: [
-      ['Zrinjski (Mostar)', '1905.', 'Bijeli Brijeg', '9'],
-      ['Sloboda (Tuzla)', '1919.', 'Tušanj', '0'],
-      ['Željezničar (Sarajevo)', '1921.', 'Grbavica', '5'],
-      ['Velež (Mostar)', '1922.', 'Rođeni', '0'],
-      ['Borac (Banja Luka)', '1926.', 'Gradski', '4'],
-      ['Čelik (Zenica)', '1945.', 'Bilino polje', '0'],
-      ['FK Sarajevo', '1946.', 'Koševo', '4'],
-    ], note: 'Od: godina osnivanja. PL: titule od osnivanja Premijer lige 2000. godine, zaključno sa sezonom 2025/26. Van tabele Široki Brijeg ima dvije, a Modriča i Leotar po jednu. Jugoslavenske i ranije titule nisu uračunate.' },
     { type: 'cards', title: 'Stadioni i priče s njih', intro: 'Nismo bili na svima ove sezone, ali na svakom smo bar jednom sjedili. Kliknite za cijelu priču.', items: [
       { title: 'Bilino polje', img: 'football-bilino', meta: 'Zenica, od 1972.', text: 'Tribine uz samu liniju, istočna strana koja pjeva i večer kad je Italija otišla kući. Kako mi idemo na utakmicu i gdje ostavljamo auto.', href: '#/clanak/bilino-polje' },
       { title: 'Grbavica', img: 'football-grbavica', meta: 'Sarajevo, od 1953.', text: 'Dolina ćupova i revanš s Videotonom 1985. Priča o ekipi Ivice Osima koju dio grada još nije prebolio.', href: '#/clanak/zeljo-1985' },
@@ -885,47 +876,11 @@ export const football: Cover = {
       'Ako imate programe utakmica, stare ulaznice ili fotografije s tribina iz tih godina, javite se. Ne trebamo originale, dobra slika telefonom je sasvim dovoljna, uz dozvolu da je objavimo i vaše ime kakvo želite da piše.',
       'Jedna molba: kad nađete grešku u datumu ili rezultatu, napišite i odakle imate tačan podatak. Lakše nam je provjeriti i ispraviti isti dan.',
     ] },
-    { type: 'table', title: 'Kutak za pravila: šta se viče, a šta piše', head: ['S tribine', 'Pravilo kaže'], rows: [
-      ['„Ofsajd, iz auta je!”', 'Iz auta nema ofsajda, kao ni iz kornera i udarca od gola.'],
-      ['„Ruka u ofsajdu!”', 'Ruke se pri procjeni ofsajda ne računaju, ni golmanove.'],
-      ['„Golman je krenuo s linije!”', 'Dovoljno je da dio jednog stopala bude na liniji ili u njenoj ravni kad se puca.'],
-      ['„Drži loptu već pola sata!”', 'Od 2025. golman ima osam sekundi, poslije toga je korner za protivnika.'],
-      ['„Lopta je prešla, pola joj je unutra!”', 'Gol ili aut su tek kad cijela lopta pređe cijelu liniju.'],
-      ['„Vrati golmanu!”', 'Može, ali je golman tada ne smije uzeti rukom ako mu je namjerno dodana nogom.'],
-    ] },
-    { type: 'gallery', title: 'Iz albuma', items: [
-      ['football-qatar', 'Seattle, 24. juna 2026: himne prije utakmice s Katarom'],
-      ['football-huddle', 'Zenica, dogovor u krugu'],
-      ['football-susicpsg', 'Pape protiv Juventusa 1983.'],
-      ['football-pjanic18', 'Pjanić protiv Reala 2018.'],
-      ['football-grbavica60', 'Grbavica na staroj razglednici'],
-      ['football-kopacke', 'Džekine kopačke'],
-      ['football-korner', 'Ugao terena i zastavica'],
-      ['football-zastavica', 'Posao koji niko ne hvali'],
-      ['football-loptamreza', 'Poslije treninga'],
-    ] },
-    { type: 'quotes', title: 'Iz komentara čitalaca', items: [
-      ['Adnan P.', 'Tekst o Željinoj 1985. pročitao sam ocu naglas. Ispravio vas je samo jednom: kaže da je bilo hladnije nego što se piše.', 'Sarajevo'],
-      ['Mirela G.', 'Sin ima sedam godina i vježbe sa zidom radimo već mjesec. Komšije se ne žale, još.', 'Doboj'],
-      ['Ramiz H.', 'Napišite nešto i o nižim ligama. Kod nas se nedjeljom skupi dvjesto ljudi i to je isto fudbal.', 'Gračanica'],
-      ['Jasmin Š.', 'Za Koševo dodajte da se sa gornjih redova vidi pola grada. Meni je to bilo važnije od rezultata.', 'Sarajevo'],
-      ['Dženana A.', 'Napokon sam shvatila ofsajd. Muž mi to objašnjava deset godina i uvijek se naljuti.', 'Mostar'],
-      ['Goran M.', 'Čelik je bio i ostao. Pišite više o Zenici, niste svi iz Sarajeva.', 'Zenica'],
-      ['Edin F.', 'Gledao sam Barbareza uživo u Hamburgu. Trčao je kao da mu plaćaju po metru.', 'Njemačka'],
-    ] },
-    { type: 'faq', title: 'Pitaju nas čitaoci', items: [
-      ['Objavljujete li rezultate uživo?', 'Ne. Pišemo priče i objašnjenja, a rezultate ubacujemo tek kad su zvanični.'],
-      ['Mogu li predložiti temu?', 'Naravno. Najdraže su nam teme iz manjih klubova i gradova, gdje ima šta zapisati, a niko to nije uradio.'],
-      ['Smijem li koristiti vaš tekst za školski rad?', 'Smijete, uz navođenje bloga i datuma članka. Za ozbiljnije radove provjerite i izvore koje sami koristimo.'],
-      ['Zašto nema transfer vijesti?', 'Mijenjaju se svaki sat i pola ih se nikad ne desi. To ostavljamo drugima.'],
-      ['Imate li rubriku o ženskom fudbalu?', 'Još nemamo. Želimo je raditi kako treba, s nekim ko tu ligu prati redovno. Ako ste to vi, javite se.'],
-      ['Koliko često izlaze novi tekstovi?', 'Dva do tri mjesečno, češće kad igra reprezentacija.'],
-    ] },
 /*HOME*/
   ],
   pages: [
     { slug: 'pravila-igre', title: 'Pravila igre za navijače', blocks: [
-      { type: 'text', title: 'Zašto ova stranica', text: [
+      { type: 'text', title: 'O ovoj stranici', text: [
         'Službena Pravila igre objavljuje IFAB i imaju sedamnaest poglavlja. Niko od nas ih ne čita pred spavanje, ali se na tribini raspravlja kao da smo ih svi napisali. Ovdje smo izdvojili ono o čemu se najviše viče, običnim jezikom. Ako se naš sažetak i službeni tekst razlikuju, važi službeni tekst.',
         'Takmičenja mogu sama propisati neke stvari, na primjer trajanje poluvremena kod mlađih kategorija ili broj zamjena u nižim ligama. Zato ono što važi u Ligi prvaka ne mora važiti na nedjeljnoj utakmici vašeg komšije.',
       ] },
@@ -946,6 +901,14 @@ export const football: Cover = {
         ['Pokaže prednost', 'Ispruži obje ruke naprijed. To znači: vidio sam, igrajte.'],
         ['Prati nekoliko sekundi', 'Ako se prednost ne ostvari, može se vratiti i suditi prvobitni prekršaj.'],
         ['Karton poslije', 'Ako je prekršaj bio za karton, pokazuje ga na prvom prekidu. Igrač ne izbjegne kaznu zato što je igra tekla.'],
+      ] },
+      { type: 'table', title: 'Kutak za pravila: šta se viče, a šta piše', head: ['S tribine', 'Pravilo kaže'], rows: [
+        ['„Ofsajd, iz auta je!”', 'Iz auta nema ofsajda, kao ni iz kornera i udarca od gola.'],
+        ['„Ruka u ofsajdu!”', 'Ruke se pri procjeni ofsajda ne računaju, ni golmanove.'],
+        ['„Golman je krenuo s linije!”', 'Dovoljno je da dio jednog stopala bude na liniji ili u njenoj ravni kad se puca.'],
+        ['„Drži loptu već pola sata!”', 'Od 2025. golman ima osam sekundi, poslije toga je korner za protivnika.'],
+        ['„Lopta je prešla, pola joj je unutra!”', 'Gol ili aut su tek kad cijela lopta pređe cijelu liniju.'],
+        ['„Vrati golmanu!”', 'Može, ali je golman tada ne smije uzeti rukom ako mu je namjerno dodana nogom.'],
       ] },
       { type: 'faq', title: 'Kartoni', items: [
         ['Za šta je žuti karton?', 'Za nesportsko ponašanje, prigovaranje sudiji, odugovlačenje, nepoštivanje udaljenosti kod prekida i uporno kršenje pravila.'],
@@ -1050,7 +1013,7 @@ export const football: Cover = {
         'Ne primamo ni reklame uz tekstove. Stranicu otvaraju i djeca, i želimo da im je bez brige možete dati u ruke.',
         'Kad se nešto ne može provjeriti, a previše je dobro da ga preskočimo, napišemo jasno da je to priča koja se prepričava i da za nju nemamo potvrdu.',
       ] },
-      { type: 'steps', title: 'Put jednog teksta', items: [
+      { type: 'facts', title: 'Put jednog teksta', rows: [
         ['Tema', 'Neko je predloži u našoj grupi, često nakon komentara čitaoca.'],
         ['Prva verzija', 'Autor napiše tekst i uz svaku brojku zapiše odakle je.'],
         ['Provjera', 'Drugi čovjek provjeri datume, rezultate, imena i godine osnivanja. Tražimo dva nezavisna izvora.'],
@@ -1085,7 +1048,7 @@ export const football: Cover = {
         'Obrazac je posljednjih sedmica isključen jer su ga zatrpale reklamne poruke. Otvaramo ga povremeno, obično za vikend poslije objave novog teksta, i tada čitamo sve što stigne. Kad je zatvoren, ispod članka ne vidite ništa i to nije greška na vašem telefonu.',
         'Ne tražimo registraciju. Dovoljno je ime kojim želite biti potpisani i mjesto, ako ga želite navesti. Ne šaljite nam brojeve telefona, adrese ni slike dokumenata, ne trebaju nam.',
       ] },
-      { type: 'steps', title: 'Šta se dešava s vašom porukom', items: [
+      { type: 'facts', title: 'Šta se dešava s vašom porukom', rows: [
         ['Stigne', 'Komentar ne izlazi odmah. Prvo ga neko od nas pročita.'],
         ['Pročitamo', 'Obično u roku od sedmice. Ljeti i oko praznika zna potrajati duže.'],
         ['Objavimo ili odgovorimo', 'Komentare koji dodaju nešto priči stavljamo na stranicu, ponekad skraćene, ali bez mijenjanja smisla.'],
@@ -1109,7 +1072,7 @@ export const football: Cover = {
       { type: 'text', title: 'Djeca i komentari', text: [
         'Ako dijete hoće nešto poručiti, neka to uradi zajedno s roditeljem. Dječije poruke objavljujemo samo s imenom i godinama, nikad s prezimenom, školom ili slikom. Tako smo se dogovorili od prvog dana i od toga ne odstupamo.',
       ] },
-      { type: 'text', title: 'Kako napisati da stignemo brže odgovoriti', text: [
+      { type: 'text', title: 'Kako pisati', text: [
         'Jedna poruka neka bude o jednoj stvari. Ako imate i ispravku i prijedlog teme, pošaljite ih odvojeno, jer ih obično rješavaju različiti ljudi. U prvoj rečenici napišite o kojem je članku riječ.',
         'Ne brinite za pravopis. Poruke čitamo, ne ocjenjujemo. Ako komentar objavimo, sitne greške u kucanju popravimo, a način na koji pričate ostavimo vaš. Poruke pisane samo velikim slovima ćemo prekucati, da se ne čini da vičete.',
       ] },
@@ -1135,6 +1098,15 @@ export const football: Cover = {
         ['Koliko klubova igra u Premijer ligi?', 'Deset od sezone 2025/26. Dva posljednja ispadaju.'],
         ['Ko je prvi klub iz BiH koji je bio u grupi evropskog takmičenja?', 'Zrinjski, u Konferencijskoj ligi 2023/24.'],
       ] },
+      { type: 'table', title: 'Klubovi u brojkama', head: ['Klub', 'Od', 'Stadion', 'PL'], rows: [
+        ['Zrinjski (Mostar)', '1905.', 'Bijeli Brijeg', '9'],
+        ['Sloboda (Tuzla)', '1919.', 'Tušanj', '0'],
+        ['Željezničar (Sarajevo)', '1921.', 'Grbavica', '5'],
+        ['Velež (Mostar)', '1922.', 'Rođeni', '0'],
+        ['Borac (Banja Luka)', '1926.', 'Gradski', '4'],
+        ['Čelik (Zenica)', '1945.', 'Bilino polje', '0'],
+        ['FK Sarajevo', '1946.', 'Koševo', '4'],
+      ], note: 'Od: godina osnivanja. PL: titule od osnivanja Premijer lige 2000. godine, zaključno sa sezonom 2025/26. Van tabele Široki Brijeg ima dvije, a Modriča i Leotar po jednu. Jugoslavenske i ranije titule nisu uračunate.' },
       { type: 'faq', title: 'O korištenju stranice', items: [
         ['Kako da nađem tekst o nekom igraču?', 'Upišite prezime u polje za pretragu na vrhu. Pretraga gleda naslove i sadržaj tekstova.'],
         ['Zašto neki članci imaju crtež umjesto slike?', 'Kad nemamo fotografiju pod slobodnom licencom koja stvarno odgovara temi, radije stavimo crtež nego tuđu sliku.'],
@@ -1142,7 +1114,7 @@ export const football: Cover = {
         ['Mogu li odštampati članak za trening?', 'Naravno. Vježbe i tabele su baš zato napisane kratko.'],
         ['Kako da znam da je izašao novi tekst?', 'Najnoviji su uvijek na vrhu početne stranice. Nemamo bilten, ne želimo vam puniti sanduče.'],
       ] },
-      { type: 'text', title: 'Nije ovdje vaše pitanje?', text: [
+      { type: 'text', title: 'Drugo pitanje', text: [
         'Pošaljite ga kroz obrazac za komentare kad je otvoren. Kako to radi piše na stranici Kako nam pisati. Ako se isto pitanje pojavi više puta, dodamo ga ovdje s odgovorom.',
       ] },
       { type: 'faq', title: 'O djeci i treningu', items: [
@@ -1171,7 +1143,7 @@ export const football: Cover = {
         'Pretraga traži po tekstovima bloga. Ono što upišete vidi se u adresi stranice s rezultatima, pa time ostaje i u historiji vašeg preglednika. Ako dijelite uređaj s ukućanima i ne želite da vide šta ste tražili, obrišite historiju kao i inače.',
         'Linkovi na stranici s autorima fotografija vode na Wikimedia Commons. Kad ih otvorite, važe njihova pravila, a ne naša.',
       ] },
-      { type: 'steps', title: 'Vaša poruka', items: [
+      { type: 'facts', title: 'Vaša poruka', rows: [
         ['Šta prikupljamo', 'Ime kojim se potpisujete, mjesto ako ga napišete i sam tekst poruke.'],
         ['Zašto', 'Da odgovorimo, ispravimo tekst ili objavimo komentar, ako to želite.'],
         ['Ko vidi', 'Nas četvero. Nikome drugom ne prosljeđujemo.'],

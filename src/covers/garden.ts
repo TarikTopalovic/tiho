@@ -64,7 +64,7 @@ const povrce: Item[] = [
   {
     slug: 'zalijevanje-u-julu', img: 'garden-zalijevanje', name: 'Zalijevanje u julu', cat: 'Povrće', by: 'Mirjana K.', date: '18. 7. 2026.',
     desc: 'Kad, koliko i čime zalijevam saksije i gredice dok traju vrućine.',
-    intro: 'U julu mi zalijevanje oduzme sat vremena dnevno, uglavnom prije osam ujutro. Naučila sam da ne zavisi od toga koliko vode ulijem nego od toga kad i gdje. Evo šta radim po vrućinama od 35 stepeni.',
+    intro: 'U julu mi zalijevanje oduzme sat vremena dnevno, uglavnom prije osam ujutro. Prvo sam mislila da je bitna količina vode, a onda sam shvatila da je važnije kad i gdje je ulijem. Evo šta radim po vrućinama od 35 stepeni.',
     facts: [['Najbolje vrijeme', 'prije 8 ujutro'], ['Drugi termin', 'poslije 19 h, samo ako treba'], ['Saksije', 'svaki dan, ponekad i dvaput'], ['Gredice', 'svaka 2 do 3 dana, obilno'], ['Voda', 'odstajala u kanti, ne iz hladne cijevi']],
     sections: [
       { title: 'Provjera prije zalijevanja', items: ['Zabodi prst u zemlju do drugog članka. Ako je suho, zalij.', 'Podigni saksiju. Laka znači suho, teška znači dosta.', 'Pogledaj lišće: opušteno ujutro je žeđ, opušteno u podne može biti samo vrućina.'] },
@@ -260,7 +260,7 @@ const bilje: Item[] = [
   {
     slug: 'bosiljak-u-saksiji', img: 'garden-bosiljak', name: 'Bosiljak u saksiji', cat: 'Začinsko bilje', by: 'Mirjana K.', date: '17. 5. 2024.',
     desc: 'Sjetva u aprilu, štipanje vrhova i zašto ne smije biti hladno.',
-    intro: 'Bosiljak je toplotna biljka. Dok se noću spusti ispod 10 stepeni, on stane, a lišće pocrni. Zato ga držim u kući do kraja maja, pa tek onda na balkon. Jedna saksija od 15 do 20 cm daje listova za cijelo ljeto.',
+    intro: 'Bosiljak voli toplo. Čim noću padne ispod 10 stepeni, on stane, a lišće pocrni. Zato ga držim u kući do kraja maja, pa tek onda na balkon. Jedna saksija od 15 do 20 cm daje listova za cijelo ljeto.',
     facts: [['Sjetva', 'april, u kući'], ['Nicanje', '5 do 10 dana na 20 °C i više'], ['Saksija', '15 do 20 cm, s rupama'], ['Napolje', 'kraj maja, kad su noći tople'], ['Berba', 'od juna do prvog hladnog']],
     sections: [
       { title: 'Postupak', ordered: true, items: [

@@ -52,7 +52,7 @@ const items: Item[] = [
   {
     slug: 'popust-i-postoci', name: 'Popust i postoci', cat: 'Kalkulatori', calc: 'popust', icon: 'puzzle',
     desc: 'Cijena poslije popusta, postotak od iznosa i koliko je posto jedno od drugog.',
-    intro: 'Tri računa koja se najčešće traže uz postotke. Prvi je cijena sa popustom, drugi koliko je određeni postotak od nekog iznosa, a treći koliko posto jedan broj čini od drugog. Izaberite šta vam treba i upišite dva broja.',
+    intro: 'Uz postotke se najčešće traže ova tri računa: cijena poslije popusta, koliko je neki postotak od iznosa i koliko posto jedan broj čini od drugog. Izaberite šta vam treba i upišite dva broja.',
     facts: [['Popust', 'cijena × (1 − postotak ÷ 100)'], ['Postotak od iznosa', 'iznos × postotak ÷ 100'], ['Udio', 'dio ÷ cjelina × 100'], ['Zaokruživanje', 'na dvije decimale']],
     sections: how(
       'Za popust: cijenu pomnožite sa postotkom i podijelite sa 100. To je ušteda. Oduzmite je od cijene.',
@@ -92,7 +92,7 @@ const items: Item[] = [
   {
     slug: 'kuhinjske-mjere', name: 'Kuhinjske mjere', cat: 'Kalkulatori', calc: 'mjere', icon: 'puzzle',
     desc: 'Šolje, kašike i kašičice u grame i mililitre za pet najčešćih namirnica.',
-    intro: 'Stari recepti kažu šolja brašna ili kašika ulja i pretpostavljaju da znate koliko je to. Ovdje je prevod u grame i mililitre za brašno, šećer, ulje, mlijeko i rižu. Brojke su okvirne: brašno iz vreće i prosijano nisu iste težine, a nikom šolja nije jednaka.',
+    intro: 'Stari recepti kažu šolja brašna ili kašika ulja i pretpostavljaju da znate koliko je to. Ovdje je prevod u grame i mililitre za brašno, šećer, ulje, mlijeko i rižu. Brojke su okvirne: brašno iz vreće i prosijano nisu iste težine, a ni šolje nisu svima iste.',
     facts: [['Šolja', '250 ml'], ['Kašika', '15 ml'], ['Kašičica', '5 ml'], ['Brašno', '53 g u 100 ml'], ['Šećer', '85 g u 100 ml']],
     sections: how(
       'Mjeru pomnožite njenom zapreminom: šolja je 250 ml, kašika 15, kašičica 5.',
@@ -103,7 +103,7 @@ const items: Item[] = [
       table('Šta stane u jednu mjeru', ['Namirnica', 'Šolja', 'Kašika', 'Kašičica'], (Object.keys(STUFF) as StuffKey[]).map((s) => [STUFF[s].name, ...(['solja', 'kasika', 'kasicica'] as const).map((k) => fmt(measure(1, k, s).g, 0) + ' g')]),
         'Šolja od 250 ml je veća od obične šoljice za čaj, pa pazite koju vaš recept ima na umu.'),
       faq('Pitanja', [
-        ['Zašto brašna stane manje nego šećera?', 'Brašno je lakše i prozračnije. Isti volumen šećera ima gotovo dvostruko veću težinu.'],
+        ['Zašto brašna stane manje nego šećera?', 'Brašno je lakše i prozračnije. Isti volumen šećera ima oko šezdeset posto veću težinu.'],
         ['Je li kašika sa brijegom ista kao ravna?', 'Nije. Kašika sa brijegom drži otprilike dvostruko više. Ovdje računamo ravnu.'],
         ['Mogu li vjerovati ovoj tabeli za kolače?', 'Za kolače je bolja vaga, jer se oni vole zamjeriti. Za čorbu, palačinke i kuhanu rižu mjere su sasvim dovoljne.'],
       ]),
@@ -135,7 +135,7 @@ const items: Item[] = [
       'Sama kamata, onako kako se obračunava kroz otplatu.',
     ] }],
     blocks: [
-      text('Prosta slika', 'Zamislite da posudite 10.000 KM po šest posto, a banka odmah zadrži 200 KM na ime obrade. U ruke dobijete 9.800, a vraćate kao da ste dobili 10.000. Vi plaćate više nego što piše uz kamatu, i efektivna kamatna stopa pokazuje koliko više.', 'Efektivna je uvijek jednaka nominalnoj ili veća od nje. Što su veći troškovi i što je kraći rok, to je razlika veća, jer se isti troškovi raspoređuju na manje mjeseci.'),
+      text('Primjer', 'Zamislite da posudite 10.000 KM po šest posto, a banka odmah zadrži 200 KM na ime obrade. U ruke dobijete 9.800, a vraćate kao da ste dobili 10.000. Vi plaćate više nego što piše uz kamatu, i efektivna kamatna stopa pokazuje koliko više.', 'Efektivna je uvijek jednaka nominalnoj ili veća od nje. Što su veći troškovi i što je kraći rok, to je razlika veća, jer se isti troškovi raspoređuju na manje mjeseci.'),
       faq('Kako je koristiti', [
         ['Koju brojku porediti kad uzimam kredit?', 'Efektivnu. Banke je obično navode u ponudi, i na njoj se vidi stvarna cijena. Dvije banke sa istom nominalnom kamatom mogu imati dosta različitu efektivnu.'],
         ['Zašto kalkulator ovdje ne računa efektivnu?', 'Jer za nju treba znati sve troškove iz konkretne ponude. Ovaj kalkulator pokazuje ratu na osnovu nominalne kamate, a ostalo pročitajte iz ugovora.'],
@@ -162,22 +162,22 @@ const items: Item[] = [
   },
   {
     slug: 'kako-radi-popust', name: 'Kako radi popust i zašto 30 + 10 nije 40', cat: 'Objašnjenja', icon: 'puzzle', by: 'Selma D.', date: '3. 6. 2025.',
-    desc: 'Tri zamke sa postocima koje se vide svake sezone sniženja.',
-    intro: 'Kad se u izlogu pojave dva popusta, prvi instinkt je da ih saberemo. Račun ne ide tako, i razlika na većim iznosima je vidljiva.',
+    desc: 'Šta se sve dešava s postocima kad počnu sniženja.',
+    intro: 'Kad se u izlogu pojave dva popusta, prvi instinkt je da ih saberemo. Račun ne ide tako, a na većim iznosima se razlika vidi.',
     facts: [['Zamka 1', 'dva popusta se ne sabiraju'], ['Zamka 2', 'postotak raste i pada različito']],
-    sections: [{ title: 'Tri primjera', ordered: false, items: [
+    sections: [{ title: 'Primjeri', ordered: false, items: [
       'Jakna košta 200 KM. Popust 30 posto je 140 KM. Još 10 posto na to je 126 KM. Ukupan popust je 37 posto, ne 40.',
       'Cijena je narasla za 25 posto sa 80 na 100 KM. Da se vrati na 80, mora pasti 20 posto, ne 25.',
       'Popust kaže do 50 posto. To znači da je samo na pojedinim artiklima toliko, a na većini je manje.',
     ] }],
     blocks: [
-      text('Jednostavno pravilo', 'Svaki popust računa se na cijenu koja je trenutno na etiketi. Ako postoji drugi popust, on dolazi poslije prvog, a ne zajedno s njim. Kad ste u nedoumici, uzmite kalkulator iznad i izračunajte svaki korak posebno.'),
+      text('Pravilo', 'Svaki popust računa se na cijenu koja je trenutno na etiketi. Ako postoji drugi popust, on dolazi poslije prvog, a ne zajedno s njim. Kad ste u nedoumici, uzmite kalkulator iznad i izračunajte svaki korak posebno.'),
     ],
   },
   {
     slug: 'sta-je-kasika-u-kuhinji', name: 'Šta je kašika, a šta šolja', cat: 'Objašnjenja', icon: 'puzzle', by: 'Admir K.', date: '14. 1. 2025.',
     desc: 'Zašto isti recept kod tetke i u knjizi ne ispadne isti.',
-    intro: 'Šolja iz stare knjige recepata i šolja iz vašeg ormarića nisu iste veličine. Isto vrijedi za kašiku, a kod kašičice nije bolje. Pogledajmo odakle razlike dolaze.',
+    intro: 'Šolja iz stare knjige recepata i šolja iz vašeg ormarića nisu iste veličine. Isto vrijedi za kašiku, a kod kašičice nije bolje. Evo odakle razlike.',
     facts: [['Šolja ovdje', '250 ml'], ['Kašika ovdje', '15 ml'], ['Kašičica ovdje', '5 ml']],
     sections: [{ title: 'Odakle razlike', ordered: false, items: [
       'Šolja za kafu drži oko 100 ml, šolja za čaj 200 do 300 ml.',
@@ -203,7 +203,7 @@ export const calculator: Cover = {
   ],
   pages: [
     { slug: 'napomena-o-racunima', title: 'Napomena o računima', blocks: [
-      text('Šta ovdje dobijete', 'Kalkulatori daju okvirnu računicu. Banke, prodavnice i knjigovođe mogu zaokruživati drugačije ili imati dodatne troškove koje ovdje ne poznajemo.', 'Prije potpisa ugovora ili kupovine veće stvari provjerite iznos sa onim koji vam daju na šalteru.'),
+      text('Okvirni iznosi', 'Kalkulatori daju okvirnu računicu. Banke, prodavnice i knjigovođe mogu zaokruživati drugačije ili imati dodatne troškove koje ovdje ne poznajemo.', 'Prije potpisa ugovora ili kupovine veće stvari provjerite iznos sa onim koji vam daju na šalteru.'),
     ] },
     { slug: 'privatnost-i-kolacici', title: 'Privatnost i kolačići', blocks: [
       text('Šta pamtimo', 'Brojke koje upišete ostaju u vašem pregledniku i ne šaljemo ih nikome. Ne tražimo nalog i ne pravimo profil posjetioca.'),
@@ -211,12 +211,12 @@ export const calculator: Cover = {
   ],
   catText: {
     Kalkulatori: 'Pet kalkulatora za račune koji se pojave u kući: marke i euro, PDV, popusti, kredit i kuhinjske mjere. Za svaki je napisano kako se računa, uz tabelu primjera i nekoliko pitanja koja nam stalno stižu.',
-    Objašnjenja: 'Kratki tekstovi o onome što stoji iza brojki: PDV, kamate, kurs i popusti. Pišemo ih jednostavno, onako kako bismo ih objasnili komšiji preko ograde.',
+    Objašnjenja: 'Kratki tekstovi o onome što stoji iza brojki: PDV, kamate, kurs i popusti. Pišemo ih onako kako bismo ih objasnili komšiji.',
   },
   about: { title: 'O nama', text: [
-    'Računaj je mala stranica s kalkulatorima za svakodnevne račune: marke u eure, PDV, popust, kredit i kuhinjske mjere. Bez prijave i bez reklama, samo upišete broj i dobijete odgovor.',
+    'Računaj je mala stranica s kalkulatorima za svakodnevne račune: marke u eure, PDV, popust, kredit i kuhinjske mjere. Nema prijave ni reklama: upišete broj i dobijete odgovor.',
     'Počelo je tako što nam je rođak stalno slao poruke pitanjem koliko je 117 KM bez PDV-a. Prvo smo mu napravili tabelicu, zatim jednu stranicu, a poslije su se javili i drugi sa svojim računima.',
-    'Svaki kalkulator ima opis kako se računa, jer smatramo da je bolje znati odakle broj dolazi nego mu slijepo vjerovati. Uz to dodajemo i primjere, pa možete provjeriti da li se slažemo s vama.',
+    'Uz svaki kalkulator piše kako se računa, jer je bolje znati odakle broj dolazi nego mu vjerovati naslijepo. Tu su i primjeri, pa možete provjeriti da li se slažemo s vama.',
     'Nismo banka ni knjigovodstvo. Brojke su okvirne, a konačni iznos uvijek je onaj koji piše u ugovoru ili na računu.',
   ] },
   footer: '© 2026 Računaj. Sva prava zadržana.',

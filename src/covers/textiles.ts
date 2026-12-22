@@ -46,7 +46,7 @@ const items: Item[] = [
     blocks: [
       table('Koji čaršaf za koji madrac', ['Madrac', 'Čaršaf', 'Visina madraca'], [['90×200 cm', '90×200 cm', 'do 25 cm'], ['140×200 cm', '140×200 cm', 'do 25 cm'], ['160×200 cm', '160×200 cm', 'do 25 cm'], ['180×200 cm', '180×200 cm', 'do 25 cm']], 'Za madrace dublje od 25 cm šijemo po mjeri, doplata 10 KM.'),
       text('Zašto guma po cijelom obimu',
-        'Čaršaf s gumom samo u uglovima izgleda isto kad ga stavite, ali nakon mjesec dana počne se skupljati prema sredini. Guma po cijelom rubu drži čaršaf zategnut s svih strana. Malo je skuplji za šivenje i zato ga je u prodavnicama teže naći.'),
+        'Čaršaf s gumom samo u uglovima izgleda isto kad ga stavite, ali nakon mjesec dana počne se skupljati prema sredini. Guma po cijelom rubu drži čaršaf zategnut sa svih strana. Malo je skuplji za šivenje i zato ga je u prodavnicama teže naći.'),
     ] }),
 
   item({ slug: 'jorgan', img: 'textiles-jorgan', name: 'Jorgan, punjenje od šupljeg vlakna', cat: 'Posteljina', price: 59, desc: 'Pamučna navlaka, dvije debljine za ljeto i zimu.',
@@ -80,7 +80,7 @@ const items: Item[] = [
     sections: [{ title: 'Prvo pranje', items: ['operite prije prve upotrebe, bez omekšivača', 'bijele perite odvojeno od drugih boja', 'omekšivač prevlači vlakna masnim slojem, pa peškir manje upija'] }],
     blocks: [
       text('Zašto ne smije omekšivač',
-        'Omekšivač daje miris i trenutni osjećaj mekoće, a pravi film na vlaknima. Peškir koji je oprao s omekšivačem upija sporije, pa vas obriše vlažnijeg nego što ste ušli. Ako želite mekši peškir, sušite ga u sušilici na niskoj temperaturi s dvije teniske loptice.'),
+        'Omekšivač daje miris i trenutni osjećaj mekoće, a pravi film na vlaknima. Peškir koji se pere s omekšivačem upija sporije, pa vas slabije obriše. Ako želite mekši peškir, sušite ga u sušilici na niskoj temperaturi s dvije teniske loptice.'),
       faq('Pitanja s kase', [['Mogu li se vezati inicijali?', 'Možemo, uz doplatu od 8 KM po peškiru. Vezemo u kućnoj radionici, rok je sedam dana.'], ['Je li set dobar za poklon?', 'Pakujemo ga u papir i vezicu, bez doplate.'], ['Kupujete li ih i pojedinačno?', 'Da, svaki komad možete uzeti posebno, ali je set jeftiniji za 6 KM.']]),
     ] }),
 
@@ -115,18 +115,18 @@ const items: Item[] = [
     blocks: [
       table('Veličina stolnjaka po stolu', ['Sto', 'Stolnjak', 'Za koliko osoba'], [['80×80 cm', '130×170 cm', '4'], ['90×140 cm', '130×170 cm', '6'], ['90×180 cm', '140×220 cm', '8'], ['100×220 cm', '140×260 cm', '10']]),
       text('Pegla ili ne',
-        'Karo stolnjak lijepo izgleda i malo nepeglan, tako se i nosi. Ako ga ipak želite ravnog, peglajte dok je vlažan i s lijeve strane. Lan koji je potpuno suh uzima pegla teško.'),
+        'Karo stolnjak lijepo izgleda i malo nepeglan, tako se i nosi. Ako ga ipak želite ravnog, peglajte dok je vlažan i s lijeve strane. Potpuno suh lan se teško pegla.'),
       faq('Pitanja s kase', [['Hoće li izblijediti?', 'Pruge su tkane od obojene niti, pa ne blijede kao štampa.'], ['Ima li ga u drugoj boji?', 'Crveno-bijeli ima u malim količinama, pitajte u radnji.']]),
     ] }),
 
   item({ slug: 'okrugli-stolnjak', img: 'textiles-okrugli', name: 'Okrugli stolnjak, lan s prugom', cat: 'Kuhinja i stol', price: 58, desc: 'Lan, bijeli s tankim plavim prugama.',
     options: dim(['Promjer 160 cm'], ['Promjer 180 cm', 12], ['Promjer 220 cm', 26]),
-    intro: 'Bijeli lan s tankim plavim prugama za okrugle stolove, onaj za baštu ili dnevni boravak. Okrugli stolnjak je teže naći nego pravougaoni, pa ga mnogi kod nas traže godinama. Rub je ručno zašiven.',
+    intro: 'Bijeli lan s tankim plavim prugama za okrugle stolove, onaj za baštu ili dnevni boravak. Okrugli stolnjak je teže naći nego pravougaoni, pa ga mnogi traže kod nas. Rub je ručno zašiven.',
     facts: [['Materijal', '100% lan'], ['Gramaža', '170 g/m²'], ['Rub', 'ručno zašiven'], ['Pranje', 'do 60 °C, naopačke'], ['Šifra', 'KS-310']],
     sections: [{ title: 'Koji promjer za koji sto', items: ['sto 90 cm: promjer 160 cm', 'sto 110 cm: promjer 180 cm', 'sto 140 cm: promjer 220 cm'] }],
     blocks: [
       text('O lanu',
-        'Lan se mnogo gužva i tako treba da izgleda. Na okruglom stolu nabori padaju u krug i dobije se meka linija. Poslije svakog pranja mekši je nego prije, a za peglu nije potreban ako ga skinete dok je vlažan.',
+        'Lan se mnogo gužva i tako treba da izgleda. Na okruglom stolu nabori padaju u krug i dobije se meka linija. Poslije svakog pranja mekši je nego prije, a pegla ne treba ako ga skinete s užeta dok je vlažan.',
         'Prvi put će mirisati po biljci. To je prirodno vlakno i miris nestane poslije dva pranja.'),
       faq('Pitanja s kase', [['Može li stajati vani?', 'Može na natkrivenom stolu. Direktno sunce izbijeli prugu za nekoliko ljeta.'], ['Skuplja li se?', 'Lan se skupi do tri posto, naše mjere to već računaju.'], ['Može li se šiti po mjeri?', 'Može, za promjer koji ne postoji u ponudi, uz doplatu od 15 KM.']]),
     ] }),
@@ -145,7 +145,7 @@ const items: Item[] = [
 
   item({ slug: 'milje-s-resama', img: 'textiles-milje', name: 'Milje s resama i vezom', cat: 'Kuhinja i stol', price: 24, desc: 'Ručni vez cvijeća, rese po rubu.',
     options: dim(['40×40 cm'], ['60×60 cm', 8], ['80×80 cm', 20]),
-    intro: 'Mali ukrasni stolnjak za sredinu stola, za komodu ili za televizor, kako se nekad stavljalo. Vezeni cvjetovi i rese po rubu. Vezu ih jedna žena iz sela kod Zenice, po šest do osam komada mjesečno.',
+    intro: 'Mali ukrasni stolnjak za sredinu stola, za komodu ili za televizor, kako se nekad stavljalo. Vezeni cvjetovi i rese po rubu. Veze ih jedna žena iz sela kod Zenice, po šest do osam komada mjesečno.',
     facts: [['Materijal', 'pamuk, vez konac'], ['Vez', 'ručni, križić i lančić'], ['Rese', '4 cm'], ['Pranje', 'ručno, do 30 °C'], ['Porijeklo', 'BiH'], ['Šifra', 'KS-320']],
     sections: [{ title: 'Njega', items: ['perite ručno u mlakoj vodi', 'ne cijedite rukama, stisnite u peškir', 'peglajte s naličja preko mokre krpe'] }],
     blocks: [
@@ -194,13 +194,13 @@ const items: Item[] = [
 
   item({ slug: 'deka-flis', img: 'textiles-flis', name: 'Deka od flisa, tirkizna', cat: 'Deke i jastuci', price: 24, desc: 'Meka i lagana, suši se za sat vremena.',
     options: dim(['130×170 cm'], ['150×200 cm', 9], ['180×220 cm', 16]),
-    intro: 'Flis deka koja se nosi na sofu, u auto ili na izlet. Lagana je, mekana, i suši se brže nego što ste je oprali. Ne treba joj peglanje ni posebna njega.',
+    intro: 'Flis deka koja se nosi na sofu, u auto ili na izlet. Lagana je, mekana, i suši se vrlo brzo. Ne treba joj peglanje ni posebna njega.',
     facts: [['Materijal', '100% poliester, flis'], ['Gramaža', '280 g/m²'], ['Rub', 'obrubljen'], ['Pranje', 'do 40 °C'], ['Šifra', 'DK-501']],
     sections: [{ title: 'Njega', items: ['perite do 40 °C', 'ne sušite na radijatoru', 'ne peglajte, flis se topi'] }],
     blocks: [
-      text('Iskreno o flisu',
+      text('Flis i spavanje',
         'Flis je sintetika i ne diše kao vuna ili pamuk. Za sofu, izlet i zimsko popodne je odličan, ali kao jedina deka za spavanje preko noći će vas znojiti. Kupci koji je uzmu za spavanje često je vrate za pamučnu.',
-        'Poslije nekoliko pranja ispuste se dlačice i deka postane malo tanja. Zato je jeftina.'),
+        'Poslije nekoliko pranja ispusti dlačice i postane malo tanja. Zato je jeftina.'),
       faq('Pitanja s kase', [['Naelektrizira li se?', 'Malo, zimi. Pomaže omekšivač u zadnjem ispiranju.'], ['Je li dovoljno topla?', 'Za sofu da. Za spavanje u hladnoj sobi uzmite jorgan.']]),
     ] }),
 
@@ -258,10 +258,10 @@ export const textiles: Cover = {
   about: { title: 'O nama', text: [
     'Platno je mala radnja kućnog tekstila u Zenici, u Maršala Tita. Prodajemo posteljinu, peškire, stolnjake, jastuke i deke od pamuka i lana, a dio toga šije se u BiH. Zavjese šijemo po mjeri.',
     'Počeli smo 2017. s dva stola i s onim što je žena iz sela kod Zenice donosila iz svoje radionice: stolnjacima i milje. Prvi mjesec prodali smo petnaest komada, a deset od toga kupili su rođaci. Posteljinu i peškire dodali smo godinu kasnije jer su ljudi stalno pitali.',
-    'Pamuk dolazi iz Turske i Portugala, lan iz Litvanije i Poljske. Mi ga ne pretvaramo u nešto što nije. Tamo gdje je komad šiven ili tkan u BiH pišemo to na njegovoj stranici, a gdje nije, pišemo odakle stiže.',
+    'Pamuk dolazi iz Turske i Portugala, lan iz Litvanije i Poljske. Tamo gdje je komad šiven ili tkan u BiH pišemo to na njegovoj stranici, a gdje nije, pišemo odakle stiže.',
     'U radnji nas je troje, a za praznike dođe i sestra da uskoči. Svaki komad prije nego što ga uvrstimo operemo jednom kod kuće, pa znamo šta se dogodi s bojom i s dimenzijama. Dvaput smo izbacili model koji se na prvom pranju skupio šest posto.',
     'Ako vam nešto ne odgovara, vratite u roku od 14 dana. Ako se negdje pogriješi s mjerom, javite se u radnju, pa ćemo to riješiti.',
   ] },
-  shop: { add: 'Dodaj u korpu', added: 'Dodano u korpu', closed: 'Online narudžbe su trenutno pauzirane, dođite u radnju u Maršala Tita 52 ili navratite poslije podne. Hvala na strpljenju.', done: 'Narudžba je primljena.' },
+  shop: { add: 'Dodaj u korpu', added: 'Dodano u korpu', closed: 'Online narudžbe su trenutno pauzirane, svratite u radnju u Maršala Tita 52. Hvala na strpljenju.', done: 'Narudžba je primljena.' },
   footer: '© 2026 Platno, Zenica. Cijene su u KM, s PDV-om.',
 }

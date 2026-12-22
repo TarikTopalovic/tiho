@@ -71,7 +71,7 @@ test.describe('silent SOS', () => {
     await setupSos(page, to)
     await page.getByRole('button', { name: /Izlaz/ }).click()
     await visit(page, '/proizvod/poklon-bon/')
-    await page.getByRole('button', { name: 'Dodaj u korpu' }).click()
+    await page.getByRole('button', { name: 'Dodaj u korpu', exact: true }).click() // the page's own button; the products under it have their names in theirs
     await page.getByRole('link', { name: /^Korpa/ }).click()
     await page.getByRole('button', { name: 'Naruči', exact: true }).click()
     await expect(page.getByText('Narudžba je primljena.')).toBeVisible()

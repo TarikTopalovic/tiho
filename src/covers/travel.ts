@@ -9,12 +9,12 @@ export const travel: Cover = {
   items: [
     {
       slug: 'kravice', img: 'travel-kravice', name: 'Kravice na Trebižatu', cat: 'Priroda', meta: '6 min čitanja', by: 'Adnan S.', date: '9. 12. 2026.',
-      desc: 'Vodopad u obliku potkovice, hladna voda i jedan dan bez žurbe.',
+      desc: 'Vodopad u obliku potkovice i jedan dan bez žurbe.',
       intro: 'Kravice su vodopad na rijeci Trebižat, desetak kilometara od Ljubuškog i nešto manje od sata vožnje od Mostara. Visoke su oko 25 metara, a široke oko 120, pa se dobro vide i s ograde i s jezera ispod. Najbolje ih je obići ljeti, kad se može kupati, ali i u proljeće, kad je vode najviše.',
       facts: [['Rijeka', 'Trebižat'], ['Visina', 'oko 25 m'], ['Širina', 'oko 120 m'], ['Najbliži grad', 'Ljubuški'], ['Ulaznica i parking', 'provjerite prije polaska'], ['Radno vrijeme', 'provjerite prije polaska']],
       sections: [
         { title: 'Šta nam je trebalo', items: ['kupaći i peškir, ali i patike za kamenje (voda je hladna, a dno klizavo)', 'vodootporna torba za telefon i dokumente', 'voda i nešto za jelo, iako uz jezero ima ugostiteljskih objekata', 'sunčane naočale i kapa, jer hlada ima samo uz šumu'] },
-        { title: 'Kako smo se rasporedili', ordered: true, items: [
+        { title: 'Kako smo se rasporedili', items: [
           'Stigli smo prije devet, dok nije bilo gužve na stazi i dok je jezero mirno.',
           'Prvo smo se spustili stazom do vode i obišli vodopad sa strane.',
           'Pred podne smo se kupali u plićaku ispod vodopada.',
@@ -37,12 +37,12 @@ export const travel: Cover = {
     },
     {
       slug: 'una-strbacki-buk', img: 'travel-una', name: 'Una kod Bihaća i Štrbački buk', cat: 'Priroda', meta: '7 min čitanja', by: 'Lejla M.', date: '21. 11. 2026.',
-      desc: 'Najveći slap u nacionalnom parku, uz drvene staze i staru stanicu.',
-      intro: 'Nacionalni park Una osnovan je 2008. godine i prostire se uz rijeku Unu, poznatu po bistroj vodi. Štrbački buk je najpoznatiji slap, visok oko 24 metra, južno od Bihaća, na putu prema Martin Brodu. Voda je izuzetno bistra, a boja ovisi o dobu godine i svjetlu.',
+      desc: 'Slap u nacionalnom parku, drvene staze i stara željeznička stanica.',
+      intro: 'Nacionalni park Una osnovan je 2008. godine i prostire se uz rijeku Unu, poznatu po bistroj vodi. Štrbački buk je najpoznatiji slap, visok oko 24 metra, južno od Bihaća, na putu prema Martin Brodu. Voda je veoma bistra i mijenja boju s godišnjim dobom i svjetlom.',
       facts: [['Park', 'Nacionalni park Una'], ['Osnovan', '2008. godine'], ['Štrbački buk', 'oko 24 m'], ['Grad', 'Bihać'], ['Ulaznica', 'provjerite prije polaska'], ['Radno vrijeme', 'provjerite prije polaska']],
       sections: [
         { title: 'Šta obići', items: ['Štrbački buk i drvene staze oko njega', 'staru željezničku stanicu kod slapa', 'Martin Brod i Veliki buk, ako imate cijeli dan', 'obalu Une u Bihaću, za mirnu šetnju'] },
-        { title: 'Naš raspored', ordered: true, items: [
+        { title: 'Naš raspored', items: [
           'Ujutro smo u Bihaću popili kafu i prošetali uz rijeku.',
           'Do Štrbačkog buka smo stigli prije podne, kad je svjetlo na slapu najljepše.',
           'Obišli smo staze uz slap i nekoliko vidikovaca.',
@@ -86,7 +86,7 @@ export const travel: Cover = {
       intro: 'Konjic je poznat po starom kamenom mostu na Neretvi iz 1682. godine, obnavljanom nakon Drugog svjetskog rata, i po drvorezbarstvu. Do Boračkog jezera ima oko dvadesetak kilometara vožnje. Jezero je ledničkog porijekla, okruženo šumom, s plićakom uz obalu koji djeca vole.',
       facts: [['Rijeka', 'Neretva'], ['Stari most', 'iz 1682. godine'], ['Boračko jezero', 'ledničko jezero, oko 20 km od Konjica'], ['Zanat', 'konjičko drvorezbarstvo'], ['Parking i ulaz', 'provjerite prije polaska']],
       sections: [
-        { title: 'Plan za porodicu', ordered: true, items: [
+        { title: 'Plan za porodicu', items: [
           'Ujutro prošetajte čaršijom i pređite stari most.',
           'Do jezera krenite prije podne, da nađete mjesto uz obalu.',
           'Poslije kupanja prošetajte do kraja obale, gdje je mirnije.',
@@ -108,12 +108,12 @@ export const travel: Cover = {
     },
     {
       slug: 'lukomir-na-bjelasnici', img: 'travel-lukomir', name: 'Lukomir na Bjelašnici', cat: 'Planine', meta: '7 min čitanja', by: 'Dario P.', date: '2. 8. 2026.',
-      desc: 'Najviše selo u zemlji, kamene kuće i kanjon Rakitnice.',
+      desc: 'Selo na 1.500 metara, kamene kuće i kanjon Rakitnice.',
       intro: 'Lukomir je selo na oko 1.500 metara nadmorske visine, iznad kanjona Rakitnice, na Bjelašnici. Kuće su od kamena, s krovovima od drvene šindre, a vidik se otvara tek kad izađete iz zadnje krivine. Mi smo išli u avgustu, kad je selo najživlje, a zimi je često teško dostupno.',
       facts: [['Planina', 'Bjelašnica'], ['Visina', 'oko 1.500 m'], ['Opština', 'Konjic'], ['Zadnji dio puta', 'makadam, provjerite stanje'], ['Smještaj i hrana', 'provjerite prije polaska']],
       sections: [
         { title: 'Šta ponijeti', items: ['planinarske cipele ili čvrste patike', 'vodu, jer u selu ne možete računati na prodavnicu', 'jaknu, čak i u avgustu', 'kartu ili preuzetu stazu, jer signal nije pouzdan'] },
-        { title: 'Šta smo radili', ordered: true, items: [
+        { title: 'Šta smo radili', items: [
           'Vozili smo se do sela i parkirali na ulazu.',
           'Prošli smo između kuća i izašli na rub kanjona.',
           'Sjeli smo na travu i odmarali pola sata uz pogled.',
@@ -136,7 +136,7 @@ export const travel: Cover = {
       facts: [['Planina', 'Vranica'], ['Visina', 'oko 1.600 m'], ['Polazište', 'Fojnica'], ['Pristup', 'makadam, pažljivo'], ['Sezona', 'ljeto, do prvog snijega'], ['Noćenje i kampovanje', 'provjerite prije polaska']],
       sections: [
         { title: 'Šta ponijeti', items: ['jakna i kapa, jer je i ljeti hladno', 'planinarske cipele, ako se planira hodanje oko jezera', 'dovoljno vode i hrane', 'vreća za smeće, jer tamo nema kontejnera'] },
-        { title: 'Plan dana', ordered: true, items: [
+        { title: 'Plan dana', items: [
           'Iz Fojnice smo krenuli rano, prije devet.',
           'Vožnja makadamom nam je trajala duže nego što je pokazivala mapa.',
           'Na jezeru smo sjeli uz obalu i prošetali oko njega.',
@@ -158,7 +158,7 @@ export const travel: Cover = {
       facts: [['Sjedište vezira', '1699. do 1850.'], ['Poznata ličnost', 'Ivo Andrić, rođen u Travniku'], ['Stari grad', 'tvrđava iznad čaršije'], ['Izvor', 'Plava voda'], ['Muzeji i ulaz', 'provjerite prije polaska']],
       sections: [
         { title: 'Šta obići', items: ['Stari grad i vidik na dolinu', 'Šarenu džamiju i čaršiju', 'rodnu kuću Ive Andrića', 'Plavu vodu, izvor i restorane uz vodu'] },
-        { title: 'Naš raspored', ordered: true, items: [
+        { title: 'Naš raspored', items: [
           'Parkirali smo kod čaršije i prošli pješice do Starog grada.',
           'Spustili smo se do Plave vode i ručali uz izvor.',
           'Poslije ručka smo obišli rodnu kuću, a zatim nastavili prema Jajcu.',
@@ -179,7 +179,7 @@ export const travel: Cover = {
       intro: 'Trebević se diže iznad Sarajeva do oko 1.627 metara. Žičara je 2018. ponovo počela voziti, pa je planina opet na dohvat ruke. Gore je šuma, nekoliko staza i ostaci olimpijske bob-staze iz 1984. godine, danas prekrivene grafitima.',
       facts: [['Visina vrha', 'oko 1.627 m'], ['Žičara', 'ponovo radi od 2018.'], ['Olimpijska staza', 'iz 1984. godine'], ['Cijena karte i vozni red', 'provjerite prije polaska'], ['Polazište', 'Bistrik, Sarajevo']],
       sections: [
-        { title: 'Plan', ordered: true, items: [
+        { title: 'Plan', items: [
           'Žičarom iz Bistrika do gornje stanice, bez parkiranja u užem centru.',
           'Odatle šetnja po šumskoj stazi, bez velikog uspona.',
           'Obilazak bob-staze, uz oprez zbog oštećenog betona.',
@@ -230,7 +230,7 @@ export const travel: Cover = {
       intro: 'Jajce je grad u kojem se rijeka Pliva uliva u Vrbas preko vodopada visokog oko 17 metara, usred grada. Bio je sjedište posljednjih bosanskih kraljeva, a 1943. u njemu je održano drugo zasjedanje AVNOJ-a. Za djecu je dobro jer se sve vidi na malom prostoru: vodopad, tvrđava, katakombe i, nekoliko kilometara dalje, jezera s drvenim mlinovima.',
       facts: [['Vodopad Pliva', 'oko 17 m'], ['Od Banje Luke', 'oko 70 km'], ['Plivska jezera', 'nekoliko kilometara od grada'], ['Katakombe i muzej', 'provjerite prije polaska'], ['Ulaz u tvrđavu', 'provjerite prije polaska']],
       sections: [
-        { title: 'Šta smo radili s djecom', ordered: true, items: [
+        { title: 'Šta smo radili s djecom', items: [
           'Počeli smo vodopadom, koji se vidi sa mosta i sa donje terase.',
           'Popeli smo se do tvrđave i obišli zidine.',
           'Katakombe su im bile najzanimljivije, jer su mračne i hladne.',

@@ -24,7 +24,7 @@ const items: Item[] = [
     tip: 'Ako buket nosite kolima po hladnom, ostavite ga u papiru i ne stavljajte ga na zadnju policu.' }),
   item({ slug: 'buket-mjesovitih-ruza', img: 'florist-ruzemix', name: 'Buket mješovitih ruža', cat: 'Buketi', price: 55, old: 65, badge: '−15%', desc: 'Crvene, žute i bijele ruže u prozirnom papiru.',
     options: size(['9 ruža'], ['15 ruža', 25]),
-    intro: 'Za one koji ne znaju koju boju bi izabrali pa uzmu sve. U buket od devet ruža idu tri crvene, tri žute i tri bijele, a između njih zelenilo. Papir je prozirni sa sitnim uzorkom i uvijek se može zamijeniti smeđim ako vam smeta šara.',
+    intro: 'Za one koji ne znaju koju boju da izaberu pa uzmu sve. U buket od devet ruža idu tri crvene, tri žute i tri bijele, a između njih zelenilo. Papir je prozirni sa sitnim uzorkom i uvijek se može zamijeniti smeđim ako vam smeta šara.',
     facts: [['Boje', 'crvena, žuta, bijela'], ['Dužina stabljike', 'oko 40 cm'], ['Papir', 'prozirni, s uzorkom'], ['Trajanje u vazi', '5–8 dana'], ['Kartica', 'uz svaki buket']],
     sections: [{ title: 'Šta znače boje', items: ['Crvena se daje onima kojima nešto želite reći bez riječi.', 'Žuta je za rođendane i za one koje volite kao prijatelje.', 'Bijela ide uz čestitke, a i uz izvinjenja.'] }],
     blocks: [
@@ -43,7 +43,7 @@ const items: Item[] = [
     ] }),
   item({ slug: 'buket-tulipana', img: 'florist-tulipani', name: 'Buket tulipana', cat: 'Buketi', price: 40, desc: 'Bijeli i žuti tulipani, od januara do aprila.',
     options: size(['10 tulipana'], ['20 tulipana', 25], ['30 tulipana', 45]),
-    intro: 'Tulipani su cvijeće za zimu koja se predugo vuče. Stižu nam u januaru iz Holandije i drže se do kraja aprila, a poslije toga ih nema. Vežemo ih tijesno, jer se u vazi sami raširi i padnu na sve strane, što i jeste njihova draž.',
+    intro: 'Tulipani su cvijeće za zimu koja se predugo vuče. Stižu nam u januaru iz Holandije i drže se do kraja aprila, a poslije toga ih nema. Vežemo ih tijesno, jer se u vazi sami rašire i padnu na sve strane, a to im je i draž.',
     facts: [['Boje', 'bijela, žuta, ružičasta'], ['Dužina stabljike', '35–40 cm'], ['Sezona', 'januar–april'], ['Trajanje u vazi', '5–7 dana'], ['Pakovanje', 'papir, bez celofana']],
     sections: [{ title: 'Kako ih držati', items: ['Voda treba biti hladna i plitka, do pola vaze.', 'Tulipani rastu i u vazi, pa ih podrežite svaki dan po centimetar.', 'Ne stavljajte ih uz narcise, njihov sok ih brzo uništi.'] }],
     blocks: [
@@ -53,16 +53,16 @@ const items: Item[] = [
     ] }),
   item({ slug: 'buket-suncokreta', img: 'florist-suncokret', name: 'Buket suncokreta', cat: 'Buketi', price: 38, desc: 'Suncokreti u prozirnom papiru, od jula do septembra.',
     options: size(['3 suncokreta'], ['5 suncokreta', 12], ['7 suncokreta', 24]),
-    intro: 'Suncokret kupujemo od jednog proizvođača iz Posavine, i to samo u sezoni, od jula do septembra. Glave su široke i teške pa ih vežemo uz stabljiku, a ne uvis, jer bi inače klonule. Uz njih stavimo malo trave ili zelenog lišća.',
+    intro: 'Suncokret kupujemo od jednog proizvođača iz Posavine, i to samo u sezoni, od jula do septembra. Glave su široke i teške, pa ih vežemo nisko da ne klonu. Uz njih stavimo malo trave ili zelenog lišća.',
     facts: [['Glava', '12–16 cm'], ['Dužina stabljike', 'oko 55 cm'], ['Sezona', 'jul–septembar'], ['Papir', 'prozirni'], ['Trajanje u vazi', '7–10 dana']],
     sections: [{ title: 'Njega', items: ['Stabljike su dlakave i brzo ostave tragove u vodi, pa je mijenjajte svaki dan.', 'Listove ispod vode odstranite, truli prvi.', 'Ne stavljajte ih na sunce, hladnije im prija.'] }],
     blocks: [
       table('Veličine', ['Veličina', 'Broj', 'Težina buketa', 'Cijena'], [['Mali', '3', 'oko 400 g', '38 KM'], ['Srednji', '5', 'oko 700 g', '50 KM'], ['Veliki', '7', 'oko 1 kg', '62 KM']]),
-      text('Kome se daje', 'Suncokret je najčešći izbor za rođendane u ljetnim mjesecima, a mnogi ga uzmu i za sebe. Dobro stoji u vazi na prozoru, ali ga treba pomjeriti kad sunce udari direktno. Nakon sedmicu dana suši se i sjemenke se mogu skupiti, ptice ih vole.'),
-      faq('Pitanja', [['Zašto su stabljike dlakave?', 'Takva je biljka. Ako vas bockaju, nosite rukavice dok ih režete.'], ['Ima li polena?', 'Ima. Pri prvom prodavanju obrišemo višak, ali nešto ostane na stolu.']]),
+      text('Kome se daje', 'Suncokret je najčešći izbor za rođendane u ljetnim mjesecima, a mnogi ga uzmu i za sebe. Dobro stoji u vazi na prozoru, ali ga treba pomjeriti kad sunce udari direktno. Poslije sedam dana se osuši, a sjemenke možete skupiti za ptice.'),
+      faq('Pitanja', [['Zašto su stabljike dlakave?', 'Takva je biljka. Ako vas bockaju, nosite rukavice dok ih režete.'], ['Ima li polena?', 'Ima. Pri pakovanju obrišemo višak, ali nešto ostane na stolu.']]),
     ] }),
   item({ slug: 'susena-lavanda', img: 'florist-lavanda', name: 'Svežanj sušene lavande', cat: 'Buketi', price: 25, desc: 'Oko 80 stabljika, vezano jutom.',
-    intro: 'Lavanda koju beremo u junu u Hercegovini i sušimo okrenutu naopako, u hladu, dvije sedmice. Svežanj stoji u vazi bez vode ili se okači na kuku. Miris se zadrži oko godinu dana, a kad oslabi, protrljajte cvjetove među prstima.',
+    intro: 'Lavandu beremo u junu u Hercegovini i sušimo okrenutu naopako, u hladu, dvije sedmice. Svežanj stoji u vazi bez vode ili se okači na kuku. Miris se zadrži oko godinu dana, a kad oslabi, protrljajte cvjetove među prstima.',
     facts: [['Broj stabljika', 'oko 80'], ['Dužina', '35–40 cm'], ['Berba', 'juni'], ['Veza', 'jutena vrpca'], ['Trajanje mirisa', 'oko godinu dana']],
     sections: [{ title: 'Čemu služi', items: ['Stavlja se u ormar među posteljinu, u platnenoj vrećici.', 'Okačena u kuhinji tjera moljce.', 'Stoji u suhoj vazi kao ukras, bez zalijevanja.'] }],
     blocks: [
@@ -85,7 +85,7 @@ const items: Item[] = [
     facts: [['Lonac', '8 ili 11 cm, glineni'], ['Ukupna visina', '10–14 cm'], ['Zalijevanje', 'dvaput mjesečno ljeti'], ['Svjetlo', 'svijetlo, bez podnevnog sunca'], ['Zemlja', 'mješavina za kaktuse']],
     sections: [{ title: 'Pravila', items: ['Zalijevajte tek kad se zemlja potpuno osuši.', 'Zimi ga držite na hladnijem, oko 10 °C, i skoro ga ne zalijevajte.', 'Ne okrećite ga svaki dan prema suncu.'] }],
     blocks: [
-      text('Zašto crvena', 'Boja dolazi iz pigmenta koji nema veze s hlorofilom, pa glavica ne može sama praviti hranu. Sve što joj treba prolazi kroz zeleni kaktus ispod. Kad zeleni dio ostari ili ga zalijete, glavica prva potamni. To je znak da vrijeme za zalijevanje nije bilo dobro.'),
+      text('Zašto crvena', 'Boja dolazi iz pigmenta koji nema veze s hlorofilom, pa glavica ne može sama praviti hranu. Sve što joj treba prolazi kroz zeleni kaktus ispod. Kad zeleni dio ostari ili ga prelijete, glavica prva potamni. Tada znate da ste ga zalijevali previše.'),
       table('Koliko traje', ['Faza', 'Šta se dešava'], [['prvih 6 mjeseci', 'raste lagano'], ['druga godina', 'može izbaciti sitnu djecu uz podnožje'], ['treća do peta', 'glavica počinje bljedjeti'], ['kasnije', 'zeleni dio može dalje sam']], 'Ako glavica propadne, zeleni kaktus može nastaviti živjeti.'),
       faq('Pitanja', [['Bode li?', 'Skoro nikako, ali se treba držati podalje od mačaka.'], ['Cvjeta li?', 'Rijetko, sitni cvjetovi ljeti. Ne očekujte.']]),
     ] }),
@@ -101,7 +101,7 @@ const items: Item[] = [
     ] }),
   item({ slug: 'aranzman-u-kocki', img: 'florist-kocka', name: 'Aranžman u staklenoj kocki', cat: 'Aranžmani', price: 75, desc: 'Suncokreti, ranunkulusi i bijeli cvijet, staklena kocka 12 cm.',
     options: { label: 'Veličina', values: [{ name: 'Standardni' }, { name: 'Veći', add: 25 }] },
-    intro: 'Niski aranžman za stol, jer se preko njega vidi lice onoga ko sjedi nasuprot. Slažemo ga u staklenu kocku, a cvijeće se mijenja zavisno od tjedna. Vaza je uključena u cijenu i ostaje vama.',
+    intro: 'Niski aranžman za stol, jer se preko njega vidi lice onoga ko sjedi nasuprot. Slažemo ga u staklenu kocku, a cvijeće se mijenja iz sedmice u sedmicu. Vaza je uključena u cijenu i ostaje vama.',
     facts: [['Posuda', 'staklena kocka 12 cm'], ['Visina aranžmana', 'oko 30 cm'], ['Sadržaj', 'suncokret, ranunkulus, lizijantus, paprat'], ['Trajanje', '7–10 dana'], ['Podloga', 'cvjetna spužva']],
     sections: [{ title: 'Njega', items: ['Svaki dan dolijte vodu u kocku, spužva je suha za dva dana.', 'Ne stavljajte ga na direktno sunce.', 'Uvelo cvijeće izvadite, ostalo će duže trajati.'] }],
     blocks: [
@@ -110,7 +110,7 @@ const items: Item[] = [
       faq('Pitanja', [['Može li se vratiti kocka?', 'Ne treba. Kocka je vaša.'], ['Šta ako je suncokret sezonski?', 'Zamijenimo ga žutom ružom ili ranunkulusom, a cijena ostaje ista.']]),
     ] }),
   item({ slug: 'aranzman-u-tegli', img: 'florist-tegla', name: 'Aranžman u staklenoj tegli', cat: 'Aranžmani', price: 48, desc: 'Narandžasta dalija, bijele ruže i divlje cvijeće u tegli.',
-    intro: 'Aranžman koji izgleda kao da ste ga sami uzeli iz bašte i stavili u vazu na stepenicama. U staklenoj tegli od litar i po su dalija, bijele ruže, jedna grančica jorgovana i nešto zelenila. Ne traži posebnu njegu, samo vodu.',
+    intro: 'Aranžman koji izgleda kao da ste ga sami uzeli iz bašte i stavili u vazu na stepenicama. U staklenoj tegli od litar i po su dalija, bijele ruže, jedna grančica origana i nešto zelenila. Ne traži posebnu njegu, samo vodu.',
     facts: [['Posuda', 'staklena tegla 1,5 l'], ['Visina', 'oko 45 cm'], ['Sadržaj', 'dalija, ruže, divlje cvijeće'], ['Trajanje', '6–8 dana'], ['Pakovanje', 'kartonska kutija s ručkom']],
     sections: [{ title: 'Kako ga nositi', items: ['Kutiju držite uspravno, ne stavljajte je na sjedalo.', 'Kod kuće stavite aranžman bliže prozoru, ne na sunce.', 'Vodu dolijevajte svaki dan i promijenite je svaka tri dana.'] }],
     blocks: [
@@ -135,7 +135,7 @@ const items: Item[] = [
     sections: [{ title: 'Paljenje', ordered: true, items: ['Prvi put pustite da gori dva sata, da se otopi cijela površina.', 'Stijenj skratite na pola centimetra prije svakog paljenja.', 'Ne palite je duže od četiri sata odjednom.', 'Gasite poklopcem ili gasilicom, ne puhanjem.'] }],
     blocks: [
       table('Mirisi', ['Miris', 'Karakter', 'Za koju prostoriju'], [['eukaliptus', 'svjež, mentolast', 'kupatilo, radni sto'], ['lavanda', 'blag, cvjetni', 'spavaća soba'], ['vanilija', 'topao, sladak', 'dnevni boravak']]),
-      text('Zašto soja', 'Sojin vosak gori sporije od parafinskog i ne daje čađ. Meke je konzistencije pa je teže da se ispravno razlije, i zato se svaka svijeća pravi u ručnim serijama od po dvadesetak komada. Miris je od eteričnih ulja i sintetički dodaci su svedeni na minimum.'),
+      text('Zašto soja', 'Sojin vosak gori sporije od parafinskog i ne daje čađ. Meke je konzistencije pa je teže da se ispravno razlije, i zato se svaka svijeća pravi u ručnim serijama od po dvadesetak komada. Miris je od eteričnih ulja, uz vrlo malo sintetike.'),
       faq('Pitanja', [['Može li se čaša ponovo koristiti?', 'Može. Zagrijte ostatak voska u pećnici na 80 °C i izlijte, a čašu operite toplom vodom.'], ['Je li za kućne ljubimce?', 'Eukaliptus ne preporučujemo ako imate mačku.']]),
     ] }),
   item({ slug: 'brusena-vaza', img: 'florist-vaza', name: 'Brušena staklena vaza', cat: 'Pokloni', price: 95, desc: 'Kristalno staklo, ručno brušeni ukras, 28 cm.',
@@ -143,7 +143,7 @@ const items: Item[] = [
     facts: [['Visina', '28 cm'], ['Otvor', '11 cm'], ['Težina', 'oko 1,9 kg'], ['Materijal', 'kristalno staklo'], ['Pranje', 'ručno, toplom vodom']],
     sections: [{ title: 'Čuvanje', items: ['Peru se ručno, jer mašina za suđe zamuti staklo.', 'Ako se na dnu pojavi talog, stavite sirće i rižu, protresite i isperite.', 'Ne stavljajte je na ivicu police, teška je.'] }],
     blocks: [
-      text('Uz koje buket ide', 'Visoka je pa najbolje stoji s dugim stabljikama: ruže, tulipani, suncokreti. Za poljski buket je previše svečana. Za jedan buket od devet ruža dovoljna je do polovine, voda do pola vaze.'),
+      text('Uz koje buket ide', 'Visoka je pa najbolje stoji s dugim stabljikama: ruže, tulipani, suncokreti. Za poljski buket je previše svečana. Za buket od devet ruža dovoljno je vode do pola vaze.'),
       table('Mjere', ['Dio', 'Mjera'], [['visina', '28 cm'], ['najšira tačka', '16 cm'], ['otvor', '11 cm'], ['dno', '9 cm'], ['težina', '1,9 kg']]),
       faq('Pitanja', [['Može li se zamotati kao poklon?', 'Može, u kutiju i papir, bez doplate.'], ['Imate li manju?', 'Povremeno, od 20 cm. Pitajte na kasi.']]),
     ] }),
@@ -170,7 +170,7 @@ const items: Item[] = [
 ]
 
 const home: Block[] = [
-  text('Cvijeće po sezonama', 'Ono što nam stigne mijenja se s mjesecima. U zimu su to tulipani i ruže, u proljeće jaglac i narcisi, ljeti suncokret i poljsko cvijeće, a u jesen dalije i krizanteme. Zato je lista na stranici stalna samo za ono što se ne kvari: sobno bilje, svijeće, vaze, praline. Za sve ostalo pogledajte šta danas stoji u hladnjaci.'),
+  text('Cvijeće po sezonama', 'Ono što nam stigne mijenja se s mjesecima. U zimu su to tulipani i ruže, u proljeće jaglac i narcisi, ljeti suncokret i poljsko cvijeće, a u jesen dalije i krizanteme. Zato su na stranici stalno samo sobno bilje, svijeće, vaze i praline. Za ostalo pogledajte šta danas stoji u hladnjaku.'),
   facts('Sedmični raspored', [['Utorak', 'stižu ruže i tulipani'], ['Petak', 'stiže ostalo cvijeće'], ['Ponedjeljak', 'vežemo velike narudžbe'], ['Nedjelja', 'rade samo buketi iz hladnjaka']]),
 ]
 
@@ -197,7 +197,7 @@ export const florist: Cover = {
   strip: 'Dostava isti dan za narudžbe do 14 h, u centru grada za 1–2 sata',
   shell: 'shop', mark: ['Z', '#2f5d46', '#fff', true], place: 'Dozvolite lokaciju da vidimo dostavljamo li na vašu adresu.',
   cats: ['Buketi', 'Sobno bilje', 'Aranžmani', 'Pokloni'], unit: ['proizvod', 'proizvoda', 'proizvoda'],
-  hero: { slug: 'poljski-buket', title: 'Buketi, biljke i dostava istog dana', text: 'Radnja u Sarajevu, buketi se vežu ujutro, a narudžbe do 14 sati stižu istog dana.', cta: 'Pogledaj bukete' },
+  hero: { slug: 'poljski-buket', title: 'Buketi vezani ujutro, u Sarajevu isti dan', text: 'Radnja u Sarajevu, buketi se vežu ujutro, a narudžbe do 14 sati stižu istog dana.', cta: 'Pogledaj bukete' },
   section: 'Danas u radnji', search: 'Traži cvijeće…', items, home, pages,
   catText: {
     Buketi: 'Buketi koje vežemo ujutro, prije otvaranja. Ruže i tulipani stižu iz Holandije, suncokret iz Posavine, poljsko cvijeće iz bašte i s livada oko grada. Veličine se razlikuju po broju stabljika, a ne po tome koliko su lijepi. Ako ne znate šta kupiti, recite koliko trošite i za koga je.',

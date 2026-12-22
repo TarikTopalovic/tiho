@@ -15,7 +15,7 @@ const cities: Record<string, City> = {
     blocks: [
       { type: 'text', title: 'Kakvo je vrijeme kroz godinu', text: [
         'Zima počne tiho, obično krajem novembra, prvim mokrim snijegom koji se na cesti odmah otopi, a na Trebeviću ostane. Januar je najhladniji: prosječno jutro je oko tri stepena ispod nule, ali u vedrim noćima poslije snijega živa zna pasti i na minus petnaest. Tada je najgore rano ujutro, na stanici, dok sunce još nije prešlo brdo.',
-        'Proljeće je kratko i hirovito. U aprilu se desi da u ponedjeljak sjediš u bašti u majici, a u četvrtak pada susnježica. Ko sadi paradajz na balkonu, čeka da prođe sredina maja. Ljeto je ugodnije nego u Mostaru ili Banjoj Luci: dani su topli, ali noći se spuste na dvanaest do četrnaest stepeni i stan se može prozračiti. Septembar i prva polovina oktobra najčešće su najljepši dio godine, suho jutro i toplo popodne.',
+        'Proljeće je kratko i hirovito. U aprilu se desi da u ponedjeljak sjediš u bašti u majici, a u četvrtak pada susnježica. Ko sadi paradajz na balkonu, čeka da prođe sredina maja. Ljeto je ugodnije nego u Mostaru ili Banjoj Luci: dani su topli, ali noći se spuste na dvanaest do četrnaest stepeni i stan se može prozračiti. Nama su najmiliji septembar i prva polovina oktobra: suho jutro, toplo popodne.',
         'Inverzija je sarajevska zimska priča. Kad nema vjetra, hladan zrak legne na dno kotline i tu ostane danima. Grad je sivo i hladno, a na Bjelašnici vedro i nekoliko stepeni toplije. U takvim danima zrak je loš, pa trčanje i duge šetnje s malom djecom ostavi za vrijeme kad puhne vjetar ili padne kiša.',
       ] },
       { type: 'table', title: 'Šta obući u Sarajevu', head: ['Doba', 'Ujutro', 'Po danu'], rows: [
@@ -30,7 +30,7 @@ const cities: Record<string, City> = {
         ['Koliko je hladnije na Bjelašnici?', 'Grubo pravilo je oko šest stepeni na svaki kilometar visine, a vrh Bjelašnice je preko 1.500 metara iznad grada. To je skoro deset stepeni razlike, uz vjetar koji čini svoje. Kod inverzije pravilo se okrene i gore bude toplije.'],
         ['Kada pada prvi snijeg?', 'Ne postoji datum. Zna zabijeliti već u oktobru na planinama, a u gradu se prvi ozbiljan snijeg najčešće čeka u decembru.'],
       ] },
-      { type: 'quotes', title: 'Čitaoci javljaju', items: [
+      { type: 'quotes', title: 'Komentari', items: [
         ['Amra H.', 'Živim na Mojmilu i kad god dole na Otoci piše magla, kod mene je već granulo. Gledam prognozu, pa kroz prozor.', 'januar 2026.'],
         ['Senad K.', 'Za Trebević ponesem jaknu i u julu. Jednom nisam i pamtim.', 'juli 2026.'],
       ] },
@@ -47,7 +47,7 @@ const cities: Record<string, City> = {
         'Zime su blaže nego u Sarajevu po brojkama, ali vlažne. Jutro od minus dva uz maglu zna biti neugodnije od suhih minus deset na planini. Snijeg u gradu dođe i ode, rijetko leži sedmicama, a u brdima prema Manjači i Čemernici je druga stvar.',
         'Jesen je ovdje duga i obično zahvalna za hodanje. Oktobar ima prosječno oko osamnaest i po stepeni po danu, što je taman za kružni put uz rijeku bez znojenja.',
       ] },
-      { type: 'steps', title: 'Vruć dan u gradu, kako ga proživjeti', items: [
+      { type: 'steps', title: 'Vruć dan u Banjoj Luci', items: [
         ['Do devet sati', 'Obavi pijacu i sve što traži hodanje. Zrak je tada oko dvadeset stepeni i još ima hlada na zapadnim stranama ulica.'],
         ['Od podne do pet', 'Roletne spuštene, prozori zatvoreni. Voda, lubenica, i bez teške hrane.'],
         ['Predvečer', 'Šetnja uz Vrbas i kod Kastela, gdje se od vode osjeti dašak hladnijeg zraka.'],
@@ -58,7 +58,7 @@ const cities: Record<string, City> = {
         ['Treba li zimi računati na poledicu?', 'Da, naročito na mostovima i uz rijeku poslije vedre noći. Vlaga s Vrbasa se uhvati na asfaltu i kad prognoza pokazuje nula ili jedan stepen iznad.'],
         ['Šta znači kad prognoza kaže pljuskovi?', 'Kratka i jaka kiša koja ne zahvati nužno cijeli grad. Na Borku može liti, a u Lazarevu biti suho.'],
       ] },
-      { type: 'quotes', title: 'Čitaoci javljaju', items: [
+      { type: 'quotes', title: 'Komentari', items: [
         ['Dragana M.', 'Otkad gledam padavine po danima, veš sušim na balkonu samo kad tri dana zaredom piše nula. Manje nerviranja.', 'maj 2026.'],
         ['Emir S.', 'U augustu mi je najbitnija noćna temperatura. Ako je preko dvadeset, spavam na podu.', 'august 2026.'],
       ] },
@@ -87,7 +87,7 @@ const cities: Record<string, City> = {
         ['Pada li u Mostaru snijeg?', 'Rijetko i kratko. Prosjek je nekoliko snježnih dana u cijeloj zimi, i obično se otopi isti dan. Kad ipak napada, grad stane.'],
         ['Zašto toliko kiše, a grad djeluje suh?', 'Kiša padne u jesen i zimu, često u velikim količinama odjednom, i brzo ode kroz krš. Ljeti je gotovo nema, pa bašta bez zalijevanja ne preživi.'],
       ] },
-      { type: 'quotes', title: 'Čitaoci javljaju', items: [
+      { type: 'quotes', title: 'Komentari', items: [
         ['Lejla B.', 'Kod nas se ljeti ne pita hoće li biti vruće, nego koliko je noću. Po tome znam hoćemo li spavati.', 'juli 2026.'],
         ['Ivan P.', 'Buru ne vjerujem po temperaturi. Pogledam vjetar, pa biram jaknu.', 'februar 2026.'],
       ] },
@@ -104,13 +104,13 @@ const cities: Record<string, City> = {
         'Kraj proljeća i početak ljeta su kišni. Popodnevni pljuskovi s grmljavinom u maju i junu dolaze brzo, pa za izlet na Konjuh ili Majevicu treba krenuti rano i vratiti se prije tri sata. Juli i august su suhlji i tada sezona na Panonskim jezerima radi punom snagom.',
         'Septembar je miran i topao. U oktobru se ujutro pojavi magla po dolinama Spreče i Jale, a na brdima je vedro. Ko ima voćnjak, zna da šljiva za pekmez dozrijeva baš tada, i da se posao radi po suhom.',
       ] },
-      { type: 'cards', title: 'Za ljetni i zimski dan', items: [
-        { title: 'Kad je preko trideset', text: 'Na jezera idi ujutro, ponesi slatku vodu za piće i tuširanje, i peškir na koji možeš leći, jer se pijesak i kamen ugriju tako da peku.' },
-        { title: 'Kad je magla', text: 'Vozi sa kratkim svjetlima, ne dugim. Na Konjuhu je tada često sunčano, pa se isplati pola sata puta.' },
-        { title: 'Kad grmi', text: 'Skloni se s otvorene livade i ne stoj pod usamljenim drvetom. Pljusak obično prođe za sat.' },
+      { type: 'text', title: 'Kad je vruće, magla ili grmljavina', text: [
+        'Kad je preko trideset, na jezera idi ujutro. Ponesi slatku vodu za piće i tuširanje i peškir na koji možeš leći, jer se pijesak i kamen ugriju tako da peku.',
+        'U magli vozi sa kratkim svjetlima, ne dugim. Na Konjuhu je tada često sunčano, pa se isplati pola sata puta.',
+        'Kad zagrmi, skloni se s otvorene livade i ne stoj pod usamljenim drvetom. Pljusak obično prođe za sat.',
       ] },
       { type: 'gallery', title: 'Tuzla u slikama', items: [['weather-tuzla-2','Trg slobode'],['weather-tuzla-3','Na trgu, vedar dan']] },
-      { type: 'quotes', title: 'Čitaoci javljaju', items: [
+      { type: 'quotes', title: 'Komentari', items: [
         ['Mirza D.', 'Djeca me pitaju hoćemo li na Pannonicu čim prognoza pokaže tri sunca zaredom. Ja gledam i noćnu, zbog vode ujutro.', 'juni 2026.'],
         ['Nedim A.', 'Zimi mi je najkorisnija kolona za vjetar. Ako je ispod pet kilometara na sat tri dana, znam kakav će biti zrak.', 'januar 2026.'],
       ] },
@@ -139,7 +139,7 @@ const cities: Record<string, City> = {
         ['Zašto je magla baš ujutro?', 'Noću se tlo hladi, a s njim i zrak pri tlu, dok vlaga iz rijeke nema kud. Kad sunce ugrije padine, magla se podigne. Zimi nekad ne uspije do mraka.'],
         ['Da li se isplati nositi kišobran u junu?', 'Da. Juni je najmokriji mjesec i pljuskovi su česti popodne.'],
       ] },
-      { type: 'quotes', title: 'Čitaoci javljaju', items: [
+      { type: 'quotes', title: 'Komentari', items: [
         ['Haris Č.', 'Prvo pogledam minimum za noć. Ako je minus, uveče stavim karton na šofersku.', 'decembar 2026.'],
         ['Sabina R.', 'Na Smetovima sam u avgustu nosila duksu, a dole trideset jedan.', 'august 2026.'],
       ] },
@@ -167,7 +167,7 @@ const cities: Record<string, City> = {
         ['Kad je Una najljepša?', 'Po našem ukusu krajem maja i u junu, kad ima dosta vode, a zelenilo je svježe. U kasno ljeto je mirnija i providnija.'],
         ['Koliko je hladnije na Plješevici?', 'Osjetno. Vrhovi su preko 1.600 metara, pa snijeg tamo ostaje i kad u gradu već cvjeta.'],
       ] },
-      { type: 'quotes', title: 'Čitaoci javljaju', items: [
+      { type: 'quotes', title: 'Komentari', items: [
         ['Anel V.', 'U novembru ne gledam hoće li padati, nego koliko. Preko trideset milimetara znači da ne idem pecati.', 'novembar 2026.'],
         ['Jasmina T.', 'Gosti iz Mostara se uvijek čude jorganu u julu.', 'juli 2026.'],
       ] },
@@ -195,7 +195,7 @@ const cities: Record<string, City> = {
         ['Kada je posljednji proljetni mraz?', 'Najčešće početkom aprila, ali zna iznenaditi i kasnije. Ako prognoza pokazuje minimum ispod tri stepena uz vedro nebo, pokrij rasad, jer pri tlu je hladnije nego na visini gdje se mjeri.'],
         ['Zašto kiša često zaobiđe grad?', 'Ljetni pljuskovi su mali i jaki. Jedno selo dobije trideset milimetara, susjedno kap. Model to vidi samo kao vjerovatnoću.'],
       ] },
-      { type: 'quotes', title: 'Čitaoci javljaju', items: [
+      { type: 'quotes', title: 'Komentari', items: [
         ['Milan J.', 'Plastenik otvaram po prognozi, zatvaram po osjećaju. Zasad paprika ne prigovara.', 'maj 2026.'],
         ['Zehra O.', 'Kad piše vjetar preko trideset, veš pričvrstim sa duplo štipaljki.', 'mart 2026.'],
       ] },
@@ -212,17 +212,15 @@ const cities: Record<string, City> = {
         'Vodostaj Save ne zavisi samo od kiše nad Brčkom, nego od svega što pada uzvodno, u Sloveniji, Hrvatskoj i zapadnoj Bosni. Zato rijeka zna rasti i po lijepom danu, obično u proljeće kad se tope snjegovi i u kasnu jesen. Za vodostaj gledaj hidrološke službe, ne našu prognozu.',
         'Proljeće je ovdje rano i blago. U aprilu je prosječni maksimum blizu osamnaest stepeni, pa se voćke rascvjetaju prije nego u Sarajevu, i zato ih kasni mraz više i pogodi.',
       ] },
-      { type: 'cards', title: 'Četiri dana koja se prepoznaju', items: [
-        { title: 'Maglovit novembarski', text: 'Na putu uz rijeku kreni sporije. Do podne se obično podigne, a popodne bude desetak stepeni.' },
-        { title: 'Julska sparina', text: 'Ako noćna temperatura ostane iznad dvadeset, spavaćoj sobi treba promaja oko pet ujutro, kad je vani najhladnije.' },
-        { title: 'Proljetni pljusak', text: 'Nailazi sa zapada, traje kratko i ostavi miris lipe i blato na stazi uz nasip.' },
-        { title: 'Suh zimski s istočnim vjetrom', text: 'Sunce vara. Kapa i rukavice, naročito na mostu.' },
+      { type: 'text', title: 'Dani uz Savu', text: [
+        'U novembru magla sa vode drži put uz rijeku do podne, pa kreni sporije. Popodne bude desetak stepeni. U julu, ako noć ostane iznad dvadeset, spavaćoj sobi treba promaja oko pet ujutro, kad je vani najhladnije.',
+        'Proljetni pljusak dolazi sa zapada, kratko traje i ostavi miris lipe i blato na stazi uz nasip. Suh zimski dan s istočnim vjetrom vara suncem, pa kapa i rukavice, naročito na mostu.',
       ] },
       { type: 'faq', title: 'Pitanja o Brčkom', items: [
         ['Zašto se vaši prosjeci razlikuju od onoga što pamtim?', 'Pamtimo krajnosti, a prosjek ih izravna. Uz to, ovo su modelske vrijednosti za širu tačku, ne za centar grada koji noću bude topliji od okolnih polja.'],
         ['Da li je u Brčkom toplije nego u Tuzli?', 'Po ovim brojkama, ljetna jutra su toplija za dva do tri stepena, popodneva su slična. Zimi je razlika mala.'],
       ] },
-      { type: 'quotes', title: 'Čitaoci javljaju', items: [
+      { type: 'quotes', title: 'Komentari', items: [
         ['Adnan P.', 'Ribarim na Savi i najviše gledam pritisak i vjetar, a ovdje bar vidim hoće li duvati.', 'april 2026.'],
         ['Kristina B.', 'Magla mi je jedini razlog da krenem na posao ranije.', 'novembar 2026.'],
       ] },
@@ -250,7 +248,7 @@ const cities: Record<string, City> = {
         ['Ima li snijega?', 'Rijetko u gradu i kratko. Na okolnim brdima i prema Bileći zna zabijeliti, pa za put na sjever provjeri cestu.'],
         ['Kada je najbolje doći?', 'Maj i septembar. Toplo je, a ne gori. U novembru ponesi strpljenje i gumene čizme.'],
       ] },
-      { type: 'quotes', title: 'Čitaoci javljaju', items: [
+      { type: 'quotes', title: 'Komentari', items: [
         ['Stefan R.', 'U julu mi vaša kolona za vjetar kaže hoće li večera na terasi biti podnošljiva.', 'juli 2026.'],
         ['Nina K.', 'Došli smo u februaru iz Tuzle i pili kafu vani u džemperu. Djeca nisu vjerovala.', 'februar 2026.'],
       ] },
@@ -278,7 +276,7 @@ const cities: Record<string, City> = {
         ['Može li se s djecom na Vlašić u oktobru?', 'Može, po suhom i mirnom danu. Obucite ih kao za novembar u gradu i ponesite rezervne čarape.'],
         ['Zašto je zimi u gradu magla, a gore sunce?', 'Inverzija: hladan zrak teži, klizi niz padine i puni dolinu. Iznad njega je topliji i suhlji.'],
       ] },
-      { type: 'quotes', title: 'Čitaoci javljaju', items: [
+      { type: 'quotes', title: 'Komentari', items: [
         ['Ajla M.', 'Na Plavoj vodi sam u julu naručila čaj i niko me nije čudno gledao.', 'juli 2026.'],
         ['Senka S.', 'Sir sa Vlašića kupujem kad se ide gore, a prognozu gledam dva dana ranije.', 'oktobar 2026.'],
       ] },
@@ -287,7 +285,7 @@ const cities: Record<string, City> = {
 }
 
 const home: Block[] = [
-  { type: 'cards', title: 'Tri regije, tri različita dana', intro: 'Bosna i Hercegovina nije velika, ali između Trebinja i Brčkog stane nekoliko klima. Isti zimski utorak može biti kišan i deset stepeni na jugu, maglovit i nula u centru, a suh i vjetrovit na sjeveru. Zato prognozu uvijek gledaj za mjesto u koje ideš, a ne „za Bosnu“.', items: [
+  { type: 'cards', title: 'Po regijama', intro: 'Između Trebinja i Brčkog stane nekoliko klima. Isti zimski utorak može biti kišan i deset stepeni na jugu, maglovit i nula u centru, a suh i vjetrovit na sjeveru, pa prognozu gledaj za mjesto u koje ideš, a ne „za Bosnu“.', items: [
     { title: 'Sjever', meta: 'Banja Luka, Bihać, Bijeljina, Brčko', text: 'Ravnica i brežuljci. Ljeta vruća i sparna, zimi prodor hladnog zraka s istoka. Na zapadu, oko Une, kiše ima znatno više nego u Posavini.', href: '#/kategorija/Sjever' },
     { title: 'Centar', meta: 'Sarajevo, Tuzla, Zenica, Travnik', text: 'Doline i kotline s planinama unaokolo. Zimi magla i inverzija, ljeti ugodne noći. Na planini iznad grada vrijeme zna biti potpuno drugačije.', href: '#/kategorija/Centar' },
     { title: 'Jug', meta: 'Mostar, Trebinje', text: 'Utjecaj mora. Vrela suha ljeta, blage zime s mnogo kiše i povremenom burom koja na osjećaj oduzme deset stepeni.', href: '#/kategorija/Jug' },
@@ -299,38 +297,11 @@ const home: Block[] = [
     ['Bijeljina', '5,4° / −2,4°', '29,5° / 16,3°', '759'], ['Brčko', '4,8° / −3,1°', '27,9° / 17,6°', '857'],
     ['Trebinje', '10,5° / 2,3°', '31,5° / 19,8°', '1.577'],
   ], note: 'Prosječna najviša i najniža dnevna temperatura. Nizovi nisu svi za isti period, a za Travnik imamo samo srednje vrijednosti; detalji su na stranici svakog grada.' },
-  { type: 'steps', title: 'Kako čitati prognozu za pola minute', items: [
-    ['Minimum, pa maksimum', 'Jutarnja temperatura odlučuje šta oblačiš kad izlaziš, popodnevna šta ćeš skinuti. Kad je razlika preko petnaest stepeni, računaj na slojeve.'],
-    ['Padavine u milimetrima', 'Jedan milimetar je jedna litra vode na kvadratni metar. Do jedan milimetar je jedva vidljivo, pet do deset je pošten kišni dan, preko trideset znači da će oluci raditi prekovremeno.'],
-    ['Vjetar', 'Do 15 km/h ga jedva primijetiš. Preko 30 okreće kišobran. Preko 50 nosi saksije i lomi suhe grane.'],
-    ['Pogledaj i sutrašnji dan', 'Ako se sutra temperatura ruši za osam stepeni, danas je dan za pranje prozora, a sutra za supu.'],
-    ['Ne vjeruj sedmom danu kao prvom', 'Za dva tri dana unaprijed prognoza je uglavnom dobra. Šesti i sedmi dan su nagovještaj, ne obećanje.'],
-  ] },
-  { type: 'text', title: 'Magla: zašto je u gradu sivo, a gore sija', text: [
-    'U mirnoj i vedroj zimskoj noći tlo brzo gubi toplotu. Zrak uz njega se hladi, postaje teži i klizi niz padine na dno doline. Tamo se skupi kao voda u lavoru. Iznad tog hladnog sloja ostane topliji zrak, i to je inverzija: s visinom temperatura raste, umjesto da pada.',
-    'Posljedica je poznata svakome u Sarajevu, Zenici, Tuzli ili Travniku. Dole minus tri, magla i miris dima, a pola sata vožnje uzbrdo pet stepeni i plavo nebo. Inverzija popusti kad dođe vjetar ili prođe front s kišom. Zato u prognozi zimi gledamo vjetar pažljivije nego ljeti.',
-  ] },
-  { type: 'text', title: 'Bura i jugo', text: [
-    'Bura je hladan i suh vjetar koji sa sjeveroistoka pada prema moru. U Hercegovini je osjetiš najviše zimi, u udarima, pod vedrim nebom. Poslije nje je zrak čist i vidi se daleko, ali uši bole.',
-    'Jugo je njegova suprotnost: topao i vlažan vjetar s jugoistoka koji nosi oblake i dugu kišu. Kad nekoliko dana puše jugo, snijeg na planinama se naglo topi, a rijeke rastu. Stariji kažu da tada i glava boli, što ne umijemo potvrditi mjerenjem, ali ni osporiti za kuhinjskim stolom.',
-  ] },
-  { type: 'faq', title: 'Česta pitanja', items: [
-    ['Koliko često se prognoza osvježava?', 'Stranica povuče nove podatke svaki put kad je otvoriš. Sami modeli se preračunavaju nekoliko puta dnevno.'],
-    ['Zašto druga stranica pokazuje drugi broj?', 'Različiti servisi koriste različite modele i različite tačke u gradu. Razlika od dva tri stepena je normalna, naročito u brdima.'],
-    ['Šta je „djelimično oblačno“?', 'Sunce i oblaci se smjenjuju. Veš se suši, ali ne tako brzo kao po vedrom.'],
-    ['Imate li radar padavina?', 'Nemamo. Držimo se onoga što možemo održavati: trenutna temperatura, sedam dana i mjesečni prosjeci.'],
-    ['Ima li mog mjesta?', 'Zasad deset gradova. Za manja mjesta uzmi najbliži grad na sličnoj visini, a ne najbliži po udaljenosti.'],
-  ] },
-  { type: 'quotes', title: 'Šta nam pišu', items: [
-    ['Vesna L.', 'Gledam svako jutro prije nego probudim djecu. Ako minimum ima minus, vadim tople hulahopke i kape iz ormara veče ranije.', 'Sarajevo'],
-    ['Fadil H.', 'Meni je važno samo hoće li padati od četvrtka do subote, zbog fasade. Milimetri su mi otkrili da sitna kiša i pljusak nisu isto.', 'Zenica'],
-    ['Marija Z.', 'Volim mjesečne prosjeke. Kad biram kad ćemo u Trebinje, to mi kaže više od bilo koje reklame.', 'Banja Luka'],
-  ] },
 ]
 
 const pages: { slug: string; title: string; blocks: Block[] }[] = [
   { slug: 'kako-citati-prognozu', title: 'Kako čitati prognozu', blocks: [
-    { type: 'text', title: 'Prognoza nije obećanje', text: [
+    { type: 'text', title: 'O tačnosti prognoze', text: [
       'Brojke na stranicama gradova nastaju tako što računar podijeli atmosferu na kockice i za svaku računa kako će se mijenjati pritisak, temperatura, vlaga i vjetar. Ulazni podaci dolaze sa mjernih stanica, balona, aviona i satelita. Što dalje u budućnost, to se male greške na početku više nagomilaju.',
       'Zato je prognoza za sutra obično pouzdana, za četvrti dan upotrebljiva, a za sedmi dobra samo za opšti utisak: hladi li se ili grije, dolazi li kišni period. Ko zakazuje roštilj za narednu subotu, neka pogleda ponovo u srijedu.',
       'Model ne vidi svaku dolinu. Tačka za koju računa prosječi okolni teren, pa u uskim dolinama jutarnja temperatura zna biti viša nego u stvarnosti, a magla potpuno izostati. Lokalno iskustvo vrijedi i nemoj ga bacati zbog jedne ikone.',
@@ -348,6 +319,13 @@ const pages: { slug: string; title: string; blocks: Block[] }[] = [
     ] },
     { type: 'steps', title: 'Naš jutarnji redoslijed', items: [
       ['Trenutna temperatura', 'Kaže šta te čeka na vratima.'], ['Padavine danas', 'Kišobran da ili ne.'], ['Sutrašnji minimum', 'Da li večeras pokriti cvijeće i šoferku.'], ['Trend do nedjelje', 'Kad prati veš i kad ići u šumu.'],
+    ] },
+    { type: 'steps', title: 'Minimum, padavine, vjetar', items: [
+      ['Minimum, pa maksimum', 'Jutarnja temperatura odlučuje šta oblačiš kad izlaziš, popodnevna šta ćeš skinuti. Kad je razlika preko petnaest stepeni, računaj na slojeve.'],
+      ['Padavine u milimetrima', 'Jedan milimetar je jedna litra vode na kvadratni metar. Do jedan milimetar je jedva vidljivo, pet do deset je pošten kišni dan, preko trideset znači da će oluci raditi prekovremeno.'],
+      ['Vjetar', 'Do 15 km/h ga jedva primijetiš. Preko 30 okreće kišobran. Preko 50 nosi saksije i lomi suhe grane.'],
+      ['Pogledaj i sutrašnji dan', 'Ako se sutra temperatura ruši za osam stepeni, danas je dan za pranje prozora, a sutra za supu.'],
+      ['Ne vjeruj sedmom danu kao prvom', 'Za dva tri dana unaprijed prognoza je uglavnom dobra. Šesti i sedmi dan su nagovještaj, ne obećanje.'],
     ] },
   ] },
   { slug: 'sta-obuci', title: 'Šta obući po temperaturi', blocks: [
@@ -390,6 +368,10 @@ const pages: { slug: string; title: string; blocks: Block[] }[] = [
       ['Mogu li u patikama?', 'Na uređenu šetnicu da. Na kamenu stazu uzmi cipele koje drže gležanj.'],
       ['Gdje provjeriti je li staza prohodna?', 'Kod planinarskog društva u najbližem gradu. Mi to ne pratimo.'],
     ] },
+    { type: 'text', title: 'Magla: zašto je u gradu sivo, a gore sija', text: [
+      'U mirnoj i vedroj zimskoj noći tlo brzo gubi toplotu. Zrak uz njega se hladi, postaje teži i klizi niz padine na dno doline. Tamo se skupi kao voda u lavoru. Iznad tog hladnog sloja ostane topliji zrak, i to je inverzija: s visinom temperatura raste, umjesto da pada.',
+      'Posljedica je poznata svakome u Sarajevu, Zenici, Tuzli ili Travniku. Dole minus tri, magla i miris dima, a pola sata vožnje uzbrdo pet stepeni i plavo nebo. Inverzija popusti kad dođe vjetar ili prođe front s kišom. Zato u prognozi zimi gledamo vjetar pažljivije nego ljeti.',
+    ] },
   ] },
   { slug: 'o-podacima', title: 'Odakle podaci', blocks: [
     { type: 'text', title: 'Prognoza', text: [
@@ -421,10 +403,14 @@ const pages: { slug: string; title: string; blocks: Block[] }[] = [
       'Svaka kuća ima svoja pravila: da lastavice nisko lete pred kišu, da bolna koljena najavljuju promjenu, da se po crvenom zalasku čeka lijep dan. Neka od tih zapažanja imaju smisla, jer insekti pred kišu lete niže pa ih i ptice tamo love. Druga su više za razgovor uz kafu.',
       'Jedno provjereno: vedra i mirna noć u rano proljeće opasnija je za voće od oblačne. Oblaci čuvaju toplotu kao jorgan, a bez njih tlo sve preda nebu.',
     ] },
-    { type: 'quotes', title: 'Iz sandučeta savjeta', items: [
-      ['Hatidža M.', 'Stare najlon čarape navučene na grane mlade smokve spasile su je dvije zime.', 'Trebinje'],
-      ['Josip K.', 'Sol na stepenice stavljam uveče, prije leda, a ne ujutro po njemu.', 'Travnik'],
-      ['Alma D.', 'Turšiju zatvaram tek kad noći zahlade, inače mi omekša.', 'Tuzla'],
+    { type: 'text', title: 'Bura i jugo', text: [
+      'Bura je hladan i suh vjetar koji sa sjeveroistoka pada prema moru. U Hercegovini je osjetiš najviše zimi, u udarima, pod vedrim nebom. Poslije nje je zrak čist i vidi se daleko, ali uši bole.',
+      'Jugo je njegova suprotnost: topao i vlažan vjetar s jugoistoka koji nosi oblake i dugu kišu. Kad nekoliko dana puše jugo, snijeg na planinama se naglo topi, a rijeke rastu. Stariji kažu da tada i glava boli, što ne umijemo potvrditi mjerenjem, ali ni osporiti za kuhinjskim stolom.',
+    ] },
+    { type: 'quotes', title: 'Komentari', items: [
+      ['Hatidža M.', 'Stare najlon čarape navučene na grane mlade smokve spasile su je dvije zime.', 'novembar 2026.'],
+      ['Josip K.', 'Sol na stepenice stavljam uveče, prije leda, a ne ujutro po njemu.', 'decembar 2026.'],
+      ['Alma D.', 'Turšiju zatvaram tek kad noći zahlade, inače mi omekša.', 'oktobar 2026.'],
     ] },
   ] },
   { slug: 'privatnost', title: 'Privatnost i kolačići', blocks: [
