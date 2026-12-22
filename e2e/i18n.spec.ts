@@ -23,9 +23,9 @@ for (const l of langs) {
     await expect(root).toHaveAttribute('lang', l.id)
     await expect(page.locator('.note')).toContainText('1265')
     expect(await noSideScroll(page)).toBe(true)
-    await page.locator('.choice .btn').nth(1).click() // "no, not right now": the menu
+    await page.locator('.choice .answer').nth(1).click() // "no, not right now": the menu
     expect(await noSideScroll(page)).toBe(true)
-    await page.locator('.items .item').nth(2).click() // the rights screen, with its laws and numbers
+    await page.locator('.items .item').nth(8).click() // the rights screen, with its laws and numbers
     await expect(page.locator('.line-num').first()).toBeVisible()
     expect(await noSideScroll(page)).toBe(true)
   })
