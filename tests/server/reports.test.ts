@@ -22,7 +22,7 @@ const report = { text: 'Tajna riječ u prijavi', place: 'Zmaja od Bosne 1, Saraj
 
 it('a report reaches the team whole, and the database holds none of its words', async () => {
   const s = await setup(), { h } = await login(s, 'team@x.example')
-  expect((await s.call('POST', '/api/signup', report)).body).toEqual({ ok: true })
+  expect((await s.call('POST', '/api/signup', report)).body).toEqual({ ok: true, seen: false }) // nobody has the panel open
   const list = (await s.call('GET', '/api/admin/reports', undefined, h)).body as { id: number; status: string; photos: number }[]
   expect(list).toHaveLength(1)
   expect(list[0]).toMatchObject({ status: 'new', urgency: 'now', place: report.place, how: 'none', lat: 43.85, photos: 1 })
@@ -31,6 +31,7 @@ it('a report reaches the team whole, and the database holds none of its words', 
   expect((await s.call('GET', `/api/admin/reports/${list[0].id}/photos/0`, undefined, h)).body).toEqual(JPEG)
   const raw = Buffer.concat((s.db.prepare('SELECT sealed FROM reports UNION ALL SELECT sealed FROM report_files').all() as { sealed: Uint8Array }[]).map((r) => Buffer.from(r.sealed))).toString('latin1')
   for (const x of ['Tajna', 'Zmaja', '38761']) expect(raw).not.toContain(x)
+  expect((await s.call('POST', '/api/signup', report)).body).toEqual({ ok: true, seen: true }) // the list was asked for just now
 })
 
 it('refuses an empty report, a false position, files that are not photos, and too many from one address', async () => {

@@ -39,6 +39,7 @@ export default function SignUp({ t: all, lang, setLang, title, veiled, onExit, o
   const [photos, setPhotos] = useState<string[]>([])
   const [err, setErr] = useState('')
   const [state, setState] = useState<'form' | 'busy' | 'sent'>('form')
+  const [seen, setSeen] = useState(false) // someone has the panel open: never promise that when nobody has
   const live = useRef(true)
   const said = useRef<HTMLHeadingElement>(null)
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF((o) => ({ ...o, [k]: e.target.value }))
@@ -72,8 +73,8 @@ export default function SignUp({ t: all, lang, setLang, title, veiled, onExit, o
     if (!f.text.trim() && !f.place.trim() && !f.contact.trim() && !pos && !photos.length) return setErr(t.empty)
     setErr(''); setState('busy')
     try {
-      await api('/api/signup', post({ ...f, ...pos, photos: photos.map((u) => u.slice(u.indexOf(',') + 1)) }))
-      setState('sent')
+      const r = await api<{ seen: boolean }>('/api/signup', post({ ...f, ...pos, photos: photos.map((u) => u.slice(u.indexOf(',') + 1)) }))
+      setSeen(r.seen); setState('sent')
     } catch (x) { setState('form'); setErr(x instanceof ApiError && x.status === 429 ? t.many : t.fail) }
   }
   // The header and footer are the cover's own: a link leaves for the cover's page, anything else puts the cover back.
@@ -96,7 +97,7 @@ export default function SignUp({ t: all, lang, setLang, title, veiled, onExit, o
           {state === 'sent' ? (
             <div className="su-form">
               <h1 ref={said} tabIndex={-1}>{t.sentTitle}</h1>
-              <p>{f.how === 'none' || !f.contact.trim() ? t.sentQuiet : t.sent}</p>
+              <p>{seen ? t.seen : t.unseen} {f.how === 'none' || !f.contact.trim() ? t.sentQuiet : t.sent}</p>
               <p>{t.urgent}</p>
               <button type="button" className="cv-cta" onClick={onExit}>{t.back}</button>
               <button type="button" className="su-link" onClick={onAccount}>{t.more}</button>

@@ -222,6 +222,7 @@ test('a report behind the "newsletter" reaches the team, with its photo, its pla
   await expect(page.locator('.su-photos img')).toHaveCount(1)
   await form.getByRole('button', { name: 'Prijavi se' }).click()
   await expect(page.getByRole('heading', { name: 'Prijava je stigla' })).toBeVisible()
+  await expect(page.getByText('Javit ćemo ti se samo onako kako je ovdje izabrano.')).toBeVisible()
   await page.getByRole('button', { name: 'Nazad na stranicu' }).click()
   await expect(page.locator('.su')).toHaveCount(0)
   await expect(page.getByRole('searchbox')).toBeVisible()

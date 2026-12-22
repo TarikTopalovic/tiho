@@ -12,6 +12,9 @@ dist
 dist-ssr
 dist-tiho
 dist-partner
+dist-panel
+.wrangler
+.dev.vars
 dist-example-ngo*
 server/data
 test-results

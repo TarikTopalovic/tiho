@@ -7,7 +7,7 @@ import { OUT, tenant } from './scripts/tenant.ts'
 export default defineConfig({
   plugins: [react()],
   // __API__: the server's address, only ever inside this (encrypted) bundle. TIHO_API overrides it, e.g. for e2e tests.
-  define: { 'process.env.NODE_ENV': '"production"', __API__: JSON.stringify(process.env.TIHO_API ?? tenant.api ?? ''), __COUNTRY__: JSON.stringify(tenant.country) },
+  define: { 'process.env.NODE_ENV': '"production"', __API__: JSON.stringify(process.env.TIHO_API ?? tenant.api ?? ''), __SMS__: JSON.stringify(!!process.env.TIHO_API || !!tenant.sms), __COUNTRY__: JSON.stringify(tenant.country) },
   build: {
     outDir: `${OUT}-tiho`,
     emptyOutDir: true,

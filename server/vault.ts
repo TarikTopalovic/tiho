@@ -5,9 +5,11 @@
 import { createHash, timingSafeEqual } from 'node:crypto'
 import { HttpError, every, limit, migrate, route, type Ctx } from './index.ts'
 
-migrate('CREATE TABLE vault (id TEXT PRIMARY KEY, token_hash TEXT NOT NULL, data BLOB NOT NULL, updated INTEGER NOT NULL)')
+migrate(`CREATE TABLE vault (id TEXT PRIMARY KEY, token_hash TEXT NOT NULL, updated INTEGER NOT NULL);
+CREATE TABLE vault_parts (id TEXT NOT NULL REFERENCES vault(id) ON DELETE CASCADE, n INTEGER NOT NULL, data BLOB NOT NULL, PRIMARY KEY (id, n))`)
 
 export const MAX_BYTES = 50 * 1024 * 1024
+const PART = 1_500_000 // Cloudflare's SQLite takes at most 2 MB in one value (hosting/)
 const sha = (s: string) => createHash('sha256').update(s).digest('hex')
 const idOk = (id: string) => /^[A-Za-z0-9_-]{22}$/.test(id) // 16 bytes, base64url
 
@@ -31,15 +33,18 @@ route('PUT', '/api/vault/:id', async (c) => {
   if (!data.length) throw new HttpError(400, 'empty')
   const row = c.db.prepare('SELECT token_hash FROM vault WHERE id = ?').get(c.params.id) as { token_hash: string } | undefined
   if (row && !same(token, row.token_hash)) throw new HttpError(403, 'wrong token')
-  c.db.prepare('INSERT INTO vault (id, token_hash, data, updated) VALUES (?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET data = excluded.data, updated = excluded.updated').run(c.params.id, sha(token), data, Date.now())
+  // No await from here on, so nobody can read a backup that is half replaced.
+  c.db.prepare('INSERT INTO vault (id, token_hash, updated) VALUES (?, ?, ?) ON CONFLICT (id) DO UPDATE SET updated = excluded.updated').run(c.params.id, sha(token), Date.now())
+  c.db.prepare('DELETE FROM vault_parts WHERE id = ?').run(c.params.id)
+  for (let n = 0; n * PART < data.length; n++) c.db.prepare('INSERT INTO vault_parts (id, n, data) VALUES (?, ?, ?)').run(c.params.id, n, data.subarray(n * PART, (n + 1) * PART))
   return { ok: true, bytes: data.length }
 })
 
 route('GET', '/api/vault/:id', (c) => {
   limit('vault-get:' + c.ip, 30, 3_600_000)
-  const row = c.db.prepare('SELECT data FROM vault WHERE id = ?').get(c.params.id) as { data: Uint8Array } | undefined
-  if (!row) throw new HttpError(404, 'not found')
-  c.res.writeHead(200, { 'content-type': 'application/octet-stream', 'cache-control': 'no-store' }).end(Buffer.from(row.data))
+  const parts = c.db.prepare('SELECT data FROM vault_parts WHERE id = ? ORDER BY n').all(c.params.id) as { data: Uint8Array }[]
+  if (!parts.length) throw new HttpError(404, 'not found')
+  c.res.writeHead(200, { 'content-type': 'application/octet-stream', 'cache-control': 'no-store' }).end(Buffer.concat(parts.map((p) => p.data)))
 })
 
 route('DELETE', '/api/vault/:id', (c) => {

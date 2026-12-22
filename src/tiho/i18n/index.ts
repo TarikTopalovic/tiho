@@ -48,7 +48,7 @@ export type Text = {
   ui: { exit: string; exitHint: string; back: string; menu: string; lang: string; call: string; checked: string; auto: string; next: string; or: string; home: string }
   signup: Record<'title' | 'lead' | 'name' | 'nameHint' | 'contact' | 'how' | 'message' | 'call' | 'none' | 'place' | 'placeHint' | 'placeWhy' | 
     'locate' | 'locating' | 'located' | 'locateFail' | 'remove' | 'need' | 'needHint' | 'when' | 'now' | 'today' | 'later' | 'nowHint' | 
-    'photo' | 'photoBad' | 'send' | 'sending' | 'empty' | 'fail' | 'many' | 'sentTitle' | 'sent' | 'sentQuiet' | 'urgent' | 'back' | 
+    'photo' | 'photoBad' | 'send' | 'sending' | 'empty' | 'fail' | 'many' | 'sentTitle' | 'seen' | 'unseen' | 'sent' | 'sentQuiet' | 'urgent' | 'back' | 
     'more' | 'account', string>
   home: { safe: string; lead: string; q: string; yes: string; yesHint: string; no: string; noHint: string; quick: string }
   danger: { lead: string; tips: string[] }

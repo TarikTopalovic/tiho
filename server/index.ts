@@ -41,16 +41,18 @@ export function openDb(dbPath: string) {
   return db
 }
 
-export type Options = { port?: number; dbPath?: string; origins?: string[] }
+/** jobs: false when something else runs the periodic jobs (hosting/server/index.ts). */
+export type Options = { port?: number; dbPath?: string; origins?: string[]; jobs?: boolean }
 
 /** Starts the server. Feature modules register their routes and migrations on import, before this runs. */
 export function start({
   port = Number(process.env.PORT ?? 8787),
   dbPath = process.env.DB_PATH ?? 'server/data/tiho.db',
   origins = (process.env.ALLOWED_ORIGINS ?? 'http://localhost:5173,http://localhost:4173').split(','),
+  jobs = true,
 }: Options = {}): { server: Server; db: DatabaseSync; ready: Promise<number> } {
   const db = openDb(dbPath)
-  const timers = periodic().map((j) => setInterval(() => { Promise.resolve(j.fn(db)).catch((e) => console.error('job failed', (e as Error).name)) }, j.ms).unref())
+  const timers = (jobs ? periodic() : []).map((j) => setInterval(() => { Promise.resolve(j.fn(db)).catch((e) => console.error('job failed', (e as Error).name)) }, j.ms).unref())
 
   const server = createServer(async (req, res) => {
     const origin = req.headers.origin

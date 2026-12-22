@@ -3,9 +3,11 @@
 // OUT is where the cover is built (default 'dist'); the help app goes to `${OUT}-tiho`, so two tenants never overwrite each other.
 import { readFileSync } from 'node:fs'
 
-/** partners: the origins (https://site.example, no path) of the websites that may frame the cover and open the help for it
+/** api: the server's address; 'same' when the site itself answers under /api (hosting/); '' without a server.
+ *  sms: whether that server can send text messages (server/sms.ts).
+ *  partners: the origins (https://site.example, no path) of the websites that may frame the cover and open the help for it
  *  with their Safe Door script. Not secret. TIHO_PARTNERS (comma separated) replaces them for one build, e.g. for e2e tests. */
-export type Tenant = { id: string; door: string; country: 'bih' | 'srb' | 'hrv' | 'cg'; api?: string; partners: string[] }
+export type Tenant = { id: string; door: string; country: 'bih' | 'srb' | 'hrv' | 'cg'; api?: string; sms?: boolean; partners: string[] }
 
 export const TENANT = process.env.TENANT ?? 'tiho'
 export const OUT = process.env.OUT ?? 'dist'

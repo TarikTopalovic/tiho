@@ -1,0 +1,6 @@
+{
+  "name": "prijava-tim",
+  "pages_build_output_dir": "../../dist-panel",
+  "compatibility_date": "2026-12-01",
+  "durable_objects": { "bindings": [{ "name": "SERVER", "class_name": "Server", "script_name": "osmosmjerka-data" }] }
+}

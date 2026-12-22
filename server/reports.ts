@@ -33,7 +33,7 @@ function key() {
 }
 function seal(v: Uint8Array | string) {
   const iv = randomBytes(12), c = createCipheriv('aes-256-gcm', key(), iv)
-  return Buffer.concat([iv, c.update(v), c.final(), c.getAuthTag()])
+  return Buffer.concat([iv, c.update(typeof v === 'string' ? Buffer.from(v) : v), c.final(), c.getAuthTag()])
 }
 function open(b: Uint8Array) {
   const d = createDecipheriv('aes-256-gcm', key(), b.subarray(0, 12))
@@ -42,6 +42,8 @@ function open(b: Uint8Array) {
 }
 
 type Said = { text: string; place: string; contact: string; name: string; how: string; lat: number | null; lon: number | null; accuracy: number | null }
+let looked = 0 // when a panel last asked for the list: the person is told whether anyone can see the report now
+
 type Row = { id: number; created: number; updated: number; status: string; urgency: string; assignee: number | null; sealed: Uint8Array }
 
 // ---- the person ----
@@ -74,7 +76,7 @@ route('POST', '/api/signup', async (c) => {
   const now = Date.now(), urgency = URGENCY.includes(b.urgency as string) ? b.urgency as string : 'today'
   const id = c.db.prepare('INSERT INTO reports (created, updated, urgency, sealed) VALUES (?, ?, ?, ?)').run(now, now, urgency, seal(JSON.stringify(said))).lastInsertRowid
   files.forEach((f, n) => c.db.prepare('INSERT INTO report_files (report, n, sealed) VALUES (?, ?, ?)').run(id, n, seal(f)))
-  return { ok: true }
+  return { ok: true, seen: now - looked < 60_000 }
 })
 
 // ---- the team ----
@@ -96,6 +98,7 @@ const note = (c: Ctx, id: number, user: number, kind: string, text: string) =>
 /** The list shows the first words of each report; reading one whole is a separate, logged request. */
 route('GET', '/api/admin/reports', (c) => {
   team(c)
+  looked = Date.now()
   const rows = c.db.prepare('SELECT r.*, (SELECT COUNT(*) FROM report_files f WHERE f.report = r.id) AS photos FROM reports r ORDER BY r.created DESC LIMIT 500').all() as unknown as (Row & { photos: number })[]
   return rows.map((r) => { const s = said(r); return { ...base(r), ...s, text: s.text.slice(0, 90), photos: r.photos } })
 })

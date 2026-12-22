@@ -1,0 +1,13 @@
+{
+  "name": "osmosmjerka-data", // a dull name: it is in the bill and nowhere on the sites
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false, // no address of its own
+  "preview_urls": false,
+  "alias": { "node:sqlite": "./sqlite.ts", "node:fs": "./fs.ts" },
+  "durable_objects": { "bindings": [{ "name": "SERVER", "class_name": "Server" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Server"] }],
+  "vars": { "TRUST_PROXY": "1" }, // hosting/forward.ts sets the visitor's address
+  "observability": { "enabled": false } // no request logs
+}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api, apiUrl, hasApi, post } from './api'
+import { api, apiUrl, hasSms, post } from './api'
 import { I } from './icons'
 import type { Text } from './i18n'
 import { readPrefs, updatePrefs } from './prefs'
@@ -40,7 +40,7 @@ export default function Sos({ t }: { t: Text }) {
     const to = clean(form.to), text = form.text.trim()
     // The ready-made request the cover will send. Without a server it is a text-message link, which the phone's own
     // messages app sends.
-    const order = hasApi
+    const order = hasSms
       ? { kind: 'api', url: apiUrl('/api/sos'), body: { to, text }, withLocation: form.withLocation }
       : { kind: 'sms', url: `sms:${to}`, body: text, withLocation: form.withLocation, map: 'https://maps.google.com/?q=' }
     await updatePrefs((p) => ({ ...p, sos: { ...form, to, text }, order }))
@@ -52,7 +52,7 @@ export default function Sos({ t }: { t: Text }) {
   async function test() {
     setBusy(true)
     try {
-      if (hasApi) { await api('/api/sos', post({ to: clean(form.to), text: form.text.trim() })); say(true, s.testSent) }
+      if (hasSms) { await api('/api/sos', post({ to: clean(form.to), text: form.text.trim() })); say(true, s.testSent) }
       else location.href = `sms:${clean(form.to)}?&body=${encodeURIComponent(form.text.trim())}`
     } catch { say(false, s.testFail) } finally { setBusy(false) }
   }
@@ -98,7 +98,7 @@ export default function Sos({ t }: { t: Text }) {
         </label>
         <label className="check"><input type="checkbox" checked={form.withLocation} onChange={(e) => edit({ withLocation: e.target.checked })} /><span>{s.location}</span></label>
         <p className="small">{s.locationHint}</p>
-        {!hasApi && <p className="note">{s.smsNote}</p>}
+        {!hasSms && <p className="note">{s.smsNote}</p>}
         <div className="row">
           <button className="btn primary grow" disabled={busy}>{s.save}</button>
           <button type="button" className="btn grow" disabled={busy || !saved} onClick={test}><I n="phone" />{s.test}</button>
@@ -108,7 +108,7 @@ export default function Sos({ t }: { t: Text }) {
       </form>
       <p className="note">{s.how}</p>
 
-      {hasApi && (
+      {hasSms && (
         <section className="card">
           <h2>{s.timerTitle}</h2>
           <p className="muted">{s.timerLead}</p>

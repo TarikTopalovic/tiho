@@ -1,5 +1,6 @@
 // Sending a text message. One function, three providers chosen by SMS_PROVIDER: infobip, twilio, or console (the
 // default: prints a masked line and sends nothing, for development). Nothing here logs or keeps a message text.
+import { isLocal } from './admin.ts'
 import { HttpError, route } from './index.ts'
 
 /** "+38761234545" -> "+3876…45": enough to tell two calls apart, not enough to call anyone. */
@@ -37,6 +38,7 @@ export async function send(to: string, text: string) {
       })
     }
     case 'console': {
+      if (!isLocal()) throw new Error('no SMS provider') // on a real server a text that goes nowhere must never look sent
       const line = `sms to ${mask(to)}`
       console.log(line)
       if (process.env.TEST_MODE === '1') { last = { line, text }; lastTo.set(to, last) }

@@ -8,7 +8,8 @@ self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()))
 
 self.addEventListener('fetch', (e) => {
   const req = e.request
-  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return
+  const url = new URL(req.url)
+  if (req.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return // answers of the server are never saved
   if (req.mode === 'navigate') {
     // Pages: the network first, so a new version arrives at once; the saved copy of the page (or of the start page) when offline.
     e.respondWith(fetch(req).then((res) => {

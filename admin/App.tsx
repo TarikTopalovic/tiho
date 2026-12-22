@@ -79,11 +79,13 @@ function Workspace({ me, onOut }: { me: Me; onOut: () => void }) {
   }, [admin])
   const loadChats = useCallback(() => call<ChatList>('GET', '/api/admin/chats').then(setChats).catch(() => {}), [])
   const loadLines = useCallback(() => call<Line[]>('GET', '/api/admin/lines').then(setLines).catch(() => {}), [])
-  // ponytail: asks every five seconds; server-sent events if the team ever grows past a few open panels.
+  // ponytail: asks every five seconds, and every twenty in a tab that is not in front (the free hosting counts requests);
+  // server-sent events if the team ever grows past a few open panels.
   useEffect(() => {
     const go = () => { loadReports(); loadChats() }
     go(); loadLines()
-    const t = setInterval(go, 5000)
+    let n = 0
+    const t = setInterval(() => { if (!document.hidden || ++n % 4 === 0) go() }, 5000)
     return () => clearInterval(t)
   }, [loadReports, loadChats, loadLines])
 
