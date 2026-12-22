@@ -1,5 +1,5 @@
 // Splits a 256-bit key into 3 shares of which any 2 give it back (Shamir over GF(256)), and writes a share as text a
-// person can copy: TIHO1-<backup id>-<x>-<base32 of y bytes + 2 check bytes>. One share reveals nothing about the key.
+// person can copy: K1-<backup id>-<x>-<base32 of y bytes + 2 check bytes>. One share reveals nothing about the key.
 // The check bytes (CRC-16) catch a mistyped or cut-off share; a deliberately altered share still yields a wrong key, which
 // then fails to decrypt the backup (AES-GCM), so the backup is never opened with a bad key.
 
@@ -56,20 +56,20 @@ function crc16(b: Uint8Array) {
   return c
 }
 
-/** "TIHO1-<id>-<x>-<payload>": the id is base64url and may hold "-", so a share is read from the right. */
+/** "K1-<id>-<x>-<payload>" (a code like any voucher's, with no name in it): the id is base64url and may hold "-", so a share is read from the right. */
 export function toText(id: string, s: Share) {
   const body = new Uint8Array(s.y.length + 2)
   body.set(s.y)
   const c = crc16(Uint8Array.from([s.x, ...s.y]))
   body[s.y.length] = c >> 8
   body[s.y.length + 1] = c & 255
-  return `TIHO1-${id}-${s.x}-${b32(body)}`
+  return `K1-${id}-${s.x}-${b32(body)}`
 }
 
 export function fromText(text: string): { id: string; share: Share } {
   const parts = text.trim().replace(/\s+/g, '').split('-')
   const payload = parts.pop(), x = Number(parts.pop())
-  if (parts.shift() !== 'TIHO1' || !payload || ![1, 2, 3].includes(x) || !parts.length) throw new Error('bad share')
+  if (parts.shift()?.toUpperCase() !== 'K1' || !payload || ![1, 2, 3].includes(x) || !parts.length) throw new Error('bad share')
   const body = unb32(payload.toUpperCase())
   const y = body.slice(0, -2)
   if (y.length !== 32 || crc16(Uint8Array.from([x, ...y])) !== ((body[body.length - 2] << 8) | body[body.length - 1])) throw new Error('bad share')

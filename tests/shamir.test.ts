@@ -25,13 +25,13 @@ it('one share alone is no better than a guess: every secret byte is still possib
   expect(() => combine(a, a)).toThrow() // one share twice is still one share
 })
 
-it('writes a share as TIHO1-<id>-<x>-<base32> and reads it back, wherever the id has dashes', () => {
+it('writes a share as K1-<id>-<x>-<base32> and reads it back, wherever the id has dashes', () => {
   const [a] = split(secret())
   const text = toText(ID, a)
-  expect(text).toMatch(/^TIHO1-a-b_cdEFGH-ijk_lmn123-1-[A-Z2-7]+$/)
+  expect(text).toMatch(/^K1-a-b_cdEFGH-ijk_lmn123-1-[A-Z2-7]+$/)
   expect(fromText(text)).toEqual({ id: ID, share: a })
   expect(fromText(`  ${text.slice(0, 20)}\n ${text.slice(20)} `).share).toEqual(a) // pasted with a line break
-  expect(fromText(text.toLowerCase().replace('tiho1', 'TIHO1')).share).toEqual(a)
+  expect(fromText(text.toLowerCase()).share).toEqual(a)
 })
 
 it('a mistyped or cut-off share is refused', () => {
@@ -39,7 +39,7 @@ it('a mistyped or cut-off share is refused', () => {
   const flip = text.slice(0, -3) + (text.at(-3) === 'A' ? 'B' : 'A') + text.slice(-2)
   expect(() => fromText(flip)).toThrow('bad share')
   expect(() => fromText(text.slice(0, -2))).toThrow('bad share')
-  expect(() => fromText('TIHO1-' + ID + '-9-' + text.split('-').pop())).toThrow('bad share')
+  expect(() => fromText('K1-' + ID + '-9-' + text.split('-').pop())).toThrow('bad share')
   expect(() => fromText('hello')).toThrow('bad share')
 })
 

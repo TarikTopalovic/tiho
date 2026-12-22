@@ -369,7 +369,7 @@ test('cloud backup: three shares, and any two bring the diary back on a clean de
   await expect(page.locator('code[data-share]')).toHaveCount(3)
   const shares = await page.locator('code[data-share]').allTextContents()
   expect(shares).toHaveLength(3)
-  for (const s of shares) expect(s).toMatch(/^TIHO1-[A-Za-z0-9_-]{22}-[123]-[A-Z2-7]+$/)
+  for (const s of shares) expect(s).toMatch(/^K1-[A-Za-z0-9_-]{22}-[123]-[A-Z2-7]+$/)
 
   const clean = await browser.newContext()
   const q = await clean.newPage()

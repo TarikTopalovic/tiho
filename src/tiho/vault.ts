@@ -298,7 +298,7 @@ const gzip = (text: string) => new Response(new Blob([text]).stream().pipeThroug
 const gunzip = (b: Blob) => new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).text()
 
 /** The whole database as one file. Every record stays as encrypted as on the phone, so without a PIN the file
- *  reveals nothing; with the real PIN it restores both diaries. Format: gzip(JSON { tiho: 2, stores }). */
+ *  reveals nothing; with the real PIN it restores both diaries. Format: gzip(JSON { v: 2, stores }), no name inside. */
 export async function exportBackup(real: CryptoKey): Promise<Blob> {
   realOnly(real)
   const stores: Record<string, [string, unknown][]> = {}
@@ -306,14 +306,14 @@ export async function exportBackup(real: CryptoKey): Promise<Blob> {
     const ks = await keys(s), vs = await all(s)
     stores[s] = ks.map((k, i) => [String(k), pack(vs[i])])
   }
-  return gzip(JSON.stringify({ tiho: 2, stores }))
+  return gzip(JSON.stringify({ v: 2, stores }))
 }
 
 /** Replaces everything on this device with a backup file. A file that isn't a backup changes nothing. */
 export async function importBackup(file: Blob) {
-  let b: { tiho?: number; stores?: Record<string, [string, unknown][]> }
+  let b: { v?: number; stores?: Record<string, [string, unknown][]> }
   try { b = JSON.parse(await gunzip(file)) } catch { throw new Error('not a backup file') }
-  if (b?.tiho !== 2 || !b.stores?.[S.meta]?.some(([k]) => k === 'salt')) throw new Error('not a backup file')
+  if (b?.v !== 2 || !b.stores?.[S.meta]?.some(([k]) => k === 'salt')) throw new Error('not a backup file')
   await reset()
   for (const s of Object.values(S)) for (const [k, v] of b.stores[s] ?? []) await put(s, String(k), unpack(v))
 }

@@ -438,7 +438,7 @@ const bs: Text = {
     videoNote: 'video',
     tooBig: 'Fajl je veći od 100 MB. Snimi kraći video.',
     evidence: 'Izvezi dokaze (za sud)',
-    evidenceLead: 'Jedan fajl za sud, advokaticu ili policiju: zapisi, slike i snimci, otisak svakog zapisa i fajla i potpis ovog uređaja. Svako može provjeriti da se ništa nije mijenjalo, bez povjerenja u Tiho.',
+    evidenceLead: 'Jedan fajl za sud, advokaticu ili policiju: zapisi, slike i snimci, otisak svakog zapisa i fajla i potpis ovog uređaja. Svako može provjeriti da se ništa nije mijenjalo.',
     evidenceWarnTitle: 'Ovaj fajl NIJE šifriran',
     evidenceWarn: 'Svako ko ga otvori može pročitati sve zapise i vidjeti sve slike i snimke, bez PIN-a. Spremi ga samo na sigurno mjesto, daj ga samo osobi kojoj vjeruješ i obriši ga iz Preuzimanja čim ga predaš.',
     evidenceGo: 'Razumijem, izvezi nešifriran fajl',
