@@ -1,4 +1,4 @@
-/*! Safe Door: a hidden way into Tiho from inside any website's search box. Spec: docs/SAFE_DOOR_SPEC.md
+/*! Safe Door: a search box that can also open a page kept for those who know its word. Spec: docs/SAFE_DOOR_SPEC.md
  *
  *   <script src="https://partner.example/safe-door.js" data-help="https://<cover-domain>/"
  *           data-hash="<hex>" data-salt="<text>" data-iter="200000"></script>

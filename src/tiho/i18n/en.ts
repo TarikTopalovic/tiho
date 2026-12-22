@@ -3,6 +3,7 @@ import type { Text } from '.'
 // English: the fallback for languages whose translation is not complete.
 const en: Text = {
   ui: {
+    home: 'Home',
     exit: 'Exit',
     exitHint: 'Exit, the Esc key or the browser’s Back button brings back the normal page at once. This page never stays in the browser history.',
     back: 'Back',
@@ -371,7 +372,7 @@ const en: Text = {
     cloudFail: 'The copy cannot be fetched. Check your connection and try again.',
     cloudOk: 'The diary is restored. Unlock it with your PIN.',
     evidence: 'Export evidence (for court)',
-    evidenceLead: 'One file for a court, a lawyer or the police: the entries, photos and recordings, a fingerprint of every entry and file, and this device\'s signature. Anyone can check that nothing was changed, without trusting Tiho.',
+    evidenceLead: 'One file for a court, a lawyer or the police: the entries, photos and recordings, a fingerprint of every entry and file, and this device\'s signature. Anyone can check that nothing was changed.',
     evidenceWarnTitle: 'This file is NOT encrypted',
     evidenceWarn: 'Anyone who opens it can read every entry and see every photo and recording, without a PIN. Keep it only somewhere safe, give it only to someone you trust, and delete it from Downloads as soon as you have handed it over.',
     evidenceGo: 'I understand, export the unencrypted file',

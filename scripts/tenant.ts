@@ -11,3 +11,8 @@ export const TENANT = process.env.TENANT ?? 'tiho'
 export const OUT = process.env.OUT ?? 'dist'
 export const tenant = JSON.parse(readFileSync(`tenants/${TENANT}.json`, 'utf8')) as Tenant
 if (process.env.TIHO_PARTNERS !== undefined) tenant.partners = process.env.TIHO_PARTNERS.split(',').filter(Boolean)
+// A real door word stays out of this public repository: set TIHO_DOOR for the build; the tenant file's word is for the demo.
+if (process.env.TIHO_DOOR) tenant.door = process.env.TIHO_DOOR
+// The help talks to this server, so its address shows in a home router's log and the browser's network list.
+const api = process.env.TIHO_API ?? tenant.api ?? ''
+if (/tiho/i.test(api)) throw new Error(`The server address names the project (${api}): use a domain that does not say "tiho".`)

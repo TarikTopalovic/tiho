@@ -3,6 +3,7 @@ import type { Text } from '.'
 // Source language. Facts and where they come from: docs/SOURCES.md (checked 20 Dec 2026).
 const bs: Text = {
   ui: {
+    home: 'Početna',
     exit: 'Izlaz',
     exitHint: 'Izlaz, tipka Esc ili Nazad u pregledniku odmah vraćaju običnu stranicu. Ova stranica ne ostaje u historiji preglednika.',
     back: 'Nazad',
@@ -371,7 +372,7 @@ const bs: Text = {
     cloudFail: 'Kopija se ne može preuzeti. Provjeri vezu i pokušaj ponovo.',
     cloudOk: 'Dnevnik je vraćen. Otključaj ga svojim PIN-om.',
     evidence: 'Izvezi dokaze (za sud)',
-    evidenceLead: 'Jedan fajl za sud, advokaticu ili policiju: zapisi, slike i snimci, otisak svakog zapisa i fajla i potpis ovog uređaja. Svako može provjeriti da se ništa nije mijenjalo, bez povjerenja u Tiho.',
+    evidenceLead: 'Jedan fajl za sud, advokaticu ili policiju: zapisi, slike i snimci, otisak svakog zapisa i fajla i potpis ovog uređaja. Svako može provjeriti da se ništa nije mijenjalo.',
     evidenceWarnTitle: 'Ovaj fajl NIJE šifriran',
     evidenceWarn: 'Svako ko ga otvori može pročitati sve zapise i vidjeti sve slike i snimke, bez PIN-a. Spremi ga samo na sigurno mjesto, daj ga samo osobi kojoj vjeruješ i obriši ga iz Preuzimanja čim ga predaš.',
     evidenceGo: 'Razumijem, izvezi nešifriran fajl',

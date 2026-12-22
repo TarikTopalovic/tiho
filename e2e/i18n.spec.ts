@@ -21,6 +21,7 @@ for (const l of langs) {
     const root = page.locator('.tiho')
     await expect(root).toHaveAttribute('dir', l.rtl ? 'rtl' : 'ltr')
     await expect(root).toHaveAttribute('lang', l.id)
+    await expect(root).not.toContainText(/\bTiho\b/)
     await expect(page.locator('.note')).toContainText('1265')
     expect(await noSideScroll(page)).toBe(true)
     await page.locator('.choice .btn').nth(1).click() // "no, not right now": the menu

@@ -88,7 +88,7 @@ export default function Tiho({ onExit }: { onExit: () => void }) {
     <div className={veiled ? 'tiho veiled' : 'tiho'} dir={meta.rtl ? 'rtl' : 'ltr'} lang={lang}>
       <header className="t-head">
         <div className="t-top">
-          <button type="button" className="t-logo" onClick={() => setStack(['home'])}>Tiho</button>
+          <button type="button" className="t-logo" onClick={() => setStack(['home'])}>{t.ui.home}</button>
           <label className="t-lang">
             <I n="globe" />
             <span className="sr">{t.ui.lang}</span>

@@ -41,7 +41,7 @@ type DiaryKey =
   | 'evidence' | 'evidenceLead' | 'evidenceWarnTitle' | 'evidenceWarn' | 'evidenceGo' | 'evidenceCancel' | 'evidenceBusy' | 'evidenceDone' | 'evidenceFail'
 
 export type Text = {
-  ui: { exit: string; exitHint: string; back: string; menu: string; lang: string; call: string; checked: string; auto: string; next: string }
+  ui: { home: string; exit: string; exitHint: string; back: string; menu: string; lang: string; call: string; checked: string; auto: string; next: string }
   home: { safe: string; lead: string; q: string; yes: string; no: string }
   danger: { lead: string; tips: string[] }
   groups: { understand: string; plan: string; evidence: string; talk: string; others: string }

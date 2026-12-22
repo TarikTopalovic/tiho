@@ -3,6 +3,7 @@ import type { Partial2, Text } from '.'
 // Balkan Romani (Arli-based, Latin script, with the loanwords from Bosnian that Roma in BiH use), machine-translated from bs.ts and en.ts, not yet checked by a native speaker (see LANGS "auto"). Phone numbers, Bosnian law names, English menu paths and organisation names are kept as in en.ts.
 const rom: Partial2<Text> = {
   ui: {
+    home: 'Početna',
     exit: 'Izlaz',
     exitHint: 'Izlaz, o tipka Esc vaj o „Nazad” ko pretraživači boldel pale odma e sadi strana. Akava strana ni ačhol ano istorija e pretraživačeskiri.',
     back: 'Palal',
@@ -44,7 +45,7 @@ const rom: Partial2<Text> = {
     friend: ['Brinav pe varekaste', 'Sar te pomožines bi te kerel zlo'],
     statement: ['Izjava e policijake vaj e advokaticeske', 'Sa e zapisi pe red, e otiskonenca'],
     settings: ['Sigurnost e dnevnikoski', 'Lažno PIN, PIN e brisaneske thaj rezerva'],
-    sos: ['Tiho SOS thaj provera', 'Poruka varekaske kas pačas, jekha dodirosa, bi trago'],
+    sos: ['SOS thaj provera', 'Poruka varekaske kas pačas, jekha dodirosa, bi trago'],
     chat: ['Vakeripen e savjetnicaha', 'Šifririmo vakeripen, bi vićipen'],
     ask: ['Puč', 'Kurte odgovori ko tire pitanja'],
   },
@@ -371,7 +372,7 @@ const rom: Partial2<Text> = {
     cloudFail: 'E kopija ni šaj te lel pes. Dikh e veza thaj probin pale.',
     cloudOk: 'O dnevniko boldino pale. Putar les ćire PIN-esa.',
     evidence: 'Export dokaza (vaš sudo)',
-    evidenceLead: 'Jek fajl vaš sudo, advokatica vaj policija: e zapisi, fotografije thaj snimki, o otisak vaš sako zapis thaj fajl, thaj o potpis e uređajesko. Sako šaj te provjerinel kaj khanči ni parruvdja pes, bi te pačal ko Tiho.',
+    evidenceLead: 'Jek fajl vaš sudo, advokatica vaj policija: e zapisi, fotografije thaj snimki, o otisak vaš sako zapis thaj fajl, thaj o potpis e uređajesko. Sako šaj te provjerinel kaj khanči ni parruvdja pes.',
     evidenceWarnTitle: 'Akava fajl NANE šifririmo',
     evidenceWarn: 'Sako savo putarel les šaj te čitinel sa e zapisi thaj te dikhel sa e fotografije thaj snimki, bi PIN. Arakh les samo ano sigurno than, de les samo varekaske kas pačas thaj bris les katar „Downloads” sigo sar predas les.',
     evidenceGo: 'Haljovav, export o nešifririmo fajl',
