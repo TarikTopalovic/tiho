@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { hasApi } from './api'
 import Ask from './Ask'
 import Chat from './Chat'
@@ -27,7 +27,8 @@ export default function Tiho({ onExit }: { onExit: () => void }) {
   const title = useRef<HTMLHeadingElement>(null)
   const screen = stack[stack.length - 1]
 
-  useEffect(() => {
+  // Before the first paint, not after it: Esc and Back must work from the very moment the help can be seen.
+  useLayoutEffect(() => {
     let idle = setTimeout(onExit, IDLE_MS)
     const poke = () => { clearTimeout(idle); idle = setTimeout(onExit, IDLE_MS) }
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onExit(); else poke() }
