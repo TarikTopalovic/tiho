@@ -15,12 +15,21 @@ export function periodKey(at: string, by: By) {
   const monday = shift(day, -((noon(day).getDay() + 6) % 7))
   return monday + ' - ' + shift(monday, 6)
 }
-const dmy = (day: string) => { const [y, m, d] = day.split('-'); return `${+d}. ${+m}. ${y}.` }
+const dm = (day: string) => { const [, m, d] = day.split('-'); return `${+d}. ${+m}.` }
+const dmy = (day: string) => dm(day) + ` ${day.slice(0, 4)}.`
+// Bosnian names are written out: Chrome has none and would say "Thu" and "2026 M12". Romani has none in any browser.
+const DAYS = ['nedjelja', 'ponedjeljak', 'utorak', 'srijeda', 'četvrtak', 'petak', 'subota']
+const MONTHS = ['januar', 'februar', 'mart', 'april', 'maj', 'juni', 'juli', 'august', 'septembar', 'oktobar', 'novembar', 'decembar']
 export function periodLabel(key: string, by: By, lang: Lang) {
-  if (by === 'week') return key.split(' - ').map(dmy).join(' – ')
-  // every language with the calendar and digits of the rest of the diary; Romani has no names of its own in browsers
-  const f = (o: Intl.DateTimeFormatOptions, day: string) => new Intl.DateTimeFormat([(lang === 'rom' ? 'bs' : lang) + '-u-ca-gregory-nu-latn', 'sr-Latn'], o).format(noon(day))
-  return by === 'day' ? f({ weekday: 'long' }, key) + ', ' + dmy(key) : f({ month: 'long', year: 'numeric' }, key + '-01')
+  if (by === 'week') {
+    const [a, b] = key.split(' - ')
+    return (a.slice(0, 4) === b.slice(0, 4) ? dm(a) : dmy(a)) + ' – ' + dmy(b)
+  }
+  const d = noon(by === 'day' ? key : key + '-01'), own = lang === 'bs' || lang === 'rom'
+  // the other languages: with the calendar and the digits of the rest of the diary
+  const f = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(lang + '-u-ca-gregory-nu-latn', o).format(d)
+  if (by === 'day') return (own ? DAYS[d.getDay()] : f({ weekday: 'long' })) + ', ' + dmy(key)
+  return own ? `${MONTHS[d.getMonth()]} ${d.getFullYear()}.` : f({ month: 'long', year: 'numeric' })
 }
 /** The entries in their periods, in the order they come. */
 export function group(entries: Entry[], by: By, lang: Lang): Period[] {

@@ -15,6 +15,9 @@ describe('periods', () => {
     expect(periodKey(at('2026-12-27T23:59'), 'week')).toBe('2026-12-21 - 2026-12-27')
     expect(periodKey(at('2027-01-01T12:00'), 'week')).toBe('2026-12-28 - 2027-01-03')
     expect(periodLabel('2026-12-28 - 2027-01-03', 'week', 'bs')).toBe('28. 12. 2026. – 3. 1. 2027.')
+    expect(periodLabel('2026-12-21 - 2026-12-27', 'week', 'bs')).toBe('21. 12. – 27. 12. 2026.')
+    expect(periodLabel('2026-12-22', 'day', 'bs')).toBe('utorak, 22. 12. 2026.')
+    expect(periodLabel('2026-12', 'month', 'rom')).toBe('decembar 2026.')
   })
   it('groups by day, week and month and keeps the order', () => {
     const es = [entry('c', '2026-12-22T20:00'), entry('b', '2026-12-22T08:00'), entry('a', '2026-11-30T08:00')]

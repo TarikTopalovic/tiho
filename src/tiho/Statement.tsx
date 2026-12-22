@@ -82,7 +82,7 @@ export default function Statement({ k, lang }: { k: CryptoKey; lang: Lang }) {
         {failed && <p className="note" role="alert">{t.evidenceFail}</p>}
         {fingerprint && <p role="status">{t.evidenceDone} <code>{fingerprint}</code></p>}
       </div>
-      <p className="muted">{t.made} {fmtDate(made)} · {list.length} {t.count}</p>
+      <p className="muted">{t.made} {fmtDate(made)} · {t.count}: {list.length}</p>
       <section>
         <h2>{t.total}</h2>
         <ul className="bullets">{counts.map(([x, c]) => <li key={x}>{x}: {c}</li>)}</ul>

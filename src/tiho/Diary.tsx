@@ -231,7 +231,7 @@ export default function Diary({ lang, k, setK, picking, go }: Props) {
   return (
     <div className="diary">
       <div className="row">
-        <h2 className="grow">{decoy ? t.notesTitle : t.title} <span className="muted">· {entries.length} {t.count}</span></h2>
+        <h2 className="grow">{decoy ? t.notesTitle : t.title} <span className="muted">· {t.count}: {entries.length}</span></h2>
         <button type="button" className="btn" onClick={lock}><I n="lock" />{t.lock}</button>
       </div>
 
@@ -249,7 +249,7 @@ export default function Diary({ lang, k, setK, picking, go }: Props) {
           <label className="field"><span>{t.what}</span>
             <textarea rows={6} value={form.text} placeholder={t.whatHint} onChange={(e) => setForm({ ...form, text: e.target.value })} required />
           </label>
-          <div className="row">
+          <div className="media">
             <label className="btn file"><I n="camera" />{t.takePhoto}
               <input type="file" accept="image/*" capture="environment" onClick={() => picking(true)} onChange={(e) => { picking(false); addFiles(e.target.files); e.target.value = '' }} />
             </label>
@@ -271,7 +271,7 @@ export default function Diary({ lang, k, setK, picking, go }: Props) {
           </div>
         </form>
       ) : (
-        <div className="row">
+        <div className="row wide">
           <button type="button" className="btn primary grow" onClick={() => { const now = nowLocal(); setForm({ at: now, max: now, kind: 0, text: '', files: [] }) }}><I n="plus" />{t.newEntry}</button>
           {!decoy && <button type="button" className="btn grow" disabled={!entries.length} onClick={() => go('statement')}><I n="doc" />{t.statement}</button>}
         </div>
@@ -279,16 +279,16 @@ export default function Diary({ lang, k, setK, picking, go }: Props) {
 
       {!entries.length && !form && <p className="muted center">{t.empty}</p>}
       {!!entries.length && !form && (
-        <div className="row by">
-          <fieldset className="seg"><legend className="sr">{t.sortBy}</legend>{([['day', t.byDay], ['week', t.byWeek], ['month', t.byMonth]] as const).map(([v, name]) => <label key={v} className={by === v ? 'on' : ''}><input type="radio" name="by" checked={by === v} onChange={() => { setBy(v); setOut(null) }} />{name}</label>)}</fieldset>
-          {!decoy && <button type="button" className="btn" onClick={() => setOut({ title: t.exportEverything, entries })}><I n="download" />{t.exportAll}</button>}
+        <div className="row wide">
+          <fieldset className="seg grow"><legend className="sr">{t.sortBy}</legend>{([['day', t.byDay], ['week', t.byWeek], ['month', t.byMonth]] as const).map(([v, name]) => <label key={v} className={by === v ? 'on' : ''}><input type="radio" name="by" checked={by === v} onChange={() => { setBy(v); setOut(null) }} />{name}</label>)}</fieldset>
+          {!decoy && <button type="button" className="btn grow" onClick={() => setOut({ title: t.exportEverything, entries })}><I n="download" />{t.exportAll}</button>}
         </div>
       )}
       {k && out && !form && <Export key={out.title} k={k} lang={lang} title={out.title} entries={out.entries} by={by} picking={picking} onClose={() => setOut(null)} />}
       {group(entries, by, lang).map((p) => (
       <section key={p.key} className="period">
       <div className="row">
-        <h3 className="grow">{p.label} <span className="muted">· {p.entries.length} {t.count}</span></h3>
+        <h3 className="grow">{p.label} <span className="muted">· {t.count}: {p.entries.length}</span></h3>
         {!decoy && !form && <button type="button" className="btn small" aria-label={t.exportOne + ': ' + p.label} onClick={() => { setOut({ title: p.label, entries: p.entries }); scrollTo(0, 0) }}><I n="download" size={16} />{t.exportOne}</button>}
       </div>
       <ul className="entries">
