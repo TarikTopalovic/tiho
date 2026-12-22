@@ -46,11 +46,22 @@ export function TopicRow({ t, s, go }: P & { s: Topic }) {
   )
 }
 
+/** The end of every topic: one clear next step as a big button, and the other ways on below it, smaller. */
 function Next({ t, go, to }: P & { to: Topic[] }) {
+  const [first, ...rest] = to
   return (
     <nav className="next" aria-label={t.ui.next}>
       <h2>{t.ui.next}</h2>
-      <ul className="items">{to.map((s) => <li key={s}><TopicRow t={t} s={s} go={go} /></li>)}</ul>
+      <button type="button" className="cta" onClick={() => go(first)}>
+        <span className="item-text"><b>{t.items[first][0]}</b><span>{t.items[first][1]}</span></span>
+        <I n="chevron" flip />
+      </button>
+      {rest.length > 0 && (
+        <>
+          <p className="or">{t.ui.or}</p>
+          <ul className="items">{rest.map((s) => <li key={s}><TopicRow t={t} s={s} go={go} /></li>)}</ul>
+        </>
+      )}
     </nav>
   )
 }
@@ -96,19 +107,30 @@ function Choice<V extends string>({ name, value, options, onChange, label }: { n
   )
 }
 
+/** The first screen: one question, two big answers that say where they lead, and two shortcuts. The hint under each
+ *  answer is its description, not part of its name, so a screen reader says the answer first. */
 export function Home({ t, go }: P) {
   return (
     <>
       <p className="lead">{t.home.lead}</p>
       <h2 className="q">{t.home.q}</h2>
       <div className="choice">
-        <button type="button" className="btn big danger" onClick={() => go('danger')}>{t.home.yes}</button>
-        <button type="button" className="btn big" onClick={() => go('menu')}>{t.home.no}</button>
+        <button type="button" className="answer danger" onClick={() => go('danger')} aria-describedby="home-yes">
+          <I n="phone" size={28} />
+          <span className="answer-text"><b>{t.home.yes}</b><span id="home-yes" aria-hidden="true">{t.home.yesHint}</span></span>
+        </button>
+        <button type="button" className="answer" onClick={() => go('menu')} aria-describedby="home-no">
+          <I n="shield" size={28} />
+          <span className="answer-text"><b>{t.home.no}</b><span id="home-no" aria-hidden="true">{t.home.noHint}</span></span>
+        </button>
       </div>
-      <ul className="items">
-        <li><TopicRow t={t} s="contacts" go={go} /></li>
-        <li><TopicRow t={t} s="diary" go={go} /></li>
-      </ul>
+      <section className="group">
+        <h2>{t.home.quick}</h2>
+        <ul className="items">
+          <li><TopicRow t={t} s="contacts" go={go} /></li>
+          <li><TopicRow t={t} s="diary" go={go} /></li>
+        </ul>
+      </section>
     </>
   )
 }
@@ -124,11 +146,11 @@ export function Danger({ t, go }: P) {
   )
 }
 
+// Four groups, most urgent first: getting help, understanding what is happening, protecting yourself, helping others.
 const GROUPS: [keyof Text['groups'], Topic[]][] = [
+  ['help', ['danger', 'contacts', 'leave', 'sos', 'chat', 'ask']],
   ['understand', ['abuse', 'risk', 'rights']],
-  ['plan', ['plan', 'sos', 'leave', 'phone']],
-  ['evidence', ['diary']],
-  ['talk', ['danger', 'contacts', 'chat', 'ask']],
+  ['protect', ['plan', 'phone', 'diary']],
   ['others', ['others', 'friend']],
 ]
 

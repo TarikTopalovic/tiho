@@ -12,13 +12,18 @@ const bs: Text = {
     checked: 'Brojevi i zakoni provjereni 20. 12. 2026. na stranicama institucija i organizacija.',
     auto: '',
     next: 'Sljedeći korak',
+    or: 'Ili:',
+    home: 'Početna',
   },
   home: {
     safe: 'Ovdje si na sigurnom.',
-    lead: 'Nisi kriva i nisi sama. Ovdje su brojevi koji pomažu, plan sigurnosti i tvoj šifrirani dnevnik.',
+    lead: 'Nisi kriva i nisi sama. Odgovori na jedno pitanje i pokazat ćemo ti šta dalje.',
     q: 'Jesi li sada u opasnosti?',
     yes: 'Da, treba mi pomoć sada',
+    yesHint: 'Hitni brojevi i šta uraditi odmah',
     no: 'Ne, ne trenutno',
+    noHint: 'Savjeti, tvoja prava, plan i dnevnik',
+    quick: 'Brzo do',
   },
   danger: {
     lead: 'Ako možeš, nazovi policiju. Poziv je besplatan i radi i bez kredita.',
@@ -29,7 +34,7 @@ const bs: Text = {
       'Kad opasnost prođe, SOS linija pomaže oko smještaja u sigurnu kuću.',
     ],
   },
-  groups: { understand: 'Razumjeti', plan: 'Planirati', evidence: 'Dokazi', talk: 'Razgovarati', others: 'Za druge' },
+  groups: { help: 'Treba mi pomoć', understand: 'Razumjeti šta se dešava', protect: 'Zaštiti se', others: 'Za druge' },
   items: {
     danger: ['Pomoć sada', 'Hitni brojevi i šta uraditi odmah'],
     abuse: ['Je li ovo nasilje?', 'Četiri oblika nasilja, s primjerima'],

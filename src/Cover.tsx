@@ -12,7 +12,7 @@ import { money, plural, Share } from './covers/ui'
 import type { Ctx, Line, View } from './covers/view'
 import AskPlace from './covers/AskPlace'
 import { Pic } from './covers/Special'
-import { CityTag } from './covers/Weather'
+import { CityTag } from './covers/WeatherParts'
 import { link as url, parse, type Route } from './covers/urls'
 import { placeOrder } from './order'
 

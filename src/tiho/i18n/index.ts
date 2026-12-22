@@ -41,10 +41,10 @@ type DiaryKey =
   | 'evidence' | 'evidenceLead' | 'evidenceWarnTitle' | 'evidenceWarn' | 'evidenceGo' | 'evidenceCancel' | 'evidenceBusy' | 'evidenceDone' | 'evidenceFail'
 
 export type Text = {
-  ui: { exit: string; exitHint: string; back: string; menu: string; lang: string; call: string; checked: string; auto: string; next: string }
-  home: { safe: string; lead: string; q: string; yes: string; no: string }
+  ui: { exit: string; exitHint: string; back: string; menu: string; lang: string; call: string; checked: string; auto: string; next: string; or: string; home: string }
+  home: { safe: string; lead: string; q: string; yes: string; yesHint: string; no: string; noHint: string; quick: string }
   danger: { lead: string; tips: string[] }
-  groups: { understand: string; plan: string; evidence: string; talk: string; others: string }
+  groups: { help: string; understand: string; protect: string; others: string }
   items: Record<Exclude<Screen, 'home' | 'menu'>, Pair>
   abuse: { lead: string; forms: Section[]; any: string; none: string; note: string }
   risk: { lead: string; qs: string[]; yes: string; no: string; any: string; none: string; source: string }

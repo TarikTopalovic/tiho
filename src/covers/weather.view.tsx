@@ -10,7 +10,7 @@ import { useStored } from './ui'
 import { deg, useForecasts } from './useForecasts'
 import type { Ctx, View } from './view'
 import Blocks from './Blocks'
-import { compass, DAYS, MapOfBih, num, Reading, Stats, tone, Unavailable, Week, WeatherHero } from './Weather'
+import { compass, DAYS, MapOfBih, num, Reading, Stats, tone, Unavailable, Week, WeatherHero } from './WeatherParts'
 import './weather.css'
 
 const clock = (t?: string) => t?.slice(11, 16) ?? '–'

@@ -85,7 +85,7 @@ export default function Tiho({ onExit }: { onExit: () => void }) {
   }
 
   return (
-    <div className={veiled ? 'tiho veiled' : 'tiho'} dir={meta.rtl ? 'rtl' : 'ltr'} lang={lang}>
+    <div className={(veiled ? 'tiho veiled' : 'tiho') + (screen !== 'home' ? ' has-bar' : '')} dir={meta.rtl ? 'rtl' : 'ltr'} lang={lang}>
       <header className="t-head">
         <div className="t-top">
           <button type="button" className="t-logo" onClick={() => setStack(['home'])}>Tiho</button>
@@ -111,6 +111,15 @@ export default function Tiho({ onExit }: { onExit: () => void }) {
           <p>{t.ui.checked}</p>
         </footer>
       </main>
+      {screen !== 'home' && (
+        // Wherever a person is, the way to the start and the way to help now stay in the same place at the bottom.
+        <nav className="t-bar" aria-label={t.ui.home}>
+          <button type="button" className="bar-home" onClick={() => setStack(['home'])}><I n="home" />{t.ui.home}</button>
+          {screen !== 'danger' && (
+            <button type="button" className="bar-help" onClick={() => go('danger')}><I n="phone" />{t.items.danger[0]}</button>
+          )}
+        </nav>
+      )}
     </div>
   )
 }

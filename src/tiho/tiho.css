@@ -34,6 +34,13 @@
 .small { max-width: 70ch; font-size: 14px; color: var(--muted); }
 .q { margin-block-start: var(--s3); font-size: 22px; }
 .choice { display: grid; gap: var(--s3); }
+/* The two answers on the first screen: big, with an icon and a line that says where each one leads */
+.answer { display: flex; align-items: center; gap: var(--s3); width: 100%; min-height: 80px; padding: var(--s4); border: 2px solid var(--accent); border-radius: var(--r2); background: var(--card); color: var(--accent); text-align: start; box-shadow: 0 2px 6px rgb(23 32 29 / .08); }
+.answer.danger { border-color: var(--danger); background: var(--danger); color: #fff; box-shadow: 0 4px 14px rgb(179 38 30 / .3); }
+.answer-text { flex: 1; display: grid; gap: 4px; }
+.answer-text b { font-size: 19px; font-weight: 800; line-height: 1.25; }
+.answer-text span { font-size: 15px; color: var(--muted); }
+.answer.danger .answer-text span { color: #fff; opacity: .92; }
 .btn.big { min-height: 56px; padding: var(--s3) var(--s5); border-radius: var(--r2); font-size: 17px; }
 .btn.danger { border-color: var(--danger); background: var(--danger); color: #fff; }
 
@@ -46,6 +53,11 @@
 .item-text b { font-weight: 700; }
 .item-text span { font-size: 14px; color: var(--muted); }
 .group, .next { display: grid; gap: var(--s2); }
+/* The one next step a topic suggests: it looks like the thing to press */
+.cta { display: flex; align-items: center; gap: var(--s3); width: 100%; min-height: 72px; padding: var(--s3) var(--s4); border: 0; border-radius: var(--r2); background: var(--accent); color: #fff; text-align: start; box-shadow: 0 3px 10px rgb(47 107 90 / .28); }
+.cta .item-text b { font-size: 18px; }
+.cta .item-text span { color: #fff; opacity: .9; }
+.or { padding-inline: var(--s1); font-size: 14px; color: var(--muted); }
 .next { margin-block-start: var(--s4); }
 .group h2, .next h2 { padding-inline: var(--s1); font-size: 15px; color: var(--muted); }
 
@@ -81,6 +93,19 @@
 .line-text span { font-size: 14px; color: var(--muted); }
 .line .icon { grid-row: 1; grid-column: 2; color: var(--accent); }
 
+/* The bar at the bottom: Start and Help now, in the same place on every screen but the first */
+.t-bar { position: fixed; inset-inline: 0; bottom: 0; z-index: 10; display: flex; justify-content: center; gap: var(--s2); padding: var(--s2) var(--s4); padding-bottom: max(var(--s2), env(safe-area-inset-bottom)); padding-inline: max(var(--s4), env(safe-area-inset-left)) max(var(--s4), env(safe-area-inset-right)); border-top: 1px solid var(--line); background: rgb(255 255 255 / .96); backdrop-filter: blur(8px); }
+.t-bar button { flex: 1; max-width: 340px; display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: 52px; padding: 0 var(--s3); border-radius: var(--r2); font-size: 16px; font-weight: 800; }
+.bar-home { border: 2px solid var(--accent); background: var(--card); color: var(--accent); }
+.bar-help { border: 2px solid var(--danger); background: var(--danger); color: #fff; }
+.tiho.has-bar .t-main { padding-bottom: calc(var(--s7) + 72px); }
+.tiho.has-bar :is(button, a, input, select, textarea) { scroll-margin-bottom: 84px; } /* a focused control never hides under the bar */
+/* on a very short window (a phone on its side, a big zoom) the bar sits at the end of the page instead of covering it */
+@media (max-height: 480px) {
+  .t-bar { position: static; }
+  .tiho.has-bar .t-main { padding-bottom: var(--s5); }
+  .tiho.has-bar :is(button, a, input, select, textarea) { scroll-margin-bottom: 0; }
+}
 .t-foot { display: grid; gap: var(--s2); margin-block-start: var(--s5); padding-block-start: var(--s4); border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 
 /* Forms and the diary */
@@ -117,7 +142,7 @@
 .report-bar .btn { flex: 1 1 12rem; height: auto; padding-block: var(--s2); } /* long labels wrap instead of running over the next button */
 
 /* While the window is not in front, nothing of the help shows: phones take the app-switcher picture at that moment. */
-.tiho.veiled .t-main, .tiho.veiled .t-head > * { visibility: hidden; }
+.tiho.veiled .t-main, .tiho.veiled .t-head > *, .tiho.veiled .t-bar { visibility: hidden; }
 
 /* Touch screens keep :hover after a tap, so hover styles only where a real pointer hovers */
 @media (hover: hover) {
@@ -126,6 +151,9 @@
   .btn.danger:hover { border-color: var(--danger-dark); background: var(--danger-dark); }
   .btn:not(.primary):not(.danger):hover { background: var(--soft); }
   .item:hover { background: var(--soft); }
+  .cta:hover { background: #24564a; }
+  .answer:not(.danger):hover, .bar-home:hover { background: var(--soft); }
+  .answer.danger:hover, .bar-help:hover { border-color: var(--danger-dark); background: var(--danger-dark); }
   .line:hover { border-color: var(--accent); }
   .btn.primary:hover { background: #24564a; }
 }
@@ -136,7 +164,7 @@
 .btn, .field input, .field select, .field textarea { scroll-margin-top: calc(var(--tap) + var(--s6, 32px)); }
 
 @media print {
-  .t-head, .back, .t-foot, .no-print { display: none !important; }
+  .t-head, .back, .t-foot, .t-bar, .no-print { display: none !important; }
   .tiho { background: #fff; }
   .t-main { max-width: none; padding: 0; }
 }
