@@ -13,6 +13,7 @@ import AskPlace from './covers/AskPlace'
 import { ItemExtra, Pic } from './covers/Special'
 import { CityForecast, CityTag, WeatherHero } from './covers/WeatherParts'
 import { CITIES } from './covers/forecast'
+import { anyRecipe, ideas, ofCat } from './covers/kuhar'
 import { link as url, parse, type Route } from './covers/urls'
 import { placeOrder } from './order'
 
@@ -51,13 +52,16 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
   const [cart, setCart] = useState<Line[]>(() => (typeof sessionStorage === 'undefined' ? [] : saved(c)))
   useEffect(() => { if (cart.length) sessionStorage.setItem('korpa-' + c.id, JSON.stringify(cart)); else sessionStorage.removeItem('korpa-' + c.id) }, [cart, c])
   const link = (r: Route) => url(c.path, r)
-  const calm = c.id === 'recipe' || c.id === 'pizza' // the food covers, in a quieter, simpler style (src/covers/calm.css)
+  const calm = c.id === 'recipe' || c.id === 'pizza' || c.id === 'kuhar' // the food covers, in a quieter, simpler style (src/covers/calm.css)
+  const helper = c.id === 'kuhar' // the meal-idea helper: its search answers on the page itself
+  const [idea, setIdea] = useState<{ list: Item[]; at: number; found: boolean; have: string[]; asked: string } | null>(null)
+  const show = (r: ReturnType<typeof ideas>, asked: string) => { setIdea({ ...r, at: 0, asked }); requestAnimationFrame(() => document.getElementById('ap-idea')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })) }
   const find = (slug: string) => c.items.find((i) => i.slug === slug)
 
   const item = route.p === 'item' ? find(route.v) : undefined
   const info = route.p === 'info' ? c.pages?.find((x) => x.slug === route.v) : undefined
   const page = info ? info.title : route.p === 'cat' ? route.v : item?.name ?? (route.p === 'about' ? c.about.title : route.p === 'cart' ? 'Korpa' : route.p === 'photos' ? 'Fotografije' : route.p === 'search' ? `Pretraga: ${route.v}` : '')
-  useEffect(() => { document.title = page ? `${page} – ${c.brand}` : c.title }, [page, c])
+  useEffect(() => { document.title = page && !helper ? `${page} – ${c.brand}` : c.title }, [page, c, helper])
   // every photo this cover shows, for the credits page
   const photos = [...new Map([...c.items.flatMap((i) => (i.img ? [[i.img, i.name] as const] : [])),
     ...[...(c.home ?? []), ...(c.pages ?? []).flatMap((p) => p.blocks), ...c.items.flatMap((i) => i.blocks ?? [])]
@@ -68,7 +72,9 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
     const v = q.trim()
     if (!v) return
     const door = await onDoor(v) // src/door.ts; opening the help leaves no history entry
-    if (door === 'open') setQ('')
+    if (door === 'open') { setQ(''); setIdea(null); return }
+    // The meal helper answers right here, with no new address: also for 'unchecked', since nothing reaches the address bar.
+    if (helper) return show(ideas(v), v)
     // 'unchecked': the help file didn't load, so this may be the word. A search would write it into the address bar,
     // the title and the history, so nothing happens; the next try loads the file again.
     else if (door === 'search') location.assign(link({ p: 'search', v }))
@@ -158,6 +164,56 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
     </section>
   )
   else if (route.p === 'cart' && c.shop) body = <CartPage c={c} cart={cart} setCart={setCart} crumbs={crumbs([['Korpa']])} onDoor={onDoor} />
+  else if (helper) {
+    // The meal helper's home: one question, one big box for ingredients with three ideas under it, the answer as a card,
+    // and three categories that each give a recipe at once.
+    const cur = idea?.list[idea.at]
+    const BENTO: [string, string, string, string][] = [['Doručak za 5 min', 'Doručak', '🍳', 'Jaja, kaša, tost'], ['Zdravi ručak', 'Ručak', '🥗', 'Jedna tava, malo suđa'], ['Brza večera', 'Večera', '🌯', 'Gotovo za 20 minuta']]
+    body = (
+      <>
+        <section className="ap-find">
+          <h2 className="ap-h1">{c.hero}</h2>
+          <p className="ap-lead">{c.heroText}</p>
+          {searchForm('cv-search ap-search')}
+          <div className="ap-chips">
+            {['Jaja, sir, paradajz', 'Piletina i riža', 'Nešto slatko za 10 min'].map((x) => (
+              <button type="button" key={x} onClick={() => { setQ(x); show(ideas(x), x) }}>{x}</button>
+            ))}
+          </div>
+        </section>
+        {cur && (
+          <section className="ap-idea" id="ap-idea" aria-live="polite">
+            <p className="ap-idea-note">{idea!.asked ? (idea!.found ? `Za „${idea!.asked}” predlažemo:` : `Nismo našli jelo baš za „${idea!.asked}”, ali probaj ovo:`) : 'Brzi recept:'}</p>
+            <div className="ap-idea-card">
+              <span className="ap-idea-emoji" aria-hidden="true">{cur.emoji}</span>
+              <div className="ap-idea-body">
+                <span className="cv-kicker">{cur.cat} · {cur.meta}</span>
+                <h3>{cur.name}</h3>
+                <p className="cv-lead">{cur.intro}</p>
+                <div className="ap-idea-cols">
+                  <div><b>Trebaš</b><ul>{cur.sections![0].items.map((x) => <li key={x}>{x}</li>)}</ul></div>
+                  <div><b>Priprema</b><ol>{cur.sections![1].items.map((x) => <li key={x}>{x}</li>)}</ol></div>
+                </div>
+                <div className="ap-ctas">
+                  <a className="cv-cta" href={link({ p: 'item', v: cur.slug })}>Otvori recept</a>
+                  {idea!.list.length > 1 && <button type="button" className="ap-more" onClick={() => setIdea({ ...idea!, at: (idea!.at + 1) % idea!.list.length })}>Druga ideja ›</button>}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+        <section className="ap-bento" aria-label="Kategorije">
+          {BENTO.map(([title, cat, emoji, sub]) => (
+            <button type="button" key={cat} onClick={() => show({ list: ofCat(cat), found: true, have: [] }, '')}>
+              <span className="ap-bento-emoji" aria-hidden="true">{emoji}</span><b>{title}</b><span>{sub}</span>
+            </button>
+          ))}
+        </section>
+        <section className="cv-section ap-section"><h2>{c.section}</h2>{grid(c.items)}</section>
+        <section className="ap-about"><h2>{c.about.title}</h2><p>{c.about.text[1]}</p><a className="ap-more" href={link({ p: 'about' })}>Pročitaj više ›</a></section>
+      </>
+    )
+  }
   else if (calm) {
     // The food covers' home, quiet on purpose, in the manner of a big archive's front page: one question with one big
     // search box (which is also the door), the categories as icons with their counts, the dish of the week with one
@@ -238,6 +294,9 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
         <div className="cv-bar">
           <a className="cv-brand" href={link({ p: 'home' })}>{c.brand}</a>
           <span className="cv-tag">{c.tagline}</span>
+          {helper && (route.p === 'home'
+            ? <button type="button" className="ap-pill" onClick={() => { const x = anyRecipe(); show({ list: [x], found: true, have: [] }, '') }}>Brzi recept</button>
+            : <a className="ap-pill" href={link({ p: 'item', v: anyRecipe().slug })}>Brzi recept</a>)}
           {c.shop && (
             <a className="cv-cart" href={link({ p: 'cart' })} aria-label={`Korpa, ${count}`}>
               <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" d="M5 8h14l-1.2 11H6.2zM9 8a3 3 0 0 1 6 0" /></svg>

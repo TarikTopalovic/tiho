@@ -11,6 +11,7 @@ import { deg, useForecasts } from './useForecasts'
 export function Pic({ i, size = 56 }: { i: Item; size?: number }) {
   const [f] = useForecasts()
   const now = i.city !== undefined ? f?.[i.city] : undefined
+  if (i.emoji) return <span className="cv-pic cv-emoji" style={{ fontSize: size }}><span aria-hidden="true">{i.emoji}</span></span>
   return (
     <span className="cv-pic">
       <Icon name={now ? describe(now.code)[0] : i.icon ?? 'ball'} size={size} />

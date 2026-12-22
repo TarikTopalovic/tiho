@@ -237,3 +237,30 @@ test('no cover scrolls sideways on the narrowest phone', async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), hash).toBe(true)
   }
 })
+
+test('meal helper: ingredients give a recipe on the same page, and its box is still the door', async ({ page }) => {
+  await page.goto('/skuhaj/')
+  const title = 'Šta Skuhati - Brze ideje za obrok'
+  await expect(page).toHaveTitle(title)
+  await search(page, 'piletina i riža')
+  await expect(page.getByRole('heading', { level: 3, name: 'Piletina s rižom i povrćem' })).toBeVisible()
+  await page.getByRole('button', { name: 'Druga ideja ›' }).click()
+  await expect(page.locator('.ap-idea h3')).not.toHaveText('Piletina s rižom i povrćem')
+  await page.getByRole('button', { name: 'Nešto slatko za 10 min' }).click()
+  await expect(page.locator('.ap-idea .cv-kicker')).toContainText('Slatko')
+  await page.getByRole('button', { name: /Brza večera/ }).click()
+  await expect(page.locator('.ap-idea .cv-kicker')).toContainText('Večera')
+  expect(new URL(page.url()).pathname).toBe('/skuhaj/')
+  await page.getByRole('link', { name: 'Otvori recept' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(page).toHaveTitle(title) // the tab title never changes on this cover
+  await page.goto('/skuhaj/')
+  const length = await page.evaluate(() => history.length)
+  await search(page, door)
+  await expect(help(page)).toBeVisible()
+  await expect(page).toHaveTitle(title)
+  expect(new URL(page.url()).pathname).toBe('/skuhaj/')
+  expect(await page.evaluate(() => history.length)).toBe(length)
+  await page.keyboard.press('Escape')
+  await expect(help(page)).toHaveCount(0)
+})

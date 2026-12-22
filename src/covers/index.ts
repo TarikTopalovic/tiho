@@ -10,6 +10,7 @@ import creditsFootball from './credits-football.json'
 import type { Block } from './types'
 import { boutique } from './boutique'
 import { football } from './football'
+import { kuhar } from './kuhar'
 import { pizza } from './pizza'
 import { recipe } from './recipe'
 import { weather } from './weather'
@@ -26,6 +27,7 @@ export type Item = {
   by?: string; date?: string; rating?: number; reviews?: number
   // No photo: a drawn icon takes its place (covers/Icons.tsx). The rest marks the pages that are more than text:
   icon?: string                                     // name in covers/Icons.tsx
+  emoji?: string                                    // or a food emoji, on the meal-idea cover
   city?: number                                     // weather: index in covers/forecast.ts CITIES; the page shows the forecast
   puzzle?: { words: string[]; size: number; seed: number } // word search: the page shows the playable grid
   order?: boolean                                   // ordering it places the visitor's standing order, if they have one (src/order.ts)
@@ -46,7 +48,7 @@ export type Cover = {
 }
 export type Credit = { author: string; license: string; url: string }
 
-export const COVERS: Cover[] = [recipe, pizza, boutique, weather, wordsearch, football]
+export const COVERS: Cover[] = [recipe, pizza, boutique, weather, wordsearch, football, kuhar] // new covers go last: visitors' stored index stays theirs
 
 /** The cover an address belongs to (/recept/…), like a real site; at "/" a different one from last time. Only an
  *  index is stored, nothing that hints at Tiho. */
