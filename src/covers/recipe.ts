@@ -778,7 +778,7 @@ const pages: NonNullable<Cover['pages']> = [
   { slug: 'recepti', title: 'Svi recepti', blocks: [] },
   { slug: 'jela', title: 'Jela', blocks: [] },
   { slug: 'namirnice', title: 'Namirnice od A do Ž', blocks: [
-    { type: 'gallery', title: 'Namirnice izbliza', items: [['recipe-jufka', 'Razvlačenje jufke oklagijom'], ['recipe-luk', 'Crveni luk, sjeckan nožem'], ['recipe-meso', 'Mljevena junetina'], ['recipe-riza', 'Riža za fil'], ['recipe-bamija', 'Suha bamija na pijaci'], ['recipe-kamilica', 'Kamilica u punom cvatu']] },
+    { type: 'gallery', title: 'Namirnice izbliza', items: [['recipe-jufka', 'Razvlačenje jufke oklagijom'], ['recipe-luk', 'Crveni luk, sjeckan nožem'], ['recipe-meso', 'Mljevena junetina'], ['recipe-riza', 'Riža za fil'], ['recipe-bamija', 'Suha bamija na pijaci'], ['recipe-cvat', 'Kamilica u punom cvatu']] },
   ] },
   { slug: 'inspiracija', title: 'Inspiracija', blocks: [
     { type: 'gallery', title: 'Sa naše sofre', items: [['recipe-tepsija', 'Baklava izrezana na komade'], ['recipe-med', 'Uštipak i med'], ['recipe-ustipci', 'Priganice s kajmakom'], ['recipe-kahva', 'Kahva u fildžanu']] },

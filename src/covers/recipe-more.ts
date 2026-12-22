@@ -91,7 +91,7 @@ export const STEP_PHOTOS: Record<string, Record<number, [string, string]>> = {
   baklava: { 3: ['recipe-orasi', 'Orasi, ne sitnije mljeveni od griza'], 5: ['recipe-tepsija', 'Baklava izrezana do dna tepsije'] },
   hurmasice: { 4: ['recipe-orasi', 'Po pola oraha u svaku'] },
   'bosanska-kahva': { 0: ['recipe-dzezva', 'Džezva u kojoj se kuha'] },
-  'caj-od-kamilice': { 0: ['recipe-kamilica', 'Kamilica u cvatu, za sušenje'] },
+  'caj-od-kamilice': { 0: ['recipe-cvat', 'Kamilica u cvatu, za sušenje'] },
 }
 
 export const SERVE: Record<string, string> = {
@@ -123,7 +123,7 @@ export const INGREDIENTS: { id: string; name: string; find: RegExp; tip: string;
   { id: 'jaja', name: 'Jaja', find: /jaj|žuman/i, tip: 'Sobne temperature se lakše umute. Izvadi ih iz frižidera pola sata prije nego počneš.' },
   { id: 'kahva', name: 'Kahva', find: /kahve|kahva/i, img: 'recipe-dzezva', tip: 'Kupuj manje pakete sitno mljevene i drži je u limenoj kutiji. Otvorena brzo gubi miris.' },
   { id: 'kajmak', name: 'Kajmak', find: /kajmak/i, tip: 'Mladi kajmak je blag i mekan, stari je slaniji. Za pite je bolji mladi.' },
-  { id: 'kamilica', name: 'Kamilica', find: /kamilic/i, img: 'recipe-kamilica', tip: 'Cvijet se bere po suhom vremenu i suši u hladu, raširen na papiru. U staklenki traje do sljedećeg ljeta.' },
+  { id: 'cvijet-kamilice', name: 'Kamilica', find: /kamilic/i, img: 'recipe-cvat', tip: 'Cvijet se bere po suhom vremenu i suši u hladu, raširen na papiru. U staklenki traje do sljedećeg ljeta.' },
   { id: 'kupus', name: 'Kupus', find: /kupus/i, img: 'recipe-kupus', tip: 'Za sarmu kiseli, za lonac svjež. Kušaj list prije motanja: ako je preslan, potopi ga sat vremena, ali ne duže.' },
   { id: 'kore', name: 'Kore i jufke', find: /\bkor[ae]\b|jufk/i, img: 'recipe-jufka', tip: 'Kupovne kore drži pod vlažnom krpom dok radiš, a otvoreno pakovanje potroši za dva dana.' },
   { id: 'krompir', name: 'Krompir', find: /krompir/i, tip: 'Za pite i lonce brašnjavi, za salate čvrsti. Ne drži ga na svjetlu jer pozeleni.' },
