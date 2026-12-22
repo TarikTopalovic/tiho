@@ -226,6 +226,6 @@ test.describe('the partner pages', () => {
   test('the pharmacy kit has the protocol with the numbers, and a poster', async ({ page }) => {
     await page.goto(`${PARTNER}/kit/pharmacy.html`)
     for (const n of ['1265', '1264', '122']) await expect(page.locator('#protokol')).toContainText(n)
-    await expect(page.locator('#plakat')).toContainText('čaj od kamilice za Tiho')
+    await expect(page.locator('#plakat')).toContainText('kamilicu na recept') // the poster names nothing anyone could search for
   })
 })
