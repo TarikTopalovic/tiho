@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 import type { Cover } from '.'
 import type { Block } from './types'
+import { MORE_CAT_TEXT, newItems, newPages, sizes } from './pizza-more.ts'
 
 type Item = Cover['items'][number]
 const text = (title: string, ...p: string[]): Block => ({ type: 'text', title, text: p })
@@ -11,7 +12,6 @@ const quotes = (title: string, items: [string, string, string?][]): Block => ({ 
 const gallery = (title: string, items: [string, string][]): Block => ({ type: 'gallery', title, items })
 const facts = (title: string, rows: [string, string][]): Block => ({ type: 'facts', title, rows })
 
-const sizes = { label: 'Veličina', values: [{ name: 'Mala, 26 cm' }, { name: 'Srednja, 32 cm', add: 4 }, { name: 'Porodična, 42 cm', add: 9 }] }
 const pie = (slug: string, img: string, name: string, price: number, desc: string, allergens: string, sastav: string[], extra: Partial<Item>): Item => ({
   slug, img, name, cat: 'Pizze', price, desc, options: sizes,
   facts: [['Alergeni', allergens], ['Priprema', '15–20 min'], ['Tijesto', '48 sati u hladnjaku'], ['Pečenje', 'krušna peć, bukova drva']],
@@ -39,7 +39,7 @@ const items: Item[] = [
     ],
     tip: 'Ako je nosiš kući autom, otvori poklopac kutije za dva prsta. Para izađe, a dno ostane hrskavo.',
   }),
-  pie('pizza-mama', 'capricciosa', 'Pizza Mama', 12, 'Pileća šunka, šampinjoni, mozzarella, kuhano jaje.', 'gluten, mlijeko, jaja',
+  pie('pizza-mama', 'pizza-mama', 'Pizza Mama', 12, 'Pileća šunka, šampinjoni, mozzarella, kuhano jaje.', 'gluten, mlijeko, jaja',
     ['pelat', 'mozzarella', 'pileća šunka', 'šampinjoni', 'kuhano jaje'], {
     order: true,
     intro: 'Ovu pizzu nismo smislili mi nego Emirova mama, koja je prvih godina dolazila subotom da vidi kako radimo i uvijek naručivala isto: „ono sa šunkom, i stavi mi jaje, da se najedem”. Nakon mjesec dana pisalo je na tabli pod njenim imenom i tu je ostalo.',
@@ -62,7 +62,7 @@ const items: Item[] = [
       ]),
     ],
   }),
-  pie('capricciosa', 'capricciosa', 'Capricciosa', 12, 'Šunka, gljive, artičoke, masline.', 'gluten, mlijeko',
+  pie('capricciosa', 'capricciosa', 'Capricciosa', 12, 'Pileća šunka, gljive, artičoke, masline.', 'gluten, mlijeko',
     ['pelat', 'mozzarella', 'pileća šunka', 'šampinjoni', 'artičoke iz ulja', 'crne masline bez koštica'], {
     intro: 'Capricciosa je klasik koji svaka pizzerija pravi malo drugačije, pa i mi. Kod nas ima pet stvari preko pelata i nijedna nije tu reda radi. Artičoke i masline daju slano-kiselu notu koju druge pizze na meniju nemaju.',
     blocks: [
@@ -96,7 +96,7 @@ const items: Item[] = [
     ],
     tip: 'Uz četiri sira naruči kiselu vodu ili sok od bazge. Kafa poslije, ne uz.',
   }),
-  pie('diavola', 'diavola', 'Diavola', 12, 'Ljuta kobasica, feferoni, pelat.', 'gluten, mlijeko',
+  pie('diavola', 'diavola', 'Diavola', 12, 'Ljuta goveđa kobasica, feferoni, pelat.', 'gluten, mlijeko',
     ['pelat', 'mozzarella', 'ljuta goveđa kobasica', 'feferoni', 'origano'], {
     badge: 'Ljuto',
     intro: 'Ljuta, ali ne da se hvališ pred društvom pa poslije piješ litar mlijeka. Hoćemo da se osjeti goveđa kobasica i pelat, a ljutina da dođe na kraju zalogaja. Ko hoće jače, ima naše ulje s feferonima na svakom stolu.',
@@ -134,7 +134,7 @@ const items: Item[] = [
         'Za dostavu je ovo jedna od zahvalnijih pizza do pet kilometara. Dalje od toga gljive omekšaju tijesto, pa gostima iz udaljenijih naselja predlažemo da sir zamole malo jače zapečen.'),
     ],
   }),
-  pie('calzone', 'calzone', 'Calzone', 12, 'Zatvorena pizza sa šunkom i sirom.', 'gluten, mlijeko',
+  pie('calzone', 'calzone', 'Calzone', 12, 'Zatvorena pizza s pilećom šunkom i sirom.', 'gluten, mlijeko',
     ['pileća šunka', 'mozzarella', 'rikota', 'pelat odozgo'], {
     options: undefined,
     intro: 'Preklopljena pizza, velika kao dlan i po. Dolazi samo u jednoj veličini, od loptice tijesta od 280 g. Iznutra je sva od sira, pa je prvi rez uvijek oblak pare. Sačekaj minut, stvarno.',
@@ -291,7 +291,7 @@ const home: Block[] = [
   table('Dostava po naseljima', ['Naselje', 'Vrijeme', 'Minimum'], [
     ['Centar i Trg slobode', '25–30 min', '10 KM'], ['Stupine', '30 min', '12 KM'], ['Sjenjak', '30–35 min', '12 KM'], ['Slatina', '30–35 min', '12 KM'],
     ['Brčanska Malta', '35 min', '15 KM'], ['Batva i Solina', '35–40 min', '15 KM'], ['Irac i Miladije', '40 min', '18 KM'], ['Pecara i Mosnik', '40–45 min', '20 KM'],
-  ], 'Dostava je 2 KM, a iznad 30 KM je besplatna. Petkom i subotom od 19 do 21 h računajte na desetak minuta više. Utorkom i četvrtkom uz dvije porodične treća je gratis.'),
+  ], 'Dostava je od 2 do 4 KM, zavisno od zone. U zonama A, B i C besplatna je iznad 25, 30 i 40 KM. Petkom i subotom od 19 do 21 h računajte na desetak minuta više. Utorkom i četvrtkom uz dvije porodične treća je gratis.'),
   text('Peć na bukova drva',
     'Peć smo zidali u proljeće 2011. godine. Kupola je od šamotne opeke, pod od ploča debelih šest centimetara, a izolacije ima toliko da je ujutro, dvanaest sati nakon gašenja, još topla kad staviš ruku. Od hladne peći do radne temperature treba joj skoro tri sata, pa Dino dolazi prvi.',
     'Ložimo samo bukvu koja se sušila najmanje godinu i po. Mokro drvo dimi, a dim ostaje na pizzi kao gorčina. U jesen nam stigne dvanaestak metara drva i slažemo ih iza lokala, što je svake godine posao za cijeli vikend i jednu veliku porodičnu za sve koji dođu nositi.',
@@ -602,14 +602,18 @@ pages.find((p) => p.slug === 'privatnost')!.blocks.push(text('Telefonski imenik 
 pages.find((p) => p.slug === 'pitanja')!.blocks.push(text('Još jedno koje čujemo svake sedmice', 'Koliko pizza treba za deset ljudi? Četiri do pet porodičnih ako je to cijeli obrok, tri ako ima još salata i kolača. Uzmite jednu Margheritu više nego što mislite, uvijek prva nestane.'))
 pages.find((p) => p.slug === 'kontakt')!.blocks.push(text('Zaboravljene stvari', 'Kišobrane, kape i jednu dječiju cipelu čuvamo iza pulta mjesec dana. Poslije toga ih damo dalje.'))
 
+items.push(...newItems)
+pages.push(...newPages)
+
 export const pizza: Cover = {
   id: 'pizza', path: 'jelo', title: 'Pizzeria Bašta – pizza iz krušne peći', icon: '🍕', brand: 'Pizzeria Bašta', tagline: 'Pizza iz krušne peći',
   strip: 'Utorkom i četvrtkom: dvije velike pizze, treća gratis',
-  cats: ['Pizze', 'Tjestenina', 'Deserti'], unit: ['jelo', 'jela', 'jela'],
+  cats: ['Pizze', 'Tjestenina', 'Deserti', 'Kombo', 'Salate', 'Prilozi', 'Pića'], unit: ['jelo', 'jela', 'jela'],
   kicker: 'Ponuda dana', hero: 'Dvije pizze, treća gratis', heroSlug: 'margherita', cta: 'Pogledaj ponudu',
   heroText: 'Svaki utorak i četvrtak. Tijesto odmara 48 sati, a peć gori na bukovim drvima.',
   section: 'Meni', search: 'Traži jelo…', items, home, pages,
   catText: {
+    ...MORE_CAT_TEXT,
     Pizze: 'Sve pizze, osim calzona, pravimo u tri veličine: 26, 32 i 42 cm. Tijesto je isto za sve i odmaralo je dva dana, a peče se oko minut i po na bukovoj vatri. Cijena na kartici je za malu. Srednja je 4 KM više, porodična 9 KM. Ako se dvoumite, za dvoje uzmite porodičnu napola.',
     Tjestenina: 'Tri jela od tijesta koje nije pizza, i sva tri pravimo sami. Listove za lazanje i trake razvlačimo ujutro, njoke utorkom, četvrtkom i subotom. Porcije su pošteno velike i kuhaju se po narudžbi, pa računajte na deset do dvadeset minuta. Parmezan donosimo posebno.',
     Deserti: 'Dva deserta i nijedan kupljen gotov. Tiramisu se slaže dan ranije, panna cotta također, pa kad nestanu do večeri, novih nema do sutra. Voće na panna cotti ide po sezoni. Za rođendane pravimo tiramisu u velikoj posudi, uz narudžbu dva dana unaprijed.',
