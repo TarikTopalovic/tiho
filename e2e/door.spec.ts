@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync, readdirSync } from 'node:fs'
+import { pastSignUp } from './help.ts'
 import { door } from './tenant.ts'
 
 // The door and the ways out, on the production build, where the help is an encrypted file.
@@ -91,11 +92,20 @@ test('in a shop, the discount code is a second door, and any other code is just 
 test('the help hides while the window is not in front, and comes back', async ({ page }) => {
   await page.goto('/')
   await search(page, door)
-  await expect(help(page)).toBeVisible()
+  // The sign-up page is a page of the cover, so it stays; what was typed on it does not show.
+  const place = page.getByLabel('Adresa')
+  await place.fill('Zenica')
   await page.evaluate(() => dispatchEvent(new Event('blur')))
-  await expect(help(page)).toBeHidden()
+  await expect(place).toHaveCSS('color', 'rgba(0, 0, 0, 0)')
   await page.evaluate(() => dispatchEvent(new Event('focus')))
-  await expect(help(page)).toBeVisible()
+  await expect(place).not.toHaveCSS('color', 'rgba(0, 0, 0, 0)')
+
+  await pastSignUp(page)
+  const title = page.getByRole('heading', { name: 'Ovdje si na sigurnom.' })
+  await page.evaluate(() => dispatchEvent(new Event('blur')))
+  await expect(title).toBeHidden()
+  await page.evaluate(() => dispatchEvent(new Event('focus')))
+  await expect(title).toBeVisible()
 })
 
 test('without a connection, the cover and the help still work after one visit', async ({ page, context, browserName }) => {

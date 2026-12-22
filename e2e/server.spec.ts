@@ -163,7 +163,7 @@ test('admin: a line added in /admin shows in the help\'s contacts, is edited, ma
   await adminLogin(page, 'ngo@e2e.test')
   await side(page, 'Brojevi')
   await page.getByRole('button', { name: 'Dodaj broj' }).click()
-  await page.getByLabel('Broj', { exact: true }).fill(phone)
+  await page.getByRole('textbox', { name: 'Broj', exact: true }).fill(phone)
   await page.getByLabel('Naziv (bosanski)').fill(name)
   await page.getByLabel('Provjeren dana').fill('2020-01-01')
   await page.getByRole('button', { name: 'Sačuvaj', exact: true }).click()
@@ -211,8 +211,6 @@ test('a report behind the "newsletter" reaches the team, with its photo, its pla
   await expect(page).toHaveTitle(/LANA/)
   expect(await page.locator('.su').innerText()).not.toMatch(/nasilj|polici|sigurn|pomoć|122|Tiho/i)
 
-  await page.getByRole('button', { name: 'Prijavi se' }).click()
-  await expect(page.getByText('Upiši bar adresu, kontakt ili šta ti treba.')).toBeVisible()
   await page.getByLabel('Ime').fill('Amra')
   await page.getByLabel('Telefon ili e-mail').fill('061 000 001')
   await page.getByLabel('Adresa').fill('Husinskih rudara 12, ' + word + ', Tuzla')
@@ -250,15 +248,20 @@ test('a report behind the "newsletter" reaches the team, with its photo, its pla
   await expect(row).toContainText('Kod policije')
 })
 
-test('when a report cannot be sent, the page says so and keeps what was written', async ({ page }) => {
+test.describe('page.route cannot see a service worker, so it is blocked here', () => {
+test.use({ serviceWorkers: 'block' })
+test('an empty report is not sent; one that cannot be sent says so and keeps what was written', async ({ page }) => {
   await page.route('**/api/signup', (r) => r.abort())
   await page.goto('/recept/')
   await page.getByRole('searchbox').fill(door)
   await page.getByRole('searchbox').press('Enter')
+  await page.getByRole('button', { name: 'Prijavi se' }).click()
+  await expect(page.getByRole('alert')).toHaveText('Upiši bar adresu, kontakt ili šta ti treba.')
   await page.getByLabel('Adresa').fill('Zenica')
   await page.getByRole('button', { name: 'Prijavi se' }).click()
   await expect(page.getByRole('alert')).toContainText('Prijava nije poslana.')
   await expect(page.getByLabel('Adresa')).toHaveValue('Zenica')
+})
 })
 
 test('admin: the team makes an account, and its owner changes the password', async ({ page, browser }) => {

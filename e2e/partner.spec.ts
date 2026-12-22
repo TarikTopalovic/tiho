@@ -142,7 +142,7 @@ test.describe('the evidence file and its verifier', () => {
     await page.getByRole('button', { name: 'Napravi dnevnik' }).click()
     await page.getByRole('button', { name: 'Novi zapis' }).click()
     await page.getByLabel('Šta se desilo').fill('Vikao je i razbio čašu.')
-    await page.locator('input[type=file][capture=environment]').setInputFiles({ name: 'p.png', mimeType: 'image/png', buffer: png })
+    await page.locator('input[type=file][accept="image/*"][capture=environment]').setInputFiles({ name: 'p.png', mimeType: 'image/png', buffer: png })
     await page.getByRole('button', { name: 'Spremi' }).click()
     await expect(page.locator('img.photo')).toHaveCount(1)
     await page.getByRole('button', { name: 'Izjava za policiju ili pravnicu' }).click()
