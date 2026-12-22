@@ -128,9 +128,9 @@ test('the diary by day, week and month, and one export with everything in folder
   await add('drugi mjesec', '2026-10-02T09:15')
   const periods = page.locator('.period h3')
   await expect(periods).toHaveCount(3)
-  await page.getByText('Sedmica', { exact: true }).click()
+  await page.locator('.seg').getByText('Sedmica').click() // the cover behind, hidden, can have the same word
   await expect(periods).toHaveText(['28. 9. – 4. 10. 2026. · zapisa: 1', '14. 9. – 20. 9. 2026. · zapisa: 2'])
-  await page.getByText('Mjesec', { exact: true }).click()
+  await page.locator('.seg').getByText('Mjesec').click()
   await expect(periods).toHaveText(['oktobar 2026. · zapisa: 1', 'septembar 2026. · zapisa: 2']) // Chrome has no Bosnian names of its own
   await expect(page.locator('video')).toHaveCount(1)
 
