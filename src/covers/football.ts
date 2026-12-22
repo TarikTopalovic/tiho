@@ -1,12 +1,14 @@
 import type { Cover } from '.'
+import { NEW_CAT_TEXT, NEW_ITEMS, NEW_PAGES } from './football-more.ts'
 
 export const football: Cover = {
   id: 'football', path: 'clanak', title: 'Dvanaesti igrač – blog o fudbalu iz BiH', icon: '⚽', brand: 'Dvanaesti igrač', tagline: 'Blog o fudbalu iz Bosne i Hercegovine',
-  cats: ['Historija', 'Igrači', 'Pravila', 'Za djecu'], unit: ['članak', 'članka', 'članaka'],
+  cats: ['Premijer liga', 'Reprezentacija', 'Evropa', 'Priče', 'Historija', 'Igrači', 'Pravila', 'Za djecu'], unit: ['članak', 'članka', 'članaka'],
   kicker: 'Sjeverna Amerika 2026.', hero: 'Ljeto koje nismo spavali: Zmajevi na Svjetskom prvenstvu 2026.', heroSlug: 'zmajevi-2026', cta: 'Pročitaj članak',
   heroText: 'Penali u Cardiffu i Zenici, bod protiv Kanade, tri gola Kataru i prvi put u nokaut fazi. Sve po redu, dok još pamtimo detalje.',
   section: 'Najnoviji članci', search: 'Traži članak, igrača ili klub…',
   items: [
+    ...NEW_ITEMS,
     {
       slug: 'zmajevi-2026', img: 'football-qatar', name: 'Zmajevi na Svjetskom prvenstvu 2026.', cat: 'Historija', meta: '7 min čitanja', by: 'Emir H.', date: '17. 12. 2026.',
       desc: 'Od penala protiv Walesa i Italije do prve nokaut utakmice.',
@@ -56,8 +58,8 @@ export const football: Cover = {
       sections: [
         { title: 'Atletika, pa Velež', items: [
           'Kao dječak više je volio atletiku, a disciplina mu je bila 400 metara. Onima koji su ga kasnije gledali kako trči do devedesete minute to vjerovatno nije iznenađenje.',
-          'U omladinsku školu Veleža ušao je 1984. godine, a kao devetnaestogodišnjak stigao je do prvog tima.',
-          'Otišao je u Njemačku kod ujaka, na posjetu koja je trebala trajati kratko. Ujak mu je dogovorio probu u Hannoveru 96, trener je bio zadovoljan i Barbarez je ostao.',
+          'U omladinskoj školi Veleža igrao je od 1984. do 1989. godine.',
+          'Kad su počeli ratovi u Jugoslaviji, otac ga je poslao ujaku u Hannover, gdje je počeo igrati u Hannoveru 96.',
         ] },
         { title: 'Njemačka, klub po klub', items: [
           'Hannover 96, pa od 1993. Union Berlin, gdje je dobio minutažu koja mu je trebala.',
@@ -192,7 +194,7 @@ export const football: Cover = {
           'U sezoni 2023/24. postao je prvi klub iz BiH u grupnoj fazi jednog evropskog takmičenja. Protiv AZ Alkmaara gubio je na poluvremenu 0:3 i pobijedio 4:3.',
         ] },
         { title: 'Radnički klubovi dvadesetih', items: [
-          'Sloboda Tuzla osnovana je krajem oktobra 1919. Prvo ime društva bilo je po piscu Maksimu Gorkom.',
+          'Sloboda Tuzla osnovana je 1919. Prvo ime društva bilo je po piscu Maksimu Gorkom.',
           'Željezničar su 1921. osnovali radnici željezničke radionice. Za loptu i dresove sami su skupljali novac.',
           'Velež je nastao 26. juna 1922. i nosi ime po planini iznad Mostara.',
           'Borac Banja Luka osnovan je 4. jula 1926, a ime mu je predložio književnik Veselin Masleša.',
@@ -209,7 +211,7 @@ export const football: Cover = {
           ['Bilino polje', 'Zenica', 'Čelik', 'Otvoreno 1972.'],
           ['Pod Bijelim Brijegom', 'Mostar', 'Zrinjski', 'Do 1992. na njemu je igrao Velež'],
           ['Rođeni', 'Mostar', 'Velež', 'Novi dom Veleža'],
-          ['Tušanj', 'Tuzla', 'Sloboda', 'Reflektori od 1979.'],
+          ['Tušanj', 'Tuzla', 'Sloboda', 'Obnovljen 1979.'],
           ['Gradski stadion', 'Banja Luka', 'Borac', 'Teren otvoren 1937.'],
         ] },
         { type: 'gallery', title: 'Šest stadiona', items: [
@@ -224,7 +226,7 @@ export const football: Cover = {
           ['Sarajevo', 'prvak Jugoslavije 1967. i 1985.'], ['Željezničar', 'prvak Jugoslavije 1972.'], ['Velež', 'Kup Jugoslavije 1981. i 1986.'], ['Borac', 'Kup Jugoslavije 1988, Mitropa kup 1992.'], ['Čelik', 'Mitropa kup 1971. i 1972.'], ['Sloboda', 'finale Kupa Jugoslavije 1971.'],
         ] },
         { type: 'text', title: 'Borac i drugoligaško čudo', text: [
-          'Posebno izdvajamo 1988. godinu. Borac je tada igrao u drugoj ligi, a pod trenerom Husnijom Fazlićem osvojio je Kup Jugoslavije. Nijednom drugom drugoligašu to nije pošlo za rukom dok je to takmičenje postojalo.',
+          'Posebno izdvajamo 1988. godinu. Borac je tada igrao u drugoj ligi, a pod trenerom Husnijom Fazlićem osvojio je Kup Jugoslavije.',
           'Veležu su zlatne godine osamdesete. Mladi Meho Kodro tek je ulazio u prvi tim, a Sergej Barbarez se upisao u njegovu školu. Kasnije je klub ostao bez starog stadiona, dva puta ispadao iz lige i vratio se, a 2022. osvojio je Kup BiH.',
         ] },
         { type: 'quotes', title: 'Iz naših gradova', items: [
@@ -307,10 +309,10 @@ export const football: Cover = {
         { type: 'text', title: 'Dijamant iz Otoke', text: [
           'Nadimak „Bosanski dijamant” dao mu je komentator Marjan Mijajlović 2009. tokom utakmice s Belgijom u Genku. Ostao je.',
           'Priča o 25.000 eura, koliko je Željezničar dobio za njega od češkog kluba, prepričava se na svakoj drugoj kahvi. Trener Jiří Plíšek, koji ga je vodio u Sarajevu, vidio je ono što drugi nisu i preporučio ga kod kuće. Jedan od direktora kluba kasnije je rekao da su tada mislili kako su dobili na lutriji. Poslije se pokazalo da je Teplice napravio posao života.',
-          'Van terena govori pet jezika, završio je Fakultet sporta i tjelesnog odgoja u Sarajevu i od 2009. je UNICEF-ov ambasador, prvi iz naše zemlje.',
+          'Van terena govori pet jezika, i od 2009. je UNICEF-ov ambasador.',
         ] },
         { type: 'table', title: 'Velika takmičenja i kvalifikacije', head: ['Godina', 'Šta se dogodilo'], rows: [
-          ['2009.', 'Devet golova u kvalifikacijama za Mundijal, baraž s Portugalom'], ['2012.', 'Rekorder reprezentacije po golovima'], ['2014.', 'Gol Iranu na Svjetskom prvenstvu, kasnije kapiten'], ['2017.', 'Prvi Bosanac i Hercegovac s 50 golova za državni tim'], ['2024.', 'Najstariji strijelac reprezentacije, protiv Holandije'], ['2026.', 'Drugi Mundijal i oproštaj protiv Švedske'],
+          ['2009.', 'Devet golova u kvalifikacijama za Mundijal, baraž s Portugalom'], ['2012.', 'Rekorder reprezentacije po golovima'], ['2014.', 'Gol Iranu na Svjetskom prvenstvu, kasnije kapiten'], ['2017.', 'Prvi Bosanac i Hercegovac s 50 golova za državni tim'], ['2026.', 'Drugi Mundijal i oproštaj protiv Švedske'],
         ] },
         { type: 'faq', title: 'Džeko u pitanjima', items: [
           ['Igra li Džeko i dalje?', 'Da, klupski igra za Schalke. Oprostio se samo od reprezentacije, u utakmici Lige nacija sa Švedskom.'],
@@ -431,14 +433,14 @@ export const football: Cover = {
         { title: 'Od Schifflangea do Barcelone', items: [
           'Sa sedam godina upisao se u FC Schifflange 95. Otac, koji je i sam igrao, pratio ga je na treninge.',
           'U omladinsku školu Metza stigao je s četrnaest, a za prvi tim debitovao 18. augusta 2007. protiv Paris Saint-Germaina.',
-          'Lyon (2008–2011): naslijedio je broj i dio posla slavnog Juninha. U prvoj sezoni slomio je fibulu i izostao dva mjeseca.',
+          'Lyon (2008–2011): u klubu su ga vidjeli kao nasljednika slavnog Juninha. U prvoj sezoni slomio je fibulu i propustio dio sezone.',
           'Roma (2011–2016): dvije sezone zaredom bio među najboljim asistentima Serie A, a 2015/16. dao je i deset ligaških golova.',
           'Juventus (2016–2020): četiri naslova prvaka Italije, dva kupa i finale Lige prvaka 2017.',
           'Barcelona (od 2020), posudba u Beşiktaşu, pa Sharjah i CSKA iz Moskve.',
         ] },
         { title: 'Reprezentacija', items: [
           'U mlađim kategorijama igrao je za Luksemburg, a za seniore je izabrao BiH i debitovao 2008.',
-          'Na Mundijalu 2014. asistirao je Džeki za prvi gol protiv Irana i sam postigao drugi.',
+          'Na Mundijalu 2014. postigao je gol protiv Irana.',
           'Od reprezentacije se oprostio 2024. godine.',
         ] },
       ],
@@ -600,7 +602,7 @@ export const football: Cover = {
           'Poslije lošeg starta kvalifikacija za Euro 2016. rastali su se u novembru 2014. Kasnije je s Akhisarsporom osvojio Turski superkup 2018.',
         ] },
         { type: 'facts', title: 'Priznanja', rows: [
-          ['Fudbaler godine u Jugoslaviji', '1979.'], ['Zlatni igrač BiH (UEFA, 50 godina)', '2003.'], ['Najbolji igrač PSG-a svih vremena (France Football)', '2010.'], ['Trener godine u BiH', '2013.'],
+          ['Fudbaler godine u Jugoslaviji', '1979.'], ['Zlatni igrač BiH (UEFA, 50 godina)', '2004.'], ['Najbolji igrač PSG-a svih vremena (France Football)', '2010.'], ['Trener godine u BiH', '2013.'],
         ] },
         { type: 'gallery', title: 'Iz pariškog perioda', items: [
           ['football-susicpsg', 'Sušić s loptom protiv Juventusa, Kup pobjednika kupova, novembar 1983.'],
@@ -636,8 +638,8 @@ export const football: Cover = {
         ] },
         { title: 'Polufinale protiv Videotona', items: [
           'Prva utakmica u Székesfehérváru, 10. aprila: Videoton 3:1. Gol za Želju dao je Haris Škoro i ostavio nadu.',
-          'Revanš na Grbavici, 24. aprila, pred oko 25.000 ljudi. Edin Bahtić je pogodio već u petoj minuti, Edin Ćurić u 72. i rezultat 2:0 vodio je Želju u finale po golovima u gostima.',
-          'U 87. minuti Csuhay je smanjio na 2:1. Ukupno 4:3 za Mađare. Oni su u finalu izgubili od Real Madrida.',
+          'Revanš na Grbavici igran je 24. aprila. Edin Bahtić i Edin Ćurić doveli su Želju do 2:0, a taj rezultat vodio je u finale po golovima u gostima.',
+          'U 87. minuti Videoton je smanjio na 2:1. Ukupno 4:3 za Mađare. Oni su u finalu izgubili od Real Madrida.',
         ] },
       ],
       blocks: [
@@ -649,7 +651,7 @@ export const football: Cover = {
           ['Sliven', '5:2', 'prolaz'], ['Sion', '3:2', 'prolaz'], ['Universitatea Craiova', '4:2', 'prolaz'], ['Dinamo Minsk', '3:1', 'prolaz'], ['Videoton', '3:4', 'eliminacija'],
         ] },
         { type: 'quotes', title: 'Bili smo tamo', items: [
-          ['Mustafa K.', 'Poslije Csuhayevog gola nastala je takva tišina da sam čuo tramvaj s druge strane Miljacke.', 'Sarajevo'],
+          ['Mustafa K.', 'Poslije gola za 2:1 nastala je takva tišina da sam čuo tramvaj s druge strane Miljacke.', 'Sarajevo'],
           ['Ljubica M.', 'Muž je došao kući i nije htio večerati. To se u našem braku desilo jednom.', 'Hrasno'],
         ] },
         { type: 'gallery', title: 'Grbavica nekad i sad', items: [
@@ -839,6 +841,7 @@ export const football: Cover = {
     'Pravila': 'Pravila objašnjena bez sudijskog rječnika, za navijače i za roditelje koji stoje uz ogradu. Fudbalska pravila se mijenjaju češće nego što mislimo, pa uz novije izmjene pišemo od koje godine vrijede. Za službeno tumačenje uvijek je mjerodavan tekst Pravila igre, a ne naš sažetak.',
     'Za djecu': 'Vježbe, zagrijavanje i oprema za najmlađe. Sve što predlažemo isprobali smo na vlastitim treninzima ili s djecom iz naših porodica. Nismo ljekari ni kondicioni treneri, pa za povrede i posebne zdravstvene situacije pitajte stručnjaka. Za sve ostalo dovoljni su lopta, malo prostora i strpljenje.',
 /*CATTEXT*/
+    ...NEW_CAT_TEXT,
   },
   about: { title: 'O nama', text: [
     'Dvanaesti igrač je blog nekoliko prijatelja koji uz fudbal odrastaju, pa i stare. Pišemo o historiji naših klubova, o igračima koje pamtimo, o pravilima igre i o tome kako djeci približiti loptu a da im se ne ogadi.',
@@ -877,7 +880,7 @@ export const football: Cover = {
       { title: 'Grbavica', img: 'football-grbavica', meta: 'Sarajevo, od 1953.', text: 'Dolina ćupova i revanš s Videotonom 1985. Priča o ekipi Ivice Osima koju dio grada još nije prebolio.', href: '#/clanak/zeljo-1985' },
       { title: 'Koševo', img: 'football-kosevo', meta: 'Sarajevo', text: 'Olimpijski stadion iz 1984, dom Sarajeva i mjesto s najvećom posjetom derbija. Ime nosi Asim Ferhatović Hase.', href: '#/clanak/sarajevski-derbi' },
       { title: 'Bijeli Brijeg', img: 'football-bijeli', meta: 'Mostar', text: 'Planina iza gola i crkveni toranj preko puta. Danas domaćin Zrinjskom, nekad Veležu iz njegovih najboljih godina.', href: '#/clanak/klubovi-i-stadioni' },
-      { title: 'Tušanj', img: 'football-tusanj', meta: 'Tuzla', text: 'Betonska tribina, reflektori od 1979. i Sloboda koja je 1971. igrala finale Kupa Jugoslavije protiv Crvene zvezde.', href: '#/clanak/klubovi-i-stadioni' },
+      { title: 'Tušanj', img: 'football-tusanj', meta: 'Tuzla', text: 'Betonska tribina, stadion obnovljen 1979. i Sloboda koja je 1971. igrala finale Kupa Jugoslavije protiv Crvene zvezde.', href: '#/clanak/klubovi-i-stadioni' },
       { title: 'Rođeni', img: 'football-rodjeni', meta: 'Mostar', text: 'Novi dom Veleža s pogledom na brda. Manji od Bijelog Brijega, ali crvena tribina se vidi izdaleka.', href: '#/clanak/klubovi-i-stadioni' },
     ] },
     { type: 'text', title: 'Šta ima novo', text: [
@@ -909,7 +912,7 @@ export const football: Cover = {
       ['Mirela G.', 'Sin ima sedam godina i vježbe sa zidom radimo već mjesec. Komšije se ne žale, još.', 'Doboj'],
       ['Ramiz H.', 'Napišite nešto i o nižim ligama. Kod nas se nedjeljom skupi dvjesto ljudi i to je isto fudbal.', 'Gračanica'],
       ['Jasmin Š.', 'Za Koševo dodajte da se sa gornjih redova vidi pola grada. Meni je to bilo važnije od rezultata.', 'Sarajevo'],
-      ['Dženana A.', 'Napokon sam shvatila ofsajd. Muž mi to objašnjava deset godina i uvijek se naljuti.', 'Mostar'],
+      ['Dženana A.', 'Napokon sam shvatila ofsajd. Muž mi to objašnjava deset godina, a ovdje je stalo u tri rečenice.', 'Mostar'],
       ['Goran M.', 'Čelik je bio i ostao. Pišite više o Zenici, niste svi iz Sarajeva.', 'Zenica'],
       ['Edin F.', 'Gledao sam Barbareza uživo u Hamburgu. Trčao je kao da mu plaćaju po metru.', 'Njemačka'],
     ] },
@@ -924,6 +927,7 @@ export const football: Cover = {
 /*HOME*/
   ],
   pages: [
+    ...NEW_PAGES,
     { slug: 'pravila-igre', title: 'Pravila igre za navijače', blocks: [
       { type: 'text', title: 'Zašto ova stranica', text: [
         'Službena Pravila igre objavljuje IFAB i imaju sedamnaest poglavlja. Niko od nas ih ne čita pred spavanje, ali se na tribini raspravlja kao da smo ih svi napisali. Ovdje smo izdvojili ono o čemu se najviše viče, običnim jezikom. Ako se naš sažetak i službeni tekst razlikuju, važi službeni tekst.',
@@ -1081,8 +1085,8 @@ export const football: Cover = {
     ] },
     { slug: 'pisite-nam', title: 'Kako nam pisati', blocks: [
       { type: 'text', title: 'Poruke idu preko stranice', text: [
-        'Nemamo redakciju u koju se može svratiti, niti telefon za čitaoce. Sve poruke primamo preko same stranice, kroz obrazac za komentare ispod članaka.',
-        'Obrazac je posljednjih sedmica isključen jer su ga zatrpale reklamne poruke. Otvaramo ga povremeno, obično za vikend poslije objave novog teksta, i tada čitamo sve što stigne. Kad je zatvoren, ispod članka ne vidite ništa i to nije greška na vašem telefonu.',
+        'Nemamo redakciju u koju se može svratiti, niti telefon za čitaoce. Sve poruke primamo preko same stranice, kroz obrazac koji povremeno otvaramo.',
+        'Obrazac je posljednjih sedmica isključen jer su ga zatrpale reklamne poruke. Otvaramo ga povremeno, obično za vikend poslije objave novog teksta, i tada čitamo sve što stigne. Komentari koje pišete ispod članaka ostaju samo na vašem uređaju: vidite ih vi, a do nas ne stižu.',
         'Ne tražimo registraciju. Dovoljno je ime kojim želite biti potpisani i mjesto, ako ga želite navesti. Ne šaljite nam brojeve telefona, adrese ni slike dokumenata, ne trebaju nam.',
       ] },
       { type: 'steps', title: 'Šta se dešava s vašom porukom', items: [
@@ -1143,7 +1147,7 @@ export const football: Cover = {
         ['Kako da znam da je izašao novi tekst?', 'Najnoviji su uvijek na vrhu početne stranice. Nemamo bilten, ne želimo vam puniti sanduče.'],
       ] },
       { type: 'text', title: 'Nije ovdje vaše pitanje?', text: [
-        'Pošaljite ga kroz obrazac za komentare kad je otvoren. Kako to radi piše na stranici Kako nam pisati. Ako se isto pitanje pojavi više puta, dodamo ga ovdje s odgovorom.',
+        'Pošaljite ga kroz obrazac za poruke kad je otvoren. Kako to radi piše na stranici Kako nam pisati. Ako se isto pitanje pojavi više puta, dodamo ga ovdje s odgovorom.',
       ] },
       { type: 'faq', title: 'O djeci i treningu', items: [
         ['Koja veličina lopte za dijete od sedam godina?', 'Broj tri. Od osme do dvanaeste godine broj četiri, a poslije peta, kao za odrasle.'],
@@ -1163,6 +1167,7 @@ export const football: Cover = {
       { type: 'table', title: 'Šta ostaje na vašem uređaju', head: ['Stvar', 'Čemu služi'], rows: [
         ['Kopija stranica i slika u pregledniku', 'da se drugi put učitaju brže i na slabijoj mreži'],
         ['Jedna mala postavka prikaza', 'da preglednik zapamti kako je stranica zadnji put bila prikazana'],
+        ['Vaši komentari, lajkovi i glas u anketi', 'ostaju samo na ovom uređaju, a komentare možete obrisati'],
         ['Historija preglednika', 'uobičajena historija vašeg preglednika, mi do nje nemamo pristup'],
         ['Kolačići za reklame i praćenje', 'ne postavljamo ih'],
       ], note: 'Sve ovo možete obrisati u postavkama preglednika, pod podacima o stranicama. Blog će i poslije toga raditi.' },
@@ -1185,7 +1190,7 @@ export const football: Cover = {
         ['Hoće li se ova pravila mijenjati?', 'Ako nešto promijenimo, na primjer uvedemo bilten, prvo ćemo to ovdje napisati s datumom.'],
       ] },
       { type: 'text', title: 'Zadnja izmjena', text: [
-        'Ovu stranicu smo zadnji put pregledali u novembru 2026. godine. Ako nešto nije jasno, pitajte nas kroz obrazac za komentare. Radije ćemo odgovoriti na jedno pitanje viška nego da neko ostane u nedoumici.',
+        'Ovu stranicu smo zadnji put pregledali u decembru 2026. godine. Ako nešto nije jasno, pitajte nas kroz obrazac za poruke. Radije ćemo odgovoriti na jedno pitanje viška nego da neko ostane u nedoumici.',
       ] },
       { type: 'text', title: 'Ako čitate na tuđem uređaju', text: [
         'Na zajedničkom računaru ili telefonu preglednik pamti posjećene stranice kao i za svaki drugi sajt. Ako to ne želite, koristite privatni prozor preglednika ili na kraju obrišite historiju. Ništa posebno za ovaj blog ne treba raditi.',
@@ -1212,8 +1217,8 @@ export const football: Cover = {
         ['Koristiti fotografije', 'prema licenci navedenoj uz svaku na stranici Fotografije'],
       ] },
       { type: 'text', title: 'Komentari', text: [
-        'Komentari prolaze pregled prije objave. Ne objavljujemo uvrede po nacionalnoj, vjerskoj ili bilo kojoj drugoj osnovi, reklame, sumnjive linkove ni tuđe lične podatke. Navijačko peckanje je dobrodošlo dok je duhovito i dok se odnosi na fudbal.',
-        'Slanjem komentara dozvoljavate nam da ga objavimo na blogu, po potrebi skraćenog. Možete u svakom trenutku zatražiti da ga uklonimo.',
+        'Komentari koje napišete ispod članka čuvaju se samo na vašem uređaju i vidite ih samo vi. Za komentare koje objavljujemo na blogu vrijedi: ne objavljujemo uvrede po nacionalnoj, vjerskoj ili bilo kojoj drugoj osnovi, reklame, sumnjive linkove ni tuđe lične podatke. Navijačko peckanje je dobrodošlo dok je duhovito i dok se odnosi na fudbal.',
+        'Slanjem poruke kroz obrazac dozvoljavate nam da je objavimo na blogu, po potrebi skraćenu. Možete u svakom trenutku zatražiti da je uklonimo.',
       ] },
       { type: 'faq', title: 'Ostalo', items: [
         ['Šta ako stranica ne radi?', 'Pokušajte ponovo kasnije. Ne obećavamo da će biti dostupna u svakom trenutku, održavamo je u slobodno vrijeme.'],

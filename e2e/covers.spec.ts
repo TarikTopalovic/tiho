@@ -167,7 +167,7 @@ test('football blog: photos are credited, text articles have an icon card', asyn
   await expect(page.locator('img.cv-item-img')).toBeVisible()
   expect(await page.locator('img.cv-item-img').evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true)
   await page.getByRole('link', { name: 'Fotografije' }).click()
-  expect(await page.locator('.cv-credits li').count()).toBeGreaterThanOrEqual(5)
+  await expect.poll(() => page.locator('.cv-credits li').count()).toBeGreaterThanOrEqual(5) // .count() does not wait: right after the click it could still read the old page
   await expect(page.getByText('Oldelpaso · CC BY-SA 3.0')).toBeVisible()
   await page.goto('/clanak/ofsajd/')
   await expect(page.locator('.cv-item-art svg')).toBeVisible()
