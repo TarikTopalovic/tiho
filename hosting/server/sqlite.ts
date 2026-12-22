@@ -1,6 +1,6 @@
 // node:sqlite as the server uses it, over the SQLite of a Durable Object (hosting/server/wrangler.jsonc puts it in its place).
 let sql
-export const use = (storage) => { sql = storage.sql }
+export const connect = (storage) => { sql = storage.sql }
 
 const give = (v) => (v instanceof Uint8Array ? new Uint8Array(v).buffer : v)
 const take = (row) => { for (const k in row) if (row[k] instanceof ArrayBuffer) row[k] = new Uint8Array(row[k]); return row }

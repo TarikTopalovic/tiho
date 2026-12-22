@@ -3,7 +3,7 @@
 // panel (hosting/panel). How to put it up: hosting/README.md.
 import { DurableObject } from 'cloudflare:workers'
 import { handleAsNodeRequest } from 'cloudflare:node'
-import { use } from './sqlite.ts'
+import { connect } from './sqlite.ts'
 
 const HOUR = 3_600_000
 let port = 0 // each start gets its own number, in case the object starts again while the old code is still loaded
@@ -12,7 +12,7 @@ export class Server extends DurableObject {
   port = ++port
   constructor(ctx, env) {
     super(ctx, env)
-    use(ctx.storage)
+    connect(ctx.storage)
     ctx.blockConcurrencyWhile(async () => {
       // Loaded here and not at the top: Cloudflare gives no random numbers while a file is still loading.
       const { start } = await import('../../server/index.ts')
