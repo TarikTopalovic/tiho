@@ -732,6 +732,8 @@ const home: NonNullable<Cover['home']> = [
     { title: 'Jufka od nule', meta: 'Brašno, voda, strpljenje', text: 'Kako se mijesi, koliko odmara i kako se razvlači na stolnjaku, i šta raditi kad pukne.', img: 'recipe-tijesto', href: '#/stranica/jufka' },
     { title: 'Mjere bez vage', meta: 'Šolja, kašika, rerna', text: 'Koliko grama stane u kašiku brašna i šolju šećera, i kako se čita naša rerna.', img: 'recipe-orasi', href: '#/stranica/mjere' },
     { title: 'Šta je kad u sezoni', meta: 'Mjesec po mjesec', text: 'Od mladog špinata u martu do kiselog kupusa u decembru.', img: 'recipe-spinat', href: '#/stranica/sezona' },
+    { title: 'Devet nedoumica oko pite', meta: 'Kore, dno i tepsija', text: 'Zašto dno ostane bijelo, puž ili rolati i ostala pitanja koja nam stalno stižu.', img: 'recipe-jufka', href: '#/stranica/pita-nedoumice' },
+    { title: 'Špajz za zimu', meta: 'Šta držati i gdje', text: 'Brašno, riža, orasi i kupus: koliko traje ono od čega se zimi kuha.', img: 'recipe-kupus', href: '#/stranica/zimska-spajza' },
   ] },
   { type: 'table', title: 'Koliko traje, ako se pitate šta stignete', head: ['Recept', 'Aktivni rad', 'Ukupno', 'Za koga'], rows: [
     ['Uštipci', '20 min', '90 min', 'vikend doručak'],
@@ -772,6 +774,66 @@ const home: NonNullable<Cover['home']> = [
 ]
 
 const pages: NonNullable<Cover['pages']> = [
+  // the working pages: each has its part in recipe.view.tsx; the blocks show under it
+  { slug: 'recepti', title: 'Svi recepti', blocks: [] },
+  { slug: 'jela', title: 'Jela', blocks: [] },
+  { slug: 'namirnice', title: 'Namirnice od A do Ž', blocks: [
+    { type: 'gallery', title: 'Namirnice izbliza', items: [['recipe-jufka', 'Razvlačenje jufke oklagijom'], ['recipe-luk', 'Crveni luk, sjeckan nožem'], ['recipe-meso', 'Mljevena junetina'], ['recipe-riza', 'Riža za fil'], ['recipe-bamija', 'Suha bamija na pijaci'], ['recipe-kamilica', 'Kamilica u punom cvatu']] },
+  ] },
+  { slug: 'inspiracija', title: 'Inspiracija', blocks: [
+    { type: 'gallery', title: 'Sa naše sofre', items: [['recipe-tepsija', 'Baklava izrezana na komade'], ['recipe-med', 'Uštipak i med'], ['recipe-ustipci', 'Priganice s kajmakom'], ['recipe-kahva', 'Kahva u fildžanu']] },
+  ] },
+  { slug: 'jelovnik', title: 'Jelovnik za sedmicu', blocks: [
+    { type: 'faq', title: 'Kako koristimo jelovnik', items: [
+      ['Moram li ga se držati?', 'Ne. To je prijedlog za dane kad ne znate šta biste. Zamijenite dane kako vam odgovara i kuhajte ono što već imate u špajzi.'],
+      ['Zašto se ista jela ponavljaju?', 'Zato što se lonac sarme i posne sarme jede dva dana, a tijesto za somun i uštipke pravite od istog brašna. Manje kupovine, manje bacanja.'],
+      ['Šta s ostacima?', 'Ono što ostane od ručka sutradan je doručak ili užina. Pite se podgrijavaju u rerni, čorba na tihoj vatri.'],
+    ] },
+  ] },
+  { slug: 'spremljeno', title: 'Spremljeni recepti', blocks: [
+    { type: 'faq', title: 'O spremanju', items: [
+      ['Gdje se čuvaju spremljeni recepti?', 'Samo na ovom uređaju, u pregledniku. Ne treba vam račun i mi ne vidimo šta ste spremili.'],
+      ['Hoće li nestati?', 'Ostaju dok ne obrišete podatke preglednika. U privatnom prozoru nestaju čim ga zatvorite.'],
+    ] },
+  ] },
+  { slug: 'popis-za-kupovinu', title: 'Popis za kupovinu', blocks: [] },
+  { slug: 'pita-nedoumice', title: 'Devet nedoumica oko pite', blocks: [
+    { type: 'text', title: 'Pita se ne uči iz knjige', text: [
+      'Svako ko je prvi put motao pitu zna kako to izgleda: kore se lijepe ili pucaju, fil bježi sa strane, a dno ostane bijelo dok vrh već gori. Ovo su pitanja koja nam čitaoci najčešće šalju, skupljena na jedno mjesto.',
+      'Odgovori vrijede za zeljanicu, sirnicu, krompirušu i Burek. Gdje se razlikuju, to smo napisali.',
+    ] },
+    { type: 'faq', title: 'Nedoumice', items: [
+      ['Kupovne kore ili domaća jufka?', 'Za sedmicu kupovne, za nedjelju domaća. Kupovne su tanje i suše, pa ih poprskajte s malo više ulja i ne ostavljajte ih otkrivene.'],
+      ['Ulje ili maslac?', 'Ulje daje hrskavost i ne gori tako brzo. Maslac miriše ljepše, pa ga neki stave samo na kraju, preko pečene pite.'],
+      ['Zašto dno ostane bijelo?', 'Rešetka je previsoko ili je tepsija debela. Spustite je u donju trećinu i koristite tanku tepsiju.'],
+      ['Koliko dugo pita treba odmarati?', 'Deset minuta pod krpom. Ako je režete odmah, kore se mrve i fil curi.'],
+      ['Treba li fil hladiti?', 'Prženi luk da, obavezno. Topao fil rastopi kore prije nego što stignu u rernu.'],
+      ['Mogu li je zamrznuti?', 'Smotanu i nepečenu, do mjesec dana. Pravo iz zamrzivača ide u rernu, bez odmrzavanja.'],
+      ['Koja tepsija za koliko kora?', 'Na pola kile kora ide okrugla tepsija od 32 do 34 cm ili pravougaona 30 puta 40 cm.'],
+      ['Zašto je pita sutradan tvrda?', 'Ostala je nepokrivena. Pokrijte je, a pri podgrijavanju dodajte kašiku vode po dnu.'],
+      ['Puž ili rolati jedan do drugog?', 'Puž je ljepši i sočniji u sredini. Rolati u redovima se lakše režu i ravnomjernije peku.'],
+    ] },
+    { type: 'cards', title: 'Probajte na ovim receptima', items: [
+      { title: 'Krompiruša', meta: 'Za prvi put', text: 'Fil se ne raspada i teško je pokvariti.', img: 'recipe-krompirusa', href: '#/recipe/krompirusa' },
+      { title: 'Zeljanica', meta: 'Kad savladate motanje', text: 'Sočan fil traži brze ruke i griz na dnu zdjele.', img: 'zeljanica', href: '#/recipe/zeljanica' },
+      { title: 'Burek', meta: 'Za nedjelju', text: 'Tanka traka mesa i strpljenje s koncem puža.', img: 'burek', href: '#/recipe/burek' },
+    ] },
+  ] },
+  { slug: 'zimska-spajza', title: 'Špajz za zimu', blocks: [
+    { type: 'text', title: 'Kad snijeg zatvori put do pijace', text: [
+      'Nana je špajz punila od augusta do novembra i zimi je iz njega kuhala gotovo sve. Danas je prodavnica iza ugla, ali nekoliko stvari i dalje vrijedi imati pri ruci, jer od njih nastaje ručak i kad nema vremena za kupovinu.',
+    ] },
+    { type: 'table', title: 'Šta držimo i koliko traje', head: ['Namirnica', 'Gdje', 'Traje'], rows: [
+      ['Brašno', 'suha ostava, zatvorena posuda', '6 mjeseci'],
+      ['Riža', 'staklenka', 'godinu dana'],
+      ['Suha bamija', 'platnena vrećica', 'do sljedeće berbe'],
+      ['Orasi u ljusci', 'hladna ostava', 'do proljeća'],
+      ['Kiseli kupus', 'bačva ili kanta u hladnom', 'do marta'],
+      ['Krompir i luk', 'mrak, odvojeno jedno od drugog', '3 do 4 mjeseca'],
+      ['Med', 'kuhinjski ormar', 'godinama'],
+    ], note: 'Krompir i luk ne drže se zajedno, jedan drugom skraćuju vijek.' },
+    { type: 'gallery', title: 'Iz ostave', items: [['recipe-kupus', 'Kupus koji se ukiselio'], ['recipe-orasi', 'Očišćeni orasi'], ['recipe-aleva', 'Aleva paprika']] },
+  ] },
   { slug: 'mjere', title: 'Mjere i temperature', blocks: [
     { type: 'text', title: 'Zašto šolja i kašika', text: [
       'Nana mjeri rukom, mi mjerimo vagom, a čitalac ima samo ono što stoji u ladici. Zato uz težine navodimo i kašike kad je to razumno. Sve naše mjere su za ravnu kašiku ako ne piše „puna“, i za šolju od 250 ml.',
