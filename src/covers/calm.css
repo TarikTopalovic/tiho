@@ -1,0 +1,154 @@
+/* The food covers (recipes, pizzeria) in a calm, simple style: a white page, one quiet hero band across the width, big
+   type, pill buttons, large rounded photos and soft motion. Scoped to .cover.c-calm so the other covers keep their own look.
+   Each of the two keeps its own colour and heading face, so they still read as two unrelated sites. */
+.cover.c-calm { --bg: #fff; --card: #fff; --line: #e8e8ed; --soft: #f5f5f7; --muted: #6e6e73; --round: 18px; --hero-bg: #f5f5f7; --hero-ink: var(--ink); --hero-muted: var(--muted); -webkit-font-smoothing: antialiased; }
+.cover.c-calm.c-recipe { --ink: #1d1d1f; --accent: #b4441c; }
+.cover.c-calm.c-pizza { --ink: #1d1d1f; --accent: #d70f2b; --title: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --hero-bg: #000; --hero-ink: #f5f5f7; --hero-muted: #a1a1a6; }
+.cover.c-calm.c-pizza .cv-brand { font-family: 'Oswald', 'Arial Narrow', var(--sans); letter-spacing: .02em; text-transform: uppercase; }
+
+/* Header: frosted glass. On a wide screen it stays at the top while the page scrolls under it. */
+.cover.c-calm .cv-head { border-bottom: 1px solid rgb(0 0 0 / .08); background: rgb(255 255 255 / .8); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
+.cover.c-calm.c-pizza .cv-head { border-bottom-color: rgb(255 255 255 / .08); background: rgb(22 22 23 / .86); }
+.cover.c-calm .cv-nav a { font-size: 14px; opacity: .85; }
+.cover.c-calm .cv-nav a.on, .cover.c-calm .cv-nav a:hover { opacity: 1; }
+.cover.c-calm .cv-search input { border-color: transparent; border-radius: 999px; background: rgb(0 0 0 / .05); }
+.cover.c-calm.c-pizza .cv-search input { background: rgb(255 255 255 / .12); color: #fff; }
+.cover.c-calm.c-pizza .cv-search input::placeholder { color: rgb(255 255 255 / .6); }
+.cover.c-calm .cv-search button { border-radius: 999px; }
+.cover.c-calm .cv-strip { padding-block: 10px; background: #1d1d1f; font-weight: 500; }
+@media (min-width: 760px) {
+  .cover.c-calm .cv-head { position: sticky; top: 0; z-index: 20; }
+}
+
+/* Buttons: pills. The one thing to press is filled; the other way on is a plain link with an arrow. */
+.cover.c-calm .cv-cta { min-height: 48px; padding: 0 28px; border-radius: 999px; font-size: 17px; font-weight: 600; text-decoration: none; transition: transform .2s ease, filter .2s ease; }
+.cover.c-calm .cv-ghost { border-radius: 999px; }
+.ap-more { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--s2); border: 0; background: none; color: var(--accent); font-size: 17px; font-weight: 500; text-decoration: none; }
+.ap-more:hover { text-decoration: underline; }
+
+/* The page */
+.cover.c-calm .cv-main { gap: var(--s7); padding-block: 0 var(--s7); }
+.cover.c-calm .cv-ask { margin-block-start: var(--s4); border: 0; border-radius: 999px; background: var(--soft); font-size: 14px; }
+@media (max-width: 759px) { .cover.c-calm .cv-ask { border-radius: var(--round); } }
+
+/* Hero: one band across the whole width (the shadow paints it to the edges without widening the page) */
+.ap-hero { display: grid; justify-items: center; gap: var(--s3); padding-block: 56px 0; background: var(--hero-bg); box-shadow: 0 0 0 100vmax var(--hero-bg); clip-path: inset(0 -100vmax); color: var(--hero-ink); text-align: center; }
+.ap-hero .cv-kicker { font-size: 17px; font-weight: 600; }
+.ap-h1 { max-width: 16ch; font: 700 clamp(40px, 7vw, 80px)/1.05 var(--title); letter-spacing: -.025em; text-wrap: balance; }
+.c-pizza .ap-h1 { letter-spacing: -.035em; }
+.ap-lead { max-width: 34ch; font-size: clamp(19px, 2.2vw, 24px); line-height: 1.35; color: var(--hero-muted); text-wrap: balance; }
+.ap-ctas { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s2) var(--s5); margin-block: var(--s3) var(--s5); }
+.ap-hero-img { display: block; width: min(100%, 980px); }
+.ap-hero-img img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 28px 28px 0 0; }
+.c-pizza .ap-hero-img { width: min(100%, 560px); padding-block-end: var(--s6); }
+.c-pizza .ap-hero-img img { aspect-ratio: 1; border-radius: 50%; box-shadow: 0 30px 80px rgb(215 15 43 / .35); }
+
+/* Sections: a big centred heading, the categories as pills, then the dishes */
+.ap-section { justify-items: stretch; }
+.ap-section > h2 { font: 700 clamp(30px, 4.5vw, 48px)/1.1 var(--title); letter-spacing: -.02em; text-align: center; }
+.ap-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); }
+.ap-chips a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; background: var(--soft); font-size: 15px; font-weight: 500; text-decoration: none; transition: background .2s ease, color .2s ease; }
+.ap-chips a:hover { background: var(--ink); color: #fff; }
+
+/* Cards: no frames, a large rounded photo, the name and one quiet line */
+.cover.c-calm .cv-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: var(--s6) var(--s5); }
+.cover.c-calm .cv-card { flex-direction: column; align-items: stretch; gap: var(--s3); padding: 0; border: 0; }
+.cover.c-calm .cv-card-img { overflow: hidden; border-radius: var(--round); background: var(--soft); }
+.cover.c-calm .cv-card img { width: 100%; aspect-ratio: 4 / 3; border-radius: 0; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.cover.c-calm .cv-card:hover img { transform: scale(1.04); }
+.cover.c-calm .cv-card-name { font-size: 19px; font-weight: 600; letter-spacing: -.01em; text-transform: none; }
+.cover.c-calm .cv-card-meta { font-weight: 500; color: var(--muted); }
+.cover.c-calm .cv-card-desc { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.cover.c-calm.c-pizza .cv-card { text-align: center; }
+.cover.c-calm.c-pizza .cv-card img { aspect-ratio: 1; }
+.cover.c-calm.c-pizza .cv-card-desc { display: none; }
+.cover.c-calm.c-pizza .cv-price { justify-content: center; font-weight: 600; color: var(--ink); }
+.cover.c-calm .cv-list { max-width: 640px; justify-self: center; width: 100%; }
+
+/* About: a short centred paragraph and one link */
+.ap-about { display: grid; justify-items: center; gap: var(--s3); padding: var(--s7) var(--s4); border-radius: 28px; background: var(--soft); text-align: center; }
+.ap-about h2 { font: 700 clamp(26px, 3.5vw, 36px)/1.15 var(--title); letter-spacing: -.02em; }
+.ap-about p { max-width: 60ch; color: var(--muted); }
+
+/* Footer: small and grey */
+.cover.c-calm .cv-foot { font-size: 13px; }
+
+/* Motion, only for people who have not asked their device for less: the hero comes in once, and the dishes rise as
+   they scroll into view (where the browser can tie an animation to scrolling; elsewhere they simply stand there). */
+@media (prefers-reduced-motion: no-preference) {
+  .ap-hero > * { animation: ap-in .9s cubic-bezier(.2, .7, .2, 1) both; }
+  .ap-hero > :nth-child(2) { animation-delay: .08s; }
+  .ap-hero > :nth-child(3) { animation-delay: .16s; }
+  .ap-hero > :nth-child(4) { animation-delay: .24s; }
+  .ap-hero > :nth-child(5) { animation-delay: .32s; }
+  .cover.c-calm .cv-cta:hover { transform: scale(1.03); filter: brightness(1.08); }
+  @supports (animation-timeline: view()) {
+    .cover.c-calm .cv-card, .ap-about, .ap-section > h2 { animation: ap-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
+}
+@keyframes ap-in { from { opacity: 0; transform: translateY(24px); } }
+@keyframes ap-rise { from { opacity: 0; transform: translateY(32px) scale(.98); } }
+.cover.c-calm .cv-ask .cv-cta { min-height: 44px; padding: 0 var(--s4); font-size: 15px; }
+
+/* What the older, louder styles of these covers set and the calm style takes back */
+.cover .ap-h1 { font: 700 clamp(40px, 7vw, 80px)/1.05 var(--title); letter-spacing: -.025em; }
+.cover .ap-more { color: var(--accent); }
+.cover.c-calm.c-pizza :is(h1, .ap-h1) { font-weight: 700; letter-spacing: -.03em; text-transform: none; }
+.cover.c-calm.c-pizza .cv-section h2 { padding-block-end: 0; border-bottom: 0; font-weight: 700; letter-spacing: -.02em; text-transform: none; }
+.cover.c-calm.c-pizza .cv-nav a { font: 500 14px/1 var(--sans); letter-spacing: 0; text-transform: none; }
+.cover.c-calm .ap-section > h2 { font-size: clamp(30px, 4.5vw, 48px); }
+.cover.c-calm .cv-cta { color: #fff; }
+
+/* The front page's first band: one question, one big search box, a line of numbers, the categories as icons */
+.ap-find { display: grid; justify-items: center; gap: var(--s4); padding-block: 64px 48px; background: var(--soft); box-shadow: 0 0 0 100vmax var(--soft); clip-path: inset(0 -100vmax); text-align: center; }
+.ap-search { width: min(100%, 640px); }
+.cover.c-calm .ap-search input { height: 60px; padding: 0 24px; border: 1px solid var(--line); background: #fff; font-size: 18px; box-shadow: 0 8px 30px rgb(0 0 0 / .06); }
+.cover.c-calm .ap-search button { width: 60px; height: 60px; flex: none; }
+.cover.c-calm.c-pizza .ap-search input { background: #fff; color: var(--ink); }
+.cover.c-calm.c-pizza .ap-search input::placeholder { color: var(--muted); }
+.cover.c-calm.c-pizza .ap-search button { background: var(--accent); color: #fff; }
+.ap-stats { font-size: 15px; color: var(--muted); }
+.ap-cats { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); margin-block-start: var(--s3); }
+.cover .ap-cats a { display: grid; justify-items: center; gap: 2px; width: 112px; padding: var(--s4) var(--s2) var(--s3); border-radius: var(--round); background: #fff; color: var(--ink); text-decoration: none; transition: transform .25s ease, box-shadow .25s ease, color .25s ease; }
+.ap-cats svg { margin-block-end: var(--s2); color: var(--accent); }
+.ap-cats b { font-size: 15px; font-weight: 600; }
+.ap-cats span { font-size: 13px; color: var(--muted); }
+.cover .ap-cats a:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgb(0 0 0 / .08); }
+@media (max-width: 420px) { .cover .ap-cats a { width: calc(50% - var(--s3)); } }
+
+/* The dish of the week: its own band under the search */
+.ap-h2 { max-width: 16ch; font: 700 clamp(36px, 6vw, 72px)/1.05 var(--title); letter-spacing: -.025em; text-wrap: balance; }
+.c-recipe .ap-hero { --hero-bg: #fff; }
+.cover .ap-chips a { color: var(--ink); }
+.ap-section .ap-chips { margin-block-start: var(--s3); }
+
+/* Scrolling as motion, for people who have not asked their device for less and in browsers that tie animation to
+   scrolling: the dish of the week grows into place, the pizza turns as it comes up, the dishes rise one by one. */
+@media (prefers-reduced-motion: no-preference) {
+  .ap-find > * { animation: ap-in .9s cubic-bezier(.2, .7, .2, 1) both; }
+  .ap-find > :nth-child(2) { animation-delay: .08s; }
+  .ap-find > :nth-child(3) { animation-delay: .16s; }
+  .ap-find > :nth-child(4) { animation-delay: .24s; }
+  @supports (animation-timeline: view()) {
+    .ap-hero > * { animation: ap-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    .ap-hero-img img { animation: ap-grow linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .c-pizza .ap-hero-img img { animation-name: ap-spin; }
+    .ap-cats a { animation: ap-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+  }
+}
+@keyframes ap-grow { from { transform: scale(.82); border-radius: 48px; filter: saturate(.6); } }
+@keyframes ap-spin { from { transform: rotate(-70deg) scale(.7); filter: saturate(.6); } }
+
+/* The pizzeria's black band starts right where the search band ends */
+.c-pizza .ap-find + .ap-hero { margin-block-start: calc(-1 * var(--s7)); }
+/* On a phone the dishes go two to a row, so the page stays short */
+@media (max-width: 559px) {
+  .cover.c-calm .cv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5) var(--s3); }
+  .cover.c-calm .cv-card-name { font-size: 16px; }
+  .cover.c-calm .cv-card-desc { display: none; }
+  .cover.c-calm .cv-card-img { border-radius: 14px; }
+}
+/* the page column never grows wider than the window, whatever is inside it */
+.cover.c-calm .cv-main { grid-template-columns: minmax(0, 1fr); }
+.ap-h1, .ap-h2 { overflow-wrap: break-word; }
+.ap-find, .ap-hero, .ap-about { grid-template-columns: minmax(0, 1fr); }

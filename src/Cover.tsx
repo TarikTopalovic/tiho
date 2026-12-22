@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Blocks from './covers/Blocks'
 // Each cover's own styles for the long sections. Imported here, not in the data files: the server reads those in plain Node.
 import './covers/boutique.css'
+import './covers/calm.css'
 import './covers/football.css'
 import './covers/pizza.css'
 import './covers/recipe.css'
@@ -23,6 +24,20 @@ const plural = (n: number, [one, few, many]: [string, string, string]) =>
   `${n} ${n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many}`
 const words = (i: Item) => [i.name, i.desc, i.cat, i.intro, ...(i.puzzle?.words ?? []), ...(i.sections ?? []).flatMap((s) => s.items)].join(' ').toLowerCase()
 
+// The calm covers' front-page question, and an icon for each food category (24-unit grid, line drawings).
+const ASK: Record<string, string> = { recipe: 'Šta danas kuhamo?', pizza: 'Na šta ste gladni?' }
+const CAT_ICON: Record<string, string> = {
+  _: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
+  Pite: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 5 5M12 10a2 2 0 1 0 2 2',
+  'Glavna jela': 'M4 10h16v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM2 10h20M9 7c0-1.2 1.2-1.2 1.2-2.4M14 7c0-1.2 1.2-1.2 1.2-2.4',
+  Peciva: 'M4 12a8 5 0 0 1 16 0v7H4zM9 9.5v2.5M12 8.8v3.2M15 9.5v2.5',
+  Kolači: 'M4 12h16v8H4zM4 15.5c2 1.5 4-1.5 6 0s4 1.5 6 0 3-1 4 0M12 12V8.5M12 5.5v.01',
+  Napici: 'M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10.5h1.5a2 2 0 0 1 0 4H16M9 3.5v3M12 3.5v3',
+  Pizze: 'M12 21 3.5 6.5a16 16 0 0 1 17 0zM9.5 10h.01M14 12h.01M12 16h.01',
+  Tjestenina: 'M3 12h18a9 9 0 0 1-18 0zM8 12c0-3 1-6 1-9M12 12V3M16 12c0-3-1-6-1-9',
+  Deserti: 'M8.5 11 12 21l3.5-10M7 11a5 5 0 0 1 10 0z',
+}
+
 type Line = { key: string; item: Item; opt?: string; unit: number; qty: number }
 
 const saved = (c: C): Line[] => { // the basket survives going from page to page, like any shop's
@@ -36,6 +51,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
   const [cart, setCart] = useState<Line[]>(() => (typeof sessionStorage === 'undefined' ? [] : saved(c)))
   useEffect(() => { if (cart.length) sessionStorage.setItem('korpa-' + c.id, JSON.stringify(cart)); else sessionStorage.removeItem('korpa-' + c.id) }, [cart, c])
   const link = (r: Route) => url(c.path, r)
+  const calm = c.id === 'recipe' || c.id === 'pizza' // the food covers, in a quieter, simpler style (src/covers/calm.css)
   const find = (slug: string) => c.items.find((i) => i.slug === slug)
 
   const item = route.p === 'item' ? find(route.v) : undefined
@@ -65,6 +81,16 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
       : [...cs, { key, item: i, opt: opt?.name, unit: (i.price ?? 0) + (opt?.add ?? 0), qty: 1 }])
   }
   const count = cart.reduce((n, l) => n + l.qty, 0)
+
+  // The search box, which is also the door. One per page: the calm covers' home has it big in the middle, not in the header.
+  const searchForm = (cls: string) => (
+    <form className={cls} role="search" method="dialog" onSubmit={submit}>
+      <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={c.search} aria-label={c.search} autoComplete="off" enterKeyHint="search" />
+      <button type="submit" aria-label="Traži">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m20 20-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+      </button>
+    </form>
+  )
 
   // plain render helpers (not components), so typing in the search doesn't remount the grid
   const card = (i: Item) => (
@@ -132,6 +158,55 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
     </section>
   )
   else if (route.p === 'cart' && c.shop) body = <CartPage c={c} cart={cart} setCart={setCart} crumbs={crumbs([['Korpa']])} onDoor={onDoor} />
+  else if (calm) {
+    // The food covers' home, quiet on purpose, in the manner of a big archive's front page: one question with one big
+    // search box (which is also the door), the categories as icons with their counts, the dish of the week with one
+    // clear button, then the dishes. The long guides, tables and reviews stay on the recipe and info pages.
+    const hero = find(c.heroSlug)!
+    const shown = c.id === 'recipe' ? c.items.slice(0, 8) : c.items
+    const heroLink = link({ p: 'item', v: hero.slug })
+    body = (
+      <>
+        <section className="ap-find">
+          <h2 className="ap-h1">{ASK[c.id]}</h2>
+          {searchForm('cv-search ap-search')}
+          <p className="ap-stats">{plural(c.items.length, c.unit)} · {plural(c.cats.length, ['kategorija', 'kategorije', 'kategorija'])}{c.perks?.[1] ? ` · ${c.perks[1]}` : ''}</p>
+          <nav className="ap-cats" aria-label="Kategorije">
+            {c.cats.map((n) => (
+              <a key={n} href={link({ p: 'cat', v: n })}>
+                <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path d={CAT_ICON[n] ?? CAT_ICON._} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                <b>{n}</b><span>{c.items.filter((i) => i.cat === n).length}</span>
+              </a>
+            ))}
+          </nav>
+        </section>
+        <section className="ap-hero">
+          <span className="cv-kicker">{c.kicker}</span>
+          <h2 className="ap-h2">{c.hero}</h2>
+          <p className="ap-lead">{c.heroText}</p>
+          <div className="ap-ctas">
+            <a className="cv-cta" href={heroLink}>{c.cta}</a>
+            <button type="button" className="ap-more" onClick={() => document.getElementById('ap-ponuda')?.scrollIntoView({ behavior: 'smooth' })}>{c.section} ›</button>
+          </div>
+          <a className="ap-hero-img" href={heroLink} tabIndex={-1} aria-hidden="true"><img src={`/img/${hero.img}.jpg`} alt="" /></a>
+        </section>
+        <section className="cv-section ap-section" id="ap-ponuda">
+          <h2>{c.section}</h2>
+          {grid(shown)}
+          {shown.length < c.items.length && (
+            <nav className="ap-chips" aria-label="Još recepata">{c.cats.map((n) => <a key={n} href={link({ p: 'cat', v: n })}>{n} ›</a>)}</nav>
+          )}
+        </section>
+        {c.list && (
+          <section className="cv-section ap-section">
+            <h2>{c.list.title}</h2>
+            <ul className="cv-list">{c.list.rows.map(([a, b]) => <li key={a}><span>{a}</span><b>{b}</b></li>)}</ul>
+          </section>
+        )}
+        <section className="ap-about"><h2>{c.about.title}</h2><p>{c.about.text[0]}</p><a className="ap-more" href={link({ p: 'about' })}>Pročitaj više ›</a></section>
+      </>
+    )
+  }
   else body = (
     <>
       {c.id === 'weather' ? <WeatherHero link={(v) => link({ p: 'item', v })} /> : <a className="cv-hero" href={link({ p: 'item', v: c.heroSlug })}>
@@ -157,7 +232,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
   )
 
   return (
-    <div className={`cover c-${c.id}`}>
+    <div className={`cover c-${c.id}${calm ? ' c-calm' : ''}`}>
       {c.strip && <div className="cv-strip">{c.strip}</div>}
       <header className="cv-head">
         <div className="cv-bar">
@@ -174,12 +249,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
           {c.cats.map((n) => <a key={n} href={link({ p: 'cat', v: n })} className={route.p === 'cat' && route.v === n ? 'on' : ''}>{n}</a>)}
           <a href={link({ p: 'about' })} className={route.p === 'about' ? 'on' : ''}>O nama</a>
         </nav>
-        <form className="cv-search" role="search" method="dialog" onSubmit={submit}>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={c.search} aria-label={c.search} autoComplete="off" enterKeyHint="search" />
-          <button type="submit" aria-label="Traži">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m20 20-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
-          </button>
-        </form>
+        {!(calm && route.p === 'home') && searchForm('cv-search')}
       </header>
 
       <main className="cv-main">
