@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 import type { Cover } from '.'
 import type { Block } from './types'
+import { more, morePages, patch } from './boutique-more'
 
 type Item = Cover['items'][number]
 const text = (title: string, ...p: string[]): Block => ({ type: 'text', title, text: p })
@@ -16,7 +17,7 @@ const wear = { label: 'Veličina', values: ['XS', 'S', 'M', 'L', 'XL'].map((name
 const care = 'Dostava 2–4 radna dana. Povrat u roku od 14 dana.'
 const item = (i: Item): Item => ({ ...i, sections: [...(i.sections ?? []), { title: 'Dostava i povrat', items: [care] }] })
 
-const items: Item[] = [
+const base: Item[] = [
   item({ slug: 'cizme', img: 'boots', name: 'Čizme na vezanje', cat: 'Obuća', price: 129, old: 169, badge: '−24%', desc: 'Crna koža, stabilna peta 5 cm.', options: shoe,
     intro: 'Čizme od mekane goveđe kože s pertlama i kopčama. Unutrašnjost je postavljena, a đon ne kliže. Ovo je model koji treću jesen zaredom prvi nestane sa police u broju 38, pa ako vam je to broj, nemojte čekati novembar.',
     facts: [['Materijal', 'goveđa koža'], ['Boja', 'crna'], ['Peta', '5 cm'], ['Visina sare', '16 cm'], ['Postava', 'tekstil i koža'], ['Šifra', 'LN-2041']],
@@ -67,16 +68,16 @@ const items: Item[] = [
       quotes('Recenzije', [['Ena S.', 'Prala sam ih šest puta i đon se drži.', 'august 2026.'], ['Naida F.', 'Idu uz haljine i uz trenerku, zato su mi najnošenije.', 'juni 2026.'], ['Mia Đ.', 'Pertle su kratke za moj način vezanja, zamijenila sam ih dužim.', 'juli 2026.']]),
       text('Kome ne bismo preporučili', 'Ako cijeli dan hodate po betonu, tanki đon će se osjetiti u petama. Tada uzmite par s debljim uloškom ili umetnite gelski. I ko ih nosi bez čarapa, neka ih pere češće i mijenja uloške jednom godišnje, miris je najčešći razlog zbog kojeg patike završe u kanti prije vremena.'),
     ] }),
-  item({ slug: 'torba-smeda', img: 'handbag', name: 'Kožna torba Smeđa', cat: 'Torbe', price: 189, desc: 'Ručni rad, prirodna koža.',
+  item({ slug: 'torba-smeda', img: 'boutique-shopper', name: 'Kožna torba Smeđa', cat: 'Torbe', price: 189, desc: 'Ručni rad, prirodna koža.',
     intro: 'Torba za svaki dan, šivena ručno od prirodno štavljene kože. S godinama dobija lijepu patinu. Pravi je majstor koji u radionici radi sam i mjesečno nam donese šest do osam komada, pa nas ponekad i mjesec dana nema.',
-    facts: [['Materijal', 'prirodna koža'], ['Dimenzije', '30 × 24 × 10 cm'], ['Ručka', 'kratka i dugi remen'], ['Unutra', 'džep na patent i dva otvorena'], ['Šifra', 'LN-3107']],
+    facts: [['Materijal', 'prirodna koža'], ['Dimenzije', '36 × 32 × 12 cm'], ['Ručke', 'dvije, duge 62 cm'], ['Unutra', 'džep na patent i dva otvorena'], ['Šifra', 'LN-3107']],
     blocks: [
       text('Biljno štavljenje',
         'Koža se može štaviti taninima iz kore drveća ili solima hroma. Većina kože na tržištu danas je hrom štavljena, jer je to brže i jeftinije. Ova je biljno štavljena, što traje sedmicama. Rezultat je čvršća koža koja miriše na drvo, mijenja boju na svjetlu i pamti svaki dodir.',
         'Nova torba je svijetlosmeđa i ne podnosi vodu najbolje: kap ostavi tamniju tačku. Poslije nekoliko mjeseci boja se ujednači i potamni. Ako vam smeta svaka ogrebotina, ova torba nije za vas. Ako volite da stvar izgleda proživljeno, jeste.'),
-      table('Šta stane unutra', ['Predmet', 'Stane?'], [['bilježnica A5', 'da, i ostane mjesta'], ['A4 fascikla', 'ne, preniska je'], ['tablet do 10 inča', 'da'], ['flaša 0,5 l', 'da, uspravno'], ['mali kišobran', 'da']]),
+      table('Šta stane unutra', ['Predmet', 'Stane?'], [['bilježnica A5', 'da, i ostane mjesta'], ['A4 fascikla', 'da, uspravno'], ['tablet do 10 inča', 'da'], ['flaša 0,5 l', 'da, uspravno'], ['mali kišobran', 'da']]),
       steps('Godišnja njega', [['Proljeće', 'Obrišite suhom krpom, zatim tanak sloj balzama za biljno štavljenu kožu.'], ['Ljeto', 'Ne ostavljajte je u autu na suncu.'], ['Jesen', 'Ako pokisne, pustite da se suši sama, pa nahranite kožu.'], ['Šavovi', 'Ako popusti konac, donesite nam: majstor ga prešije bez naplate u prve dvije godine.']]),
-      quotes('Vlasnice ovih torbi', [['Sabina D.', 'Treća godina. Boja je kao orah, svi pitaju gdje sam kupila.', 'oktobar 2026.'], ['Nermina K.', 'Remen mi je produžio dvije rupe više, bez ijedne riječi.', 'mart 2026.'], ['Tanja V.', 'Teža je nego što sam mislila kad je puna, pazite šta trpate.', 'juni 2026.']]),
+      quotes('Vlasnice ovih torbi', [['Sabina D.', 'Treća godina. Boja je kao orah, svi pitaju gdje sam kupila.', 'oktobar 2026.'], ['Nermina K.', 'Ručke su mi bile taman duge da je nosim preko ramena u zimskom kaputu.', 'mart 2026.'], ['Tanja V.', 'Teža je nego što sam mislila kad je puna, pazite šta trpate.', 'juni 2026.']]),
       gallery('Izbliza', [['boutique-torbica', 'Sličan šav majstor radi i na manjem modelu preko ramena.'], ['boutique-kais', 'Od istih ostataka kože nastaju kaiševi.']]),
     ],
     tip: 'Ne punite džepove ključevima bez privjeska: metal grebe unutrašnju kožu.' }),
@@ -208,6 +209,7 @@ const items: Item[] = [
       gallery('Uz rukavice', [['hat', 'Sivi filc i kestenjasta koža.'], ['boutique-vuna', 'Vuna kakva ide u postavu.']]),
     ] }),
 ]
+const items: Item[] = [...base, ...more].map((i) => patch[i.slug]?.(i) ?? i)
 
 const home: Block[] = [
   text('Jesen u radnji',
@@ -229,9 +231,10 @@ const home: Block[] = [
     ['boutique-spanere', 'Drveni kalupi: po njima se cipela oblikuje.'],
     ['boutique-vuna', 'Vuna za džempere i postave.'],
     ['boutique-svila', 'Štampane marame razapete na sušenju.'],
-    ['boutique-ruksak', 'Platneni ruksak s kožnim kopčama, stiže u proljeće.'],
+    ['boutique-ruksak', 'Platneni ruksak s kožnim kopčama.'],
     ['boutique-novcanik', 'Novčanik šiven od ostataka tamne kože.'],
     ['boutique-pletivo', 'Pletenica izbliza.'],
+    ['boutique-zima', 'Zimski dan: kapa i krzneni ovratnik.'],
   ]),
   table('Veličine obuće ukratko', ['Broj', 'Stopalo do', 'Uložak'], [['36', '22,5 cm', '23,0 cm'], ['37', '23,2 cm', '23,7 cm'], ['38', '23,8 cm', '24,3 cm'], ['39', '24,5 cm', '25,0 cm'], ['40', '25,2 cm', '25,7 cm'], ['41', '25,8 cm', '26,3 cm']], 'Cijelu tabelu, i za odjeću, imate na stranici Vodič za veličine.'),
   { type: 'cards', title: 'Dvije radnje', intro: 'Ista roba nije uvijek u obje, pa pitajte prije nego što krenete.', items: [
@@ -334,15 +337,17 @@ const pages: NonNullable<Cover['pages']> = [
 
 export const boutique: Cover = {
   id: 'boutique', path: 'proizvod', title: 'LANA – obuća, torbe i dodaci', icon: '👜', brand: 'LANA', tagline: 'Obuća · Torbe · Dodaci',
-  strip: 'Jesensko sniženje: do −30% na odabrane modele',
-  cats: ['Obuća', 'Torbe', 'Odjeća', 'Dodaci'], unit: ['proizvod', 'proizvoda', 'proizvoda'],
+  strip: 'Zimsko sniženje: do −30% na odabrane modele',
+  cats: ['Novo', 'Odjeća', 'Obuća', 'Torbe', 'Dodaci', 'Sniženje'], unit: ['proizvod', 'proizvoda', 'proizvoda'],
   kicker: 'Jesen / Zima 2026', hero: 'Nova kolekcija je stigla', heroSlug: 'cizme', cta: 'Pogledaj kolekciju',
   heroText: 'Kožne čizme, tople torbe i šalovi u bojama jeseni. Besplatna dostava iznad 100 KM.',
-  section: 'Izdvojeno', search: 'Traži proizvod…', items, home, pages,
+  section: 'Izdvojeno', search: 'Traži proizvod…', items, home, pages: [...pages, ...morePages],
   catText: {
-    'Obuća': 'Četiri modela koja smo ove sezone zadržali: čizme na vezanje, gležnjače, mokasine i platnene patike. Brojevi od 36 do 41. Sve smo ih nosili prije nego što su stigle na policu, i za svaku znamo gdje može žuljati. Ako se dvoumite između dva broja, pogledajte dužinu uloška u opisu ili dođite da probate s čarapama koje nosite.',
+    Novo: 'Komadi koji su stigli u posljednjih nekoliko sedmica: haljina, baloner, kimono jakna, bluza, oksfordice i platneni ruksak. Većina je u malim serijama, pa se brojevi brzo prorijede. Na svakoj kartici piše koliko je još ostalo kad ih je manje od četiri.',
+    'Sniženje': 'Stari modeli i posljednji brojevi, do 30 posto jeftinije. Na svakom komadu piše stara i nova cijena, a stara je ona po kojoj smo ga zaista prodavali. Povrat i zamjena vrijede kao i za ostalu robu.',
+    'Obuća': 'Pet modela koje smo ove sezone zadržali: čizme na vezanje, gležnjače, mokasine, platnene patike i klasične oksfordice. Brojevi od 36 do 44. Sve smo ih nosili prije nego što su stigle na policu, i za svaku znamo gdje može žuljati. Ako se dvoumite između dva broja, pogledajte dužinu uloška u opisu ili dođite da probate s čarapama koje nosite.',
     Torbe: 'Kožne torbe dolaze iz male radionice i nikad ih nema mnogo. Veća je za svaki dan i za bilježnicu A5, manja se nosi preko ramena. Koža je prirodna, mijenja boju s godinama i voli balzam dvaput godišnje. Šavove u prve dvije godine prešivamo bez naplate.',
-    'Odjeća': 'Odjeće držimo malo i biramo komade koji traju: vuneni kaput s prugama i debeli džemper s pletenicama. Veličine od XS do XL, s mjerama samog komada u opisu. Oba se njeguju pažljivo, kaput na hemijskom, džemper ručno i sušenjem na ravnom.',
+    'Odjeća': 'Odjeće držimo malo i biramo komade koji traju: kaput s prugama, baloner, džemper s pletenicama, bluza, plisirana suknja, kimono jakna i duga haljina. Veličine od XS do XL, s mjerama samog komada u opisu. Oba se njeguju pažljivo, kaput na hemijskom, džemper ručno i sušenjem na ravnom.',
     Dodaci: 'Sitnice koje prave razliku i najčešći su poklon: šalovi od svile, šešir, sat, naočale, kaiševi, rukavice i poklon bon. Većinu od ovoga spakujemo u smeđi papir s trakom bez doplate. Za kožne stvari vrijedi isto pravilo kao za torbe, tanka mast jednom godišnje.',
   },
   perks: ['Besplatna dostava iznad 100 KM', 'Povrat u roku od 14 dana', 'Plaćanje pouzećem'],
@@ -354,6 +359,6 @@ export const boutique: Cover = {
     'Ne pravimo se da smo veliki. Serije su male, neke stvari nestanu za sedmicu i ne vrate se. Radije imamo dvadeset komada iza kojih stojimo nego dvjesto za koje ne znamo kako se ponašaju na kiši.',
     'Ako imate primjedbu, recite je nama prije nego komšiluku. Popravit ćemo što se može, a za ono što ne može reći ćemo otvoreno.',
   ] },
-  shop: { add: 'Dodaj u korpu', added: 'Dodano u korpu', closed: 'Webshop je trenutno u pripremi i naručivanje još nije moguće. Hvala na strpljenju.', done: 'Narudžba je primljena. Dostava za 30-45 min.' },
+  shop: { add: 'Dodaj u korpu', added: 'Dodano u korpu', closed: 'Webshop je trenutno u pripremi i naručivanje još nije moguće. Hvala na strpljenju.', done: 'Narudžba je primljena. Dostava za 2-4 radna dana.' },
   footer: '© 2026 LANA. Cijene su u KM, s PDV-om.',
 }
