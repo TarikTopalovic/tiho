@@ -25,7 +25,7 @@ const withForecast = (page: Page) => page.route(FORECAST_URL, (r) => r.fulfill({
 const covers = [
   { name: 'weather', hash: '/grad/sarajevo/', h1: 'Sarajevo', brand: 'Vremenar' },
   { name: 'word search', hash: '/osmosmjerka/voce-1/', h1: 'Voće 1', brand: 'Slovolov' },
-  { name: 'football blog', hash: '/clanak/ofsajd/', h1: 'Ofsajd objašnjen jednostavno', brand: 'Dvanaesti igrač' },
+  { name: 'football blog', hash: '/clanak/ofsajd/', h1: 'Ofsajd objašnjen jednostavno', brand: 'Arena 387' },
 ]
 for (const c of covers) {
   test(`${c.name}: a deep link renders the cover, and its search is still the door`, async ({ page }) => {

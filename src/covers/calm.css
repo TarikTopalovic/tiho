@@ -340,3 +340,39 @@
 .c-kuhar .ap-bento button.has-photo span:last-child { color: rgb(255 255 255 / .82); }
 .ap-idea-art img { display: block; width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; border-radius: inherit; }
 .c-kuhar .ap-idea-art:has(img) { padding: 0; overflow: hidden; }
+
+
+/* ---------- Domaća kuhinja: the same front page as the pizzeria, in its own colours: ćilim red, copper and cream ---------- */
+.cover.c-calm.c-recipe { --basil: #6e1f22; --basil-2: #8a2a2c; --clay: #b8692e; --cream: #fbf4ea; --accent: #b8692e; --ink: #1f1a16;
+  --bg: var(--cream); --soft: #f3e8da; --line: #e8d8c4; --card: #fff; background: var(--cream); }
+.cover.c-calm.c-recipe .cv-strip { background: var(--basil); }
+.cover.c-calm.c-recipe .cv-head { background: rgb(251 245 234 / .86); border-bottom-color: var(--line); }
+.cover.c-calm.c-recipe .cv-brand, .cover.c-calm.c-recipe .cv-nav a, .cover.c-calm.c-recipe .cv-cart { color: var(--basil); }
+.cover.c-calm.c-recipe .cv-nav a { font-weight: 600; }
+.cover.c-calm.c-recipe .cv-search input { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.cover.c-calm.c-recipe .cv-search input::placeholder { color: #8a7d70; }
+.cover.c-calm.c-recipe .cv-search button { background: var(--basil); color: #fff; }
+.cover.c-calm.c-recipe .cv-dot { background: var(--clay); color: #fff; }
+.cover.c-calm.c-recipe .cv-cta { background: var(--clay); color: #fff; }
+.cover.c-calm.c-recipe .cv-main { padding-block-start: var(--s4); }
+.cover.c-calm.c-recipe .pz-slide .cv-cta { margin-block-start: var(--s2); background: #fff; color: var(--ink); }
+.cover.c-calm.c-recipe .cv-card { padding-block-end: var(--s4); border-radius: 24px; background: #fff; box-shadow: 0 1px 0 var(--line); transition: transform .25s ease, box-shadow .25s ease; }
+.cover.c-calm.c-recipe .cv-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgb(60 40 20 / .12); }
+.cover.c-calm.c-recipe .cv-card-img { border-radius: 24px 24px 0 0; box-shadow: none; }
+.cover.c-calm.c-recipe .cv-card-body { padding-inline: var(--s3); }
+.cover.c-calm.c-recipe .cv-price { color: var(--clay); font-size: 17px; }
+.cover.c-calm.c-recipe .cv-badge { border-radius: 999px; background: var(--basil); }
+.cover.c-calm.c-recipe .ap-section > h2 { color: var(--basil); }
+.cover.c-calm.c-recipe .ap-about { background: var(--basil); color: #fff; border: 0; }
+.cover.c-calm.c-recipe .ap-about p { color: rgb(255 255 255 / .8); }
+.cover.c-calm.c-recipe .ap-about .ap-more { color: #f1c98b; }
+.cover.c-calm.c-recipe .cv-foot { --foot: #4a1416; }
+.cover.c-calm.c-recipe .cv-foot { --foot: #4a1416; --foot-ink: #fff; --foot-muted: #e6c9bd; --foot-line: rgb(255 255 255 / .14); }
+.cover.c-calm.c-recipe { --head-ink: var(--ink); --head-line: var(--line); }
+@media (min-width: 760px) { .cover.c-calm.c-recipe .cv-list { display: block; columns: 2; column-gap: var(--s6); max-width: 900px; } .cover.c-calm.c-recipe .cv-list li { break-inside: avoid; } }
+.c-calm.c-recipe .cv-brand::before { content: ''; display: inline-block; width: 34px; height: 34px; margin-inline-end: 10px; vertical-align: -9px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%236e1f22'/%3E%3Cpath d='M12 15h13v3a6.5 6.5 0 0 1-13 0z' fill='%23d9904f'/%3E%3Cpath d='M25 16.5h3.5M13 27h11' stroke='%23fbf4ea' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M17 9q-1.5 2 0 3.5M21 9q-1.5 2 0 3.5' fill='none' stroke='%23fbf4ea' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.cover.c-calm.c-recipe .cv-tag { color: var(--muted); opacity: 1; }
+.c-recipe .pz-slide.basil { background: radial-gradient(600px 400px at 80% 60%, #96383a, transparent 70%), #6e1f22; }
+.c-recipe .pz-slide.clay { background: radial-gradient(600px 400px at 80% 60%, #d9904f, transparent 70%), #b8692e; }
+.c-recipe .pz-slide.night { background: radial-gradient(600px 400px at 80% 60%, #5a3a2a, transparent 70%), #2a1a14; }
+.c-recipe .pz-arrow, .c-recipe .pz-dots button:hover { color: #6e1f22; }

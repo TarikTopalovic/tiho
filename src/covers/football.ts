@@ -1,12 +1,14 @@
+import { worldItems } from './football-world'
 import type { Cover } from '.'
 
 export const football: Cover = {
-  id: 'football', path: 'clanak', title: 'Dvanaesti igrač – blog o fudbalu iz BiH', icon: '⚽', brand: 'Dvanaesti igrač', tagline: 'Blog o fudbalu iz Bosne i Hercegovine',
-  cats: ['Historija', 'Igrači', 'Pravila', 'Za djecu'], unit: ['članak', 'članka', 'članaka'],
+  id: 'football', path: 'clanak', title: 'Arena 387 – sport iz BiH i svijeta', icon: '⚽', brand: 'Arena 387', tagline: 'Sport iz BiH i svijeta',
+  cats: ['Historija', 'Igrači', 'Pravila', 'Za djecu', 'Evropske lige', 'NBA', 'NHL', 'Zimski sportovi', 'Ljetni sportovi'], unit: ['članak', 'članka', 'članaka'],
   kicker: 'Sjeverna Amerika 2026.', hero: 'Ljeto koje nismo spavali: Zmajevi na Svjetskom prvenstvu 2026.', heroSlug: 'zmajevi-2026', cta: 'Pročitaj članak',
   heroText: 'Penali u Cardiffu i Zenici, bod protiv Kanade, tri gola Kataru i prvi put u nokaut fazi. Sve po redu, dok još pamtimo detalje.',
   section: 'Najnoviji članci', search: 'Traži članak, igrača ili klub…',
   items: [
+    ...worldItems,
     {
       slug: 'zmajevi-2026', img: 'football-qatar', name: 'Zmajevi na Svjetskom prvenstvu 2026.', cat: 'Historija', meta: '7 min čitanja', by: 'Emir H.', date: '17. 12. 2026.',
       desc: 'Od penala protiv Walesa i Italije do prve nokaut utakmice.',
@@ -841,7 +843,7 @@ export const football: Cover = {
 /*CATTEXT*/
   },
   about: { title: 'O nama', text: [
-    'Dvanaesti igrač je blog nekoliko prijatelja koji uz fudbal odrastaju, pa i stare. Pišemo o historiji naših klubova, o igračima koje pamtimo, o pravilima igre i o tome kako djeci približiti loptu a da im se ne ogadi.',
+    'Arena 387 je sportski portal nekoliko prijatelja koji uz sport odrastaju, pa i stare. Ime je pozivni broj Bosne i Hercegovine. Pišemo o historiji naših klubova, o igračima koje pamtimo, o pravilima igre i o tome kako djeci približiti loptu a da im se ne ogadi.',
     'Krenuli smo u proljeće 2019. godine, poslije jedne rasprave na kahvi o tome ko je dao koji gol i koje godine. Nismo se mogli složiti, provjerili smo, ispostavilo se da je troje od nas četvero griješilo. Od tada zapisujemo.',
     'Emir H. je iz Sarajeva i najviše piše o historiji i derbijima. Ima kutiju s ulaznicama koju njegova supruga prijeti baciti svako proljeće. Dino K. piše o igračima i jedini među nama gleda strane lige redovno. Mirza B. je iz Zenice, voli stadione i fotografiše tribine prije nego teren. Amela S. trenira najmlađe u jednom malom klubu i zahvaljujući njoj imamo rubriku za djecu koja nije samo teorija.',
     'Ne živimo od ovoga. Svi imamo druge poslove, pa tekstovi izlaze kad stignemo, obično dva ili tri mjesečno, a ljeti i tokom velikih takmičenja nešto češće. Ne obećavamo rezultate uživo ni vijesti iz sata u sat. Za to postoje portali, a mi volimo pisati kad se prašina slegne.',
@@ -855,7 +857,7 @@ export const football: Cover = {
     'Hvala što čitate. Vidimo se na nekoj tribini, vjerovatno onoj gdje puše.',
 /*ABOUT*/
   ] },
-  footer: '© 2019–2026 Dvanaesti igrač. Tekstovi su naši, fotografije s Wikimedia Commons uz navedene autore.',
+  footer: '© 2019–2026 Arena 387. Tekstovi su naši, fotografije s Wikimedia Commons uz navedene autore.',
   list: { title: 'Datumi koje pamtimo', rows: [
     ['Željezničar prvak Jugoslavije', '1972.'], ['Velež osvaja Kup Jugoslavije', '1981. i 1986.'], ['Sarajevo prvak Jugoslavije', '1967. i 1985.'], ['Borac osvaja Kup kao drugoligaš', '1988.'],
     ['Prva službena utakmica reprezentacije, Tirana', '30. 11. 1995.'], ['Plasman na prvi Mundijal', '15. 10. 2013.'], ['Ibiševićev prvi mundijalski gol', '15. 6. 2014.'],
@@ -1121,7 +1123,7 @@ export const football: Cover = {
     { slug: 'cesta-pitanja', title: 'Česta pitanja', blocks: [
       { type: 'faq', title: 'O blogu', items: [
         ['Ko stoji iza Dvanaestog igrača?', 'Četvero prijatelja: Emir, Dino, Mirza i Amela. Više o nama piše na stranici O nama.'],
-        ['Zašto baš „Dvanaesti igrač”?', 'Tako se kaže za publiku. Mi smo veći dio života bili upravo to, na tribini ili pred televizorom.'],
+        ['Zašto baš „Arena 387”?', '387 je pozivni broj Bosne i Hercegovine, a arena je mjesto gdje se igra. Pišemo o svim sportovima, ali uvijek s pogledom odavde.'],
         ['Plaća li se čitanje?', 'Ne plaća se i nema pretplate. Nema ni iskakanja prozora s reklamama.'],
         ['Zašto pišete ijekavicom, a ne kako se govori na tribini?', 'Citate ostavljamo kako su izgovoreni. Ostalo pišemo tako da razumije i onaj ko nije iz naše ulice.'],
         ['Koliko je stariji tekst još tačan?', 'Uz svaki stoji datum. Brojke o igračima koji još igraju mijenjaju se brzo, pa ih gledajte kao stanje na dan objave.'],
@@ -1196,7 +1198,7 @@ export const football: Cover = {
     ] },
     { slug: 'uslovi', title: 'Uslovi korištenja', blocks: [
       { type: 'text', title: 'Šta je ovaj blog', text: [
-        'Dvanaesti igrač je nekomercijalni blog o fudbalu koji vodi nekoliko prijatelja. Čitanje je besplatno. Korištenjem stranice prihvatate ova jednostavna pravila. Ako vam neko od njih ne odgovara, slobodno nam to napišite.',
+        'Arena 387 je nekomercijalni sportski portal koji vodi nekoliko prijatelja. Čitanje je besplatno. Korištenjem stranice prihvatate ova jednostavna pravila. Ako vam neko od njih ne odgovara, slobodno nam to napišite.',
         'Blog nije službena stranica nijednog kluba, saveza ni takmičenja. Imena klubova i takmičenja koristimo samo da bismo o njima pisali.',
       ] },
       { type: 'text', title: 'Tačnost sadržaja', text: [

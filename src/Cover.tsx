@@ -12,6 +12,7 @@ import './covers/wordsearch.css'
 import { allCredits, type Cover as C, type Item } from './covers'
 import AskPlace from './covers/AskPlace'
 import Icon from './covers/Icons'
+import { clubs } from './covers/football-world'
 import { ItemExtra, Pic } from './covers/Special'
 import { CityForecast, CityTag, WeatherHero } from './covers/WeatherParts'
 import { CITIES } from './covers/forecast'
@@ -57,6 +58,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
   const calm = c.id === 'recipe' || c.id === 'pizza' || c.id === 'kuhar' // the food covers, in a quieter, simpler style (src/covers/calm.css)
   const [tab, setTab] = useState(c.cats[0]) // the pizzeria's menu: the category picked on its front page
   const slides = useRef<HTMLDivElement>(null)
+  const [stab, setStab] = useState('BiH') // the sports portal's tab
   const helper = c.id === 'kuhar' // the meal-idea helper: its search answers on the page itself
   const [idea, setIdea] = useState<{ list: Item[]; at: number; found: boolean; have: string[]; asked: string } | null>(null)
   const show = (r: ReturnType<typeof ideas>, asked: string) => { setIdea({ ...r, at: 0, asked }); requestAnimationFrame(() => document.getElementById('ap-idea')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })) }
@@ -224,11 +226,60 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
       </>
     )
   }
-  else if (c.id === 'pizza') {
+  else if (c.id === 'football') {
+    // Arena 387: one big banner in the colours of the flag, then a row of tabs with pictures, one per sport. Only the
+    // picked tab's stories show, so the first screen stays calm.
+    const TABS: [string, string, string[]][] = [
+      ['BiH', 'Fudbal, klubovi, legende', ['Historija', 'Igrači']], ['Evropa', 'Lige i Liga prvaka', ['Evropske lige']], ['NBA', 'Košarka', ['NBA']],
+      ['NHL', 'Hokej na ledu', ['NHL']], ['Zimski', 'Skijanje i 1984.', ['Zimski sportovi']], ['Ljetni', 'Rijeke, mostovi, odbojka', ['Ljetni sportovi']], ['Za djecu', 'Pravila i trening', ['Pravila', 'Za djecu']],
+    ]
+    const cur = TABS.find((t) => t[0] === stab) ?? TABS[0]
+    const list = c.items.filter((i) => cur[2].includes(i.cat))
+    const hero = find(c.heroSlug)!
+    body = (
+      <>
+        <section className="ar-hero">
+          <div className="ar-hero-text">
+            <span className="ar-kicker">{c.kicker}</span>
+            <h2>{hero.name}</h2>
+            <p>{hero.desc}</p>
+            <a className="cv-cta" href={link({ p: 'item', v: hero.slug })}>{c.cta}</a>
+          </div>
+          <div className="ar-hero-art" aria-hidden="true">{hero.img && <img src={`/img/${hero.img}.jpg`} alt="" />}</div>
+        </section>
+        <section className="cv-section ar-sports">
+          <h1 className="ar-h">Izaberi sport</h1>
+          <div className="ar-tabs" role="tablist" aria-label="Sportovi">
+            {TABS.map(([name, sub, cats]) => {
+              const pic = c.items.find((i) => cats.includes(i.cat) && i.img)
+              return (
+                <button type="button" role="tab" key={name} aria-selected={stab === name} className={stab === name ? 'on' : ''} onClick={() => setStab(name)}>
+                  {pic && <img src={`/img/${pic.img}.jpg`} alt="" />}<b>{name}</b><span>{sub}</span>
+                </button>
+              )
+            })}
+          </div>
+          <div role="tabpanel" aria-label={cur[0]} className="ar-panel">
+            {stab === 'BiH' && (
+              <div className="ar-clubs"><h2>Klubovi</h2><ul>{clubs.map(([n, w]) => <li key={n}><b>{n}</b><span>{w}</span></li>)}</ul></div>
+            )}
+            {grid(list)}
+          </div>
+        </section>
+        <section className="ap-about ar-about"><h2>{c.about.title}</h2><p>{c.about.text[0]}</p><a className="ap-more" href={link({ p: 'about' })}>Pročitaj više ›</a></section>
+      </>
+    )
+  }
+  else if (c.id === 'pizza' || c.id === 'recipe') {
     // The pizzeria's front page, in the manner of a big fast-food site: a rounded banner of three offers that slides,
     // the menu's categories as big round pictures, and the picked category's dishes right under them, with photos.
     const img = (slug: string) => `/img/${find(slug)!.img}.jpg`
-    const SLIDES: { kicker: string; title: string; text: string; cta: string; href: string; img: string; tone: string }[] = [
+    const dishSlide = (slug: string, kicker: string, tone: string) => { const d = find(slug)!; return { kicker, title: d.name, text: d.desc ?? '', cta: c.id === 'recipe' ? 'Pogledaj recept' : 'Pogledaj', href: link({ p: 'item', v: slug }), img: img(slug), tone } }
+    const SLIDES: { kicker: string; title: string; text: string; cta: string; href: string; img: string; tone: string }[] = c.id === 'recipe' ? [
+      { kicker: c.kicker, title: c.hero, text: c.heroText, cta: c.cta, href: link({ p: 'item', v: c.heroSlug }), img: img(c.heroSlug), tone: 'basil' },
+      dishSlide('burek', 'Pite', 'clay'), dishSlide('sarma', 'Glavna jela', 'basil'), dishSlide('begova-corba', 'Čorbe', 'night'),
+      dishSlide('baklava', 'Kolači s agdom', 'clay'), dishSlide('bosanska-kahva', 'Uz kahvu', 'night'),
+    ] : [
       { kicker: c.kicker, title: c.hero, text: c.heroText, cta: c.cta, href: link({ p: 'item', v: c.heroSlug }), img: img(c.heroSlug), tone: 'basil' },
       ...(['diavola', 'quattro-formaggi', 'capricciosa', 'pizza-mama', 'funghi'] as const).map((slug) => {
         const p = find(slug)!
@@ -260,13 +311,13 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
           <div className="pz-dots">{SLIDES.map((x, n) => <button type="button" key={x.title} aria-label={`Ponuda ${n + 1}: ${x.title}`} onClick={() => go(n)} />)}</div>
         </section>
         <section className="cv-section pz-menu" id="ap-ponuda">
-          <h1 className="pz-h">Naš meni</h1>
+          <h1 className="pz-h">{c.id === 'recipe' ? 'Recepti' : 'Naš meni'}</h1>
           <div className="pz-cats" role="tablist" aria-label="Kategorije menija">
             {c.cats.map((n) => {
               const first = c.items.find((i) => i.cat === n)!
               return (
                 <button type="button" role="tab" key={n} aria-selected={tab === n} className={tab === n ? 'on' : ''} onClick={() => setTab(n)}>
-                  <img src={`/img/${first.img}.jpg`} alt="" /><b>{n}</b><span>{c.items.filter((i) => i.cat === n).length} jela</span>
+                  <img src={`/img/${first.img}.jpg`} alt="" /><b>{n}</b><span>{c.items.filter((i) => i.cat === n).length} {c.id === 'recipe' ? 'recepata' : 'jela'}</span>
                 </button>
               )
             })}
@@ -380,7 +431,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
           {c.cats.map((n) => <a key={n} href={link({ p: 'cat', v: n })} className={route.p === 'cat' && route.v === n ? 'on' : ''}>{n}</a>)}
           <a href={link({ p: 'about' })} className={route.p === 'about' ? 'on' : ''}>O nama</a>
         </nav>
-        {!(calm && route.p === 'home' && c.id !== 'pizza') && searchForm('cv-search')}
+        {!(calm && route.p === 'home' && c.id !== 'pizza' && c.id !== 'recipe') && searchForm('cv-search')}
       </header>
 
       <main className="cv-main">

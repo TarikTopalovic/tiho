@@ -1,92 +1,167 @@
 {
- "football-bilino": {
-  "author": "Emin Tarahija",
-  "license": "CC0",
-  "url": "https://commons.wikimedia.org/wiki/File:Stadion_Bilino_Polje.jpg"
- },
- "football-bilinopano": {
-  "author": "Ulicar Streets",
-  "license": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Bilino_Polje_Panorama.jpg"
- },
- "football-grbavica": {
-  "author": "BiHVolim",
-  "license": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Grbavica_2017.jpg"
- },
- "football-grbavica60": {
-  "author": "Z. Jakičić (razglednica)",
-  "license": "Public domain",
-  "url": "https://commons.wikimedia.org/wiki/File:Sarajevo_Grbavica_1960s.jpg"
- },
- "football-kosevo": {
-  "author": "Julian Nyča",
-  "license": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Sarajevo_%E2%80%93_Stadion_Asim_Ferhatovi%C4%87_Hase_(2012).jpg"
- },
- "football-tusanj": {
-  "author": "Sebleouf",
-  "license": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Tuzla_-_Tu%C5%A1anj_Stadium_1_(2019).jpg"
- },
- "football-bijeli": {
-  "author": "Thewanderer",
-  "license": "Public domain",
-  "url": "https://commons.wikimedia.org/wiki/File:Bijeli_Brijeg_Stadium,_Mostar.JPG"
- },
- "football-rodjeni": {
-  "author": "Niegodzisie",
-  "license": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Stadion_Ro%C4%91eni_132333.jpg"
- },
- "football-huddle": {
-  "author": "Minja Klarić",
-  "license": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Bosnia_and_Herzegovina_national_football_team_huddle_in_Zenica_against_Bulgaria_(2026)-bs.jpg"
- },
- "football-qatar": {
-  "author": "BiHVolim",
-  "license": "CC0",
-  "url": "https://commons.wikimedia.org/wiki/File:Bosnia-Herzeg_3_-_1_Qatar_Group_B.jpg"
- },
- "football-susicpsg": {
-  "author": "nepoznat autor",
-  "license": "Public domain",
-  "url": "https://commons.wikimedia.org/wiki/File:SusicPSG.jpg"
- },
- "football-barbarez": {
-  "author": "Hatorcat",
-  "license": "CC0",
-  "url": "https://commons.wikimedia.org/wiki/File:Sergej_Barbarez_01.jpg"
- },
- "football-pjanic18": {
-  "author": "All-Pro Reels from District of Columbia, USA",
-  "license": "CC BY-SA 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Icc-13_43826041292_o_(50121484961).jpg"
- },
- "football-kopacke": {
-  "author": "Pangalau",
-  "license": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Adidas_Predator_LZ_(Edin_D%C5%BEeko)_01.jpg"
- },
- "football-korner": {
-  "author": "W.carter",
-  "license": "CC0",
-  "url": "https://commons.wikimedia.org/wiki/File:Corner_flag_at_Brastad_arena.jpg"
- },
- "football-stare": {
-  "author": "Pipesteban",
-  "license": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Football_boots_1930-2002.JPG"
- },
- "football-zastavica": {
-  "author": "Laia from Reus, Catalonia",
-  "license": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Linier_con_bander%C3%ADn.jpg"
- },
- "football-loptamreza": {
-  "author": "Kenneth Allen",
-  "license": "CC BY-SA 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Goal_net_and_footballs,_Bracky_-_geograph.org.uk_-_5814073.jpg"
- }
+  "football-bilino": {
+    "author": "Emin Tarahija",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Stadion_Bilino_Polje.jpg"
+  },
+  "football-bilinopano": {
+    "author": "Ulicar Streets",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bilino_Polje_Panorama.jpg"
+  },
+  "football-grbavica": {
+    "author": "BiHVolim",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Grbavica_2017.jpg"
+  },
+  "football-grbavica60": {
+    "author": "Z. Jakičić (razglednica)",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Sarajevo_Grbavica_1960s.jpg"
+  },
+  "football-kosevo": {
+    "author": "Julian Nyča",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sarajevo_%E2%80%93_Stadion_Asim_Ferhatovi%C4%87_Hase_(2012).jpg"
+  },
+  "football-tusanj": {
+    "author": "Sebleouf",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tuzla_-_Tu%C5%A1anj_Stadium_1_(2019).jpg"
+  },
+  "football-bijeli": {
+    "author": "Thewanderer",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Bijeli_Brijeg_Stadium,_Mostar.JPG"
+  },
+  "football-rodjeni": {
+    "author": "Niegodzisie",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Stadion_Ro%C4%91eni_132333.jpg"
+  },
+  "football-huddle": {
+    "author": "Minja Klarić",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bosnia_and_Herzegovina_national_football_team_huddle_in_Zenica_against_Bulgaria_(2026)-bs.jpg"
+  },
+  "football-qatar": {
+    "author": "BiHVolim",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bosnia-Herzeg_3_-_1_Qatar_Group_B.jpg"
+  },
+  "football-susicpsg": {
+    "author": "nepoznat autor",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:SusicPSG.jpg"
+  },
+  "football-barbarez": {
+    "author": "Hatorcat",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sergej_Barbarez_01.jpg"
+  },
+  "football-pjanic18": {
+    "author": "All-Pro Reels from District of Columbia, USA",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Icc-13_43826041292_o_(50121484961).jpg"
+  },
+  "football-kopacke": {
+    "author": "Pangalau",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Adidas_Predator_LZ_(Edin_D%C5%BEeko)_01.jpg"
+  },
+  "football-korner": {
+    "author": "W.carter",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Corner_flag_at_Brastad_arena.jpg"
+  },
+  "football-stare": {
+    "author": "Pipesteban",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Football_boots_1930-2002.JPG"
+  },
+  "football-zastavica": {
+    "author": "Laia from Reus, Catalonia",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Linier_con_bander%C3%ADn.jpg"
+  },
+  "football-loptamreza": {
+    "author": "Kenneth Allen",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Goal_net_and_footballs,_Bracky_-_geograph.org.uk_-_5814073.jpg"
+  },
+  "arena-premier": {
+    "author": "Arne Müseler",
+    "license": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Liverpool_anfield_road_stadium.jpg"
+  },
+  "arena-laliga": {
+    "author": "Badefa",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_Santiago_Bernab%C3%A9u_-_Real_Madrid-Real_Sociedad.jpg"
+  },
+  "arena-bundesliga": {
+    "author": "Arne Müseler / www.arne-mueseler.com",
+    "license": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Signal_iduna_park_stadium_dortmund_4.jpg"
+  },
+  "arena-seriea": {
+    "author": "Prelvini",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Stadio_Meazza_2021_3.jpg"
+  },
+  "arena-ucl": {
+    "author": "Arne Müseler",
+    "license": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:London_Wembley.jpg"
+  },
+  "arena-nba": {
+    "author": "kris krüg from Vancouver, Canada",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:USA_vs._China_Mens_Basketball_-_Beijing_2008_Olympic_Games_(2751923597).jpg"
+  },
+  "arena-nurkic": {
+    "author": "Erik Drost",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Jusuf_Nurki%C4%87_2021.jpg"
+  },
+  "arena-nhl": {
+    "author": "Keith Allison from Hanover, MD, USA",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pittsburgh_Penguins,_Washington_Capitals,_Bryan_Rust_(33744033514).jpg"
+  },
+  "arena-zetra": {
+    "author": "Julian Nyča",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sarajevo_Olympic_Hall_2.jpg"
+  },
+  "arena-1984": {
+    "author": "Miroslav Antonić Roko",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:1984_Winter_Olympics_logo.svg"
+  },
+  "arena-jahorina": {
+    "author": "Julian Nyča",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Jahorina_from_Trebevi%C4%87_1.jpg"
+  },
+  "arena-bjelasnica": {
+    "author": "Xe0us at English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bjela%C5%A1nica2.jpg"
+  },
+  "arena-mostar": {
+    "author": "Ramirez",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Mostar_Old_Town_Panorama_2007.jpg"
+  },
+  "arena-rafting": {
+    "author": "RRFWTommartin",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Upstream_view_Colorado_River_approximatly_Mile_59.0.jpg"
+  },
+  "arena-odbojka": {
+    "author": "Darren Glanville from Acle, Norfolk, UK",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:London_2012_paralympic_volleyball_(1).jpg"
+  }
 }

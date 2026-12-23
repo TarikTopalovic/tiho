@@ -54,3 +54,59 @@
   .c-football .cv-gallery figure:first-child img { aspect-ratio: 4 / 3; height: 100%; }
   .c-football .cv-b-faq .cv-faq, .c-football .cv-how { max-width: 760px; }
 }
+
+/* ---------- Arena 387: the colours of the flag of Bosnia and Herzegovina, blue, yellow and white stars ---------- */
+.cover.c-football { --bih: #002395; --bih-2: #0b2f9e; --gold: #fecb00; --head: var(--bih); --accent: var(--bih); --bg: #f5f7fc; --soft: #eaeef9; --line: #dbe1f1; --ink: #0d1530; --muted: #56607a;
+  --foot: #001a6e; --foot-ink: #fff; --foot-muted: #b8c3ea; --foot-line: rgb(255 255 255 / .15); background: var(--bg); }
+.cover.c-football .cv-strip { background: var(--gold); color: var(--bih); font-weight: 700; }
+.cover.c-football .cv-head { background: var(--bih); border-bottom: 4px solid var(--gold); }
+.cover.c-football .cv-head, .cover.c-football .cv-brand, .cover.c-football .cv-nav a, .cover.c-football .cv-tag, .cover.c-football .cv-cart { color: #fff; }
+.cover.c-football .cv-brand { font: 800 26px/1 var(--title); letter-spacing: -.02em; text-transform: none; font-style: normal; }
+.cover.c-football .cv-brand::before { content: ''; display: inline-block; width: 30px; height: 30px; margin-inline-end: 10px; vertical-align: -6px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23fff'/%3E%3Cpath d='M12 6h22v28z' fill='%23fecb00'/%3E%3Cg fill='%23002395'%3E%3Cpath d='m9 8 1 2.6 2.7.1-2.1 1.7.7 2.6L9 13.5 6.7 15l.7-2.6-2.1-1.7 2.7-.1zM14 16l1 2.6 2.7.1-2.1 1.7.7 2.6-2.3-1.5-2.3 1.5.7-2.6-2.1-1.7 2.7-.1zM19 24l1 2.6 2.7.1-2.1 1.7.7 2.6-2.3-1.5-2.3 1.5.7-2.6-2.1-1.7 2.7-.1z'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+.cover.c-football .cv-search input { background: #fff; border: 0; }
+.cover.c-football .cv-search button { background: var(--gold); color: var(--bih); }
+.cover.c-football .cv-cta { background: var(--gold); color: var(--bih); border-radius: 999px; font-weight: 800; text-transform: none; font-style: normal; }
+.cover.c-football .cv-dot { background: var(--gold); color: var(--bih); }
+
+/* The banner: blue, with the yellow triangle and a diagonal of white stars, and the photo of the lead story */
+.ar-hero { position: relative; display: grid; gap: var(--s5); align-items: center; overflow: hidden; padding: var(--s6) var(--s5); border-radius: 28px; color: #fff; isolation: isolate;
+  background: radial-gradient(600px 400px at 20% 20%, #1c43c4, transparent 70%), var(--bih); }
+.ar-hero::before { content: ''; position: absolute; inset: 0 0 0 auto; z-index: -1; width: 46%; background: var(--gold); clip-path: polygon(18% 0, 100% 0, 100% 100%); }
+.ar-hero::after { content: '★ ★ ★ ★ ★ ★ ★'; position: absolute; z-index: -1; top: 6%; left: 47%; width: 64%; font-size: 26px; letter-spacing: 18px; color: #fff; opacity: .9; transform: rotate(52deg); transform-origin: left top; white-space: nowrap; }
+.ar-hero-text { display: grid; gap: var(--s3); justify-items: start; max-width: 560px; }
+.ar-kicker { padding: 4px 12px; border-radius: 999px; background: var(--gold); color: var(--bih); font-size: 14px; font-weight: 800; }
+.ar-hero h2 { font: 800 clamp(30px, 4.6vw, 54px)/1.04 var(--title); letter-spacing: -.02em; text-transform: none; font-style: normal; text-wrap: balance; }
+.ar-hero p { font-size: 18px; opacity: .9; max-width: 40ch; }
+.ar-hero-art img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; border: 6px solid #fff; box-shadow: 0 30px 60px rgb(0 10 60 / .4); }
+@media (min-width: 860px) { .ar-hero { grid-template-columns: 1.1fr 1fr; padding: var(--s7) 56px; } }
+
+/* The tabs: a photo, the sport, one line under it. The picked one in blue with a yellow edge. */
+.ar-sports { gap: var(--s4); }
+.cover .ar-h { font: 800 clamp(28px, 4vw, 42px)/1.1 var(--title); letter-spacing: -.02em; text-align: center; color: var(--bih); text-transform: none; font-style: normal; border: 0; padding: 0; }
+.ar-tabs { display: flex; gap: var(--s3); overflow-x: auto; padding: var(--s2) var(--s1) var(--s3); scrollbar-width: none; scroll-snap-type: x proximity; }
+.ar-tabs::-webkit-scrollbar { display: none; }
+@media (min-width: 1100px) { .ar-tabs { justify-content: center; } }
+.ar-tabs button { flex: none; scroll-snap-align: start; display: grid; justify-items: center; gap: 2px; width: 138px; padding: var(--s2) var(--s2) var(--s3); border: 2px solid transparent; border-radius: 22px; background: #fff; color: var(--ink); box-shadow: 0 1px 0 var(--line); cursor: pointer; transition: transform .25s ease, box-shadow .25s ease; }
+.ar-tabs img { width: 100%; aspect-ratio: 4 / 3; margin-block-end: var(--s2); border-radius: 16px; object-fit: cover; }
+.ar-tabs b { font-size: 17px; }
+.ar-tabs span { font-size: 12px; color: var(--muted); text-align: center; }
+.ar-tabs button:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgb(0 35 149 / .12); }
+.ar-tabs button.on { background: var(--bih); color: #fff; border-color: var(--gold); box-shadow: 0 12px 28px rgb(0 35 149 / .25); }
+.ar-tabs button.on span { color: #c9d3f5; }
+.ar-panel { display: grid; gap: var(--s5); }
+.ar-clubs { display: grid; gap: var(--s3); padding: var(--s4); border-radius: 22px; background: #fff; box-shadow: 0 1px 0 var(--line); }
+.cover .ar-clubs h2 { font: 800 22px/1.2 var(--title); color: var(--bih); text-transform: none; font-style: normal; }
+.ar-clubs ul { display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); padding: 0; list-style: none; }
+.ar-clubs li { display: grid; gap: 2px; padding: var(--s2) var(--s3); border-inline-start: 4px solid var(--gold); background: var(--soft); border-radius: 8px; }
+.ar-clubs li span { font-size: 13px; color: var(--muted); }
+.cover.c-football .cv-card { border-radius: 20px; background: #fff; overflow: hidden; box-shadow: 0 1px 0 var(--line); }
+.cover.c-football .cv-card-img { border-radius: 0; }
+.cover.c-football .cv-card-img img { border-bottom: 4px solid var(--gold); }
+.cover.c-football .cv-card-body { padding: 0 var(--s3) var(--s3); }
+.cover.c-football .cv-card b { text-transform: none; font-style: normal; }
+.cover.c-football .ar-about { background: var(--bih); color: #fff; border: 0; }
+.cover.c-football .ar-about p { color: #d6ddf6; }
+.cover.c-football .ar-about .ap-more { color: var(--gold); }
+.cover.c-football.c-football .cv-head { background: var(--bih); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.cover.c-football .cv-nav a:nth-child(n+5):not(:last-child) { display: none; }
+.cover.c-football .cv-nav a { text-transform: none; font-style: normal; font-weight: 700; }
