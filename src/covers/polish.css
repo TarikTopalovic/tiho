@@ -1,0 +1,45 @@
+/* The finish the food covers have (src/covers/calm.css), on every other cover too: a frosted header that stays at the
+   top on a wide screen, pill buttons, rounded photos that zoom a little under the pointer, and the page coming into view
+   as it scrolls. Each cover keeps its own layout, colours and typeface (src/index.css), so they still look like
+   unrelated sites: only the finish is shared. */
+.cover:not(.c-calm) { -webkit-font-smoothing: antialiased; }
+.cover:not(.c-calm) .cv-main { grid-template-columns: minmax(0, 1fr); }
+
+/* Header: the cover's own colour, made a little see-through, with the page blurred under it */
+.cover:not(.c-calm) .cv-head { backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
+.c-boutique.cover .cv-head, .c-wordsearch.cover .cv-head { background: rgb(255 255 255 / .82); }
+.c-weather.cover .cv-head { background: rgb(13 47 85 / .9); }
+.c-football.cover .cv-head { background: rgb(15 42 26 / .9); }
+@media (min-width: 760px) {
+  .cover:not(.c-calm) .cv-head { position: sticky; top: 0; z-index: 20; }
+}
+
+/* Buttons and the search box: pills, with a small lift under the pointer */
+.cover:not(.c-calm):not(.c-boutique) :is(.cv-cta, .cv-ghost, .cv-search input, .cv-search button) { border-radius: 999px; }
+.cover:not(.c-calm) .cv-cta { min-height: 48px; padding-inline: 28px; font-weight: 600; transition: transform .2s ease, filter .2s ease; }
+.cover:not(.c-calm) .cv-ask { border: 0; border-radius: 20px; }
+.cover:not(.c-calm) .cv-ask .cv-cta { min-height: 44px; padding-inline: var(--s4); }
+
+/* Photos: rounded (the boutique keeps its sharp, fashion-shop corners), zooming a little under the pointer */
+.cover:not(.c-calm):not(.c-boutique) .cv-card-img { overflow: hidden; border-radius: 16px; }
+.cover:not(.c-calm):not(.c-boutique) .cv-card img { border-radius: 0; }
+.c-boutique.cover .cv-card-img { overflow: hidden; }
+.cover:not(.c-calm) .cv-card img { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.cover:not(.c-calm) .cv-card:hover img { transform: scale(1.04); }
+.cover:not(.c-calm):not(.c-football):not(.c-boutique) .cv-hero img { border-radius: 24px; }
+.c-football.cover .cv-card, .c-wordsearch.cover .cv-card { transition: background .2s ease; }
+.c-football.cover .cv-card:hover, .c-wordsearch.cover .cv-card:hover { background: var(--soft); }
+
+/* Motion, only for people who have not asked their device for less: the opening text comes in once, and the rest rises
+   as it scrolls into view where the browser ties animation to scrolling (elsewhere it simply stands there). */
+@media (prefers-reduced-motion: no-preference) {
+  .cover:not(.c-calm) .cv-hero-text > * { animation: ap-in .9s cubic-bezier(.2, .7, .2, 1) both; }
+  .cover:not(.c-calm) .cv-hero-text > :nth-child(2) { animation-delay: .08s; }
+  .cover:not(.c-calm) .cv-hero-text > :nth-child(3) { animation-delay: .16s; }
+  .cover:not(.c-calm) .cv-hero-text > :nth-child(4) { animation-delay: .24s; }
+  .cover:not(.c-calm) .cv-cta:hover { transform: scale(1.03); filter: brightness(1.08); }
+  @supports (animation-timeline: view()) {
+    .cover:not(.c-calm) :is(.cv-card, .cv-section > h2, .cv-about, .cv-block, .cv-tip) { animation: ap-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+    .cover:not(.c-calm):not(.c-football) .cv-hero img { animation: ap-grow linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  }
+}

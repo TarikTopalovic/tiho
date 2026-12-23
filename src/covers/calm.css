@@ -154,11 +154,12 @@
 .ap-find, .ap-hero, .ap-about { grid-template-columns: minmax(0, 1fr); }
 
 /* ---------- Šta Skuhati, the meal-idea helper: neutral greys, black pills, Bento cards ---------- */
-.cover.c-calm.c-kuhar { --ink: #1d1d1f; --accent: #248a3d; --title: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+.cover.c-calm.c-kuhar { --ink: #1d1d1f; --accent: #1d1d1f; --title: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
 .c-kuhar .cv-nav, .c-kuhar .cv-tag { display: none; }
 .c-kuhar .cv-bar { justify-content: space-between; }
 .c-kuhar .cv-brand { font-weight: 600; font-size: 21px; letter-spacing: -.02em; }
-.c-kuhar .cv-brand::before { content: '🍎'; margin-inline-end: var(--s2); font-size: 20px; }
+.c-kuhar .cv-brand { gap: 10px; }
+.c-kuhar .cv-brand::before { content: ''; width: 30px; height: 30px; border-radius: 9px; background: #1d1d1f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 11h14v4.5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM3 11h18M9.5 7.5c0-1 1-1 1-2M13.5 7.5c0-1 1-1 1-2'/%3E%3C/svg%3E") center / 20px no-repeat; }
 .cover .ap-pill { display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--s4); border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
 .cover.c-kuhar .cv-cta { background: var(--ink); }
 .c-kuhar .ap-find { padding-block: 72px 56px; }
@@ -171,7 +172,8 @@
 .ap-idea { display: grid; gap: var(--s3); }
 .ap-idea-note { font-size: 15px; color: var(--muted); text-align: center; }
 .ap-idea-card { display: grid; gap: var(--s5); padding: var(--s5); border: 1px solid var(--line); border-radius: 28px; background: #fff; box-shadow: 0 20px 60px rgb(0 0 0 / .07); }
-.ap-idea-emoji { display: grid; place-items: center; aspect-ratio: 1; width: 100%; max-width: 220px; justify-self: center; border-radius: 24px; background: var(--soft); font-size: 96px; }
+.ap-idea-art { display: block; width: 100%; max-width: 220px; justify-self: center; overflow: hidden; border-radius: 24px; }
+.ap-idea-art .cv-pic { aspect-ratio: 1; }
 .ap-idea-body { display: grid; gap: var(--s3); align-content: start; }
 .ap-idea-body h3 { font-size: clamp(26px, 3.5vw, 36px); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
 .ap-idea-cols { display: grid; gap: var(--s4); margin-block-start: var(--s2); }
@@ -181,26 +183,160 @@
 .ap-idea .ap-ctas { justify-content: flex-start; margin-block: var(--s2) 0; }
 @media (min-width: 760px) {
   .ap-idea-card { grid-template-columns: 220px minmax(0, 1fr); padding: var(--s6); }
-  .ap-idea-emoji { align-self: start; }
+  .ap-idea-art { align-self: start; }
   .ap-idea-cols { grid-template-columns: 1fr 1.4fr; }
 }
 
 /* Bento: three rounded cards, each gives a recipe at once */
 .ap-bento { display: grid; gap: var(--s4); }
-.ap-bento button { display: grid; justify-items: start; gap: 4px; min-height: 180px; padding: var(--s5); border: 0; border-radius: 28px; background: var(--soft); color: var(--ink); text-align: start; transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease; }
-.ap-bento button:first-child { background: #fef6e7; }
-.ap-bento button:nth-child(2) { background: #eef7ee; }
-.ap-bento button:nth-child(3) { background: #f0f1fb; }
-.ap-bento-emoji { margin-block-end: auto; font-size: 44px; line-height: 1; }
+.ap-bento button { display: grid; justify-items: start; gap: 4px; min-height: 200px; padding: var(--s5); border: 1px solid var(--line); border-radius: 28px; background: #fff; color: var(--ink); text-align: start; transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease; }
+.ap-bento button:first-child { border-color: #1d1d1f; background: linear-gradient(160deg, #2c2c2e, #1d1d1f); color: #f5f5f7; }
+.ap-bento button:first-child span:last-child { color: #a1a1a6; }
+.ap-bento button:nth-child(2) { background: linear-gradient(160deg, #f5f5f7, #e8e8ed); }
+.ap-bento-icon { margin-block-end: auto; opacity: .9; }
+.ap-bento-icon svg { stroke-width: 1.2; }
 .ap-bento b { font-size: 21px; letter-spacing: -.01em; }
 .ap-bento span:last-child { font-size: 15px; color: var(--muted); }
 .ap-bento button:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgb(0 0 0 / .08); }
-@media (min-width: 760px) { .ap-bento { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 560px) { .ap-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .ap-bento { grid-template-columns: repeat(6, minmax(0, 1fr)); } .ap-bento button { grid-column: span 2; } .ap-bento button:nth-child(n+4) { grid-column: span 3; } }
 
-/* An emoji in place of a photo: the card picture, the recipe page */
-.cv-emoji { display: grid; place-items: center; aspect-ratio: 4 / 3; width: 100%; background: var(--soft); line-height: 1; }
+/* A line drawing in place of a photo: the card picture, the answer, the recipe page. Thin strokes on a soft grey. */
+.c-kuhar .cv-pic { display: grid; place-items: center; width: 100%; background: linear-gradient(160deg, #f5f5f7, #e3e3e8); color: #1d1d1f; }
+.c-kuhar .cv-card-img .cv-pic { aspect-ratio: 4 / 3; }
+.c-kuhar .cv-pic svg { stroke-width: 1.05; }
+.c-kuhar .cv-card-meta { color: var(--muted); }
 .cover.c-calm .cv-item-art.cv-item-img { border-radius: 28px; overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .ap-idea-card { animation: ap-in .6s cubic-bezier(.2, .7, .2, 1) both; }
 }
 .c-kuhar .ap-pill { margin-inline-start: auto; }
+
+/* ---------- Pizzeria Bašta: its own badge, and a warm paper background instead of plain white ---------- */
+.c-calm.c-pizza .cv-brand { gap: 10px; }
+.c-calm.c-pizza .cv-brand::before { content: ''; flex: none; width: 36px; height: 36px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23d70f2b'/%3E%3Ccircle cx='20' cy='20' r='15.5' fill='none' stroke='%23fff' stroke-opacity='.45' stroke-width='1'/%3E%3Cpath d='M20 9.5 30 28a22 22 0 0 1-20 0z' fill='%23f6c453' stroke='%23fff' stroke-width='1.8' stroke-linejoin='round'/%3E%3Ccircle cx='17.5' cy='22.5' r='1.9' fill='%23b30d24'/%3E%3Ccircle cx='23' cy='24.5' r='1.9' fill='%23b30d24'/%3E%3Ccircle cx='20.5' cy='17' r='1.5' fill='%23b30d24'/%3E%3Cpath d='M22.5 19.5q1.6-1.8 3 0' fill='none' stroke='%232f7d32' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.cover.c-calm.c-pizza { --bg: #f6efe4; --soft: #efe5d6; --line: #e3d6c3; --card: #fffaf2;
+  background: radial-gradient(1200px 600px at 85% -10%, rgb(215 15 43 / .07), transparent 60%), radial-gradient(900px 500px at -10% 40%, rgb(246 196 83 / .12), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), #f6efe4; }
+.c-calm.c-pizza .ap-find { background: transparent; box-shadow: none; }
+.c-calm.c-pizza .ap-hero { --hero-bg: #120d0b; background: radial-gradient(700px 420px at 50% 85%, rgb(215 80 20 / .35), transparent 70%), #120d0b; box-shadow: 0 0 0 100vmax #120d0b; }
+.c-calm.c-pizza .ap-cats a { background: var(--card); box-shadow: 0 1px 0 var(--line); }
+.c-calm.c-pizza .cv-card-img { background: var(--soft); box-shadow: 0 10px 30px rgb(80 40 10 / .12); }
+.c-calm.c-pizza .ap-about { background: var(--card); border: 1px solid var(--line); }
+.c-calm.c-pizza .cv-ask { background: var(--card); }
+.c-kuhar .cv-head .cv-bar { flex: 1; width: 100%; }
+@media (min-width: 760px) {
+  .cover.c-kuhar .cv-head { grid-template-columns: minmax(0, 1fr) auto; }
+  .c-kuhar .cv-head .cv-search { width: 300px; }
+}
+
+/* ---------- Pizzeria Bašta, front page in the manner of a big fast-food site, in its own colours:
+   basil green, clay (terracotta) and warm cream; no red-and-yellow. ---------- */
+.cover.c-calm.c-pizza { --basil: #0f4d36; --basil-2: #16654a; --clay: #c4572f; --cream: #fbf5ea; --accent: #c4572f; --ink: #1f1a16;
+  --bg: var(--cream); --soft: #f3eadb; --line: #e8dcc8; --card: #fff; background: var(--cream); }
+.cover.c-calm.c-pizza .cv-strip { background: var(--basil); }
+.cover.c-calm.c-pizza .cv-head { background: rgb(251 245 234 / .86); border-bottom-color: var(--line); }
+.cover.c-calm.c-pizza .cv-brand, .cover.c-calm.c-pizza .cv-nav a, .cover.c-calm.c-pizza .cv-cart { color: var(--basil); }
+.cover.c-calm.c-pizza .cv-nav a { font-weight: 600; }
+.cover.c-calm.c-pizza .cv-search input { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.cover.c-calm.c-pizza .cv-search input::placeholder { color: #8a7d70; }
+.cover.c-calm.c-pizza .cv-search button { background: var(--basil); color: #fff; }
+.cover.c-calm.c-pizza .cv-dot { background: var(--clay); color: #fff; }
+.c-calm.c-pizza .cv-brand::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%230f4d36'/%3E%3Ccircle cx='20' cy='20' r='15.5' fill='none' stroke='%23fbf5ea' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M20 9.5 30 28a22 22 0 0 1-20 0z' fill='%23f1c98b' stroke='%23fbf5ea' stroke-width='1.8' stroke-linejoin='round'/%3E%3Ccircle cx='17.5' cy='22.5' r='1.9' fill='%23c4572f'/%3E%3Ccircle cx='23' cy='24.5' r='1.9' fill='%23c4572f'/%3E%3Ccircle cx='20.5' cy='17' r='1.5' fill='%23c4572f'/%3E%3Cpath d='M22.5 19.5q1.6-1.8 3 0' fill='none' stroke='%237fbf8a' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.cover.c-calm.c-pizza .cv-cta { background: var(--clay); color: #fff; }
+.cover.c-calm.c-pizza .cv-main { padding-block-start: var(--s4); }
+
+/* The banner: three rounded slides side by side, swiped or picked with the dots */
+.pz-slides { display: grid; gap: var(--s3); }
+.pz-track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 32px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.pz-track::-webkit-scrollbar { display: none; }
+.pz-slide { scroll-snap-align: start; display: grid; align-items: center; gap: var(--s4); min-height: 420px; padding: var(--s6) var(--s5) 0; overflow: hidden; color: #fff; }
+.pz-slide.basil { background: radial-gradient(600px 400px at 80% 60%, #1f7a58, transparent 70%), var(--basil); }
+.pz-slide.clay { background: radial-gradient(600px 400px at 80% 60%, #dc7a4f, transparent 70%), var(--clay); }
+.pz-slide.night { background: radial-gradient(600px 400px at 80% 60%, #3b3a52, transparent 70%), #1f1e2e; }
+.pz-slide-text { display: grid; gap: var(--s3); justify-items: start; }
+.pz-kicker { padding: 4px 12px; border-radius: 999px; background: rgb(255 255 255 / .16); font-size: 14px; font-weight: 600; }
+.pz-slide h2 { font: 800 clamp(34px, 5.5vw, 64px)/1.02 var(--title); letter-spacing: -.03em; text-wrap: balance; }
+.pz-slide p { max-width: 36ch; font-size: 18px; opacity: .9; }
+.cover.c-calm.c-pizza .pz-slide .cv-cta { margin-block-start: var(--s2); background: #fff; color: var(--ink); }
+.pz-slide img { justify-self: center; width: min(100%, 420px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; margin-block-end: -60px; box-shadow: 0 30px 60px rgb(0 0 0 / .35); }
+.pz-dots { display: flex; justify-content: center; gap: var(--s2); }
+.pz-dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 999px; background: var(--line); }
+.pz-dots button:hover, .pz-dots button:focus-visible { background: var(--basil); }
+@media (min-width: 760px) {
+  .pz-slide { grid-template-columns: 1.1fr 1fr; padding: var(--s7) 64px; }
+  .pz-slide img { margin-block: 0; }
+}
+
+/* The menu: big round category pictures, the picked one marked, its dishes right under */
+.pz-menu { gap: var(--s5); }
+.cover .pz-h { font: 800 clamp(30px, 4.5vw, 48px)/1.1 var(--title); letter-spacing: -.025em; text-align: center; color: var(--basil); }
+.pz-cats { display: flex; justify-content: center; gap: var(--s3); overflow-x: auto; padding: var(--s2) var(--s1) var(--s3); scrollbar-width: none; }
+.pz-cats::-webkit-scrollbar { display: none; }
+.pz-cats button { flex: none; display: grid; justify-items: center; gap: 2px; width: 132px; padding: var(--s3) var(--s2); border: 2px solid transparent; border-radius: 24px; background: #fff; color: var(--ink); box-shadow: 0 1px 0 var(--line); transition: transform .25s ease, border-color .2s ease, box-shadow .25s ease; }
+.pz-cats img { width: 92px; height: 92px; margin-block-end: var(--s2); border-radius: 50%; object-fit: cover; }
+.pz-cats b { font-size: 16px; }
+.pz-cats span { font-size: 13px; color: var(--muted); }
+.pz-cats button:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgb(60 40 20 / .12); }
+.pz-cats button.on { border-color: var(--basil); box-shadow: 0 12px 30px rgb(15 77 54 / .18); }
+.pz-cats button.on b { color: var(--basil); }
+.pz-cat-text { max-width: 70ch; justify-self: center; margin-inline: auto; margin-block-end: var(--s4); color: var(--muted); text-align: center; }
+.cover.c-calm.c-pizza .cv-card { padding-block-end: var(--s4); border-radius: 24px; background: #fff; box-shadow: 0 1px 0 var(--line); transition: transform .25s ease, box-shadow .25s ease; }
+.cover.c-calm.c-pizza .cv-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgb(60 40 20 / .12); }
+.cover.c-calm.c-pizza .cv-card-img { border-radius: 24px 24px 0 0; box-shadow: none; }
+.cover.c-calm.c-pizza .cv-card-body { padding-inline: var(--s3); }
+.cover.c-calm.c-pizza .cv-price { color: var(--clay); font-size: 17px; }
+.cover.c-calm.c-pizza .cv-badge { border-radius: 999px; background: var(--basil); }
+.cover.c-calm.c-pizza .ap-section > h2 { color: var(--basil); }
+.cover.c-calm.c-pizza .ap-about { background: var(--basil); color: #fff; border: 0; }
+.cover.c-calm.c-pizza .ap-about p { color: rgb(255 255 255 / .8); }
+.cover.c-calm.c-pizza .ap-about .ap-more { color: #f1c98b; }
+.cover.c-calm.c-pizza .cv-foot { --foot: #0b3a29; }
+@media (prefers-reduced-motion: no-preference) {
+  .pz-slide-text > * { animation: ap-in .8s cubic-bezier(.2, .7, .2, 1) both; }
+  .pz-slide-text > :nth-child(2) { animation-delay: .08s; }
+  .pz-slide-text > :nth-child(3) { animation-delay: .16s; }
+  .pz-slide-text > :nth-child(4) { animation-delay: .24s; }
+}
+.cover.c-calm.c-pizza .cv-foot { --foot: #0b3a29; --foot-ink: #fff; --foot-muted: #b9cfc4; --foot-line: rgb(255 255 255 / .14); }
+.cover.c-calm.c-pizza { --head-ink: var(--ink); --head-line: var(--line); }
+.cover.c-calm.c-pizza .cv-tag { color: var(--muted); opacity: 1; }
+.pz-cats { justify-content: flex-start; }
+@media (min-width: 640px) { .pz-cats { justify-content: center; } }
+.pz-slides { position: relative; }
+.pz-arrow { position: absolute; top: calc(50% - 40px); z-index: 1; display: grid; place-items: center; width: 52px; height: 52px; padding: 0 0 4px; border: 0; border-radius: 50%; background: #fff; color: var(--basil); font-size: 34px; line-height: 1; box-shadow: 0 8px 24px rgb(0 0 0 / .25); cursor: pointer; transition: transform .2s ease; }
+.pz-arrow:hover { transform: scale(1.08); }
+.pz-arrow.next { right: 14px; }
+.pz-arrow.prev { left: 14px; }
+.pz-more { margin-block: var(--s4); border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+.pz-more > summary { display: flex; justify-content: space-between; align-items: center; padding: var(--s3) var(--s4); font-weight: 700; color: var(--basil); cursor: pointer; list-style: none; }
+.pz-more > summary::-webkit-details-marker { display: none; }
+.pz-more > summary span { font-size: 26px; line-height: 1; transition: transform .25s ease; }
+.pz-more[open] > summary span { transform: rotate(90deg); }
+.pz-more > :not(summary) { margin-inline: var(--s4); }
+.pz-more[open] { padding-block-end: var(--s4); }
+@media (min-width: 760px) { .cover.c-calm.c-pizza .cv-list { display: block; columns: 2; column-gap: var(--s6); max-width: 900px; } .cover.c-calm.c-pizza .cv-list li { break-inside: avoid; } }
+.pz-arrow { top: auto; bottom: 60px; }
+.pz-arrow.next { right: 20px; }
+.pz-arrow.prev { left: auto; right: 82px; }
+@media (max-width: 759px) { .pz-arrow { bottom: auto; top: 16px; width: 44px; height: 44px; font-size: 28px; } .pz-arrow.next { right: 14px; } .pz-arrow.prev { right: 66px; } }
+
+/* Šta Skuhati with photos: a row of plates under the question, photo category cards, photos in the idea and the grid */
+.ap-plates { display: flex; justify-content: center; gap: clamp(8px, 2vw, 22px); margin-block-start: var(--s5); max-width: 100%; overflow: hidden; padding-block: 6px 10px; }
+.ap-plates img { flex: none; width: clamp(64px, 11vw, 132px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 14px 34px rgb(0 0 0 / .16); }
+.ap-plates img:nth-child(even) { transform: translateY(14px); }
+@media (max-width: 559px) { .ap-plates img:nth-child(n+5) { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .ap-plates img { animation: ap-float 6s ease-in-out infinite; }
+  .ap-plates img:nth-child(2n) { animation-delay: -2s; }
+  .ap-plates img:nth-child(3n) { animation-delay: -4s; }
+}
+@keyframes ap-float { 50% { translate: 0 -8px; } }
+.c-kuhar .ap-bento button.has-photo { position: relative; overflow: hidden; align-content: end; min-height: 240px; border: 0; background: #1d1d1f; color: #fff; isolation: isolate; }
+.c-kuhar .ap-bento button.has-photo::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 30%, rgb(0 0 0 / .78)); }
+.ap-bento-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.c-kuhar .ap-bento button.has-photo:hover .ap-bento-photo { transform: scale(1.06); }
+.c-kuhar .ap-bento button.has-photo b { font-size: 24px; }
+.c-kuhar .ap-bento button.has-photo span:last-child { color: rgb(255 255 255 / .82); }
+.ap-idea-art img { display: block; width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; border-radius: inherit; }
+.c-kuhar .ap-idea-art:has(img) { padding: 0; overflow: hidden; }

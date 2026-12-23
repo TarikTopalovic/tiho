@@ -266,6 +266,70 @@ const items: Item[] = [
   },
 ]
 
+
+// Iz svijeta: sixteen well-known dishes from around the world, cooked in the same kitchen. Prices in KM, as in town.
+const world = (slug: string, name: string, price: number, from: string, desc: string, intro: string, allergens: string, sastav: string[], extra: Partial<Item> = {}): Item => ({
+  slug, img: 'svijet-' + slug, name, cat: 'Iz svijeta', price, desc, intro,
+  facts: [['Porijeklo', from], ['Alergeni', allergens], ['Priprema', extra.meta ?? '15–20 min']],
+  sections: [{ title: 'Sastav', items: sastav }], ...extra,
+})
+const worldItems: Item[] = [
+  world('burger', 'Bašta burger', 12, 'SAD', 'Junetina 180 g, cheddar, karamelizirani luk, domaća lepinja.', 'Meso meljemo sami svako jutro, od plećke i malo rebara. Lepinju pečemo u istoj peći kao pizzu, pa ima dima na rubu.', 'gluten, mlijeko, jaja, senf', ['180 g junetine, mljevene ujutro', 'cheddar', 'karamelizirani luk', 'kiseli krastavci', 'domaća lepinja', 'pomfrit uz burger'], { badge: 'Novo', options: { label: 'Porcija', values: [{ name: 'Jednostruki' }, { name: 'Dupli, 2 × 180 g', add: 5 }] } }),
+  world('sushi', 'Sushi set', 18, 'Japan', '12 komada: nigiri s lososom, maki s krastavcem i avokadom.', 'Petkom i subotom, dok traje riba. Rižu kuhamo s rižinim octom i hladimo lepezom, kako se uči.', 'riba, soja, susam', ['4 nigiri s lososom', '4 maki s krastavcem', '4 maki s avokadom', 'soja sos, wasabi, đumbir'], { meta: '20 min' }),
+  world('tacos', 'Tacos al pastor', 11, 'Meksiko', 'Tri kukuruzne tortilje, mariniran juneći vrat, ananas, korijander.', 'Meso mariniramo u čiliju i ananasu cijelu noć, a tortilje grijemo na suhoj ploči tek kad stigne narudžba.', 'može sadržavati gluten', ['3 kukuruzne tortilje', 'mariniran juneći vrat', 'pečeni ananas', 'crveni luk i korijander', 'limeta'], {}),
+  world('pad-thai', 'Pad thai', 14, 'Tajland', 'Rižini rezanci, škampi, jaje, kikiriki, limeta.', 'Wok na najjačoj vatri, dvije minute i gotovo. Ljutinu dodajemo po želji, sa strane.', 'rakovi, jaja, kikiriki, soja', ['rižini rezanci', 'škampi', 'jaje', 'klice soje', 'tamarind sos', 'kikiriki i limeta'], {}),
+  world('ramen', 'Ramen', 15, 'Japan', 'Pileća supa kuhana 8 sati, rezanci, jaje, mladi luk.', 'Supa se kuha od jutra. Kad nestane, nestane, pa ramen ima samo navečer od 17 sati.', 'gluten, jaja, soja, susam', ['pileća supa, 8 sati', 'pšenični rezanci', 'mekano kuhano jaje', 'piletina sa žara', 'mladi luk i nori'], { meta: '15 min' }),
+  world('paella', 'Paella', 22, 'Španija', 'Riža sa šafranom, piletina, škampi i boranija, za dvoje.', 'Pravimo je u plitkoj tavi za dvije osobe. Dno treba malo zagorjeti, Španci tome kažu socarrat.', 'rakovi, mekušci', ['riža bomba', 'šafran', 'piletina', 'škampi i dagnje', 'boranija i paprika'], { meta: '35 min', options: { label: 'Porcija', values: [{ name: 'Za dvoje' }, { name: 'Za četvero', add: 18 }] } }),
+  world('pho', 'Pho bo', 13, 'Vijetnam', 'Goveđa supa s cimetom i anisom, rižini rezanci, svježe bilje.', 'Tanko narezana govedina kuha se u vrućoj supi tek u zdjeli, pred vama.', 'soja, riba', ['goveđa supa s cimetom i zvjezdastim anisom', 'rižini rezanci', 'tanka govedina', 'klice, bosiljak, limeta'], {}),
+  world('fish-chips', 'Fish & chips', 15, 'Engleska', 'Oslić u pivskom tijestu, debeli pomfrit, tartar sos.', 'Tijesto miješamo s hladnim pivom da bude hrskavo, a pomfrit pržimo dvaput.', 'riba, gluten, jaja', ['oslić u pivskom tijestu', 'debeli pomfrit', 'tartar sos', 'grašak s mentom', 'limun'], {}),
+  world('butter-chicken', 'Butter chicken', 16, 'Indija', 'Piletina u kremastom sosu od paradajza, uz rižu i naan.', 'Piletinu mariniramo u jogurtu i začinima i pečemo u peći, pa tek onda ide u sos.', 'mlijeko, gluten', ['piletina u jogurtu i garam masali', 'sos od paradajza, putera i vrhnja', 'basmati riža', 'naan iz peći'], { badge: 'Ljuto po želji' }),
+  world('gyros', 'Gyros', 9, 'Grčka', 'Svinjetina ili piletina, tzatziki, paradajz, luk, pomfrit u piti.', 'Pitu grijemo u peći. Na zahtjev pravimo i s piletinom.', 'gluten, mlijeko', ['meso s ražnja', 'tzatziki', 'paradajz i luk', 'malo pomfrita', 'pita'], { options: { label: 'Meso', values: [{ name: 'Piletina' }, { name: 'Svinjetina' }] } }),
+  world('falafel', 'Falafel', 8, 'Bliski istok', 'Pet loptica od leblebija, humus, salata, pita.', 'Leblebije namačemo noć prije i ne kuhamo ih, zato su falafeli zeleni iznutra.', 'gluten, susam', ['falafel od leblebija i peršuna', 'humus', 'tahini', 'salata od paradajza i krastavca', 'pita'], { badge: 'Vegansko' }),
+  world('doner', 'Döner kebab', 7, 'Turska', 'Junetina s ražnja, salata, jogurt sos, u lepinji.', 'Ražanj slažemo sami, od juneće plećke. Jedan od najbržih obroka na meniju.', 'gluten, mlijeko', ['junetina s ražnja', 'kupus, paradajz, luk', 'jogurt sos s bijelim lukom', 'lepinja'], { meta: '5–10 min' }),
+  world('snicla', 'Bečka šnicla', 17, 'Austrija', 'Teleća šnicla u mrvicama, krompir salata, brusnice.', 'Šniclu tučemo tanko i pržimo na maslacu, pa pohovanje „napuhne” i odvoji se od mesa.', 'gluten, jaja, mlijeko', ['teleća šnicla', 'krušne mrvice', 'krompir salata', 'brusnice i limun'], {}),
+  world('burrito', 'Burrito', 12, 'Meksiko', 'Piletina, riža, grah, kukuruz, salsa, sve u tortilji.', 'Velik i zasitan. Može i bez mesa, s pečenim povrćem.', 'gluten, mlijeko', ['pšenična tortilja', 'piletina na žaru', 'riža i crni grah', 'kukuruz', 'salsa i kiselo vrhnje'], { options: { label: 'Punjenje', values: [{ name: 'Piletina' }, { name: 'Povrće' }] } }),
+  world('poke', 'Poke bowl', 16, 'Havaji', 'Losos ili tuna, riža, avokado, edamame, susam.', 'Ribu režemo na kocke tek pri narudžbi. Lagano, a zasitno.', 'riba, soja, susam', ['riža za sushi', 'losos ili tuna', 'avokado', 'edamame', 'krastavac, susam, soja sos'], {}),
+  world('churros', 'Churros', 6, 'Španija', 'Prženo tijesto s cimetom i toplom čokoladom za umakanje.', 'Prže se po narudžbi, pa ih jedite dok su topli.', 'gluten, mlijeko', ['tijesto prženo na ulju', 'šećer s cimetom', 'topla čokolada'], { meta: '10 min' }),
+]
+
+// More of the menu: pasta, sweet pancakes from America and the German-speaking lands, and cakes. Short on purpose:
+// a dish shows what is in it, and the rest waits behind "Više o jelu".
+type Tail<T extends unknown[]> = T extends [unknown, ...infer R] ? R : never
+const dish = (cat: string, slug: string, img: string, name: string, price: number, desc: string, intro: string, allergens: string, sastav: string[], extra: Partial<Item> = {}): Item => ({
+  slug, img: img || undefined, icon: cat === 'Deserti' ? 'stack' : 'pasta', name, cat, price, desc, intro,
+  facts: [['Alergeni', allergens], ['Priprema', extra.meta ?? '15–20 min']],
+  sections: [{ title: 'Sastav', items: sastav }], ...extra,
+})
+const pasta = (...a: Tail<Parameters<typeof dish>>) => dish('Tjestenina', ...a)
+const pan = (...a: Tail<Parameters<typeof dish>>) => dish('Palačinke', ...a)
+const sweet = (...a: Tail<Parameters<typeof dish>>) => dish('Deserti', ...a)
+const menuItems: Item[] = [
+  pasta('carbonara', 'tj-carbonara', 'Spaghetti carbonara', 13, 'Jaja, pecorino, guanciale, crni biber. Bez vrhnja.', 'Rimski način: krema od žumanaca i sira, umiješana van vatre da se jaja ne zgrušaju.', 'gluten, jaja, mlijeko', ['spaghetti', 'žumanca', 'pecorino romano', 'guanciale (svinjski obraz) ili goveđa pršuta', 'crni biber'], { badge: 'Klasik', options: { label: 'Meso', values: [{ name: 'Guanciale' }, { name: 'Goveđa pršuta' }] } }),
+  pasta('aglio-olio', 'tj-aglio', 'Aglio, olio e peperoncino', 10, 'Bijeli luk, maslinovo ulje, čili, peršun.', 'Najjednostavnija tjestenina u Italiji, jede se iza ponoći. Kod nas uz dodatak škampa za 5 KM.', 'gluten', ['spaghetti', 'ekstra djevičansko maslinovo ulje', 'bijeli luk', 'ljuta papričica', 'peršun'], { options: { label: 'Dodatak', values: [{ name: 'Bez dodatka' }, { name: 'Sa škampima', add: 5 }] } }),
+  pasta('pesto', 'tj-pesto', 'Trofie al pesto', 13, 'Domaći pesto od bosiljka, pinjoli, parmezan.', 'Pesto tučemo u avanu ujutro, od bosiljka iz naših sanduka.', 'gluten, mlijeko, orašasti plodovi', ['trofie', 'bosiljak', 'pinjoli', 'parmezan i pecorino', 'maslinovo ulje', 'bijeli luk']),
+  pasta('frutti-di-mare', '', 'Spaghetti frutti di mare', 19, 'Škampi, dagnje, lignje, cherry paradajz, bijelo vino.', 'Morski plodovi stižu utorkom i petkom. Kuhamo ih u tavi zajedno s tjesteninom, da upije ukus.', 'gluten, rakovi, mekušci', ['spaghetti', 'škampi', 'dagnje', 'lignje', 'cherry paradajz', 'bijelo vino, bijeli luk, peršun'], { badge: 'Preporuka', meta: '20 min' }),
+  pasta('arrabbiata', 'tj-arrabbiata', 'Penne all\'arrabbiata', 10, 'Ljuti sos od pelata, bijelog luka i čilija.', 'Ime znači „ljutita”. Ljutinu možete tražiti blažu.', 'gluten', ['penne rigate', 'San Marzano pelat', 'bijeli luk', 'ljuta papričica', 'peršun'], { badge: 'Ljuto' }),
+  pasta('penne-vodka', 'tj-vodka', 'Penne alla vodka', 14, 'Kremasti ružičasti sos od paradajza, vrhnja i kapi votke.', 'Hit iz Njujorka osamdesetih. Votka ishlapi, a ostane puniji ukus paradajza.', 'gluten, mlijeko', ['penne', 'pelat', 'slatko vrhnje', 'votka (ishlapi)', 'parmezan', 'ljuta papričica po želji']),
+  pasta('mac-cheese', 'tj-mac', 'Mac & cheese', 12, 'SAD: makaroni zapečeni u tri sira, hrskave mrvice odozgo.', 'Američka klasika iz peći. Uz nju ide i hrskava slanina za 3 KM.', 'gluten, mlijeko', ['makaroni', 'cheddar', 'gauda', 'parmezan', 'bešamel', 'krušne mrvice'], { meta: '20 min', options: { label: 'Dodatak', values: [{ name: 'Bez dodatka' }, { name: 'Sa slaninom', add: 3 }] } }),
+  pasta('kasespaetzle', 'tj-spaetzle', 'Käsespätzle', 13, 'Njemačka i Austrija: domaći špeclji, ementaler, prženi luk.', 'Špeclje pravimo sami, provučene kroz rende pravo u vodu. Sir se topi u slojevima.', 'gluten, jaja, mlijeko', ['domaći špeclji', 'ementaler i bergkäse', 'prženi luk', 'vlasac']),
+  pasta('ravioli', 'tj-ravioli', 'Ravioli sa špinatom i rikotom', 14, 'Ručno punjeni, u maslacu sa žalfijom.', 'Punimo ih ujutro, dvadeset komada po porciji.', 'gluten, jaja, mlijeko', ['domaće tijesto s jajima', 'rikota', 'špinat', 'maslac i žalfija', 'parmezan']),
+  pasta('tagliatelle-tartufo', 'pizza-tagliatelle', 'Tagliatelle s tartufima', 22, 'Domaće trake, kremasti sos od crnog tartufa, parmezan.', 'Za posebne prilike. Tartuf se rende za stolom.', 'gluten, jaja, mlijeko', ['domaće tagliatelle', 'crni tartuf', 'maslac', 'parmezan'], { badge: 'Premium' }),
+
+  pan('pancakes', 'pal-usa', 'American pancakes', 8, 'SAD: tri debele palačinke, maslac i javorov sirup.', 'Prave se s mlaćenicom, pa narastu i ostanu mekane. Uz slaninu za 3 KM.', 'gluten, jaja, mlijeko', ['3 palačinke s mlaćenicom', 'maslac', 'javorov sirup'], { badge: 'USA', options: { label: 'Dodatak', values: [{ name: 'Klasične' }, { name: 'Sa slaninom', add: 3 }] } }),
+  pan('blueberry-pancakes', 'pal-blueberry', 'Blueberry pancakes', 9, 'SAD: palačinke s borovnicama, šlag i sirup.', 'Borovnice idu u tijesto dok se peče, pa ostanu cijele.', 'gluten, jaja, mlijeko', ['3 palačinke s borovnicama', 'šlag', 'javorov sirup'], { badge: 'USA' }),
+  pan('kaiserschmarrn', 'pal-kaiserschmarrn', 'Kaiserschmarrn', 9, 'Austrija: carska iscjepkana palačinka, šećer u prahu, kompot od šljiva.', 'Bečki klasik: debela palačinka s grožđicama, iscjepkana u tavi i karamelizirana.', 'gluten, jaja, mlijeko', ['tijesto s jajima', 'grožđice', 'maslac', 'šećer u prahu', 'kompot od šljiva'], { badge: 'DACH', meta: '20 min' }),
+  pan('palatschinken', 'pal-palatschinken', 'Palatschinken s marelicom', 6, 'Austrija: tanke palačinke s džemom od marelice.', 'Dvije tanke, kao kod bake u Beču. Džem od marelice iz Wachaua.', 'gluten, jaja, mlijeko', ['2 tanke palačinke', 'džem od marelice', 'šećer u prahu'], { badge: 'DACH' }),
+  pan('apfelpfannkuchen', 'pal-apfel', 'Apfelpfannkuchen', 8, 'Njemačka: palačinka s pečenim jabukama i cimetom.', 'Kriške jabuke peku se zajedno s tijestom, pa se karameliziraju.', 'gluten, jaja, mlijeko', ['palačinka', 'jabuke', 'cimet i šećer', 'vanilija sos'], { badge: 'DACH' }),
+  pan('nutella-banana', 'pal-nutella', 'Palačinke Nutella i banana', 6, 'Domaći klasik: dvije palačinke, Nutella, banana, lješnik.', 'Najčešće naručivane kod djece, i kod tate.', 'gluten, jaja, mlijeko, orašasti plodovi', ['2 palačinke', 'Nutella', 'banana', 'mljeveni lješnik']),
+
+  sweet('hurmasice', 'hurmasice', 'Hurmašice', 4, 'Četiri komada, natopljene agdom, s orahom.', 'Pečemo ih po bakinom receptu, s pravim maslacem. Agda je hladna, kolači topli, pa upiju taman koliko treba.', 'gluten, jaja, mlijeko, orašasti plodovi', ['tijesto s maslacem', 'orasi', 'agda od šećera i limuna'], { badge: 'Domaće' }),
+  sweet('jabukovaca', '', 'Jabukovača', 4, 'Tanke jufke, rendane jabuke, cimet, šećer u prahu.', 'Jufke razvlačimo sami. Jabuke rendamo krupno da ostanu sočne.', 'gluten', ['domaće jufke', 'jabuke', 'cimet', 'šećer u prahu']),
+  sweet('tufahija', 'tufahije', 'Tufahija', 5, 'Jabuka kuhana u šećernoj vodi, punjena orasima, sa šlagom.', 'Stari bosanski desert. Jabuka mora ostati cijela, a mekana do sredine.', 'mlijeko, orašasti plodovi', ['jabuka', 'orasi', 'šećerni sirup', 'šlag']),
+  sweet('baklava', 'baklava', 'Baklava', 5, 'Tri komada: jufke, orasi, agda.', 'Pečemo je petkom, u velikoj tepsiji. Za praznike je naručite dva dana ranije.', 'gluten, mlijeko, orašasti plodovi', ['jufke', 'orasi', 'maslac', 'agda']),
+  sweet('san-sebastian', 'desert-san-sebastian', 'San Sebastian cheesecake', 7, 'Baskijski: zagorena kora, kremasta sredina.', 'Peče se na jakoj vatri, pa vrh pocrni, a sredina ostane kao krema. Nema podloge od keksa.', 'jaja, mlijeko', ['krem sir', 'jaja', 'slatko vrhnje', 'šećer', 'malo brašna'], { badge: 'Novo' }),
+  sweet('cheesecake', 'desert-cheesecake', 'New York cheesecake', 7, 'Podloga od keksa, krem sir, preljev od jagoda.', 'Gust i bogat, kako ga prave u Njujorku. Preljev mijenjamo po sezoni.', 'gluten, jaja, mlijeko', ['podloga od keksa i maslaca', 'krem sir', 'jaja', 'preljev od jagoda']),
+]
+
 const home: Block[] = [
   steps('Od brašna do tanjira', [
     ['Ponedjeljak ujutro', 'Mijesimo tijesto za srijedu: brašno tip 00, hladna voda, so i mrvica kvasca. Na kilogram brašna ide 650 ml vode, 28 g soli i manje od jednog grama svježeg kvasca.'],
@@ -603,19 +667,28 @@ pages.find((p) => p.slug === 'pitanja')!.blocks.push(text('Još jedno koje čuje
 pages.find((p) => p.slug === 'kontakt')!.blocks.push(text('Zaboravljene stvari', 'Kišobrane, kape i jednu dječiju cipelu čuvamo iza pulta mjesec dana. Poslije toga ih damo dalje.'))
 
 export const pizza: Cover = {
-  id: 'pizza', path: 'jelo', title: 'Pizzeria Bašta – pizza iz krušne peći', icon: '🍕', brand: 'Pizzeria Bašta', tagline: 'Pizza iz krušne peći',
+  id: 'pizza', path: 'jelo', title: 'Pizzeria Bašta – pizza iz krušne peći', icon: '🍕', brand: 'Pizzeria Bašta', tagline: 'Pizza i jela iz svijeta',
   strip: 'Utorkom i četvrtkom: dvije velike pizze, treća gratis',
-  cats: ['Pizze', 'Tjestenina', 'Deserti'], unit: ['jelo', 'jela', 'jela'],
+  cats: ['Pizze', 'Iz svijeta', 'Tjestenina', 'Palačinke', 'Deserti'], unit: ['jelo', 'jela', 'jela'],
   kicker: 'Ponuda dana', hero: 'Dvije pizze, treća gratis', heroSlug: 'margherita', cta: 'Pogledaj ponudu',
   heroText: 'Svaki utorak i četvrtak. Tijesto odmara 48 sati, a peć gori na bukovim drvima.',
-  section: 'Meni', search: 'Traži jelo…', items, home, pages,
+  section: 'Meni', search: 'Traži jelo…', items: [...items, ...worldItems, ...menuItems], home, pages,
   catText: {
     Pizze: 'Sve pizze, osim calzona, pravimo u tri veličine: 26, 32 i 42 cm. Tijesto je isto za sve i odmaralo je dva dana, a peče se oko minut i po na bukovoj vatri. Cijena na kartici je za malu. Srednja je 4 KM više, porodična 9 KM. Ako se dvoumite, za dvoje uzmite porodičnu napola.',
+    'Iz svijeta': 'Šesnaest poznatih jela iz svijeta, od burgera do ramena, iz iste kuhinje i po istim pravilima: sve se pravi tog dana, ništa nije zamrznuto. Ramen i sushi imaju svoje dane i sate, a ljutinu svugdje dodajemo samo na zahtjev.',
     Tjestenina: 'Tri jela od tijesta koje nije pizza, i sva tri pravimo sami. Listove za lazanje i trake razvlačimo ujutro, njoke utorkom, četvrtkom i subotom. Porcije su pošteno velike i kuhaju se po narudžbi, pa računajte na deset do dvadeset minuta. Parmezan donosimo posebno.',
-    Deserti: 'Dva deserta i nijedan kupljen gotov. Tiramisu se slaže dan ranije, panna cotta također, pa kad nestanu do večeri, novih nema do sutra. Voće na panna cotti ide po sezoni. Za rođendane pravimo tiramisu u velikoj posudi, uz narudžbu dva dana unaprijed.',
+    'Palačinke': 'Slatke palačinke iz Amerike i iz Njemačke i Austrije, i domaći klasik s Nutellom. Peku se po narudžbi.',
+    Deserti: 'Domaći i svjetski kolači, nijedan kupljen gotov. Tiramisu se slaže dan ranije, panna cotta također, pa kad nestanu do večeri, novih nema do sutra. Voće na panna cotti ide po sezoni. Za rođendane pravimo tiramisu u velikoj posudi, uz narudžbu dva dana unaprijed.',
   },
   perks: ['Dostava po gradu 30–45 min', 'Krušna peć na bukova drva', 'Otvoreno svaki dan 10–23 h'],
-  list: { title: 'Pića', rows: [['Domaći sok od bazge 0,3 l', '3,50 KM'], ['Limunada s mentom 0,4 l', '4,00 KM'], ['Coca-Cola 0,33 l', '3,00 KM'], ['Kisela voda 0,25 l', '2,50 KM'], ['Voda 0,75 l', '3,00 KM'], ['Espresso', '2,00 KM'], ['Turska kafa', '2,00 KM']] },
+  list: { title: 'Pića', rows: [
+    ['Coca-Cola 0,33 l', '3,00 KM'], ['Coca-Cola Zero 0,33 l', '3,00 KM'], ['Coca-Cola Light 0,33 l', '3,00 KM'], ['Spezi (kola i narandža) 0,4 l', '3,50 KM'],
+    ['Fanta 0,33 l', '3,00 KM'], ['Sprite 0,33 l', '3,00 KM'], ['Ledeni čaj breskva 0,33 l', '3,00 KM'],
+    ['Domaći sok od bazge 0,3 l', '3,50 KM'], ['Limunada s mentom 0,4 l', '4,00 KM'], ['Cijeđena narandža 0,25 l', '4,50 KM'],
+    ['Kisela voda 0,25 l', '2,50 KM'], ['Voda 0,75 l', '3,00 KM'],
+    ['Milkshake vanilija 0,4 l', '5,50 KM'], ['Milkshake čokolada 0,4 l', '5,50 KM'], ['Milkshake jagoda 0,4 l', '5,50 KM'], ['Milkshake banana 0,4 l', '5,50 KM'], ['Milkshake Oreo 0,4 l', '6,50 KM'],
+    ['Espresso', '2,00 KM'], ['Dupli espresso', '3,00 KM'], ['Kafa s mlijekom (macchiato)', '2,50 KM'], ['Cappuccino', '3,00 KM'], ['Latte macchiato', '3,50 KM'], ['Ledena kafa sa šlagom', '4,50 KM'], ['Turska kafa', '2,00 KM'],
+  ] },
   about: { title: 'O nama', text: [
     'Pizzeria Bašta radi od 2011. godine. Tijesto pravimo svaki dan od italijanskog brašna tip 00 i ostavljamo ga da odmara 48 sati. Sir je s lokalnih farmi, a pelat stiže iz Italije. Peć je na bukova drva, pa svaka pizza ima malo dima i hrskave rubove.',
     'Počeli smo s pet stolova, jednim pizzaiolom i Emirom koji je sve ostalo radio sam. Novac za peć posudila mu je sestra, a majstor koji ju je zidao rekao je da će pući prve zime. Nije pukla. Prvih pola godine bilo je večeri s tri gosta i večeri kad smo ostali bez tijesta u devet sati, i nikad nismo znali koja će biti koja.',

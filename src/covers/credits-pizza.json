@@ -58,5 +58,165 @@
     "author": "Kreuzschnabel",
     "license": "CC BY-SA 3.0",
     "url": "https://commons.wikimedia.org/wiki/File:Buchenholz_gehackt.jpg"
+  },
+  "svijet-burger": {
+    "author": "Hongreddotbrewhouse",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:RedDot_Burger.jpg"
+  },
+  "svijet-sushi": {
+    "author": "chidorian from Japan",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sushi_platter.jpg"
+  },
+  "svijet-tacos": {
+    "author": "Larry Miller",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:001_Tacos_de_carnitas,_carne_asada_y_al_pastor.jpg"
+  },
+  "svijet-pad-thai": {
+    "author": "Takeaway",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Phat_Thai_kung_Chang_Khien_street_stall.jpg"
+  },
+  "svijet-ramen": {
+    "author": "Quercus acuta",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg"
+  },
+  "svijet-paella": {
+    "author": "Jan Harenburg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:01_Paella_Valenciana_original.jpg"
+  },
+  "svijet-pho": {
+    "author": "SerraKnightz",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bowl_of_Meatball_pho.jpg"
+  },
+  "svijet-fish-chips": {
+    "author": "Matthias Meckel",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Fish_and_chips_blackpool.jpg"
+  },
+  "svijet-butter-chicken": {
+    "author": "Yuvraj Singh 97",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg"
+  },
+  "svijet-gyros": {
+    "author": "Antonio Fajardo i López",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pita_giros.JPG"
+  },
+  "svijet-doner": {
+    "author": "nepoznat autor (Wikimedia Commons)",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:D%C3%B6ner_kebab_slicing.jpg"
+  },
+  "svijet-snicla": {
+    "author": "Kobako",
+    "license": "CC BY-SA 2.5",
+    "url": "https://commons.wikimedia.org/wiki/File:Wiener-Schnitzel02.jpg"
+  },
+  "svijet-burrito": {
+    "author": "samuelfernandezrivera",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Burrito.JPG"
+  },
+  "svijet-poke": {
+    "author": "Aquateamhungerforce",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Shoyu_and_onion_poke.jpg"
+  },
+  "svijet-churros": {
+    "author": "Joy",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Chocolate_con_churros_(27343655726).jpg"
+  },
+  "svijet-falafel": {
+    "author": "Popo le Chien",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Falafels_2.jpg"
+  },
+  "desert-san-sebastian": {
+    "author": "Stolbovsky",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:San_Sebastian_Cheesecake.jpg"
+  },
+  "desert-cheesecake": {
+    "author": "zingyyellow",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Baked_cheesecake_with_raspberries_and_blueberries.jpg"
+  },
+  "pal-usa": {
+    "author": "Mae Mu",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg"
+  },
+  "pal-blueberry": {
+    "author": "Andy Li",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Blueberry_Pancakes_-_Nowhere_Man_2023-09-21.jpg"
+  },
+  "pal-kaiserschmarrn": {
+    "author": "Takeaway",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:2015_0731_Kaiserschmarrn_Apfelso%C3%9Fe_Edelweissh%C3%BCtte_S%C3%B6lden.jpg"
+  },
+  "pal-palatschinken": {
+    "author": "Tauralbus",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:20210107_Palatschinken_09_(50960350392).jpg"
+  },
+  "tj-carbonara": {
+    "author": "Javier Somoza",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Espaguetis_carbonara.jpg"
+  },
+  "tj-aglio": {
+    "author": "Spaghetti_aglio_olio_e_peperoncino_by_matsuyuki_retouched.jpg\nderivative work: Jbarta (talk)",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Aglio_e_olio.jpg"
+  },
+  "tj-arrabbiata": {
+    "author": "Petar Milošević",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Penne_Arrabbiata.jpg"
+  },
+  "tj-vodka": {
+    "author": "Joseph O'Connell - https://www.flickr.com/photos/joconnell/",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:PenneAllaVodka.jpg"
+  },
+  "tj-mac": {
+    "author": "Texasfoodgawker",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Original_Mac_n_Cheese_.jpg"
+  },
+  "tj-spaetzle": {
+    "author": "© 1971markus",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Berggasthof_Haldenhof_-_K%C3%A4skn%C3%B6pfle_(1).jpg"
+  },
+  "tj-ravioli": {
+    "author": "cyclonebill",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Ravioli_med_skinke_og_asparges_i_mascarponecreme.jpg"
+  },
+  "tj-pesto": {
+    "author": "Ɱ",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:BasilPesto.JPG"
+  },
+  "pal-apfel": {
+    "author": "Jan Homann",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Eierkuchen_mit_Zucker.jpg"
+  },
+  "pal-nutella": {
+    "author": "David Monniaux",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Crepes_dsc07085.jpg"
   }
 }

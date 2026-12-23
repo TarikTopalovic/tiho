@@ -3,6 +3,7 @@
 import credits from '../credits.json'
 import creditsRecipe from './credits-recipe.json'
 import creditsPizza from './credits-pizza.json'
+import creditsKuhar from './credits-kuhar.json'
 import creditsBoutique from './credits-boutique.json'
 import creditsWeather from './credits-weather.json'
 import creditsWordsearch from './credits-wordsearch.json'
@@ -27,7 +28,6 @@ export type Item = {
   by?: string; date?: string; rating?: number; reviews?: number
   // No photo: a drawn icon takes its place (covers/Icons.tsx). The rest marks the pages that are more than text:
   icon?: string                                     // name in covers/Icons.tsx
-  emoji?: string                                    // or a food emoji, on the meal-idea cover
   city?: number                                     // weather: index in covers/forecast.ts CITIES; the page shows the forecast
   puzzle?: { words: string[]; size: number; seed: number } // word search: the page shows the playable grid
   order?: boolean                                   // ordering it places the visitor's standing order, if they have one (src/order.ts)
@@ -62,4 +62,4 @@ export function pickCover(pathname = ''): Cover {
 }
 
 // Photo authors: one file per cover (credits-<id>.json) next to the shared one.
-export const allCredits: Record<string, Credit> = { ...credits, ...creditsRecipe, ...creditsPizza, ...creditsBoutique, ...creditsWeather, ...creditsWordsearch, ...creditsFootball }
+export const allCredits: Record<string, Credit> = { ...credits, ...creditsRecipe, ...creditsPizza, ...creditsKuhar, ...creditsBoutique, ...creditsWeather, ...creditsWordsearch, ...creditsFootball }

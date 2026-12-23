@@ -1,15 +1,17 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Blocks from './covers/Blocks'
 // Each cover's own styles for the long sections. Imported here, not in the data files: the server reads those in plain Node.
 import './covers/boutique.css'
 import './covers/calm.css'
 import './covers/football.css'
 import './covers/pizza.css'
+import './covers/polish.css'
 import './covers/recipe.css'
 import './covers/weather.css'
 import './covers/wordsearch.css'
 import { allCredits, type Cover as C, type Item } from './covers'
 import AskPlace from './covers/AskPlace'
+import Icon from './covers/Icons'
 import { ItemExtra, Pic } from './covers/Special'
 import { CityForecast, CityTag, WeatherHero } from './covers/WeatherParts'
 import { CITIES } from './covers/forecast'
@@ -53,6 +55,8 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
   useEffect(() => { if (cart.length) sessionStorage.setItem('korpa-' + c.id, JSON.stringify(cart)); else sessionStorage.removeItem('korpa-' + c.id) }, [cart, c])
   const link = (r: Route) => url(c.path, r)
   const calm = c.id === 'recipe' || c.id === 'pizza' || c.id === 'kuhar' // the food covers, in a quieter, simpler style (src/covers/calm.css)
+  const [tab, setTab] = useState(c.cats[0]) // the pizzeria's menu: the category picked on its front page
+  const slides = useRef<HTMLDivElement>(null)
   const helper = c.id === 'kuhar' // the meal-idea helper: its search answers on the page itself
   const [idea, setIdea] = useState<{ list: Item[]; at: number; found: boolean; have: string[]; asked: string } | null>(null)
   const show = (r: ReturnType<typeof ideas>, asked: string) => { setIdea({ ...r, at: 0, asked }); requestAnimationFrame(() => document.getElementById('ap-idea')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })) }
@@ -168,7 +172,9 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
     // The meal helper's home: one question, one big box for ingredients with three ideas under it, the answer as a card,
     // and three categories that each give a recipe at once.
     const cur = idea?.list[idea.at]
-    const BENTO: [string, string, string, string][] = [['Doručak za 5 min', 'Doručak', '🍳', 'Jaja, kaša, tost'], ['Zdravi ručak', 'Ručak', '🥗', 'Jedna tava, malo suđa'], ['Brza večera', 'Večera', '🌯', 'Gotovo za 20 minuta']]
+    // Each category card carries a photo of one of its own dishes, darkened at the bottom so the words stay readable.
+    const BENTO: [string, string, string, string][] = [['Doručak za 5 min', 'Doručak', 'tost-avokado-jaje', 'Jaja, kaša, tost'], ['Zdravi ručak', 'Ručak', 'piletina-riza-povrce', 'Jedna tava, malo suđa'], ['Brza večera', 'Večera', 'tortilja-piletina', 'Gotovo za 20 minuta'], ['Blender & sport', 'Blender & sport', 'zeleni-smoothie', 'Šejkovi i smoothieji za trening'], ['Iz svijeta', 'Iz svijeta', 'shakshuka', 'Carbonara, shakshuka, tacos…']]
+    const photo = (slug: string) => { const it = find(slug); return it?.img ? `/img/${it.img}.jpg` : undefined }
     body = (
       <>
         <section className="ap-find">
@@ -176,16 +182,19 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
           <p className="ap-lead">{c.heroText}</p>
           {searchForm('cv-search ap-search')}
           <div className="ap-chips">
-            {['Jaja, sir, paradajz', 'Piletina i riža', 'Nešto slatko za 10 min'].map((x) => (
+            {['Jaja, sir, paradajz', 'Piletina i riža', 'Proteinski šejk', 'Nešto slatko za 10 min'].map((x) => (
               <button type="button" key={x} onClick={() => { setQ(x); show(ideas(x), x) }}>{x}</button>
             ))}
+          </div>
+          <div className="ap-plates" aria-hidden="true">
+            {['americke-palacinke', 'grcka-salata', 'carbonara', 'shakshuka', 'zeleni-smoothie', 'guacamole-tacos', 'humus'].map((slug) => photo(slug) && <img key={slug} src={photo(slug)} alt="" />)}
           </div>
         </section>
         {cur && (
           <section className="ap-idea" id="ap-idea" aria-live="polite">
             <p className="ap-idea-note">{idea!.asked ? (idea!.found ? `Za „${idea!.asked}” predlažemo:` : `Nismo našli jelo baš za „${idea!.asked}”, ali probaj ovo:`) : 'Brzi recept:'}</p>
             <div className="ap-idea-card">
-              <span className="ap-idea-emoji" aria-hidden="true">{cur.emoji}</span>
+              <span className="ap-idea-art">{cur.img ? <img src={`/img/${cur.img}.jpg`} alt="" /> : <Pic i={cur} size={112} />}</span>
               <div className="ap-idea-body">
                 <span className="cv-kicker">{cur.cat} · {cur.meta}</span>
                 <h3>{cur.name}</h3>
@@ -203,14 +212,77 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
           </section>
         )}
         <section className="ap-bento" aria-label="Kategorije">
-          {BENTO.map(([title, cat, emoji, sub]) => (
-            <button type="button" key={cat} onClick={() => show({ list: ofCat(cat), found: true, have: [] }, '')}>
-              <span className="ap-bento-emoji" aria-hidden="true">{emoji}</span><b>{title}</b><span>{sub}</span>
+          {BENTO.map(([title, cat, slug, sub]) => (
+            <button type="button" key={cat} className={photo(slug) ? 'has-photo' : ''} onClick={() => show({ list: ofCat(cat), found: true, have: [] }, '')}>
+              {photo(slug) ? <img className="ap-bento-photo" src={photo(slug)} alt="" loading="lazy" /> : <span className="ap-bento-icon"><Icon name={find(slug)?.icon ?? 'pan'} size={40} /></span>}
+              <b>{title}</b><span>{sub}</span>
             </button>
           ))}
         </section>
         <section className="cv-section ap-section"><h2>{c.section}</h2>{grid(c.items)}</section>
         <section className="ap-about"><h2>{c.about.title}</h2><p>{c.about.text[1]}</p><a className="ap-more" href={link({ p: 'about' })}>Pročitaj više ›</a></section>
+      </>
+    )
+  }
+  else if (c.id === 'pizza') {
+    // The pizzeria's front page, in the manner of a big fast-food site: a rounded banner of three offers that slides,
+    // the menu's categories as big round pictures, and the picked category's dishes right under them, with photos.
+    const img = (slug: string) => `/img/${find(slug)!.img}.jpg`
+    const SLIDES: { kicker: string; title: string; text: string; cta: string; href: string; img: string; tone: string }[] = [
+      { kicker: c.kicker, title: c.hero, text: c.heroText, cta: c.cta, href: link({ p: 'item', v: c.heroSlug }), img: img(c.heroSlug), tone: 'basil' },
+      ...(['diavola', 'quattro-formaggi', 'capricciosa', 'pizza-mama', 'funghi'] as const).map((slug) => {
+        const p = find(slug)!
+        return { kicker: 'Pizza · od ' + money(p.price!), title: p.name, text: p.desc ?? '', cta: 'Pogledaj', href: link({ p: 'item', v: slug }), img: img(slug), tone: 'basil' }
+      }),
+      { kicker: 'Novo na meniju', title: 'Jela iz svijeta', text: 'Od burgera i tacosa do ramena i paelle. Šesnaest jela, iz iste kuhinje.', cta: 'Pogledaj jela', href: link({ p: 'cat', v: 'Iz svijeta' }), img: img('burger'), tone: 'clay' },
+      { kicker: 'Dostava', title: 'Topla za 30–45 minuta', text: 'Po cijelom gradu, svaki dan od 11 do 23 h. Dostava je besplatna iznad 30 KM.', cta: 'Pogledaj pizze', href: link({ p: 'cat', v: 'Pizze' }), img: img('diavola'), tone: 'night' },
+    ]
+    const go = (n: number) => { const el = slides.current; if (el) el.scrollTo({ left: n * el.clientWidth, behavior: 'smooth' }) }
+    const step = (d: number) => { const el = slides.current; if (!el) return; const n = Math.round(el.scrollLeft / el.clientWidth) + d; go((n + SLIDES.length) % SLIDES.length) }
+    body = (
+      <>
+        <section className="pz-slides" aria-label="Ponude">
+          <div className="pz-track" ref={slides}>
+            {SLIDES.map((x) => (
+              <article key={x.title} className={`pz-slide ${x.tone}`}>
+                <div className="pz-slide-text">
+                  <span className="pz-kicker">{x.kicker}</span>
+                  <h2>{x.title}</h2>
+                  <p>{x.text}</p>
+                  <a className="cv-cta" href={x.href}>{x.cta}</a>
+                </div>
+                <img src={x.img} alt="" />
+              </article>
+            ))}
+          </div>
+          <button type="button" className="pz-arrow prev" aria-label="Prethodna ponuda" onClick={() => step(-1)}>‹</button>
+          <button type="button" className="pz-arrow next" aria-label="Sljedeća ponuda" onClick={() => step(1)}>›</button>
+          <div className="pz-dots">{SLIDES.map((x, n) => <button type="button" key={x.title} aria-label={`Ponuda ${n + 1}: ${x.title}`} onClick={() => go(n)} />)}</div>
+        </section>
+        <section className="cv-section pz-menu" id="ap-ponuda">
+          <h1 className="pz-h">Naš meni</h1>
+          <div className="pz-cats" role="tablist" aria-label="Kategorije menija">
+            {c.cats.map((n) => {
+              const first = c.items.find((i) => i.cat === n)!
+              return (
+                <button type="button" role="tab" key={n} aria-selected={tab === n} className={tab === n ? 'on' : ''} onClick={() => setTab(n)}>
+                  <img src={`/img/${first.img}.jpg`} alt="" /><b>{n}</b><span>{c.items.filter((i) => i.cat === n).length} jela</span>
+                </button>
+              )
+            })}
+          </div>
+          <div role="tabpanel" aria-label={tab}>
+            {c.catText?.[tab] && <p className="pz-cat-text">{c.catText[tab]}</p>}
+            {grid(c.items.filter((i) => i.cat === tab))}
+          </div>
+        </section>
+        {c.list && (
+          <section className="cv-section ap-section">
+            <h2>{c.list.title}</h2>
+            <ul className="cv-list">{c.list.rows.map(([a, b]) => <li key={a}><span>{a}</span><b>{b}</b></li>)}</ul>
+          </section>
+        )}
+        <section className="ap-about"><h2>{c.about.title}</h2><p>{c.about.text[0]}</p><a className="ap-more" href={link({ p: 'about' })}>Pročitaj više ›</a></section>
       </>
     )
   }
@@ -308,7 +380,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
           {c.cats.map((n) => <a key={n} href={link({ p: 'cat', v: n })} className={route.p === 'cat' && route.v === n ? 'on' : ''}>{n}</a>)}
           <a href={link({ p: 'about' })} className={route.p === 'about' ? 'on' : ''}>O nama</a>
         </nav>
-        {!(calm && route.p === 'home') && searchForm('cv-search')}
+        {!(calm && route.p === 'home' && c.id !== 'pizza') && searchForm('cv-search')}
       </header>
 
       <main className="cv-main">
@@ -334,6 +406,7 @@ function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item
   const [added, setAdded] = useState(false)
   const [shared, setShared] = useState('')
   const o = i.options?.values[opt]
+  const brief = c.id === 'pizza' // the pizzeria shows a dish short: what is in it, and the story only for whoever opens "Više o jelu"
   return (
     <article className="cv-section">
       {crumbs}
@@ -344,8 +417,8 @@ function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item
           <h1>{i.name}</h1>
           {i.by && <p className="cv-byline">{i.rating != null && `★ ${i.rating.toFixed(1).replace('.', ',')} (${i.reviews} ocjena) · `}{i.by} · {i.date}</p>}
           {i.price != null && <p className="cv-price big">{money(i.price + (o?.add ?? 0))}{i.old && <s>{money(i.old)}</s>}</p>}
-          {i.intro && <p className="cv-lead">{i.intro}</p>}
-          {i.facts && <dl className="cv-facts">{i.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+          {brief ? i.desc && <p className="cv-lead">{i.desc}</p> : i.intro && <p className="cv-lead">{i.intro}</p>}
+          {!brief && i.facts && <dl className="cv-facts">{i.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
           {i.options && (
             <fieldset className="cv-opts">
               <legend>{i.options.label}</legend>
@@ -360,19 +433,29 @@ function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item
           )}
         </div>
       </div>
-      <ItemExtra i={i} />
+      {!brief && <ItemExtra i={i} />}
       {i.sections?.map((s) => {
         const L = s.ordered ? 'ol' : 'ul'
         return <section key={s.title} className="cv-block"><h2>{s.title}</h2><L className={s.ordered ? 'cv-steps' : 'cv-bullets'}>{s.items.map((x) => <li key={x}>{x}</li>)}</L></section>
       })}
+      {brief && (i.intro || i.facts || i.blocks?.length || i.tip) && (
+        <details className="pz-more">
+          <summary>Više o jelu<span aria-hidden="true">›</span></summary>
+          {i.intro && <p className="cv-lead">{i.intro}</p>}
+          {i.facts && <dl className="cv-facts">{i.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+          <ItemExtra i={i} />
+          <Blocks cover={c.path} blocks={i.blocks} />
+          {i.tip && <aside className="cv-tip"><b>Savjet</b><p>{i.tip}</p></aside>}
+        </details>
+      )}
       {i.share && (
         <div className="cv-buy">
           <button type="button" className="cv-cta" onClick={async () => setShared((await placeOrder()) ? i.share!.done : i.share!.failed)}>{i.share.label}</button>
           {shared && <p className="cv-notice" role="status">{shared}</p>}
         </div>
       )}
-      <Blocks cover={c.path} blocks={i.blocks} />
-      {i.tip && <aside className="cv-tip"><b>Savjet</b><p>{i.tip}</p></aside>}
+      {!brief && <Blocks cover={c.path} blocks={i.blocks} />}
+      {!brief && i.tip && <aside className="cv-tip"><b>Savjet</b><p>{i.tip}</p></aside>}
       <section className="cv-section"><h2>{c.shop ? 'Možda vam se svidi' : 'Probajte i ovo'}</h2>{related}</section>
     </article>
   )
