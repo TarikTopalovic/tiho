@@ -95,9 +95,10 @@ function Bih({ pins, onPin }: { pins: Report[]; onPin?: (id: number) => void }) 
         <path d={BORDER} />
         {TOWNS.filter((t) => ['Sarajevo', 'Banja Luka', 'Mostar', 'Tuzla', 'Zenica', 'Bihać', 'Trebinje', 'Bijeljina', 'Goražde', 'Livno', 'Doboj'].includes(t.name)).map((t) => {
           const [x, y] = project(t.lat, t.lon), left = x > 880
-          // a name a pin would lie on is left out, its dot stays. ponytail: a fixed reach in drawing units; measure the text if names vanish needlessly
-          const under = pins.some((r) => { const [px, py] = project(r.lat!, r.lon!), d = left ? x - px : px - x; return d > -40 && d < 60 + t.name.length * 20 && Math.abs(py - y) < 50 })
-          return <g key={t.name} className={['Doboj', 'Goražde', 'Livno', 'Zenica'].includes(t.name) ? 'minor' : ''}><circle cx={x} cy={y} r="5" />{!under && <text x={left ? x - 24 : x + 24} y={y + 10} textAnchor={left ? 'end' : 'start'}>{t.name}</text>}</g>
+          // a name a pin would lie on moves under its dot, or over it when the pin is south of the town.
+          // ponytail: a fixed reach in drawing units; measure the text if a name moves needlessly or two pins crowd one town
+          const under = pins.map((r) => project(r.lat!, r.lon!)).find(([px, py]) => { const d = left ? x - px : px - x; return d > -40 && d < 60 + t.name.length * 20 && Math.abs(py - y) < 50 })
+          return <g key={t.name} className={['Doboj', 'Goražde', 'Livno', 'Zenica'].includes(t.name) ? 'minor' : ''}><circle cx={x} cy={y} r="5" /><text x={under ? x : left ? x - 24 : x + 24} y={under ? (under[1] > y ? y - 45 : y + 75) : y + 10} textAnchor={under ? 'middle' : left ? 'end' : 'start'}>{t.name}</text></g>
         })}
       </svg>
       {pins.map((r) => {
