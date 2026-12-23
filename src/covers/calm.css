@@ -376,3 +376,25 @@
 .c-recipe .pz-slide.clay { background: radial-gradient(600px 400px at 80% 60%, #d9904f, transparent 70%), #b8692e; }
 .c-recipe .pz-slide.night { background: radial-gradient(600px 400px at 80% 60%, #5a3a2a, transparent 70%), #2a1a14; }
 .c-recipe .pz-arrow, .c-recipe .pz-dots button:hover { color: #6e1f22; }
+
+/* Domaća kuhinja's own details: a ćilim band under the header and above the footer, copper lines, and the Ramazan corner */
+.cover.c-calm.c-recipe .cv-head { border-bottom: 0; box-shadow: none; }
+.cover.c-calm.c-recipe .cv-head::after, .cover.c-calm.c-recipe .cv-foot::before { content: ''; position: absolute; inset: auto 0 -10px; height: 10px;
+  background: repeating-linear-gradient(90deg, #6e1f22 0 18px, #b8692e 18px 24px, #fbf4ea 24px 28px, #2f4a3a 28px 40px, #fbf4ea 40px 44px, #b8692e 44px 50px);
+  -webkit-mask: linear-gradient(#000 0 0); }
+.cover.c-calm.c-recipe .cv-head { position: sticky; }
+.cover.c-calm.c-recipe .cv-foot { position: relative; }
+.cover.c-calm.c-recipe .cv-foot::before { inset: 0 0 auto; }
+.cover.c-calm.c-recipe .pz-h { font-family: var(--title); }
+.cover.c-calm.c-recipe .pz-h::after { content: ''; display: block; width: 90px; height: 6px; margin: 14px auto 0; background: repeating-linear-gradient(90deg, #b8692e 0 10px, transparent 10px 15px); }
+.rc-ramazan { display: grid; gap: var(--s5); margin-block: var(--s6); padding: var(--s6) var(--s5); border-radius: 28px; color: #fbf4ea; background: radial-gradient(500px 300px at 85% 0%, rgb(217 144 79 / .35), transparent 70%), #1f2a3a; }
+.rc-ramazan-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s4); align-items: center; }
+.rc-moon { font-size: 64px; line-height: 1; color: #e9b872; }
+.cover .rc-ramazan h2 { font: 700 clamp(28px, 4vw, 44px)/1.1 var(--title); color: #fff; }
+.rc-ramazan p { max-width: 62ch; color: #d9cfc0; }
+.cover.c-calm.c-recipe .rc-ramazan .pz-kicker { background: rgb(233 184 114 / .2); color: #e9b872; }
+.cover.c-calm.c-recipe .rc-ramazan .cv-card { background: #fbf4ea; }
+.cover.c-calm.c-recipe .rc-ramazan .cv-cta { justify-self: start; background: #e9b872; color: #1f2a3a; }
+.c-recipe .pz-slide.night { background: radial-gradient(600px 400px at 80% 40%, rgb(233 184 114 / .35), transparent 70%), #1f2a3a; }
+.rc-home { display: grid; gap: var(--s6); margin-block: var(--s6); }
+.cover.c-calm.c-recipe .rc-ramazan .cv-card { color: var(--ink); }

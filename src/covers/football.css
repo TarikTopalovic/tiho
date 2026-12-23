@@ -110,3 +110,5 @@
 .cover.c-football.c-football .cv-head { background: var(--bih); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .cover.c-football .cv-nav a:nth-child(n+5):not(:last-child) { display: none; }
 .cover.c-football .cv-nav a { text-transform: none; font-style: normal; font-weight: 700; }
+.ar-tabs button { width: 122px; }
+@media (max-width: 1299px) { .ar-tabs { justify-content: flex-start; } }

@@ -13,6 +13,7 @@ import { allCredits, type Cover as C, type Item } from './covers'
 import AskPlace from './covers/AskPlace'
 import Icon from './covers/Icons'
 import { clubs } from './covers/football-world'
+import { ramazanNote } from './covers/recipe-ramazan'
 import { ItemExtra, Pic } from './covers/Special'
 import { CityForecast, CityTag, WeatherHero } from './covers/WeatherParts'
 import { CITIES } from './covers/forecast'
@@ -58,7 +59,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
   const calm = c.id === 'recipe' || c.id === 'pizza' || c.id === 'kuhar' // the food covers, in a quieter, simpler style (src/covers/calm.css)
   const [tab, setTab] = useState(c.cats[0]) // the pizzeria's menu: the category picked on its front page
   const slides = useRef<HTMLDivElement>(null)
-  const [stab, setStab] = useState('BiH') // the sports portal's tab
+  const [stab, setStab] = useState('Najnovije') // the sports portal's tab
   const [ltab, setLtab] = useState('Odjeća') // LANA's department
   const helper = c.id === 'kuhar' // the meal-idea helper: its search answers on the page itself
   const [idea, setIdea] = useState<{ list: Item[]; at: number; found: boolean; have: string[]; asked: string } | null>(null)
@@ -244,7 +245,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
           </div>
         </section>
         <section className="cv-section ln-deps">
-          <h1 className="ln-h">Kupuj po kategoriji</h1>
+          <h2 className="ln-h">Kupuj po kategoriji</h2>
           <div className="ln-tabs" role="tablist" aria-label="Kategorije">
             {c.cats.map((n) => {
               const first = c.items.find((i) => i.cat === n && i.img)
@@ -268,7 +269,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
     // Arena 387: one big banner in the colours of the flag, then a row of tabs with pictures, one per sport. Only the
     // picked tab's stories show, so the first screen stays calm.
     const TABS: [string, string, string[]][] = [
-      ['BiH', 'Fudbal, klubovi, legende', ['Historija', 'Igrači']], ['Evropa', 'Lige i Liga prvaka', ['Evropske lige']], ['NBA', 'Košarka', ['NBA']],
+      ['Najnovije', 'Vijesti ove sedmice', ['Vijesti']], ['BiH', 'Fudbal, klubovi, legende', ['Historija', 'Igrači']], ['Evropa', 'Lige i Liga prvaka', ['Evropske lige']], ['NBA', 'Košarka', ['NBA']],
       ['NHL', 'Hokej na ledu', ['NHL']], ['Zimski', 'Skijanje i 1984.', ['Zimski sportovi']], ['Ljetni', 'Rijeke, mostovi, odbojka', ['Ljetni sportovi']], ['Za djecu', 'Pravila i trening', ['Pravila', 'Za djecu']],
     ]
     const cur = TABS.find((t) => t[0] === stab) ?? TABS[0]
@@ -286,7 +287,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
           <div className="ar-hero-art" aria-hidden="true">{hero.img && <img src={`/img/${hero.img}.jpg`} alt="" />}</div>
         </section>
         <section className="cv-section ar-sports">
-          <h1 className="ar-h">Izaberi sport</h1>
+          <h2 className="ar-h">Izaberi sport</h2>
           <div className="ar-tabs" role="tablist" aria-label="Sportovi">
             {TABS.map(([name, sub, cats]) => {
               const pic = c.items.find((i) => cats.includes(i.cat) && i.img)
@@ -314,6 +315,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
     const img = (slug: string) => `/img/${find(slug)!.img}.jpg`
     const dishSlide = (slug: string, kicker: string, tone: string) => { const d = find(slug)!; return { kicker, title: d.name, text: d.desc ?? '', cta: c.id === 'recipe' ? 'Pogledaj recept' : 'Pogledaj', href: link({ p: 'item', v: slug }), img: img(slug), tone } }
     const SLIDES: { kicker: string; title: string; text: string; cta: string; href: string; img: string; tone: string }[] = c.id === 'recipe' ? [
+      { kicker: 'Ramazan 2027.', title: 'Iftarski jelovnici', text: 'Porodični iftar, iftar s pitama, lagani iftar i sofra za goste. Sa planom pripreme od jutra do akšama.', cta: 'Pogledaj jelovnike', href: link({ p: 'cat', v: 'Ramazan' }), img: img('iftar-porodicni'), tone: 'night' },
       { kicker: c.kicker, title: c.hero, text: c.heroText, cta: c.cta, href: link({ p: 'item', v: c.heroSlug }), img: img(c.heroSlug), tone: 'basil' },
       dishSlide('burek', 'Pite', 'clay'), dishSlide('sarma', 'Glavna jela', 'basil'), dishSlide('begova-corba', 'Čorbe', 'night'),
       dishSlide('baklava', 'Kolači s agdom', 'clay'), dishSlide('bosanska-kahva', 'Uz kahvu', 'night'),
@@ -349,7 +351,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
           <div className="pz-dots">{SLIDES.map((x, n) => <button type="button" key={x.title} aria-label={`Ponuda ${n + 1}: ${x.title}`} onClick={() => go(n)} />)}</div>
         </section>
         <section className="cv-section pz-menu" id="ap-ponuda">
-          <h1 className="pz-h">{c.id === 'recipe' ? 'Recepti' : 'Naš meni'}</h1>
+          <h2 className="pz-h">{c.id === 'recipe' ? 'Recepti' : 'Naš meni'}</h2>
           <div className="pz-cats" role="tablist" aria-label="Kategorije menija">
             {c.cats.map((n) => {
               const first = c.items.find((i) => i.cat === n)!
@@ -365,6 +367,17 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
             {grid(c.items.filter((i) => i.cat === tab))}
           </div>
         </section>
+        {c.id === 'recipe' && (
+          <section className="rc-ramazan">
+            <div className="rc-ramazan-head">
+              <span className="rc-moon" aria-hidden="true">☾</span>
+              <div><span className="pz-kicker">Ramazanska ponuda</span><h2>Iftar kao kod nane</h2><p>{ramazanNote}</p></div>
+            </div>
+            {grid(c.items.filter((i) => i.cat === 'Ramazan'))}
+            <a className="cv-cta" href={link({ p: 'cat', v: 'Ramazan' })}>Svi ramazanski jelovnici</a>
+          </section>
+        )}
+        {c.id === 'recipe' && c.home && <div className="rc-home"><Blocks cover={c.path} blocks={c.home.filter((b) => b.type !== 'gallery')} /></div>}
         {c.list && (
           <section className="cv-section ap-section">
             <h2>{c.list.title}</h2>

@@ -1,67 +1,82 @@
 {
- "recipe-krompirusa": {
-  "author": "Petar Milošević",
-  "license": "CC BY 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Pita_krompiru%C5%A1a_.jpg"
- },
- "recipe-sirnica": {
-  "author": "BiHVolim",
-  "license": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Sirnica_(Burek).JPG"
- },
- "recipe-begova": {
-  "author": "BiHVolim",
-  "license": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Begova_%C4%8Corba_(Ba%C5%A1%C4%8Dar%C5%A1ija_in_Sarajevo,_Bosnia).JPG"
- },
- "recipe-kahva": {
-  "author": "Eaeeae",
-  "license": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Bak%C4%B1rcezve-fincan.jpg"
- },
- "recipe-aleva": {
-  "author": "Ljiljana Sundać",
-  "license": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Aleva_paprika.jpg"
- },
- "recipe-kupus": {
-  "author": "Alina Zienowicz Ala z",
-  "license": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Kiszona_kapusta.JPG"
- },
- "recipe-dzezva": {
-  "author": "Michael Plutchok",
-  "license": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Cezve_coffee_pot_in_a_small_coffee_shop_on_the_side_of_the_road..jpg"
- },
- "recipe-tijesto": {
-  "author": "Mothusi Sekhomba",
-  "license": "CC0",
-  "url": "https://commons.wikimedia.org/wiki/File:Raised_Bread_Dough.jpg"
- },
- "recipe-orasi": {
-  "author": "Fumikas Sagisavas",
-  "license": "CC0",
-  "url": "https://commons.wikimedia.org/wiki/File:White_walnut_kernels.jpg"
- },
- "recipe-spinat": {
-  "author": "Nillerdk",
-  "license": "CC BY 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Spinach_leaves.jpg"
- },
- "recipe-ustipci": {
-  "author": "Milica Buha",
-  "license": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Kajmak_i_priganice.jpg"
- },
- "recipe-zova": {
-  "author": "Ввласенко",
-  "license": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Sambucus_nigra.Inflorescence.jpg"
- },
- "recipe-lonac": {
-  "author": "E4024",
-  "license": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Turlu_guvec.jpg"
- }
+  "recipe-krompirusa": {
+    "author": "Petar Milošević",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pita_krompiru%C5%A1a_.jpg"
+  },
+  "recipe-sirnica": {
+    "author": "BiHVolim",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sirnica_(Burek).JPG"
+  },
+  "recipe-begova": {
+    "author": "BiHVolim",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Begova_%C4%8Corba_(Ba%C5%A1%C4%8Dar%C5%A1ija_in_Sarajevo,_Bosnia).JPG"
+  },
+  "recipe-kahva": {
+    "author": "Eaeeae",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bak%C4%B1rcezve-fincan.jpg"
+  },
+  "recipe-aleva": {
+    "author": "Ljiljana Sundać",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Aleva_paprika.jpg"
+  },
+  "recipe-kupus": {
+    "author": "Alina Zienowicz Ala z",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Kiszona_kapusta.JPG"
+  },
+  "recipe-dzezva": {
+    "author": "Michael Plutchok",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Cezve_coffee_pot_in_a_small_coffee_shop_on_the_side_of_the_road..jpg"
+  },
+  "recipe-tijesto": {
+    "author": "Mothusi Sekhomba",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Raised_Bread_Dough.jpg"
+  },
+  "recipe-orasi": {
+    "author": "Fumikas Sagisavas",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:White_walnut_kernels.jpg"
+  },
+  "recipe-spinat": {
+    "author": "Nillerdk",
+    "license": "CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Spinach_leaves.jpg"
+  },
+  "recipe-ustipci": {
+    "author": "Milica Buha",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Kajmak_i_priganice.jpg"
+  },
+  "recipe-zova": {
+    "author": "Ввласенко",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sambucus_nigra.Inflorescence.jpg"
+  },
+  "recipe-lonac": {
+    "author": "E4024",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Turlu_guvec.jpg"
+  },
+  "recipe-hurme": {
+    "author": "ORGANIChouse",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%C5%9Awie%C5%BCy_daktyle_odmiany_MEDJOOL.jpg"
+  },
+  "recipe-lepinja": {
+    "author": "E4024",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ramazan_pide.jpg"
+  },
+  "recipe-sehur": {
+    "author": "Hussein Alazaat from Amman, Jordan",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Suhur.jpg"
+  }
 }

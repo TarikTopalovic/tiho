@@ -1,4 +1,5 @@
 import type { Cover, Item } from '.'
+import { ramazanItems } from './recipe-ramazan.ts'
 // @ts-ignore -- the server's type check reads this file without Vite's *.css types
 
 const pite: Item[] = [
@@ -1007,11 +1008,11 @@ const pages: NonNullable<Cover['pages']> = [
 
 export const recipe: Cover = {
   id: 'recipe', path: 'recept', title: 'Domaća kuhinja – recepti kao kod nane', icon: '🥧', brand: 'Domaća kuhinja', tagline: 'Recepti kao kod nane',
-  cats: ['Pite', 'Glavna jela', 'Peciva', 'Kolači', 'Napici'], unit: ['recept', 'recepta', 'recepata'],
+  cats: ['Pite', 'Glavna jela', 'Peciva', 'Kolači', 'Napici', 'Ramazan'], unit: ['recept', 'recepta', 'recepata'],
   kicker: 'Recept sedmice', hero: 'Zeljanica kao nekad', heroSlug: 'zeljanica', cta: 'Pogledaj recept',
   heroText: 'Tanke jufke, svježi sir i mladi špinat. Korak po korak, s naninim trikom za hrskave rubove.',
   section: 'Najnoviji recepti', search: 'Traži recept ili sastojak…',
-  items: [...pite, ...glavna, ...peciva, ...kolaci, ...napici],
+  items: [...pite, ...glavna, ...peciva, ...kolaci, ...napici, ...ramazanItems],
   perks: ['Svi recepti isprobani u našoj kuhinji', 'Novi recept svake sedmice', 'Recepte šalju i čitaoci'],
   home, pages,
   catText: {
@@ -1019,6 +1020,7 @@ export const recipe: Cover = {
     'Glavna jela': 'Ovdje su jela na kašiku i ona koja se kuhaju satima: sarma, sogan dolma, begova čorba i bosanski lonac. Većina je sutradan bolja nego prvi dan, pa se isplati kuhati više. Posna sarma je za dane bez mesa, a ona se jede i hladna.',
     'Peciva': 'Somun i uštipci su dva tijesta koja trpe malo nemara, ali ne i hladnu vodu ni žurbu pri dizanju. Oba su mekša nego što mislite da bi trebala biti, i oba su najbolja topla. Za njih ne treba ništa posebno osim brašna, kvasca i sata vremena.',
     'Kolači': 'Kolači s agdom su bajramski i svakodnevni istovremeno: tufahije, baklava i hurmašice. Pravilo je isto za sve, jedno vruće, drugo hladno. Planirajte dan ranije, jer većina treba da upije preko noći.',
+    'Ramazan': 'Iftarski jelovnici složeni od recepata s ove stranice: porodični, s pitama, lagani i za goste, plus sehur i plan za prvih sedam iftara.',
     'Napici': 'Kahva iz džezve, čaj od kamilice i sirup od zove. Ovdje nema ničeg komplikovanog, samo par brojeva koje vrijedi znati: koliko dugo da stoji, koliko vode i kada skloniti s vatre.',
   },
   about: { title: 'O nama', text: [

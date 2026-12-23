@@ -1,13 +1,14 @@
-import { worldItems } from './football-world'
+import { newsItems, worldItems } from './football-world'
 import type { Cover } from '.'
 
 export const football: Cover = {
   id: 'football', path: 'clanak', title: 'Arena 387 – sport iz BiH i svijeta', icon: '⚽', brand: 'Arena 387', tagline: 'Sport iz BiH i svijeta',
-  cats: ['Historija', 'Igrači', 'Pravila', 'Za djecu', 'Evropske lige', 'NBA', 'NHL', 'Zimski sportovi', 'Ljetni sportovi'], unit: ['članak', 'članka', 'članaka'],
-  kicker: 'Sjeverna Amerika 2026.', hero: 'Ljeto koje nismo spavali: Zmajevi na Svjetskom prvenstvu 2026.', heroSlug: 'zmajevi-2026', cta: 'Pročitaj članak',
-  heroText: 'Penali u Cardiffu i Zenici, bod protiv Kanade, tri gola Kataru i prvi put u nokaut fazi. Sve po redu, dok još pamtimo detalje.',
+  cats: ['Vijesti', 'Historija', 'Igrači', 'Pravila', 'Za djecu', 'Evropske lige', 'NBA', 'NHL', 'Zimski sportovi', 'Ljetni sportovi'], unit: ['članak', 'članka', 'članaka'],
+  kicker: 'Najnovije', hero: 'Zmajevi idu u baraž za Ligu A', heroSlug: 'zmajevi-baraz-liga-a', cta: 'Pročitaj članak',
+  heroText: 'Drugo mjesto u grupi Lige nacija i baraž za elitu. Sve vijesti sedmice na jednom mjestu.',
   section: 'Najnoviji članci', search: 'Traži članak, igrača ili klub…',
   items: [
+    ...newsItems,
     ...worldItems,
     {
       slug: 'zmajevi-2026', img: 'football-qatar', name: 'Zmajevi na Svjetskom prvenstvu 2026.', cat: 'Historija', meta: '7 min čitanja', by: 'Emir H.', date: '17. 12. 2026.',

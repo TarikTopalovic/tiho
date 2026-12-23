@@ -7,6 +7,50 @@ const g = (cat: string, slug: string, img: string | undefined, icon: string, nam
   sections: parts.map(([title, items]) => ({ title, items })),
 })
 
+
+// Najnovije: short news from the week before Christmas 2026, each with the source it was checked against.
+const n = (slug: string, img: string, name: string, desc: string, intro: string, facts: [string, string][], points: string[], source: string): Item => ({
+  slug, img, icon: 'ball', name, cat: 'Vijesti', desc, intro, facts, meta: '2 min čitanja', by: 'Redakcija', date: '22. 12. 2026.',
+  sections: [{ title: 'Ukratko', items: points }, { title: 'Izvor', items: [source] }],
+})
+export const newsItems: Item[] = [
+  n('zmajevi-baraz-liga-a', 'football-bilino', 'Zmajevi idu u baraž za Ligu A', 'Drugo mjesto u grupi B4 Lige nacija, poslije 3:2 u Solni i 2:1 protiv Rumunije.',
+    'Reprezentacija BiH završila je grupu B4 Lige nacija na drugom mjestu i igrat će baraž za ulazak u elitnu Ligu A.',
+    [['Grupa', 'B4, Liga nacija'], ['Mjesto', '2. sa 11 bodova'], ['Prvi', 'Švedska, 14 bodova'], ['Sljedeće', 'baraž za Ligu A']],
+    ['14. novembra u Solni: Švedska – BiH 3:2. Za Zmajeve su zabili Armin Gigović i Sead Kolašinac.', '17. novembra na Bilinom polju u Zenici: BiH – Rumunija 2:1. Benjamin Tahirović je izjednačio u 44. minuti.', 'Konačni poredak: Švedska 14, BiH 11, Poljska 5, Rumunija 3.'],
+    'Nogometni/Fudbalski savez BiH, nfsbih.ba'),
+  n('wwin-liga-polusezona', 'stadion', 'WWIN liga BiH: Borac na vrhu pred zimsku pauzu', 'Borac 47, Zrinjski 45, Sarajevo 32 poslije 18 kola.',
+    'Prvi dio sezone 2026/27 završen je dvobojem Borca i Zrinjskog. Borac je dobio međusobni susret 1:0 i preuzeo prvo mjesto.',
+    [['1. Borac', '47 bodova'], ['2. Zrinjski', '45 bodova'], ['3. Sarajevo', '32 boda'], ['Odigrano', '18 kola']],
+    ['Borac i Zrinjski su daleko ispred ostalih, trećeplasirano Sarajevo zaostaje petnaest bodova.', 'Na dnu tabele je Sloga Doboj.', 'Prvenstvo se nastavlja poslije zimske pauze.'],
+    'Tabela WWIN lige BiH na nfsbih.ba, sredina decembra 2026.'),
+  n('premier-liga-arsenal', 'arena-premier', 'Premier liga: Arsenal prvi za Božić', 'Arsenal šest bodova ispred Manchester Cityja.',
+    'Arsenal dočekuje praznike na prvom mjestu Premier lige, šest bodova ispred Manchester Cityja.',
+    [['1. Arsenal', '37 bodova'], ['2. Manchester City', '31 bod'], ['Kola', '16']],
+    ['Brighton i Liverpool su odmah iza vrha.', 'Božićna i novogodišnja kola igraju se gusto, svaka dva do tri dana.'],
+    'Tabele Premier lige, 20. 12. 2026.'),
+  n('liga-prvaka-sest-kola', 'arena-ucl', 'Liga prvaka: Real i Barcelona na vrhu', 'Poslije šest kola ligaške faze vode dva španska velikana.',
+    'Ligaška faza Lige prvaka stala je za zimu. Real Madrid i Barcelona su na vrhu tabele od 36 klubova, a PSG je odmah iza njih.',
+    [['Odigrano', '6 od 8 kola'], ['Na vrhu', 'Real Madrid, Barcelona'], ['Nastavak', 'januar 2027.']],
+    ['Prvih osam ide direktno u osminu finala, od 9. do 24. mjesta igra se doigravanje.', 'Posljednja dva kola ligaške faze igraju se u januaru.'],
+    'Tabele Lige prvaka, sportnet.hr i rezultati.com, decembar 2026.'),
+  n('nurkic-jazz', 'arena-nurkic', 'Nurkić u Utahu: povratak poslije povrede', 'Jusuf Nurkić ostaje u Utah Jazzu i vraća se poslije povrede.',
+    'Jusuf Nurkić je u julu 2026. potpisao novi dvogodišnji ugovor s Utah Jazzom. Sezonu je počeo povrijeđen, s djelimičnim pucanjem tetive na stopalu, a na teren se vratio tokom jeseni.',
+    [['Klub', 'Utah Jazz'], ['Ugovor', '2 godine, potpisan u julu 2026.'], ['Pozicija', 'centar']],
+    ['Utah je loše počeo sezonu, pa se od Nurkića očekuje da donese iskustvo pod košem.', 'Nurkić je iz Tuzle i najpoznatiji je bh. košarkaš u NBA ligi danas.'],
+    'NBA.com i Deseret News, 2026.'),
+  n('nba-spurs', 'arena-nba', 'NBA: San Antonio vodi Zapad', 'Spursi su najbolji tim Zapadne konferencije pred Božić.',
+    'San Antonio Spurs su na vrhu Zapadne konferencije. Na Božić se u NBA ligi tradicionalno igra pet velikih utakmica.',
+    [['Zapad', 'San Antonio Spurs prvi'], ['Sezona', '82 utakmice'], ['Božić', '5 utakmica 25. 12.']],
+    ['Božićne utakmice kod nas počinju u popodnevnim i večernjim satima, a posljednja oko četiri ujutro.'],
+    'Tabele NBA lige, decembar 2026.'),
+  n('nhl-carolina', 'arena-nhl', 'NHL: Carolina najbolja u ligi', 'Hurricanesi imaju najviše bodova pred praznike.',
+    'Carolina Hurricanes vode NHL ligu po broju bodova, a Edmonton je najbolji na Zapadu.',
+    [['Vodi ligu', 'Carolina Hurricanes'], ['Zapad', 'Edmonton Oilers'], ['Stanje', '21. 12. 2026.']],
+    ['Od Nove godine počinje utrka za plej-of: prvih 16 timova igra za Stanley Cup.'],
+    'NHL.com, tabela na dan 21. 12. 2026.'),
+]
+
 export const worldItems: Item[] = [
   // Evropske lige
   g('Evropske lige', 'premier-league', 'arena-premier', 'ball', 'Premier liga: vodič za početnike', 'Engleska, 20 klubova, 38 kola. Najgledanija liga na svijetu.',
@@ -42,7 +86,7 @@ export const worldItems: Item[] = [
   g('NBA', 'nasi-u-nba', 'arena-nurkic', 'trophy', 'Naši u NBA ligi', 'Jusuf Nurkić, Mirza Teletović i drugi koji su igrali u najjačoj ligi.',
     'Nekoliko košarkaša iz BiH igralo je u NBA ligi. Najpoznatiji su centar Jusuf Nurkić iz Tuzle i krilo Mirza Teletović iz Mostara.',
     [['Jusuf Nurkić', 'centar, iz Tuzle'], ['Mirza Teletović', 'krilo, iz Mostara'], ['Draft', 'Nurkić 2014.']],
-    [['Ukratko', ['Jusuf Nurkić igrao je za Denver, Portland, Phoenix i Utah.', 'Mirza Teletović igrao je za Brooklyn, Phoenix i Milwaukee i bio poznat po šutu za tri poena.']]]),
+    [['Ukratko', ['Jusuf Nurkić igrao je za Denver, Portland i Phoenix, a danas igra za Utah Jazz.', 'Mirza Teletović igrao je za Brooklyn, Phoenix i Milwaukee i bio poznat po šutu za tri poena.']]]),
   g('NBA', 'kk-bosna-1979', undefined, 'trophy', 'KK Bosna: prvak Evrope 1979.', 'Sarajevski klub koji je osvojio Kup evropskih prvaka.',
     'U aprilu 1979. KK Bosna je u Grenoblu pobijedila Emerson Varese i postala prvak Evrope. Trener je bio Bogdan Tanjević.',
     [['Godina', '1979.'], ['Finale', 'Grenoble'], ['Trener', 'Bogdan Tanjević'], ['Dvorana danas', 'Skenderija']],
