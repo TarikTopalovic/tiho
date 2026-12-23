@@ -124,6 +124,7 @@ input[type=checkbox]:checked::before { translate: 16px 0; }
 .page-head h1 { margin-right: auto; }
 .lead { max-width: 80ch; margin-top: -4px; color: var(--ink2); }
 .empty { padding: 16px; color: var(--ink3); }
+.page > .empty { display: flex; flex: 1; align-items: center; justify-content: center; padding: 32px; border-radius: 12px; background: var(--card); box-shadow: var(--sh1); text-align: center; }
 
 /* ---------- groups and their rows ---------- */
 .cols { flex: 1 0 auto; display: flex; gap: 16px; }
@@ -160,7 +161,7 @@ details ul { display: flex; flex-direction: column; gap: 8px; max-width: 72ch; p
 .tag { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; white-space: nowrap; line-height: 1; }
 .tag::before { content: ''; width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--c, var(--ink3)); }
 .tag.orange, .tag.yellow { --c: var(--amber); } .tag.green { --c: var(--green); } .tag.blue { --c: var(--accent); } .tag.purple { --c: var(--violet); }
-.tag.red { justify-content: center; padding: 0 10px; border-radius: 12px; background: var(--red-fill); color: #fff; font-weight: 700; }
+.tag.red { justify-content: center; padding: 0 8px; border-radius: 12px; background: var(--red-fill); color: #fff; font-weight: 700; }
 .tag.red::before { display: none; }
 .pick { position: relative; min-height: 32px; padding: 0 12px; border-radius: 8px; background-color: var(--raise); box-shadow: var(--sh1); font-weight: 500; cursor: pointer; }
 .pick.red { border-radius: 8px; background-color: var(--red-fill); }
@@ -169,9 +170,10 @@ details ul { display: flex; flex-direction: column; gap: 8px; max-width: 72ch; p
 .pick:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ---------- reports: the toolbar, the table, the board, the map ---------- */
-.seg { display: inline-flex; gap: 2px; height: var(--ctl); padding: 2px; border-radius: 8px; background: var(--tray); }
-.seg button { height: 32px; border-radius: 6px; background: none; box-shadow: none; color: var(--ink2); }
-.seg button[aria-pressed=true] { background: var(--raise); color: var(--ink); box-shadow: var(--sh1); }
+/* the chosen part sits 2px inside the tray: its own border is that gap, so every part is still a whole control to press */
+.seg { display: inline-flex; height: var(--ctl); border-radius: 8px; background: var(--tray); }
+.seg button, .seg button:hover { border: 2px solid transparent; border-radius: 8px; background: transparent padding-box; box-shadow: none; color: var(--ink2); }
+.seg button[aria-pressed=true] { background: var(--raise) padding-box; color: var(--ink); }
 .find { position: relative; display: flex; align-items: center; }
 .find svg { position: absolute; left: 12px; color: var(--ink3); pointer-events: none; }
 .find input[type=search] { width: 200px; padding-left: 36px; }
@@ -269,7 +271,7 @@ dl.props.box { display: grid; padding: 4px 16px; }
   .page-head { position: static; }
   .page-head h1 { width: 100%; }
   .page-head > button { width: 100%; }
-  .seg { width: 100%; } .seg button { flex: 1; height: 40px; padding: 0 8px; }
+  .seg { width: 100%; } .seg button { flex: 1; padding: 0 8px; }
   .find { flex: 1; min-width: 0; } .find input[type=search] { width: 100%; }
   .stats { flex-wrap: wrap; } .stats a { flex-basis: 40%; }
   div.line { flex-wrap: wrap; } div.line button { width: 100%; }

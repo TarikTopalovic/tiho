@@ -60,7 +60,7 @@ export function Peek({ label, kind = '', onClose, tools, children }: { label: st
     return () => { page.inert = false; from?.focus?.() }
   }, [])
   useEffect(() => {
-    const on = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    const on = (e: KeyboardEvent) => { if (e.key === 'Escape' && !(e.target instanceof HTMLOptionElement)) onClose() } // Escape on an open list closes only the list
     addEventListener('keydown', on)
     return () => removeEventListener('keydown', on)
   }, [onClose])
