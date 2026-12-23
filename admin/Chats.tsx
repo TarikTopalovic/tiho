@@ -90,17 +90,19 @@ export default function Chats({ list, reload }: { list: ChatList; reload: () => 
     reload()
   }
   return (
-    <Page emoji="💬" title="Razgovori" lead="Poruke su šifrirane između vašeg preglednika i osobe. Razgovor se briše 24 sata poslije zadnje poruke.">
-      <section>
+    <Page title="Razgovori" lead="Poruke su šifrirane između vašeg preglednika i osobe. Razgovor se briše 24 sata poslije zadnje poruke.">
+      <div className="cols">
+      <section className="box col">
         <h2>Čekaju</h2>
-        {list.waiting.map((w) => <div key={w.id} className="line"><Tag c="red">Čeka</Tag><span className="grow">{ago(w.created)}</span><button type="button" className="primary" onClick={() => claim(w.id)}>Preuzmi razgovor</button></div>)}
+        {list.waiting.map((w) => <div key={w.id} className="line hot"><Tag c="red">Čeka</Tag><span className="grow">{ago(w.created)}</span><button type="button" className="primary" onClick={() => claim(w.id)}>Preuzmi razgovor</button></div>)}
         {!list.waiting.length && <Empty>Niko ne čeka.</Empty>}
       </section>
-      <section>
+      <section className="box col">
         <h2>Vaši razgovori</h2>
         {list.mine.map((m) => <div key={m.id} className="line"><Tag c="green">U toku</Tag><span className="grow">Zadnja poruka {when(m.last)}</span><button type="button" onClick={() => setOpen({ id: m.id, vpub: m.vpub })}>Otvori</button></div>)}
         {!list.mine.length && <Empty>Nemate otvorenih razgovora.</Empty>}
       </section>
+      </div>
       {open && <Conversation id={open.id} vpub={open.vpub} onClose={close} />}
     </Page>
   )

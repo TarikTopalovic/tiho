@@ -1,11 +1,11 @@
 // The team's workspace: sign in, the sidebar, and the start page. Built apart from the covers and the help
-// (vite.admin.config.ts) and served by the server under /admin/. Laid out like a Notion workspace on purpose: the team knows it.
+// (vite.admin.config.ts) and served by the server under /admin/. Drawn like a Mac app: menu, toolbar, grouped lists.
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import Chats, { type ChatList } from './Chats'
 import Lines, { stale, type Line } from './Lines'
-import Reports, { titleOf, type Report } from './Reports'
+import Reports, { STATUS, titleOf, type Report } from './Reports'
 import { Log, Settings, Team } from './Team'
-import { ago, call, Empty, Icon, Page, Tag, type Me } from './ui'
+import { ago, call, Empty, Icon, Page, Tag, when, type Me } from './ui'
 import './admin.css'
 
 function Login({ onIn }: { onIn: (m: Me) => void }) {
@@ -20,6 +20,7 @@ function Login({ onIn }: { onIn: (m: Me) => void }) {
   return (
     <main className="login">
       <form className="fields" onSubmit={go} aria-label="Prijava">
+        <span className="mark"><Icon n="hills" /></span>
         <h1>Prijava za tim</h1>
         <label>E-mail<input type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
         <label>Lozinka<input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required /></label>
@@ -45,14 +46,14 @@ function beep() {
 
 const useHash = () => useSyncExternalStore((f) => { addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, () => location.hash)
 type Key = 'pregled' | 'prijave' | 'razgovori' | 'brojevi' | 'tim' | 'dnevnik' | 'postavke'
-const PAGES: { key: Key; emoji: string; name: string; admin?: boolean }[] = [
-  { key: 'pregled', emoji: '🏠', name: 'Pregled' },
-  { key: 'prijave', emoji: '📥', name: 'Prijave', admin: true },
-  { key: 'razgovori', emoji: '💬', name: 'Razgovori' },
-  { key: 'brojevi', emoji: '☎️', name: 'Brojevi' },
-  { key: 'tim', emoji: '👥', name: 'Tim', admin: true },
-  { key: 'dnevnik', emoji: '🕓', name: 'Dnevnik rada', admin: true },
-  { key: 'postavke', emoji: '⚙️', name: 'Postavke' },
+const PAGES: { key: Key; icon: Parameters<typeof Icon>[0]['n']; name: string; admin?: boolean }[] = [
+  { key: 'pregled', icon: 'home', name: 'Pregled' },
+  { key: 'prijave', icon: 'inbox', name: 'Prijave', admin: true },
+  { key: 'razgovori', icon: 'chat', name: 'Razgovori' },
+  { key: 'brojevi', icon: 'phone', name: 'Brojevi' },
+  { key: 'tim', icon: 'team', name: 'Tim', admin: true },
+  { key: 'dnevnik', icon: 'clock', name: 'Dnevnik rada', admin: true },
+  { key: 'postavke', icon: 'gear', name: 'Postavke' },
 ]
 
 function Workspace({ me, onOut }: { me: Me; onOut: () => void }) {
@@ -103,11 +104,12 @@ function Workspace({ me, onOut }: { me: Me; onOut: () => void }) {
       </header>
       {menu && <div className="side-back" onClick={() => setMenu(false)} />}
       <nav className={'side' + (menu ? ' open' : '')} aria-label="Stranice">
+        <p className="brand"><span className="mark"><Icon n="hills" /></span>Tiho</p>
+        {pages.map((p) => <a key={p.key} href={'#/' + p.key} aria-current={p.key === page.key ? 'page' : undefined} onClick={() => setMenu(false)}><Icon n={p.icon} />{p.name}{count[p.key] ? <span className="count" aria-label={`${count[p.key]} čeka`}>{count[p.key]}</span> : null}</a>)}
         <p className="who"><span className="avatar" aria-hidden="true">{(me.name || me.email)[0].toUpperCase()}</span><span><b>{me.name || me.email}</b><br /><span className="muted">{me.org}</span></span></p>
-        {pages.map((p) => <a key={p.key} href={'#/' + p.key} aria-current={p.key === page.key ? 'page' : undefined} onClick={() => setMenu(false)}><span aria-hidden="true">{p.emoji}</span>{p.name}{count[p.key] ? <span className="count" aria-label={`${count[p.key]} čeka`}>{count[p.key]}</span> : null}</a>)}
       </nav>
       <main>
-        {offline && <p className="offline" role="alert">Nema veze sa serverom. Nove prijave se ne vide dok se veza ne vrati.</p>}
+        {offline && <p className="offline" role="alert"><Icon n="warn" />Nema veze sa serverom. Nove prijave se ne vide dok se veza ne vrati.</p>}
         {page.key === 'pregled' && <Home me={me} fresh={fresh} reports={reports} chats={chats} old={lines.filter((l) => stale(l)).length} open={openReport} />}
         {page.key === 'prijave' && <Reports me={me} list={reports} reload={loadReports} open={openReport} id={id ? Number(id) : undefined} />}
         {page.key === 'razgovori' && <Chats list={chats} reload={loadChats} />}
@@ -123,37 +125,55 @@ function Workspace({ me, onOut }: { me: Me; onOut: () => void }) {
 function Home({ me, fresh, reports, chats, old, open }: { me: Me; fresh: Report[]; reports: Report[] | null; chats: ChatList; old: number; open: (id: number) => void }) {
   const h = new Date().getHours()
   const mine = (reports ?? []).filter((r) => r.assignee === me.id && r.status !== 'done' && r.status !== 'new')
-  const row = (r: Report) => <button type="button" key={r.id} className="line" onClick={() => open(r.id)}>{r.urgency === 'now' ? <Tag c="red">Odmah</Tag> : r.urgency === 'today' ? <Tag c="orange">Danas</Tag> : <Tag c="gray">Nije hitno</Tag>}<span className="grow cut">{titleOf(r)}</span><span className="muted">{ago(r.created)}</span></button>
+  const row = (r: Report) => <button type="button" key={r.id} className={'line' + (r.urgency === 'now' && r.status === 'new' ? ' hot' : '')} onClick={() => open(r.id)}>{r.urgency === 'now' ? <Tag c="red">Odmah</Tag> : r.urgency === 'today' ? <Tag c="orange">Danas</Tag> : <Tag c="gray">Nije hitno</Tag>}<span className="grow cut">{titleOf(r)}</span><span className="muted">{ago(r.created)}</span></button>
   const order = (a: Report, b: Report) => ['now', 'today', 'later'].indexOf(a.urgency) - ['now', 'today', 'later'].indexOf(b.urgency) || a.created - b.created
   return (
-    <Page emoji="🏠" title={`${h < 10 ? 'Dobro jutro' : h < 18 ? 'Dobar dan' : 'Dobro veče'}${me.name ? ', ' + me.name.split(' ')[0] : ''}`}>
-      <section>
-        <h2>Čeka na odgovor</h2>
-        {[...fresh].sort(order).map(row)}
-        {chats.waiting.map((w) => <a key={w.id} className="line" href="#/razgovori"><Tag c="red">Razgovor</Tag><span className="grow cut">Neko čeka da mu se javite</span><span className="muted">{ago(w.created)}</span></a>)}
-        {!!old && <a className="line" href="#/brojevi"><Tag c="yellow">Brojevi</Tag><span className="grow cut">Nije provjereno duže od tri mjeseca</span><span className="muted">{old}</span></a>}
-        {!fresh.length && !chats.waiting.length && !old && <Empty>Ništa ne čeka.</Empty>}
-      </section>
-      {!!mine.length && <section><h2>Vaše prijave u radu</h2>{mine.sort(order).map(row)}</section>}
-      {me.role === 'admin' && (
-        <section>
-          <h2>Kad stigne prijava</h2>
-          <details open><summary>Prije nego što se javite osobi</summary><ul>
-            <li>Pogledajte „Javljanje”. Ako piše „Samo poruka”, ne zovite: zvuk telefona može je odati.</li>
-            <li>U poruci ne spominjite nasilje, policiju ni ovu stranicu. Pišite kao prodavnica ili pretplata, dok osoba sama ne potvrdi da može govoriti.</li>
-            <li>Ako piše „Ne javljati se”, radite samo s onim što je napisano.</li>
-          </ul></details>
-          <details><summary>Kad treba policija</summary><ul>
-            <li>Broj 122 spaja s policijom tamo gdje ste vi. U prijavi je direktan broj policije koja je najbliža osobi.</li>
-            <li>Pritisnite „Kopiraj podatke” i pročitajte ih dežurnom: adresa, lokacija, šta se desilo, smije li se zvati.</li>
-            <li>Recite dežurnom ako osoba ne želi da se vidi da je zvala.</li>
-            <li>Poslije poziva pritisnite „Policija je pozvana”, da drugi iz tima ne zovu isti slučaj.</li>
-          </ul></details>
-          <details><summary>Kad je slučaj završen</summary><ul>
-            <li>Stavite status „Završena”. Prijava se sama briše poslije 90 dana, zajedno sa slikama.</li>
-          </ul></details>
-        </section>
-      )}
+    <Page title={`${h < 10 ? 'Dobro jutro' : h < 18 ? 'Dobar dan' : 'Dobro veče'}${me.name ? ', ' + me.name.split(' ')[0] : ''}`}>
+      <div className="cols">
+        <div className="col wide">
+          <section className="box fill">
+            <h2>Čeka na odgovor</h2>
+            {[...fresh].sort(order).map(row)}
+            {chats.waiting.map((w) => <a key={w.id} className="line hot" href="#/razgovori"><Tag c="red">Razgovor</Tag><span className="grow cut">Neko čeka da mu se javite</span><span className="muted">{ago(w.created)}</span></a>)}
+            {!!old && <a className="line" href="#/brojevi"><Tag c="yellow">Brojevi</Tag><span className="grow cut">Nije provjereno duže od tri mjeseca</span><span className="muted">{old}</span></a>}
+            {!fresh.length && !chats.waiting.length && !old && <Empty>Ništa ne čeka.</Empty>}
+          </section>
+          {!!mine.length && <section className="box"><h2>Vaše prijave u radu</h2>{mine.sort(order).map(row)}</section>}
+          {me.role === 'admin' && !!reports && (
+            <section className="box">
+              <h2>Prijave po statusu</h2>
+              <div className="stats">{STATUS.map(([k, name]) => <a key={k} href="#/prijave"><b>{reports.filter((r) => r.status === k).length}</b>{name}</a>)}</div>
+            </section>
+          )}
+        </div>
+        <div className="col">
+          {me.role === 'admin' ? (
+            <section className="box fill">
+              <h2>Kad stigne prijava</h2>
+        <details open><summary>Prije nego što se javite osobi</summary><ul>
+          <li>Pogledajte „Javljanje”. Ako piše „Samo poruka”, ne zovite: zvuk telefona može je odati.</li>
+          <li>U poruci ne spominjite nasilje, policiju ni ovu stranicu. Pišite kao prodavnica ili pretplata, dok osoba sama ne potvrdi da može govoriti.</li>
+          <li>Ako piše „Ne javljati se”, radite samo s onim što je napisano.</li>
+        </ul></details>
+        <details open><summary>Kad treba policija</summary><ul>
+          <li>Broj 122 spaja s policijom tamo gdje ste vi. U prijavi je direktan broj policije koja je najbliža osobi.</li>
+          <li>Pritisnite „Kopiraj podatke” i pročitajte ih dežurnom: adresa, lokacija, šta se desilo, smije li se zvati.</li>
+          <li>Recite dežurnom ako osoba ne želi da se vidi da je zvala.</li>
+          <li>Poslije poziva pritisnite „Policija je pozvana”, da drugi iz tima ne zovu isti slučaj.</li>
+        </ul></details>
+        <details open><summary>Kad je slučaj završen</summary><ul>
+          <li>Stavite status „Završena”. Prijava se sama briše poslije 90 dana, zajedno sa slikama.</li>
+        </ul></details>
+            </section>
+          ) : (
+            <section className="box fill">
+              <h2>Vaši razgovori</h2>
+              {chats.mine.map((m) => <a key={m.id} className="line" href="#/razgovori"><Tag c="green">U toku</Tag><span className="grow cut">Zadnja poruka {when(m.last)}</span></a>)}
+              {!chats.mine.length && <Empty>Nemate otvorenih razgovora.</Empty>}
+            </section>
+          )}
+        </div>
+      </div>
     </Page>
   )
 }

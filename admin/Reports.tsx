@@ -1,4 +1,4 @@
-// Reports: a Notion-like database of what people sent, as a table, a board or a map, and the panel where the team works on one.
+// Reports: what people sent, as a table, a board or a map, and the inspector where the team works on one.
 import { useCallback, useEffect, useState } from 'react'
 import { BORDER, H, project, W } from '../src/covers/bih'
 import { police, TOWNS, type Near } from './places'
@@ -8,15 +8,16 @@ export type Report = { id: number; created: number; updated: number; status: str
 type Note = { id: number; kind: string; text: string; user: string | null; at: number }
 type Full = Report & { notes: Note[] }
 
-const STATUS: [string, string, Colour][] = [['new', 'Nova', 'red'], ['progress', 'U radu', 'yellow'], ['police', 'Kod policije', 'blue'], ['done', 'Završena', 'green']]
+export const STATUS: [string, string, Colour][] = [['new', 'Nova', 'blue'], ['progress', 'U radu', 'yellow'], ['police', 'Kod policije', 'purple'], ['done', 'Završena', 'green']]
 const URGENCY: [string, string, Colour][] = [['now', 'Odmah', 'red'], ['today', 'Danas', 'orange'], ['later', 'Nije hitno', 'gray']]
-const HOW: Record<string, [string, Colour]> = { message: ['Samo poruka', 'orange'], call: ['Smije se zvati', 'green'], none: ['Ne javljati se', 'red'] }
+const HOW: Record<string, [string, Colour]> = { message: ['Samo poruka', 'orange'], call: ['Smije se zvati', 'green'], none: ['Ne javljati se', 'orange'] }
 const of = (list: [string, string, Colour][], v: string) => list.find((x) => x[0] === v) ?? list[0]
 const Status = ({ r }: { r: Report }) => <Tag c={of(STATUS, r.status)[2]}>{of(STATUS, r.status)[1]}</Tag>
 const Urgency = ({ r }: { r: Report }) => <Tag c={of(URGENCY, r.urgency)[2]}>{of(URGENCY, r.urgency)[1]}</Tag>
 export const titleOf = (r: Report) => r.name || r.text || `Prijava ${r.id}`
 const placeOf = (r: Report) => { const p = police(r); return r.place || (p ? `${p.town}${p.km ? `, ${p.km} km` : ''}` : r.lat !== null ? 'Izvan BiH' : 'Bez lokacije') }
 
+const hot = (r: Report) => r.urgency === 'now' && r.status === 'new'
 type Member = { id: number; name: string; role: string }
 
 export default function Reports({ list, reload, open, id, me }: { list: Report[] | null; reload: () => void; open: (id?: number) => void; id?: number; me: Me }) {
@@ -35,22 +36,21 @@ export default function Reports({ list, reload, open, id, me }: { list: Report[]
   const Title = ({ r }: { r: Report }) => <button type="button" className="row-title" onClick={() => open(r.id)}>{titleOf(r)}</button>
 
   return (
-    <Page emoji="📥" title="Prijave" lead="Sve što neko pošalje kroz „prijavu na novosti”. Nove i hitne su na vrhu.">
-      <div className="views">
-        <div className="tabs" role="group" aria-label="Prikaz">
-          {([['table', 'Tabela'], ['board', 'Ploča'], ['map', 'Karta']] as const).map(([k, name]) => <button key={k} type="button" aria-pressed={view === k} onClick={() => setView(k)}><Icon n={k} />{name}</button>)}
-        </div>
-        <label className="find"><Icon n="search" /><input type="search" placeholder="Traži" aria-label="Traži u prijavama" value={q} onChange={(e) => setQ(e.target.value)} /></label>
-        <label className="switch"><input type="checkbox" checked={done} onChange={(e) => setDone(e.target.checked)} />Prikaži završene</label>
+    <Page title="Prijave" lead="Sve što neko pošalje kroz „prijavu na novosti”. Nove i hitne su na vrhu." tools={<>
+      <div className="seg" role="group" aria-label="Prikaz">
+        {([['table', 'Tabela'], ['board', 'Ploča'], ['map', 'Karta']] as const).map(([k, name]) => <button key={k} type="button" aria-pressed={view === k} onClick={() => setView(k)}><Icon n={k} />{name}</button>)}
       </div>
+      <label className="find"><Icon n="search" /><input type="search" placeholder="Traži" aria-label="Traži u prijavama" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+      <label className="switch"><input type="checkbox" checked={done} onChange={(e) => setDone(e.target.checked)} />Prikaži završene</label>
+    </>}>
       {list && !rows.length && view !== 'board' && <Empty>{list.length ? 'Nijedna prijava ne odgovara.' : 'Još nema prijava. Kad neko pošalje obrazac, prijava se pojavi ovdje za nekoliko sekundi.'}</Empty>}
 
       {view === 'table' && !!rows.length && (
-        <table className="db">
+        <div className="list"><table className="db">
           <thead><tr><th>Prijava</th><th>Hitnost</th><th>Status</th><th>Mjesto</th><th>Javljanje</th><th>Zaduženi</th><th>Stiglo</th></tr></thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.id} className={r.status === 'new' ? 'unread' : ''} onClick={() => open(r.id)}>
+              <tr key={r.id} className={hot(r) ? 'unread hot' : r.status === 'new' ? 'unread' : ''} onClick={() => open(r.id)}>
                 <th scope="row"><Title r={r} /></th>
                 <td><Urgency r={r} /></td>
                 <td><Status r={r} /></td>
@@ -61,16 +61,16 @@ export default function Reports({ list, reload, open, id, me }: { list: Report[]
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
       {view === 'board' && (
         <div className="board">
           {STATUS.filter(([k]) => done || k !== 'done').map(([k, name, c]) => {
             const mine = rows.filter((r) => r.status === k)
             return (
-              <section key={k} className={'lane ' + c}>
+              <section key={k} className="lane">
                 <h2><Tag c={c}>{name}</Tag><span className="muted">{mine.length}</span></h2>
-                {mine.map((r) => <button type="button" key={r.id} className="note-card" onClick={() => open(r.id)}><b>{titleOf(r)}</b><Urgency r={r} /><span className="muted">{placeOf(r)}</span><span className="muted">{ago(r.created)}</span></button>)}
+                {mine.map((r) => <button type="button" key={r.id} className={'note-card' + (hot(r) ? ' hot' : '')} onClick={() => open(r.id)}><b>{titleOf(r)}</b><Urgency r={r} /><span className="muted">{placeOf(r)}</span><span className="muted">{ago(r.created)}</span></button>)}
               </section>
             )
           })}
@@ -78,8 +78,8 @@ export default function Reports({ list, reload, open, id, me }: { list: Report[]
       )}
       {view === 'map' && !!rows.length && (
         <div className="mapview">
-          <Bih pins={rows.filter((r) => r.lat !== null)} onPin={open} />
-          <div className="maplist">{rows.map((r) => <button type="button" key={r.id} className="line" onClick={() => open(r.id)}><span className="grow"><span className="cut">{titleOf(r)}</span><span className="muted cut">{placeOf(r)}{r.lat === null ? ', bez tačne lokacije' : ''}</span></span><Urgency r={r} /></button>)}</div>
+          <div className="box mapcard"><Bih pins={rows.filter((r) => r.lat !== null)} onPin={open} /></div>
+          <div className="box maplist">{rows.map((r) => <button type="button" key={r.id} className={'line' + (hot(r) ? ' hot' : '')} onClick={() => open(r.id)}><span className="grow"><span className="cut">{titleOf(r)}</span><span className="muted cut">{placeOf(r)}{r.lat === null ? ', bez tačne lokacije' : ''}</span></span><Urgency r={r} /></button>)}</div>
         </div>
       )}
       {id !== undefined && <One key={id} id={id} members={members} me={me} onClose={close} reload={reload} />}
@@ -134,23 +134,13 @@ function One({ id, members, me, onClose, reload }: { id: number; members: Member
   async function remove() { if (confirm('Obrisati ovu prijavu zauvijek?')) { await call('DELETE', `/api/admin/reports/${id}`).catch(() => {}); reload(); onClose() } }
 
   return (
-    <Peek label={`Prijava ${id}`} onClose={onClose} tools={r && <button type="button" className="ghost" onClick={remove}><Icon n="trash" />Obriši</button>}>
+    <Peek label={`Prijava ${id}`} kind="inspector" onClose={onClose} tools={r && <button type="button" className="ghost" onClick={remove}><Icon n="trash" />Obriši</button>}>
       {gone && <Empty>Ova prijava više ne postoji.</Empty>}
       {r && (
         <>
           <h2 className="peek-title">{r.name || `Prijava ${r.id}`}</h2>
-          <dl className="props">
-            <dt>Status</dt><dd><Pick label="Status" value={r.status} options={STATUS.map(([v, n]) => [v, n])} colour={of(STATUS, r.status)[2]} onPick={(status) => put({ status })} /></dd>
-            <dt>Hitnost</dt><dd><Pick label="Hitnost" value={r.urgency} options={URGENCY.map(([v, n]) => [v, n])} colour={of(URGENCY, r.urgency)[2]} onPick={(urgency) => put({ urgency })} /></dd>
-            <dt>Zadužena osoba</dt><dd><Pick label="Zadužena osoba" value={String(r.assignee ?? '')} options={[['', 'Niko'], ...members.map((m) => [String(m.id), m.name] as [string, string])]} colour="gray" onPick={(v) => put({ assignee: v ? +v : null })} /></dd>
-            <dt>Stiglo</dt><dd>{when(r.created)} <span className="muted">({ago(r.created)})</span></dd>
-            <dt>Kontakt</dt><dd>{r.contact || <span className="muted">Nije ostavljen</span>}</dd>
-            <dt>Javljanje</dt><dd><Tag c={HOW[r.how][1]}>{HOW[r.how][0]}</Tag>{r.how === 'message' && 'Ne zvati'}</dd>
-            <dt>Adresa</dt><dd>{r.place || <span className="muted">Nije upisana</span>}</dd>
-          </dl>
 
-          <section className="callout" aria-label="Policija">
-            <span className="callout-emoji" aria-hidden="true">🚓</span>
+          <section className={'police' + (r.urgency === 'now' && (r.status === 'new' || r.status === 'progress') ? ' hot' : '')} aria-label="Policija">
             <div>
               {near ? (
                 <>
@@ -158,36 +148,50 @@ function One({ id, members, me, onClose, reload }: { id: number; members: Member
                   <p>Najbliži grad je {near.town}{near.km ? `, ${near.km} km od osobe` : ''}.{near.also ? ` Lokacija je blizu granice, moguće je nadležna i ${near.also.name}${near.also.phone ? ` (${near.also.phone})` : ''}.` : ''}</p>
                 </>
               ) : <h3>{r.lat !== null ? 'Lokacija je izvan BiH' : 'Ne zna se koja je policija najbliža'}</h3>}
-              <p className="muted">Broj 122 spaja s policijom tamo gdje ste vi, a ne tamo gdje je osoba.{near && <> Broj ispod je {near.unit.kind}, <a href={near.unit.source!} target="_blank" rel="noreferrer">sa zvanične stranice</a>. Ako se ne javljaju, tražite od 122 da vas spoje.</>}</p>
-              <div className="actions">
-                {near?.unit.phone && <a className="button red" href={`tel:${near.unit.phone.replace(/[^+0-9]/g, '')}`}><Icon n="phone" />{near.unit.phone}</a>}
-                <button type="button" onClick={copy}><Icon n="copy" />Kopiraj podatke</button>
-                <button type="button" onClick={() => called(near ? `${near.unit.name}, ${near.unit.phone}` : '122')}><Icon n="check" />Policija je pozvana</button>
-              </div>
+              <p className="muted">Broj 122 spaja s policijom tamo gdje ste vi, a ne tamo gdje je osoba.{near && <> Broj ovdje je {near.unit.kind}, <a href={near.unit.source!} target="_blank" rel="noreferrer">sa zvanične stranice</a>. Ako se ne javljaju, tražite od 122 da vas spoje.</>}</p>
+            </div>
+            <div className="do">
+              {near?.unit.phone && <a className="button red" href={`tel:${near.unit.phone.replace(/[^+0-9]/g, '')}`}><Icon n="phone" />{near.unit.phone}</a>}
+              <button type="button" onClick={copy}><Icon n="copy" />Kopiraj podatke</button>
+              <button type="button" onClick={() => called(near ? `${near.unit.name}, ${near.unit.phone}` : '122')}><Icon n="check" />Policija je pozvana</button>
               <p role="status" className="said">{said}</p>
             </div>
           </section>
 
-          {r.text && <section><h3>Šta je osoba napisala</h3><p className="quote">{r.text}</p></section>}
-          {!!r.photos && <section><h3>Slike</h3><div className="shots">{Array.from({ length: r.photos }, (_, n) => <a key={n} href={`/api/admin/reports/${r.id}/photos/${n}`} target="_blank" rel="noreferrer"><img src={`/api/admin/reports/${r.id}/photos/${n}`} alt={`Slika ${n + 1}`} /></a>)}</div></section>}
-          {r.lat !== null && (
-            <section>
-              <h3>Lokacija</h3>
-              <p><code>{r.lat.toFixed(5)}, {r.lon!.toFixed(5)}</code>{r.accuracy !== null && <span className="muted"> tačnost {Math.round(r.accuracy)} m</span>}</p>
-              <Bih pins={[r]} />
-              <a className="button" href={`https://www.google.com/maps?q=${r.lat},${r.lon}`} target="_blank" rel="noreferrer"><Icon n="link" />Otvori na Google karti</a>
-              <p className="muted">Google tada vidi ovu lokaciju. Karta iznad je ne šalje nikome.</p>
-            </section>
-          )}
-
-          <section>
-            <h3>Bilješke</h3>
-            <ul className="trail">{r.notes.map((n) => <li key={n.id} className={n.kind === 'note' ? 'said-by' : ''}><b>{n.user ?? 'Obrisan račun'}</b> <span className="muted">{when(n.at)}</span><br />{line(n)}</li>)}</ul>
-            <form className="comment" onSubmit={(e) => { e.preventDefault(); if (text.trim()) after(call('POST', `/api/admin/reports/${id}/notes`, { text })).then(() => setText('')) }}>
-              <label><span className="sr">Nova bilješka</span><textarea rows={2} placeholder="Dodaj bilješku za tim" value={text} onChange={(e) => setText(e.target.value)} /></label>
-              <button className="primary" disabled={!text.trim()}>Sačuvaj bilješku</button>
-            </form>
-          </section>
+          <div className="halves">
+            <div>
+              <dl className="props box">
+                <dt>Status</dt><dd><Pick label="Status" value={r.status} options={STATUS.map(([v, n]) => [v, n])} colour={of(STATUS, r.status)[2]} onPick={(status) => put({ status })} /></dd>
+                <dt>Hitnost</dt><dd><Pick label="Hitnost" value={r.urgency} options={URGENCY.map(([v, n]) => [v, n])} colour={of(URGENCY, r.urgency)[2]} onPick={(urgency) => put({ urgency })} /></dd>
+                <dt>Zadužena osoba</dt><dd><Pick label="Zadužena osoba" value={String(r.assignee ?? '')} options={[['', 'Niko'], ...members.map((m) => [String(m.id), m.name] as [string, string])]} colour="gray" onPick={(v) => put({ assignee: v ? +v : null })} /></dd>
+                <dt>Stiglo</dt><dd>{when(r.created)} <span className="muted">({ago(r.created)})</span></dd>
+                <dt>Kontakt</dt><dd>{r.contact || <span className="muted">Nije ostavljen</span>}</dd>
+                <dt>Javljanje</dt><dd><Tag c={HOW[r.how][1]}>{HOW[r.how][0]}</Tag>{r.how === 'message' && <b>Ne zvati</b>}</dd>
+                <dt>Adresa</dt><dd>{r.place || <span className="muted">Nije upisana</span>}</dd>
+              </dl>
+              {r.text && <section className="box"><h2>Šta je osoba napisala</h2><p className="quote">{r.text}</p></section>}
+              {!!r.photos && <section className="box"><h2>Slike</h2><div className="shots">{Array.from({ length: r.photos }, (_, n) => <a key={n} href={`/api/admin/reports/${r.id}/photos/${n}`} target="_blank" rel="noreferrer"><img src={`/api/admin/reports/${r.id}/photos/${n}`} alt={`Slika ${n + 1}`} /></a>)}</div></section>}
+            </div>
+            <div>
+              {r.lat !== null && (
+                <section className="box">
+                  <h2>Lokacija</h2>
+                  <p><code>{r.lat.toFixed(5)}, {r.lon!.toFixed(5)}</code>{r.accuracy !== null && <span className="muted"> tačnost {Math.round(r.accuracy)} m</span>}</p>
+                  <Bih pins={[r]} />
+                  <a className="button" href={`https://www.google.com/maps?q=${r.lat},${r.lon}`} target="_blank" rel="noreferrer"><Icon n="link" />Otvori na Google karti</a>
+                  <p className="muted">Google tada vidi ovu lokaciju. Karta iznad je ne šalje nikome.</p>
+                </section>
+              )}
+              <section className="box">
+                <h2>Bilješke</h2>
+                <ul className="trail">{r.notes.map((n) => <li key={n.id} className={n.kind === 'note' ? 'said-by' : ''}><b>{n.user ?? 'Obrisan račun'}</b> <span className="muted">{when(n.at)}</span><br />{line(n)}</li>)}</ul>
+                <form className="comment" onSubmit={(e) => { e.preventDefault(); if (text.trim()) after(call('POST', `/api/admin/reports/${id}/notes`, { text })).then(() => setText('')) }}>
+                  <label><span className="sr">Nova bilješka</span><textarea rows={2} placeholder="Dodaj bilješku za tim" value={text} onChange={(e) => setText(e.target.value)} /></label>
+                  <button className="primary" disabled={!text.trim()}>Sačuvaj bilješku</button>
+                </form>
+              </section>
+            </div>
+          </div>
         </>
       )}
     </Peek>

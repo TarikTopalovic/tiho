@@ -31,9 +31,9 @@ export default function Lines({ me, lines, reload }: { me: Me; lines: Line[]; re
   const set = (k: 'name' | 'note', lang: string, v: string) => setForm((f) => f && { ...f, [k]: { ...f[k], [lang]: v } })
 
   return (
-    <Page emoji="☎️" title="Brojevi" lead="Brojevi koje osoba vidi u pomoći. Svaki provjerite pozivom bar jednom u tri mjeseca." tools={<button type="button" className="primary" onClick={() => edit(blank(me.org))}><Icon n="plus" />Dodaj broj</button>}>
+    <Page title="Brojevi" lead="Brojevi koje osoba vidi u pomoći. Svaki provjerite pozivom bar jednom u tri mjeseca." tools={<button type="button" className="primary" onClick={() => edit(blank(me.org))}><Icon n="plus" />Dodaj broj</button>}>
       {lines.length ? (
-        <table className="db">
+        <div className="list"><table className="db">
           <thead><tr><th>Naziv</th><th>Broj</th><th>Vrsta</th><th>Država</th><th>Organizacija</th><th>Provjeren</th><th><span className="sr">Radnje</span></th></tr></thead>
           <tbody>
             {lines.map((l) => (
@@ -48,18 +48,18 @@ export default function Lines({ me, lines, reload }: { me: Me; lines: Line[]; re
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       ) : <Empty>Još nema brojeva. Pomoć zato prikazuje brojeve koji su ugrađeni u nju.</Empty>}
       {form && (
-        <Peek label="Broj" onClose={close}>
+        <Peek label="Broj" kind="window" onClose={close}>
           <h2 className="peek-title">{form.id ? 'Uredi broj' : 'Novi broj'}</h2>
           <form className="fields" onSubmit={save} aria-label="Broj telefona">
             <label>Naziv (bosanski)<input value={form.name.bs ?? ''} onChange={(e) => set('name', 'bs', e.target.value)} /></label>
-            <label>Broj<input inputMode="tel" value={form.num} onChange={(e) => setForm({ ...form, num: e.target.value })} required /></label>
-            <label>Vrsta<select value={form.cat} onChange={(e) => setForm({ ...form, cat: e.target.value })}>{Object.entries(CATS).map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></label>
-            <label>Država<select value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value })}>{Object.entries(COUNTRIES).map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></label>
-            <label>Provjeren dana<input type="date" value={form.checked_on} onChange={(e) => setForm({ ...form, checked_on: e.target.value })} /></label>
-            {me.role === 'admin' && <label>Organizacija<input value={form.org} onChange={(e) => setForm({ ...form, org: e.target.value })} /></label>}
+            <label className="half">Broj<input inputMode="tel" value={form.num} onChange={(e) => setForm({ ...form, num: e.target.value })} required /></label>
+            <label className="half">Vrsta<select value={form.cat} onChange={(e) => setForm({ ...form, cat: e.target.value })}>{Object.entries(CATS).map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></label>
+            <label className="half">Država<select value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value })}>{Object.entries(COUNTRIES).map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></label>
+            <label className="half">Provjeren dana<input type="date" value={form.checked_on} onChange={(e) => setForm({ ...form, checked_on: e.target.value })} /></label>
+            {me.role === 'admin' && <label className="half">Organizacija<input value={form.org} onChange={(e) => setForm({ ...form, org: e.target.value })} /></label>}
             <label>Napomena (bosanski)<input value={form.note.bs ?? ''} onChange={(e) => set('note', 'bs', e.target.value)} /></label>
             <label>Naziv (engleski)<input value={form.name.en ?? ''} onChange={(e) => set('name', 'en', e.target.value)} /></label>
             <label>Napomena (engleski)<input value={form.note.en ?? ''} onChange={(e) => set('note', 'en', e.target.value)} /></label>
