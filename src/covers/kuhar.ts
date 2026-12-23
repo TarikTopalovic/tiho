@@ -8,8 +8,8 @@ type Recipe = Item & { keys: string[] }
 
 // Photos of the dishes (public/img); a recipe without one keeps its line drawing.
 const PHOTO: Record<string, string> = Object.fromEntries([
-  'cokoladni-kolac-solja', 'grcka-salata', 'guacamole-tacos', 'juha-od-povrca', 'proteinski-sejk-banana', 'recovery-cokolada', 'shakshuka', 'tost-avokado-jaje', 'zeleni-smoothie',
-].map((s) => [s, 'kuhar-' + s]).concat([['carbonara', 'tj-carbonara'], ['pad-thai-kuca', 'svijet-pad-thai'], ['americke-palacinke', 'pal-usa'], ['tjestenina-paradajz', 'tj-arrabbiata'], ['palacinke-banana', 'pal-blueberry'], ['piletina-riza-povrce', 'svijet-butter-chicken'], ['tortilja-piletina', 'svijet-burrito'], ['humus', 'svijet-falafel'], ['omlet-spinat', 'recipe-spinat']]))
+  'cokoladni-kolac-solja', 'grcka-salata', 'salata-tuna-grah', 'kajgana-paradajz-sir', 'zobena-kasa-banana', 'piletina-riza-povrce', 'pecen-krompir-jogurt', 'tortilja-piletina', 'jogurt-med-orasi', 'kafa-protein-sejk', 'humus', 'risotto-gljive', 'omlet-spinat', 'guacamole-tacos', 'juha-od-povrca', 'proteinski-sejk-banana', 'recovery-cokolada', 'shakshuka', 'tost-avokado-jaje', 'zeleni-smoothie',
+].map((s) => [s, 'kuhar-' + s]).concat([['carbonara', 'tj-carbonara'], ['pad-thai-kuca', 'svijet-pad-thai'], ['americke-palacinke', 'pal-usa'], ['tjestenina-paradajz', 'tj-arrabbiata'], ['palacinke-banana', 'pal-blueberry']]))
 const r = (x: Omit<Recipe, 'sections' | 'facts'> & { time: string; level: string; serves: string; ing: string[]; steps: string[] }): Recipe => ({
   ...x, img: PHOTO[x.slug], meta: `${x.time} · ${x.level}`,
   facts: [['Vrijeme', x.time], ['Težina', x.level], ['Porcije', x.serves]],

@@ -9,7 +9,7 @@ const p = (cat: string, slug: string, name: string, price: number, desc: string,
   facts: [['Materijal', made], ['Kroj', fit], ['Dostava', '2–4 radna dana']],
 })
 
-const HAVE = new Set(["baletanke", "blejzer", "bluza", "farmerke", "haljina", "kapa", "kardigan", "kombinezon", "kosulja", "koza-jakna", "kravata", "loaferi", "majica", "odijelo", "pufer", "salonke", "tote", "vecernja", "visoke-cizme"])
+const HAVE = new Set(["baletanke", "blejzer", "bluza", "farmerke", "haljina", "kapa", "kardigan", "kombinezon", "kosulja", "koza-jakna", "kravata", "loaferi", "majica", "odijelo", "ogrlica", "patike", "polo", "pufer", "salonke", "tote", "vecernja", "visoke-cizme"])
 const all: Item[] = [
   p('Odjeća', 'haljina', 'Mala crna haljina', 209, 'Krep, ravni kroj do koljena.', 'krep od viskoze', 'ravni, do koljena', wear, 'Novo'),
   p('Odjeća', 'vecernja', 'Večernja haljina', 399, 'Duga, satenska, s otvorenim leđima.', 'saten', 'dugi, struk naglašen', wear),
@@ -26,13 +26,13 @@ const all: Item[] = [
   p('Odjeća', 'odijelo', 'Muško odijelo', 629, 'Tamnoplava vuna, sako i pantalone.', 'vuna Super 110', 'moderni', wear),
   p('Odjeća', 'majica', 'Osnovna majica', 49, 'Debeli pamuk, ne izgubi oblik.', '100% organski pamuk', 'ravni', wear),
   p('Odjeća', 'hoodie', 'Hoodie', 119, 'Mekani unutra, kapuljača i džep.', 'pamuk i poliester', 'opušteni', wear),
-  p('Odjeća', 'polo', 'Polo majica', 89, 'Piqué pamuk, tri dugmeta.', 'piqué pamuk', 'ravni', wear),
+  p('Odjeća', 'polo', 'Majica s dugmićima', 89, 'Mekani pamuk, dugi rukavi, krem boja.', '100% pamuk', 'ravni', wear),
   p('Obuća', 'salonke', 'Salonke na štiklu', 219, 'Lakirana koža, peta 9 cm.', 'lakirana koža', 'peta 9 cm', shoe, 'Novo'),
   p('Obuća', 'baletanke', 'Baletanke', 119, 'Mekana koža, gumeni đon.', 'koža', 'ravne', shoe),
   p('Obuća', 'sandale', 'Kožne sandale', 109, 'Tanki kaiševi, kožni đon.', 'koža', 'ravne', shoe),
   p('Obuća', 'loaferi', 'Loaferi', 189, 'Brušena koža, kožni đon.', 'koža', 'klasični', shoe),
   p('Obuća', 'visoke-cizme', 'Visoke čizme', 319, 'Do koljena, peta 5 cm.', 'koža', 'peta 5 cm', shoe),
-  p('Obuća', 'patike', 'Kožne patike', 179, 'Bijela koža, debeli đon.', 'koža i guma', 'ravne', shoe),
+  p('Obuća', 'patike', 'Platnene patike', 119, 'Crno platno, gumeni đon, bez vezica.', 'pamučno platno i guma', 'ravne', shoe),
   p('Torbe', 'tote', 'Tote torba', 239, 'Velika, za laptop i sve ostalo.', 'teleća koža', '40 × 32 cm', one),
   p('Torbe', 'clutch', 'Clutch torbica', 139, 'Za večer, s lančićem.', 'satenska koža', '24 × 13 cm', one),
   p('Dodaci', 'minduse', 'Minđuše', 79, 'Pozlaćeno srebro.', 'srebro, 18 k pozlata', 'viseće', one),

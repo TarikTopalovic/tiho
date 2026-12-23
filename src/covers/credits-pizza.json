@@ -218,5 +218,20 @@
     "author": "David Monniaux",
     "license": "CC BY-SA 3.0",
     "url": "https://commons.wikimedia.org/wiki/File:Crepes_dsc07085.jpg"
+  },
+  "desert-jabukovaca": {
+    "author": "che",
+    "license": "CC BY-SA 2.5",
+    "url": "https://commons.wikimedia.org/wiki/File:Strudel.jpg"
+  },
+  "tj-mare": {
+    "author": "Popo le Chien",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Spaghetti_vongole_2.jpg"
+  },
+  "tj-tartufo": {
+    "author": "Paolo Piscolla",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Nests_of_tagliatelle_bolognesi.jpg"
   }
 }
