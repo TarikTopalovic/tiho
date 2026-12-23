@@ -1,3 +1,4 @@
+import { lanaItems } from './boutique-lana'
 /// <reference types="vite/client" />
 import type { Cover } from '.'
 import type { Block } from './types'
@@ -17,7 +18,7 @@ const care = 'Dostava 2–4 radna dana. Povrat u roku od 14 dana.'
 const item = (i: Item): Item => ({ ...i, sections: [...(i.sections ?? []), { title: 'Dostava i povrat', items: [care] }] })
 
 const items: Item[] = [
-  item({ slug: 'cizme', img: 'boots', name: 'Čizme na vezanje', cat: 'Obuća', price: 129, old: 169, badge: '−24%', desc: 'Crna koža, stabilna peta 5 cm.', options: shoe,
+  item({ slug: 'cizme', img: 'boots', name: 'Čizme na vezanje', cat: 'Obuća', price: 179, old: 239, badge: '−24%', desc: 'Crna koža, stabilna peta 5 cm.', options: shoe,
     intro: 'Čizme od mekane goveđe kože s pertlama i kopčama. Unutrašnjost je postavljena, a đon ne kliže. Ovo je model koji treću jesen zaredom prvi nestane sa police u broju 38, pa ako vam je to broj, nemojte čekati novembar.',
     facts: [['Materijal', 'goveđa koža'], ['Boja', 'crna'], ['Peta', '5 cm'], ['Visina sare', '16 cm'], ['Postava', 'tekstil i koža'], ['Šifra', 'LN-2041']],
     blocks: [
@@ -30,7 +31,7 @@ const items: Item[] = [
       quotes('Šta kupci kažu', [['Amila H.', 'Nosim ih od prošlog oktobra. Koža se lijepo smekšala, a peta mi nije nijednom zapela.', 'Sarajevo, novembar 2026.'], ['Sanja P.', 'Uzela sam broj veće zbog debelih čarapa i nisam se pokajala.', 'januar 2026.'], ['Lejla M.', 'Patent sa strane spašava jutra.', 'Zenica, februar 2026.']]),
     ],
     tip: 'Dvije noći za redom ne nosite isti par ako su čizme vlažne. Koži treba dan da se prosuši.' }),
-  item({ slug: 'gleznjace', img: 'boutique-gleznjace', name: 'Gležnjače s petom', cat: 'Obuća', price: 109, desc: 'Vezice i debela peta od 8 cm.', options: shoe,
+  item({ slug: 'gleznjace', img: 'boutique-gleznjace', name: 'Gležnjače s petom', cat: 'Obuća', price: 149, desc: 'Vezice i debela peta od 8 cm.', options: shoe,
     intro: 'Za one koje žele visinu, a ne žele štikle. Peta je osam centimetara, ali platforma naprijed oduzme dva i po, pa stopalo ne stoji strmo. Izrađene su od eko kože s mat površinom.',
     facts: [['Materijal', 'sintetička koža'], ['Peta', '8 cm, platforma 2,5 cm'], ['Zatvaranje', 'vezice'], ['Šifra', 'LN-2052']],
     blocks: [
@@ -42,7 +43,7 @@ const items: Item[] = [
       quotes('Iz utisaka', [['Džana R.', 'Visoke, a noge me ne bole. Nisam vjerovala na riječ.', 'mart 2026.'], ['Ilda S.', 'Platforma se ne primijeti dok ne staneš pored sestre.', 'oktobar 2026.'], ['Maja K.', 'Vezice su mi se prve sedmice odvezivale, pa sam ih vezala dvostruko.', 'novembar 2026.']]),
       steps('Kako izabrati pravi broj', [['Uveče', 'Probajte ih popodne ili uveče, stopalo je tada malo veće.'], ['S čarapom', 'Ponesite čarape koje ćete nositi uz njih.'], ['Peta', 'Stopalo gurnite naprijed: iza pete treba stati jedan prst, ne dva.'], ['Šetnja', 'Prošetajte po radnji bar pet minuta, i po pločicama i po tepihu.']]),
     ] }),
-  item({ slug: 'mokasine', img: 'boutique-mokasine', name: 'Mokasine Jesen', cat: 'Obuća', price: 119, desc: 'Glatka koža, niska peta, boja konjaka.', options: shoe,
+  item({ slug: 'mokasine', img: 'boutique-mokasine', name: 'Mokasine Jesen', cat: 'Obuća', price: 169, desc: 'Glatka koža, niska peta, boja konjaka.', options: shoe,
     intro: 'Cipela koja ide uz traperice i uz odijelo. Koža je u boji konjaka, glatka, s poprečnom trakom preko risa. Peta od dva i po centimetra, sašivena od kožnih slojeva.',
     facts: [['Materijal gornjišta', 'goveđa koža'], ['Postava', 'koža'], ['Đon', 'koža s gumenim umetkom'], ['Peta', '2,5 cm'], ['Šifra', 'LN-2088']],
     blocks: [
@@ -55,7 +56,7 @@ const items: Item[] = [
       faq('Sitnice', [['Ima li crna varijanta?', 'Stiže u martu, najčešće u brojevima 37–40.'], ['Mogu li na gumenu pločicu?', 'Možete je dodati kod obućara ako hodate puno po mokrom.'], ['Treba li kalup?', 'Drveni kalup upija vlagu i čuva oblik, isplati se za ovakve cipele.']]),
       text('Naša preporuka', 'Ako imate samo jedan par cipela za posao i hoćete da traje, ovaj je naš prvi izbor uz uslov da ga mijenjate s drugim parom barem svaki drugi dan. Koža koja se svaki dan nosi nema kad da izbaci vlagu i brže puca na pregibu. Kalup od cedrovine košta manje od popravka i najbolji je poklon koji možete dati sebi uz nove cipele.'),
     ] }),
-  item({ slug: 'patike-bijele', img: 'sneakers', name: 'Patike Bijele', cat: 'Obuća', price: 99, desc: 'Platno, gumeni đon.', options: shoe,
+  item({ slug: 'patike-bijele', img: 'sneakers', name: 'Patike Bijele', cat: 'Obuća', price: 139, desc: 'Platno, gumeni đon.', options: shoe,
     intro: 'Klasične platnene patike koje idu uz sve. Mogu se prati na 30 °C. Đon je od vulkanizirane gume, što znači da je zalijepljen za platno toplinom i teško se odvaja.',
     facts: [['Materijal', 'pamučno platno'], ['Đon', 'guma'], ['Uložak', 'vadi se'], ['Šifra', 'LN-2210']],
     blocks: [
@@ -67,7 +68,7 @@ const items: Item[] = [
       quotes('Recenzije', [['Ena S.', 'Prala sam ih šest puta i đon se drži.', 'august 2026.'], ['Naida F.', 'Idu uz haljine i uz trenerku, zato su mi najnošenije.', 'juni 2026.'], ['Mia Đ.', 'Pertle su kratke za moj način vezanja, zamijenila sam ih dužim.', 'juli 2026.']]),
       text('Kome ne bismo preporučili', 'Ako cijeli dan hodate po betonu, tanki đon će se osjetiti u petama. Tada uzmite par s debljim uloškom ili umetnite gelski. I ko ih nosi bez čarapa, neka ih pere češće i mijenja uloške jednom godišnje, miris je najčešći razlog zbog kojeg patike završe u kanti prije vremena.'),
     ] }),
-  item({ slug: 'torba-smeda', img: 'handbag', name: 'Kožna torba Smeđa', cat: 'Torbe', price: 189, desc: 'Ručni rad, prirodna koža.',
+  item({ slug: 'torba-smeda', img: 'handbag', name: 'Kožna torba Smeđa', cat: 'Torbe', price: 259, desc: 'Ručni rad, prirodna koža.',
     intro: 'Torba za svaki dan, šivena ručno od prirodno štavljene kože. S godinama dobija lijepu patinu. Pravi je majstor koji u radionici radi sam i mjesečno nam donese šest do osam komada, pa nas ponekad i mjesec dana nema.',
     facts: [['Materijal', 'prirodna koža'], ['Dimenzije', '30 × 24 × 10 cm'], ['Ručka', 'kratka i dugi remen'], ['Unutra', 'džep na patent i dva otvorena'], ['Šifra', 'LN-3107']],
     blocks: [
@@ -80,7 +81,7 @@ const items: Item[] = [
       gallery('Izbliza', [['boutique-torbica', 'Sličan šav majstor radi i na manjem modelu preko ramena.'], ['boutique-kais', 'Od istih ostataka kože nastaju kaiševi.']]),
     ],
     tip: 'Ne punite džepove ključevima bez privjeska: metal grebe unutrašnju kožu.' }),
-  item({ slug: 'torbica-rame', img: 'boutique-torbica', name: 'Torbica preko ramena', cat: 'Torbe', price: 139, desc: 'Konjak koža, ukrasni simbol na poklopcu.',
+  item({ slug: 'torbica-rame', img: 'boutique-torbica', name: 'Torbica preko ramena', cat: 'Torbe', price: 189, desc: 'Konjak koža, ukrasni simbol na poklopcu.',
     intro: 'Mala, četvrtasta, s preklopom i utisnutim spiralnim ornamentom. Nosi se preko ramena ili dijagonalno. Telefon, novčanik, ključevi, maramice i to je to.',
     facts: [['Materijal', 'prirodna koža'], ['Dimenzije', '20 × 16 × 7 cm'], ['Remen', 'do 120 cm, podesiv'], ['Kopča', 'kaišić i gumb'], ['Šifra', 'LN-3120']],
     blocks: [
@@ -93,7 +94,7 @@ const items: Item[] = [
       faq('Kratko', [['Može li utisnuti inicijale?', 'Majstor radi do dva slova, rok je deset dana, doplata 10 KM. Takav komad ne primamo nazad.'], ['Ima li patent unutra?', 'Jedan mali džep s patentom na stražnjoj strani.'], ['Boji li odjeću?', 'Prvih dana tamni remen može ostaviti trag na bijeloj košulji, prebrišite ga suhom krpom.']]),
       text('Kako je nosim', 'Amra je nosi dijagonalno preko kaputa, s remenom skraćenim da torbica sjedi iznad boka. Nada je nosi na ramenu, jer joj tako ne smeta dok vadi ključeve. Probajte oboje pred ogledalom. Kod nas je ogledalo do poda i niko vas ne požuruje.'),
     ] }),
-  item({ slug: 'kaput-prugica', img: 'coat', name: 'Kaput Prugica', cat: 'Odjeća', price: 249, badge: 'Novo', desc: 'Vuna, crveno-bijele pruge.', options: wear,
+  item({ slug: 'kaput-prugica', img: 'coat', name: 'Kaput Prugica', cat: 'Odjeća', price: 349, badge: 'Novo', desc: 'Vuna, crveno-bijele pruge.', options: wear,
     intro: 'Retro kaput od vunene mješavine s okruglom kopčom. Kroj je ravan i ide preko džempera. Jedan od rijetkih komada kod nas koji nije crn, siv ni smeđ, i upravo zato ga ljudi vrate dvaput pogledati.',
     facts: [['Materijal', '70% vuna, 30% poliamid'], ['Dužina', '92 cm u veličini M'], ['Održavanje', 'hemijsko čišćenje'], ['Šifra', 'LN-1188']],
     blocks: [
@@ -106,7 +107,7 @@ const items: Item[] = [
       faq('O kaputu', [['Može li se prati kod kuće?', 'Ne. Vuna se skupi i pruge se raspliću.'], ['Ima li postavu?', 'Ima, glatku viskoznu, pa lako klizi preko džempera.'], ['Koliko je težak?', 'Oko 1,1 kg u veličini M.'], ['Hoće li kopča izdržati?', 'Kopča je ušivena kroz dva sloja, a imamo i rezervne.']]),
       gallery('Uz njega', [['boutique-rukavice', 'Kožne rukavice u boji kestena slažu se s crvenom.'], ['scarf', 'Šal nosite jednobojni, pruga je dovoljno sama po sebi.']]),
     ] }),
-  item({ slug: 'dzemper', img: 'boutique-pletivo', name: 'Džemper s pletenicama', cat: 'Odjeća', price: 89, desc: 'Vuneno pletivo, boja trešnje.', options: wear,
+  item({ slug: 'dzemper', img: 'boutique-pletivo', name: 'Džemper s pletenicama', cat: 'Odjeća', price: 119, desc: 'Vuneno pletivo, boja trešnje.', options: wear,
     intro: 'Debeli džemper s uzdužnim pletenicama, u boji zrele trešnje. Pleten je od mješavine s polovinom vune, pa grije, a ne svrbi toliko koliko stari bakini.',
     facts: [['Sastav', '50% vuna, 50% akril'], ['Uzorak', 'pletenice'], ['Kroj', 'malo širi'], ['Šifra', 'LN-1204']],
     blocks: [
@@ -119,7 +120,7 @@ const items: Item[] = [
       faq('Prije kupovine', [['Svrbi li?', 'Vrlo malo. Ako ste osjetljivi, nosite ispod pamučnu majicu s dugim rukavom.'], ['Ima li druga boja?', 'Bež i tamnozelena, u manjim količinama.'], ['Kako ga slagati?', 'Presavijen na polici, nikad na vješalici.']]),
       text('Uz šta ide', 'Uz tamne traperice i gležnjače, ili uz dugu suknju i čizme. Pod kaput s prugama ga ne stavljajte, previše je crvene na jednom mjestu. Bolje uz sivi ili crni kaput, pa neka on bude jedina boja. Ako je kancelarija topla, ispod neka bude lagana majica i džemper skinite kad vam dojadi.'),
     ] }),
-  item({ slug: 'sesir', img: 'hat', name: 'Šešir od filca', cat: 'Dodaci', price: 79, desc: 'Siva vuna, tamna traka.',
+  item({ slug: 'sesir', img: 'hat', name: 'Šešir od filca', cat: 'Dodaci', price: 109, desc: 'Siva vuna, tamna traka.',
     intro: 'Šešir od vunenog filca s tamnom trakom. Drži oblik i nakon kiše. Obod je širok šest centimetara, dovoljno da sjeni oči, a da ne smeta kad uđete u tramvaj.',
     facts: [['Materijal', '100% vuna'], ['Obim', '57 cm'], ['Obod', '6 cm'], ['Šifra', 'LN-5003']],
     blocks: [
@@ -132,7 +133,7 @@ const items: Item[] = [
       facts('U radnji ga imamo uz', [['Šalove', 'jednobojne i štampane'], ['Rukavice', 'kožne, kestenjaste'], ['Kaput', 'Prugica ili tamni mantil'], ['Kutiju', 'okrugla, kartonska, 4 KM']]),
       text('Jedno upozorenje', 'Traka oko šešira nije zalijepljena cijelim obimom nego pričvršćena na četiri tačke. Ne vucite za nju kad ga skidate, hvatajte za obod s obje strane. Tako ni krunica neće dobiti udubljenja od prstiju.'),
     ] }),
-  item({ slug: 'svileni-sal', img: 'scarf', name: 'Svileni šal', cat: 'Dodaci', price: 45, old: 59, badge: '−24%', desc: 'Ručno štampan uzorak.',
+  item({ slug: 'svileni-sal', img: 'scarf', name: 'Svileni šal', cat: 'Dodaci', price: 59, old: 79, badge: '−24%', desc: 'Ručno štampan uzorak.',
     intro: 'Lagani šal od svile s ručno štampanim uzorkom. Može kao marama ili oko ručke torbe. Ručna štampa znači da se boje na rubovima malo preklapaju i da dva ista ne postoje.',
     facts: [['Materijal', '100% svila'], ['Dimenzije', '180 × 45 cm'], ['Rub', 'ručno porubljen'], ['Šifra', 'LN-5120']],
     blocks: [
@@ -157,7 +158,7 @@ const items: Item[] = [
       quotes('Primljeni i darovani', [['Zlata M.', 'Snahi sam dala tri bona i dobila zagrljaj, ne znam šta da kupim mladima.', 'decembar 2025.'], ['Nihad P.', 'Zgodno je kad kupuješ za nekoga čiji broj ne znaš.', 'mart 2026.']]),
       text('Sitnica o koverti', 'Koverte pravimo od recikliranog papira, a traku uzimamo od ostataka tekstila iz radionice. Imena pišemo tintom, pa nam dajte minut i neka tinta ne razmaže. Ako ste u gužvi, ponesite praznu i napišite sami kod kuće.'),
     ] }),
-  item({ slug: 'sat-noc', img: 'watch', name: 'Sat Noć', cat: 'Dodaci', price: 159, desc: 'Tamnoplavi brojčanik, kožni remen.',
+  item({ slug: 'sat-noc', img: 'watch', name: 'Sat Noć', cat: 'Dodaci', price: 219, desc: 'Tamnoplavi brojčanik, kožni remen.',
     intro: 'Sat s tamnoplavim brojčanikom i kožnim remenom. Kućište je od nehrđajućeg čelika. Kazaljke se vide i u sumrak, a brojčanik je dovoljno miran da ide uz košulju i uz džemper.',
     facts: [['Kućište', '38 mm, čelik'], ['Remen', 'koža, 18 mm'], ['Mehanizam', 'kvarcni'], ['Vodootpornost', '3 ATM'], ['Garancija', '2 godine'], ['Šifra', 'LN-6031']],
     blocks: [
@@ -169,7 +170,7 @@ const items: Item[] = [
       steps('Kad stigne novi', [['Izvadite zaštitnu foliju', 'Sa stakla i poleđine.'], ['Izvucite krunicu', 'Okrenite do tačnog vremena.'], ['Vratite je', 'Do kraja, inače ulazi vlaga.'], ['Remen', 'Zakopčajte tako da prst stane ispod.']]),
       quotes('Nosioci sata', [['Alen Ž.', 'Jednostavan, ne vrišti. To sam tražio.', 'septembar 2026.'], ['Merjema Č.', 'Poklonila mužu, sad ga ja nosim vikendom.', 'januar 2026.'], ['Sead J.', 'Remen se smekšao poslije dvije sedmice.', 'juni 2026.']]),
     ] }),
-  item({ slug: 'naocale-retro', img: 'sunglasses', name: 'Naočale Retro', cat: 'Dodaci', price: 59, badge: 'Novo', desc: 'Crveni okvir, UV400.',
+  item({ slug: 'naocale-retro', img: 'sunglasses', name: 'Naočale Retro', cat: 'Dodaci', price: 79, badge: 'Novo', desc: 'Crveni okvir, UV400.',
     intro: 'Naočale s crvenim okvirom i staklima s filterom UV400. Dolaze u tvrdoj kutiji s krpicom. Kroj je mačkast, blago podignut na vanjskim uglovima, kao sa starih fotografija naših majki.',
     facts: [['Filter', 'UV400'], ['Okvir', 'acetat'], ['Širina', '142 mm'], ['Most', '18 mm'], ['Šifra', 'LN-6110']],
     blocks: [
@@ -182,7 +183,7 @@ const items: Item[] = [
       steps('Da duže traju', [['Uvijek u kutiju', 'Ne na vrh glave, drškice se rašire.'], ['Ne u autu', 'Na instrument tabli ljeti okvir može omekšati i izvitoperiti se.'], ['Vijci', 'Jednom godišnje ih pritegnemo u radnji, besplatno.'], ['So i pijesak', 'Isperite ih slatkom vodom prije brisanja.']]),
       text('Jedan savjet uz kupovinu', 'Probajte ih pred radnjom, na dnevnom svjetlu. Unutra pod neonkama svaki okvir izgleda drugačije, a crvena posebno: pod toplim sijalicama povuče na smeđe, na suncu na višnju. Ako vam je lice usko, pogledajte se i s boka, drška ne smije strčati od sljepoočnica.'),
     ] }),
-  item({ slug: 'kais', img: 'boutique-kais', name: 'Kožni kaiš', cat: 'Dodaci', price: 39, desc: 'Crna koža, dvije vrste kopče.',
+  item({ slug: 'kais', img: 'boutique-kais', name: 'Kožni kaiš', cat: 'Dodaci', price: 49, desc: 'Crna koža, dvije vrste kopče.',
     intro: 'Kaiš od punog sloja goveđe kože, debeo tri i po milimetra. Dolazi s kopčom boje starog mesinga ili srebrnom. Ne ljušti se jer nije lijepljen od slojeva.',
     facts: [['Materijal', 'goveđa koža, puni sloj'], ['Širina', '3,5 cm'], ['Dužine', '85–115 cm'], ['Šifra', 'LN-5210']],
     blocks: [
@@ -194,7 +195,7 @@ const items: Item[] = [
       faq('Sitna pitanja', [['Mogu li skratiti kaiš?', 'Kopča se skida vijcima, skratimo ga za pet minuta.'], ['Postoji li ženski, uži?', 'Uski od 2 cm stiže u proljeće.'], ['Kako ga čuvati?', 'Okačen o kopču ili smotan labavo, ne presavijen.']]),
       steps('Njega jednom godišnje', [['Čišćenje', 'Vlažna krpa, bez sapuna.'], ['Mast', 'Malo balzama za kožu, ni kap više.'], ['Poliranje', 'Suha vunena krpa.'], ['Rubovi', 'Ako se istroše, premažemo ih bojom u radnji.']]),
     ] }),
-  item({ slug: 'rukavice', img: 'boutique-rukavice', name: 'Kožne rukavice', cat: 'Dodaci', price: 49, desc: 'Meka koža, postava od vune.', options: { label: 'Veličina', values: ['6,5', '7', '7,5', '8', '8,5'].map((name) => ({ name })) },
+  item({ slug: 'rukavice', img: 'boutique-rukavice', name: 'Kožne rukavice', cat: 'Dodaci', price: 69, desc: 'Meka koža, postava od vune.', options: { label: 'Veličina', values: ['6,5', '7', '7,5', '8', '8,5'].map((name) => ({ name })) },
     intro: 'Mekane kožne rukavice s tankom vunenom postavom, u kestenjastoj i crnoj. Šivene su tako da prsti ne budu debeli i da se ključ nađe bez skidanja.',
     facts: [['Materijal', 'kozja koža'], ['Postava', 'vuna'], ['Boje', 'kestenjasta, crna'], ['Šifra', 'LN-5305']],
     blocks: [
@@ -333,12 +334,12 @@ const pages: NonNullable<Cover['pages']> = [
 ]
 
 export const boutique: Cover = {
-  id: 'boutique', path: 'proizvod', title: 'LANA – obuća, torbe i dodaci', icon: '👜', brand: 'LANA', tagline: 'Obuća · Torbe · Dodaci',
+  id: 'boutique', path: 'proizvod', title: 'LANA – odjeća, obuća i torbe', icon: '👜', brand: 'LANA', tagline: 'Odjeća · Obuća · Torbe · Dodaci',
   strip: 'Jesensko sniženje: do −30% na odabrane modele',
-  cats: ['Obuća', 'Torbe', 'Odjeća', 'Dodaci'], unit: ['proizvod', 'proizvoda', 'proizvoda'],
-  kicker: 'Jesen / Zima 2026', hero: 'Nova kolekcija je stigla', heroSlug: 'cizme', cta: 'Pogledaj kolekciju',
+  cats: ['Odjeća', 'Obuća', 'Torbe', 'Dodaci'], unit: ['proizvod', 'proizvoda', 'proizvoda'],
+  kicker: 'Jesen / Zima 2026', hero: 'Nova kolekcija', heroSlug: 'cizme', cta: 'Pogledaj kolekciju',
   heroText: 'Kožne čizme, tople torbe i šalovi u bojama jeseni. Besplatna dostava iznad 100 KM.',
-  section: 'Izdvojeno', search: 'Traži proizvod…', items, home, pages,
+  section: 'Izdvojeno', search: 'Traži proizvod…', items: [...lanaItems, ...items], home, pages,
   catText: {
     'Obuća': 'Četiri modela koja smo ove sezone zadržali: čizme na vezanje, gležnjače, mokasine i platnene patike. Brojevi od 36 do 41. Sve smo ih nosili prije nego što su stigle na policu, i za svaku znamo gdje može žuljati. Ako se dvoumite između dva broja, pogledajte dužinu uloška u opisu ili dođite da probate s čarapama koje nosite.',
     Torbe: 'Kožne torbe dolaze iz male radionice i nikad ih nema mnogo. Veća je za svaki dan i za bilježnicu A5, manja se nosi preko ramena. Koža je prirodna, mijenja boju s godinama i voli balzam dvaput godišnje. Šavove u prve dvije godine prešivamo bez naplate.',

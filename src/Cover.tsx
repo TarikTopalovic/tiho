@@ -59,6 +59,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
   const [tab, setTab] = useState(c.cats[0]) // the pizzeria's menu: the category picked on its front page
   const slides = useRef<HTMLDivElement>(null)
   const [stab, setStab] = useState('BiH') // the sports portal's tab
+  const [ltab, setLtab] = useState('Odjeća') // LANA's department
   const helper = c.id === 'kuhar' // the meal-idea helper: its search answers on the page itself
   const [idea, setIdea] = useState<{ list: Item[]; at: number; found: boolean; have: string[]; asked: string } | null>(null)
   const show = (r: ReturnType<typeof ideas>, asked: string) => { setIdea({ ...r, at: 0, asked }); requestAnimationFrame(() => document.getElementById('ap-idea')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })) }
@@ -223,6 +224,43 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
         </section>
         <section className="cv-section ap-section"><h2>{c.section}</h2>{grid(c.items)}</section>
         <section className="ap-about"><h2>{c.about.title}</h2><p>{c.about.text[1]}</p><a className="ap-more" href={link({ p: 'about' })}>Pročitaj više ›</a></section>
+      </>
+    )
+  }
+  else if (c.id === 'boutique') {
+    // LANA, in the manner of a fashion house: one big photo with a few words, the departments as tall pictures, the
+    // picked department's pieces under them, and one quiet story at the end. Black, white and a lot of air.
+    const pic = (slug: string) => `/img/${find(slug)!.img}.jpg`
+    const dep = c.items.filter((i) => i.cat === ltab)
+    const heroSlug = find('kombinezon') ? 'kombinezon' : c.heroSlug
+    body = (
+      <>
+        <section className="ln-hero">
+          <img src={pic(heroSlug)} alt="" />
+          <div className="ln-hero-text">
+            <span>{c.kicker}</span>
+            <h2>{c.hero}</h2>
+            <a className="ln-btn" href={link({ p: 'cat', v: 'Odjeća' })}>{c.cta}</a>
+          </div>
+        </section>
+        <section className="cv-section ln-deps">
+          <h1 className="ln-h">Kupuj po kategoriji</h1>
+          <div className="ln-tabs" role="tablist" aria-label="Kategorije">
+            {c.cats.map((n) => {
+              const first = c.items.find((i) => i.cat === n && i.img)
+              return (
+                <button type="button" role="tab" key={n} aria-selected={ltab === n} className={ltab === n ? 'on' : ''} onClick={() => setLtab(n)}>
+                  {first && <img src={`/img/${first.img}.jpg`} alt="" />}<b>{n}</b>
+                </button>
+              )
+            })}
+          </div>
+          <div role="tabpanel" aria-label={ltab}>{grid(dep)}</div>
+        </section>
+        <section className="ln-story">
+          <img src={pic(find('kardigan') ? 'kardigan' : 'dzemper')} alt="" />
+          <div><span>Priča sezone</span><h2>Komadi koji traju</h2><p>{c.about.text[0]}</p><a className="ln-btn dark" href={link({ p: 'about' })}>O nama</a></div>
+        </section>
       </>
     )
   }

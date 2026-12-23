@@ -17,3 +17,43 @@
 .c-boutique .cv-quotes p { font-size: 18px; font-weight: 300; }
 .c-boutique .cv-quotes small { font-size: 14px; letter-spacing: .1em; text-transform: uppercase; }
 .c-boutique .cv-b-steps { padding-block: var(--s5); border-block: 1px solid var(--ink); }
+
+/* ---------- LANA as a fashion house: black on white, a thin serif in capitals, big photos, lots of air ---------- */
+.cover.c-boutique { --ink: #111; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fff; --soft: #f6f5f3; --accent: #111; --lux: 'Didot', 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, serif; background: #fff; }
+.cover.c-boutique .cv-strip { background: #111; color: #fff; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; }
+.cover.c-boutique .cv-brand { font: 400 34px/1 var(--lux); letter-spacing: .32em; text-transform: uppercase; }
+.cover.c-boutique .cv-nav a { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.cover.c-boutique .cv-cta { border-radius: 0; background: #111; color: #fff; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; }
+.ln-hero { position: relative; display: grid; min-height: min(86vh, 760px); margin-block-start: calc(-1 * var(--s5)); box-shadow: 0 0 0 100vmax #111; clip-path: inset(0 -100vmax); background: #111; overflow: hidden; }
+.ln-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .82; }
+.ln-hero-text { position: relative; align-self: end; display: grid; gap: var(--s3); justify-items: center; padding: var(--s7) var(--s4); color: #fff; text-align: center; background: linear-gradient(transparent, rgb(0 0 0 / .55)); }
+.ln-hero-text span { font-size: 13px; letter-spacing: .3em; text-transform: uppercase; }
+.ln-hero h2 { font: 400 clamp(40px, 7vw, 96px)/1 var(--lux); letter-spacing: .06em; text-transform: uppercase; }
+.cover .ln-btn { display: inline-block; padding: 14px 34px; border: 1px solid #fff; color: #fff; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; transition: background .25s ease, color .25s ease; }
+.cover .ln-btn:hover { background: #fff; color: #111; }
+.cover .ln-btn.dark { border-color: #111; color: #111; }
+.cover .ln-btn.dark:hover { background: #111; color: #fff; }
+.ln-deps { gap: var(--s5); padding-block-start: var(--s6); }
+.cover .ln-h { font: 400 clamp(24px, 3vw, 34px)/1.2 var(--lux); letter-spacing: .14em; text-transform: uppercase; text-align: center; }
+.ln-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+@media (min-width: 760px) { .ln-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ln-tabs button { display: grid; gap: var(--s2); padding: 0; border: 0; background: none; color: #111; cursor: pointer; text-align: center; }
+.ln-tabs img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; filter: grayscale(.15); transition: transform .6s cubic-bezier(.2, .7, .2, 1), filter .3s ease; }
+.ln-tabs button:hover img { transform: scale(1.03); filter: none; }
+.ln-tabs b { justify-self: center; padding-block-end: 4px; font-weight: 400; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; border-bottom: 1px solid transparent; }
+.ln-tabs button.on b { border-bottom-color: #111; font-weight: 600; }
+.cover.c-boutique .cv-card { border-radius: 0; background: none; box-shadow: none; text-align: center; }
+.cover.c-boutique .cv-card-img, .cover.c-boutique .cv-card-img img { border-radius: 0; }
+.cover.c-boutique .cv-card-img img { aspect-ratio: 3 / 4; object-fit: cover; }
+.cover.c-boutique .cv-card b { font-weight: 400; letter-spacing: .04em; }
+.cover.c-boutique .cv-price { color: #111; font-weight: 400; }
+.cover.c-boutique .cv-badge { border-radius: 0; background: #fff; color: #111; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.ln-story { display: grid; gap: var(--s5); align-items: center; margin-block: var(--s6); background: var(--soft); box-shadow: 0 0 0 100vmax var(--soft); clip-path: inset(0 -100vmax); padding-block: var(--s6); }
+.ln-story img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.ln-story div { display: grid; gap: var(--s3); justify-items: start; max-width: 46ch; }
+.ln-story span { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+.cover .ln-story h2 { font: 400 clamp(30px, 4vw, 48px)/1.1 var(--lux); }
+.ln-story p { color: var(--muted); line-height: 1.7; }
+@media (min-width: 760px) { .ln-story { grid-template-columns: 1fr 1fr; gap: var(--s7); } }
+.ln-hero { overflow: visible; }
+.ln-hero img { left: 50%; right: auto; width: 100vw; max-width: none; transform: translateX(-50%); object-position: center 35%; }
