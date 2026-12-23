@@ -100,7 +100,7 @@ route('GET', '/api/admin/reports', (c) => {
   team(c)
   looked = Date.now()
   const rows = c.db.prepare('SELECT r.*, (SELECT COUNT(*) FROM report_files f WHERE f.report = r.id) AS photos FROM reports r ORDER BY r.created DESC LIMIT 500').all() as unknown as (Row & { photos: number })[]
-  return rows.map((r) => { const s = said(r); return { ...base(r), ...s, text: s.text.slice(0, 90), photos: r.photos } })
+  return rows.map((r) => { const s = said(r); return { ...base(r), ...s, text: s.text.length > 90 ? s.text.slice(0, 90) + '…' : s.text, photos: r.photos } })
 })
 route('GET', '/api/admin/reports/:id', (c) => {
   const u = team(c), r = find(c)

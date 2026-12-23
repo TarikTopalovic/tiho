@@ -84,9 +84,9 @@ export function Settings({ me, sound, onSound, onOut }: { me: Me; sound: boolean
   }
   return (
     <Page title="Postavke">
-      <div className="cols natural">
+      <div className="cols">
         <div className="col">
-          <section className="box">
+          <section className={me.role === 'admin' ? 'box' : 'box fill'}>
             <h2>Vaš račun</h2>
             <dl className="props"><dt>Ime</dt><dd>{me.name}</dd><dt>E-mail</dt><dd>{me.email}</dd><dt>Uloga</dt><dd><Tag c={me.role === 'admin' ? 'purple' : 'gray'}>{ROLE[me.role]}</Tag></dd></dl>
             <div className="actions"><button type="button" onClick={onOut}><Icon n="out" />Odjavi se</button></div>
@@ -102,6 +102,24 @@ export function Settings({ me, sound, onSound, onOut }: { me: Me; sound: boolean
               <p role="status">{said}</p>
               <div className="actions"><button className="primary">Promijeni lozinku</button></div>
             </form>
+          </section>
+        </div>
+        <div className="col">
+          <section className="box fill">
+            <h2>Sigurnost</h2>
+            <details open><summary>Na ovom uređaju</summary><ul>
+              <li>Na zajedničkom uređaju se uvijek odjavite. Inače prijava traje 12 sati.</li>
+              <li>Panel ne ostavljajte otvoren tamo gdje ga drugi mogu vidjeti.</li>
+              <li>Ključevi razgovora ostaju u ovom pregledniku. Ako obrišete njegove podatke, preuzete razgovore više ne možete otvoriti.</li>
+            </ul></details>
+            <details open><summary>Lozinka</summary><ul>
+              <li>Ne šaljite je porukom ni e-mailom.</li>
+              <li>Kad je promijenite, vaši drugi uređaji se odjave.</li>
+            </ul></details>
+            <details open><summary>Ko šta vidi</summary><ul>
+              <li>Tim vidi prijave i zove policiju. Organizacije vide samo razgovore i svoje brojeve.</li>
+              <li>Ko je šta otvorio ili promijenio piše u dnevniku rada, godinu dana.</li>
+            </ul></details>
           </section>
         </div>
       </div>

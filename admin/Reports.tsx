@@ -10,7 +10,7 @@ type Full = Report & { notes: Note[] }
 
 export const STATUS: [string, string, Colour][] = [['new', 'Nova', 'blue'], ['progress', 'U radu', 'yellow'], ['police', 'Kod policije', 'purple'], ['done', 'Završena', 'green']]
 const URGENCY: [string, string, Colour][] = [['now', 'Odmah', 'red'], ['today', 'Danas', 'orange'], ['later', 'Nije hitno', 'gray']]
-const HOW: Record<string, [string, Colour]> = { message: ['Samo poruka', 'orange'], call: ['Smije se zvati', 'green'], none: ['Ne javljati se', 'orange'] }
+const HOW: Record<string, [string, Colour]> = { message: ['Samo poruka', 'orange'], call: ['Smije se zvati', 'green'], none: ['Ne javljati se', 'red'] }
 const of = (list: [string, string, Colour][], v: string) => list.find((x) => x[0] === v) ?? list[0]
 const Status = ({ r }: { r: Report }) => <Tag c={of(STATUS, r.status)[2]}>{of(STATUS, r.status)[1]}</Tag>
 const Urgency = ({ r }: { r: Report }) => <Tag c={of(URGENCY, r.urgency)[2]}>{of(URGENCY, r.urgency)[1]}</Tag>
@@ -70,7 +70,7 @@ export default function Reports({ list, reload, open, id, me }: { list: Report[]
             return (
               <section key={k} className="lane">
                 <h2><Tag c={c}>{name}</Tag><span className="muted">{mine.length}</span></h2>
-                {mine.map((r) => <button type="button" key={r.id} className={'note-card' + (hot(r) ? ' hot' : '')} onClick={() => open(r.id)}><b>{titleOf(r)}</b><Urgency r={r} /><span className="muted">{placeOf(r)}</span><span className="muted">{ago(r.created)}</span></button>)}
+                {mine.map((r) => <button type="button" key={r.id} className={'note-card' + (hot(r) ? ' hot' : '')} onClick={() => open(r.id)}><b>{titleOf(r)}</b><Urgency r={r} />{r.how === 'none' && <Tag c="red">{HOW.none[0]}</Tag>}<span className="muted">{placeOf(r)}</span><span className="muted">{ago(r.created)}</span></button>)}
               </section>
             )
           })}
@@ -93,7 +93,12 @@ function Bih({ pins, onPin }: { pins: Report[]; onPin?: (id: number) => void }) 
     <div className="bih" style={{ aspectRatio: `${W} / ${H}` }}>
       <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
         <path d={BORDER} />
-        {TOWNS.filter((t) => ['Sarajevo', 'Banja Luka', 'Mostar', 'Tuzla', 'Zenica', 'Bihać', 'Trebinje', 'Bijeljina', 'Goražde', 'Livno', 'Doboj'].includes(t.name)).map((t) => { const [x, y] = project(t.lat, t.lon); return <g key={t.name} className={['Doboj', 'Goražde', 'Livno', 'Zenica'].includes(t.name) ? 'minor' : ''}><circle cx={x} cy={y} r="5" /><text x={x > 880 ? x - 24 : x + 24} y={y + 10} textAnchor={x > 880 ? 'end' : 'start'}>{t.name}</text></g> })}
+        {TOWNS.filter((t) => ['Sarajevo', 'Banja Luka', 'Mostar', 'Tuzla', 'Zenica', 'Bihać', 'Trebinje', 'Bijeljina', 'Goražde', 'Livno', 'Doboj'].includes(t.name)).map((t) => {
+          const [x, y] = project(t.lat, t.lon), left = x > 880
+          // a name a pin would lie on is left out, its dot stays. ponytail: a fixed reach in drawing units; measure the text if names vanish needlessly
+          const under = pins.some((r) => { const [px, py] = project(r.lat!, r.lon!), d = left ? x - px : px - x; return d > -40 && d < 60 + t.name.length * 20 && Math.abs(py - y) < 50 })
+          return <g key={t.name} className={['Doboj', 'Goražde', 'Livno', 'Zenica'].includes(t.name) ? 'minor' : ''}><circle cx={x} cy={y} r="5" />{!under && <text x={left ? x - 24 : x + 24} y={y + 10} textAnchor={left ? 'end' : 'start'}>{t.name}</text>}</g>
+        })}
       </svg>
       {pins.map((r) => {
         const [x, y] = project(r.lat!, r.lon!)

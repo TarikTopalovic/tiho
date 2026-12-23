@@ -104,7 +104,7 @@ function Workspace({ me, onOut }: { me: Me; onOut: () => void }) {
       </header>
       {menu && <div className="side-back" onClick={() => setMenu(false)} />}
       <nav className={'side' + (menu ? ' open' : '')} aria-label="Stranice">
-        <p className="brand"><span className="mark"><Icon n="hills" /></span>Tiho</p>
+        <p className="brand"><span className="mark"><Icon n="hills" /></span>Prijava</p>
         {pages.map((p) => <a key={p.key} href={'#/' + p.key} aria-current={p.key === page.key ? 'page' : undefined} onClick={() => setMenu(false)}><Icon n={p.icon} />{p.name}{count[p.key] ? <span className="count" aria-label={`${count[p.key]} čeka`}>{count[p.key]}</span> : null}</a>)}
         <p className="who"><span className="avatar" aria-hidden="true">{(me.name || me.email)[0].toUpperCase()}</span><span><b>{me.name || me.email}</b><br /><span className="muted">{me.org}</span></span></p>
       </nav>
@@ -150,20 +150,20 @@ function Home({ me, fresh, reports, chats, old, open }: { me: Me; fresh: Report[
           {me.role === 'admin' ? (
             <section className="box fill">
               <h2>Kad stigne prijava</h2>
-        <details open><summary>Prije nego što se javite osobi</summary><ul>
-          <li>Pogledajte „Javljanje”. Ako piše „Samo poruka”, ne zovite: zvuk telefona može je odati.</li>
-          <li>U poruci ne spominjite nasilje, policiju ni ovu stranicu. Pišite kao prodavnica ili pretplata, dok osoba sama ne potvrdi da može govoriti.</li>
-          <li>Ako piše „Ne javljati se”, radite samo s onim što je napisano.</li>
-        </ul></details>
-        <details open><summary>Kad treba policija</summary><ul>
-          <li>Broj 122 spaja s policijom tamo gdje ste vi. U prijavi je direktan broj policije koja je najbliža osobi.</li>
-          <li>Pritisnite „Kopiraj podatke” i pročitajte ih dežurnom: adresa, lokacija, šta se desilo, smije li se zvati.</li>
-          <li>Recite dežurnom ako osoba ne želi da se vidi da je zvala.</li>
-          <li>Poslije poziva pritisnite „Policija je pozvana”, da drugi iz tima ne zovu isti slučaj.</li>
-        </ul></details>
-        <details open><summary>Kad je slučaj završen</summary><ul>
-          <li>Stavite status „Završena”. Prijava se sama briše poslije 90 dana, zajedno sa slikama.</li>
-        </ul></details>
+              <details open><summary>Prije nego što se javite osobi</summary><ul>
+                <li>Pogledajte „Javljanje”. Ako piše „Samo poruka”, ne zovite: zvuk telefona može je odati.</li>
+                <li>U poruci ne spominjite nasilje, policiju ni ovu stranicu. Pišite kao prodavnica ili pretplata, dok osoba sama ne potvrdi da može govoriti.</li>
+                <li>Ako piše „Ne javljati se”, radite samo s onim što je napisano.</li>
+              </ul></details>
+              <details open><summary>Kad treba policija</summary><ul>
+                <li>Broj 122 spaja s policijom tamo gdje ste vi. U prijavi je direktan broj policije koja je najbliža osobi.</li>
+                <li>Pritisnite „Kopiraj podatke” i pročitajte ih dežurnom: adresa, lokacija, šta se desilo, smije li se zvati.</li>
+                <li>Recite dežurnom ako osoba ne želi da se vidi da je zvala.</li>
+                <li>Poslije poziva pritisnite „Policija je pozvana”, da drugi iz tima ne zovu isti slučaj.</li>
+              </ul></details>
+              <details open><summary>Kad je slučaj završen</summary><ul>
+                <li>Stavite status „Završena”. Prijava se sama briše poslije 90 dana, zajedno sa slikama.</li>
+              </ul></details>
             </section>
           ) : (
             <section className="box fill">

@@ -128,7 +128,6 @@ input[type=checkbox]:checked::before { translate: 16px 0; }
 
 /* ---------- groups and their rows ---------- */
 .cols { flex: 1 0 auto; display: flex; gap: 16px; }
-.cols.natural { flex-grow: 0; }
 .col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 .col.wide { flex-grow: 1.5; }
 .box.col { gap: 0; }
