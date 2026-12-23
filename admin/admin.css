@@ -253,6 +253,19 @@ dl.props.box { display: grid; padding: 4px 16px; }
 .msgs li { align-self: flex-start; max-width: 80%; padding: 8px 12px; border-radius: 16px; background: var(--card); box-shadow: var(--sh1); white-space: pre-wrap; overflow-wrap: anywhere; }
 .msgs li.me { align-self: flex-end; background: var(--accent); color: var(--on-accent); }
 
+/* too narrow for seven columns */
+@media (max-width: 1199px) {
+  /* a row becomes a card: the title on its own line, the rest wraps under it */
+  .db, .db tbody { display: block; }
+  .db thead { display: none; }
+  .db tbody tr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 12px; border-bottom: 1px solid var(--line); }
+  .db tbody th, .db tbody td { display: block; width: auto; max-width: 100%; height: auto; padding: 0; border: 0; }
+  .db tbody th { width: 100%; font-size: 16px; white-space: normal; }
+  .db td.cut { max-width: 100%; }
+  .row-title, .row-title:hover { min-height: 44px; padding: 8px 0; white-space: normal; }
+  .db .row-tools { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; text-align: left; }
+  .row-tools button { flex: 1; box-shadow: var(--sh1); background-color: var(--raise); }
+}
 @media (max-width: 1099px) { .cols, .mapview { flex-direction: column; } .col, .mapcard, .maplist { flex: none; } .board { flex-wrap: wrap; } .lane { flex-basis: 260px; } }
 @media (max-width: 759px) {
   :root { --fs-s: 14px; --ctl: 44px; --row: 56px; --pad: 16px; }
@@ -280,16 +293,6 @@ dl.props.box { display: grid; padding: 4px 16px; }
   .line > .tag + .grow { order: 1; flex-basis: 100%; white-space: normal; }
   a.line, button.line { flex-wrap: wrap; justify-content: space-between; row-gap: 4px; }
   .line > .grow .cut { white-space: normal; }
-  /* a row becomes a card: the title on its own line, the rest wraps under it */
-  .db, .db tbody { display: block; }
-  .db thead { display: none; }
-  .db tbody tr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 12px; border-bottom: 1px solid var(--line); }
-  .db tbody th, .db tbody td { display: block; width: auto; max-width: 100%; height: auto; padding: 0; border: 0; }
-  .db tbody th { width: 100%; font-size: 16px; white-space: normal; }
-  .db td.cut { max-width: 100%; }
-  .row-title, .row-title:hover { min-height: 44px; padding: 8px 0; white-space: normal; }
-  .db .row-tools { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; text-align: left; }
-  .row-tools button { flex: 1; box-shadow: var(--sh1); background-color: var(--raise); }
   .board { flex-direction: column; } .lane { flex: none; min-height: 0; }
   .peek, .peek.inspector, .peek.window { inset: 8px 0 0; width: 100%; border-radius: 16px 16px 0 0; }
   .peek.window { translate: none; max-height: none; }
