@@ -24,6 +24,7 @@ npm run build    # static site in dist/, host anywhere (HTTPS needed for WebCryp
 ## Notes
 - Every cover has its own typeface and layout. The fonts are files in `public/fonts` (SIL Open Font License), so nothing is loaded from another site.
 - The help contacts were checked on the organisations' own pages on 9 Nov 2026 (`src/i18n.ts`). Re-check them before any public launch.
+- The team panel's two photographs of Sarajevo (`admin/img/`, cropped): [by day](https://commons.wikimedia.org/wiki/File:Sarajevo,_Bosnia_%26_Herzegovina_(14507271375).jpg) by Alen Djuderija, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/); [by night](https://commons.wikimedia.org/wiki/File:Sarajevo_from_Bijela_Tabija_%E2%80%93_night_1.jpg) by Julian Nyča, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Its fonts, Hanken Grotesk and Playfair Display, are under the SIL Open Font License (`admin/fonts/OFL.txt`).
 - Cover photos come from Wikimedia Commons (CC licences). Authors and licences are in `src/credits.json` and shown in each cover's footer. The weather and puzzle covers have no photos at all: their pictures are SVG drawn in `src/covers/Icons.tsx`.
 - The weather cover is the only cover that calls a third party (`api.open-meteo.com`, free, CC BY 4.0, no key). Without a network it says "Prognoza trenutno nije dostupna" and the rest of the cover still works.
 - The secret word is one fixed word, meant to be passed on by NGOs (`src/covers.ts`).

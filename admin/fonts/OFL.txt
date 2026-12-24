@@ -1,0 +1,4 @@
+The fonts in this folder are used under the SIL Open Font License 1.1 (https://openfontlicense.org).
+Hanken Grotesk: Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk).
+Playfair Display: Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display).
+Latin and latin-ext subsets, variable weight.

@@ -7,5 +7,6 @@ export default defineConfig({
   root: 'admin',
   base: '/admin/',
   plugins: [react()],
-  build: { outDir: '../dist-admin', emptyOutDir: true },
+  // no small file is turned into a data: address: the page's rules refuse those
+  build: { outDir: '../dist-admin', emptyOutDir: true, assetsInlineLimit: 0 },
 })

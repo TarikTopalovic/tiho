@@ -1,6 +1,6 @@
 // The phone numbers the help shows: each organisation keeps its own, an admin keeps all of them.
 import { useCallback, useEffect, useState } from 'react'
-import { call, day, Empty, Icon, Page, Peek, Tag, today, type Me } from './ui'
+import { call, day, Empty, Face, Icon, Page, Peek, Tag, today, type Me } from './ui'
 
 export type Line = { id: number; country: string; cat: string; key: string; num: string; name: Record<string, string>; note: Record<string, string>; checked_on: string; org: string }
 const CATS: Record<string, string> = { urgent: 'Hitno', sos: 'SOS linija', houses: 'Sigurna kuća', legal: 'Pravna pomoć', children: 'Djeca', lgbti: 'LGBTI' }
@@ -33,26 +33,28 @@ export default function Lines({ me, lines, reload }: { me: Me; lines: Line[]; re
   return (
     <Page title="Brojevi" lead="Brojevi koje osoba vidi u pomoći. Svaki provjerite pozivom bar jednom u tri mjeseca." tools={<button type="button" className="primary" onClick={() => edit(blank(me.org))}><Icon n="plus" />Dodaj broj</button>}>
       {lines.length ? (
-        <div className="list"><table className="db">
-          <thead><tr><th>Naziv</th><th>Broj</th><th>Vrsta</th><th>Država</th><th>Organizacija</th><th>Provjeren</th><th><span className="sr">Radnje</span></th></tr></thead>
+        <div className="list"><table className="db lines">
+          <thead><tr><th>Naziv</th><th>Broj i vrsta</th><th>Organizacija</th><th>Provjeren</th><th><span className="sr">Radnje</span></th></tr></thead>
           <tbody>
             {lines.map((l) => (
               <tr key={l.id}>
-                <th scope="row">{l.name.bs || l.name.en}</th>
-                <td>{l.num}</td>
-                <td><Tag c={l.cat === 'urgent' ? 'red' : 'blue'}>{CATS[l.cat]}</Tag></td>
-                <td>{COUNTRIES[l.country]}</td>
-                <td>{l.org}</td>
+                <th scope="row"><span className="person"><Face icon="phone" tone="none" /><span className="two"><span>{l.name.bs || l.name.en}</span><small>{l.note.bs || l.note.en || 'Bez napomene'}</small></span></span></th>
+                <td className="num"><span className="two"><b>{l.num}</b><small><Tag c={l.cat === 'urgent' ? 'red' : 'blue'}>{CATS[l.cat]}</Tag></small></span></td>
+                <td><span className="two"><span>{l.org}</span><small>{COUNTRIES[l.country]}</small></span></td>
                 <td><Tag c={stale(l) ? 'red' : 'green'}>{day(l.checked_on)}</Tag></td>
-                <td className="row-tools"><button type="button" className="ghost" onClick={() => checked(l)}><Icon n="check" />Provjeren danas</button><button type="button" className="ghost" onClick={() => edit(l)}>Uredi</button><button type="button" className="ghost" onClick={() => del(l)}>Obriši</button></td>
+                <td className="row-tools">
+                  <button type="button" onClick={() => checked(l)}><Icon n="check" />Provjeren danas</button>
+                  <button type="button" className="ghost sq" aria-label="Uredi" title="Uredi" onClick={() => edit(l)}><Icon n="pen" /></button>
+                  <button type="button" className="ghost sq" aria-label="Obriši" title="Obriši" onClick={() => del(l)}><Icon n="trash" /></button>
+                </td>
               </tr>
             ))}
           </tbody>
+          <tfoot><tr><td colSpan={3}><b>Ukupno: {lines.length}</b></td><td colSpan={2}>{lines.filter((l) => stale(l)).length ? <span className="late">Za provjeru: {lines.filter((l) => stale(l)).length}</span> : 'Svi su provjereni u zadnja tri mjeseca'}</td></tr></tfoot>
         </table></div>
-      ) : <Empty>Još nema brojeva. Pomoć zato prikazuje brojeve koji su ugrađeni u nju.</Empty>}
+      ) : <Empty icon="phone">Još nema brojeva. Pomoć zato prikazuje brojeve koji su ugrađeni u nju.</Empty>}
       {form && (
-        <Peek label="Broj" kind="window" onClose={close}>
-          <h2 className="peek-title">{form.id ? 'Uredi broj' : 'Novi broj'}</h2>
+        <Peek label="Broj" kind="window" onClose={close} head={<h2 className="peek-title">{form.id ? 'Uredi broj' : 'Novi broj'}</h2>}>
           <form className="fields" onSubmit={save} aria-label="Broj telefona">
             <label>Naziv (bosanski)<input value={form.name.bs ?? ''} onChange={(e) => set('name', 'bs', e.target.value)} /></label>
             <label className="half">Broj<input inputMode="tel" value={form.num} onChange={(e) => setForm({ ...form, num: e.target.value })} required /></label>
