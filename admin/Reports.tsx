@@ -199,9 +199,9 @@ function One({ id, members, me, onClose, reload }: { id: number; members: Member
                 </div>
               ) : <div><h3>{r.lat !== null ? 'Lokacija je izvan BiH' : 'Ne zna se koja je policija najbliža'}</h3></div>}
               <div className="do">
-                <button type="button" className="primary" onClick={() => called(near ? `${near.unit.name}, ${near.unit.phone}` : '122')}><Icon n="check" />Policija je pozvana</button>
-                {near?.unit.phone && <a className={'button' + (urgent ? ' red' : '')} href={`tel:${near.unit.phone.replace(/[^+0-9]/g, '')}`}><Icon n="phone" />{near.unit.phone}</a>}
+                {near?.unit.phone && <a className={'button' + (urgent ? ' red' : ' primary')} href={`tel:${near.unit.phone.replace(/[^+0-9]/g, '')}`}><Icon n="phone" />{near.unit.phone}</a>}
                 <button type="button" onClick={copy}><Icon n="copy" />Kopiraj podatke</button>
+                <button type="button" onClick={() => called(near ? `${near.unit.name}, ${near.unit.phone}` : '122')}><Icon n="check" />Policija je pozvana</button>
               </div>
               <p role="status" className="said">{said}</p>
               <p className="fine">Broj 122 spaja s policijom tamo gdje ste vi, a ne tamo gdje je osoba.{near && <> Broj ovdje je {near.unit.kind}, <a href={near.unit.source!} target="_blank" rel="noreferrer">sa zvanične stranice</a>. Ako se ne javljaju, tražite od 122 da vas spoje.</>}</p>

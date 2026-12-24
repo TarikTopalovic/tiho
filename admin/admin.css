@@ -237,7 +237,9 @@ details li::marker { color: var(--blue); }
 .waiting { flex: 1.6 1 0; }
 .figures { flex: 1 1 0; }
 .waiting .rows { flex: 1; margin: 0 -8px; }
-.waiting .empty:only-child { flex: 1; flex-direction: column; justify-content: center; }
+.waiting .chore { margin: 0 -8px; width: calc(100% + 16px); }
+.waiting .chore::before { content: ''; position: absolute; top: -6px; right: 8px; left: 8px; height: 1px; background: var(--line2); }
+.waiting .rows .empty { flex: 1; flex-direction: column; justify-content: center; }
 .more, .more:hover { align-self: flex-start; padding: 0 8px; margin: 0 -8px; background: none; box-shadow: none; color: var(--blue-ink); }
 .nums { display: flex; gap: 12px; }
 .nums p { display: flex; flex: 1 1 0; flex-direction: column; min-width: 0; font-size: var(--fs-s); line-height: 18px; color: var(--ink2); }

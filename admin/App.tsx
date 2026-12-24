@@ -165,7 +165,7 @@ function Workspace({ me, onOut }: { me: Me; onOut: () => void }) {
 
 const RANK = ['now', 'today', 'later']
 const order = (a: Report, b: Report) => RANK.indexOf(a.urgency) - RANK.indexOf(b.urgency) || a.created - b.created
-const SHOWN = 4 // waiting rows before "show all"
+const SHOWN = 8 // waiting people before "show all"; urgent ones and chats always show
 
 function Home({ me, reports, chats, lines, offline, sound, open, pickPhase }: { me: Me; reports: Report[] | null; chats: ChatList; lines: Line[]; offline: boolean; sound: boolean; open: (id: number) => void; pickPhase: (p: string) => void }) {
   const admin = me.role === 'admin'
@@ -176,6 +176,7 @@ function Home({ me, reports, chats, lines, offline, sound, open, pickPhase }: { 
   const fresh = list.filter((r) => r.status === 'new').sort(order)
   const mine = list.filter((r) => r.assignee === me.id && r.status !== 'done' && r.status !== 'new').sort(order)
   const old = lines.filter((l) => stale(l)).length
+  const unfinished = list.filter((r) => r.status !== 'done').length
   const own = lines.filter((l) => admin || l.org === me.org)
 
   const report = (r: Report) => (
@@ -219,10 +220,10 @@ function Home({ me, reports, chats, lines, offline, sound, open, pickPhase }: { 
             <header className="ch"><h2>Čeka na odgovor</h2>{!!(fresh.length + chats.waiting.length) && <span>{fresh.length + chats.waiting.length}</span>}</header>
             <div className="rows">
               {shown}
-              {!!old && <a className="row" href="#/brojevi"><Face icon="phone" tone="none" /><span className="two"><b>Nije provjereno duže od tri mjeseca</b><small>Pozovite ih pa označite da su provjereni</small></span><span className="end"><Tag c="yellow">Brojevi</Tag><small>{old}</small></span></a>}
-              {!fresh.length && !chats.waiting.length && !old && <Empty icon="check">Ništa ne čeka.</Empty>}
+              {!waiting.length && <Empty icon="check">Ništa ne čeka.</Empty>}
             </div>
             {waiting.length > shown.length || all ? <button type="button" className="more" onClick={() => setAll(!all)}>{all ? 'Prikaži manje' : `Prikaži sve (${waiting.length})`}</button> : null}
+            {!!old && <a className="row chore" href="#/brojevi"><Face icon="phone" tone="none" /><span className="two"><b>Nije provjereno duže od tri mjeseca</b><small>Pozovite ih pa označite da su provjereni</small></span><span className="end"><Tag c="yellow">Brojevi</Tag><small>{old}</small></span></a>}
           </section>
           {admin ? (
             <section className="card figures">
@@ -231,7 +232,7 @@ function Home({ me, reports, chats, lines, offline, sound, open, pickPhase }: { 
               </header>
               <div className="nums">
                 <p><b>{fresh.length}</b>{many(fresh.length, 'nova', 'nove', 'novih').replace(/^\d+ /, '')}</p>
-                <p><b>{list.filter((r) => r.status === 'progress' || r.status === 'police').length}</b>u radu</p>
+                <p><b>{unfinished}</b>{many(unfinished, 'otvorena', 'otvorene', 'otvorenih').replace(/^\d+ /, '')}</p>
                 <p><b>{perDay.reduce((a, b) => a + b, 0)}</b>u {days} dana</p>
               </div>
               <Chart data={perDay} labels={[label(days - 1), label(Math.floor((days - 1) / 2)), 'danas']} label={`Prijave po danima, zadnjih ${days} dana`} />
