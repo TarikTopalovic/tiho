@@ -26,7 +26,7 @@ test('the door word opens the help, with no history entry and the cover title', 
   const length = await page.evaluate(() => history.length)
   await search(page, ` ${door.toUpperCase()} `)
   await expect(help(page)).toBeVisible()
-  await expect(page.locator('.tiho')).not.toContainText(/\bTiho\b/) // no name on her screen, nothing to search for later
+  await expect(page.locator('body')).not.toContainText(/\bTiho\b/) // no name anywhere on her screen (the help may wear the cover's clothes)
   await expect(page).toHaveTitle(title)
   expect(await page.evaluate(() => history.length)).toBe(length)
   expect(new URL(page.url()).hash).toBe('')
