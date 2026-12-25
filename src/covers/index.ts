@@ -3,6 +3,7 @@
 import credits from '../credits.json'
 import creditsRecipe from './credits-recipe.json'
 import creditsPizza from './credits-pizza.json'
+import creditsKuhar from './credits-kuhar.json'
 import creditsBoutique from './credits-boutique.json'
 import creditsWeather from './credits-weather.json'
 import creditsWordsearch from './credits-wordsearch.json'
@@ -22,8 +23,13 @@ import creditsToys from './credits-toys.json'
 import creditsGarden from './credits-garden.json'
 import creditsTravel from './credits-travel.json'
 import type { Block } from './types'
+import { arena } from './arena'
 import { boutique } from './boutique'
+import { cosak } from './cosak'
+import { ena } from './ena'
 import { football } from './football'
+import { kuhar } from './kuhar'
+import { nana } from './nana'
 import { pizza } from './pizza'
 import { recipe } from './recipe'
 import { weather } from './weather'
@@ -102,7 +108,7 @@ export function favicon(c: AnyCover) {
     `<text x="32" y="${32 + size * 0.35}" font-family="${serif ? 'Georgia,serif' : 'Arial,Helvetica,sans-serif'}" font-size="${size}" font-weight="700" text-anchor="middle" fill="${fg}">${t}</text></svg>`)
 }
 
-export const COVERS: AnyCover[] = [recipe, pizza, boutique, weather, wordsearch, football, reading, calendar, sudoku, calculator, knitting, household, textiles, tailor, salon, cakes, florist, toys, garden, travel]
+export const COVERS: AnyCover[] = [recipe, pizza, boutique, weather, wordsearch, football, kuhar, arena, cosak, nana, ena, reading, calendar, sudoku, calculator, knitting, household, textiles, tailor, salon, cakes, florist, toys, garden, travel] // new covers go last: visitors' stored index stays theirs
 
 /** The cover an address belongs to (/recept/…), like a real site; at "/" a different one from last time. Only an
  *  index is stored, nothing that hints at Tiho. */
@@ -116,4 +122,4 @@ export function pickCover(pathname = ''): AnyCover {
 }
 
 // Photo authors: one file per cover (credits-<id>.json) next to the shared one.
-export const allCredits: Record<string, Credit> = { ...credits, ...creditsRecipe, ...creditsPizza, ...creditsBoutique, ...creditsWeather, ...creditsWordsearch, ...creditsFootball, ...creditsReading, ...creditsCalendar, ...creditsSudoku, ...creditsCalculator, ...creditsKnitting, ...creditsHousehold, ...creditsTextiles, ...creditsTailor, ...creditsSalon, ...creditsCakes, ...creditsFlorist, ...creditsToys, ...creditsGarden, ...creditsTravel }
+export const allCredits: Record<string, Credit> = { ...credits, ...creditsRecipe, ...creditsPizza, ...creditsKuhar, ...creditsBoutique, ...creditsWeather, ...creditsWordsearch, ...creditsFootball, ...creditsReading, ...creditsCalendar, ...creditsSudoku, ...creditsCalculator, ...creditsKnitting, ...creditsHousehold, ...creditsTextiles, ...creditsTailor, ...creditsSalon, ...creditsCakes, ...creditsFlorist, ...creditsToys, ...creditsGarden, ...creditsTravel }

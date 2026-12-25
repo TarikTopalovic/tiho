@@ -23,7 +23,8 @@ const SIZES: [number, number][] = [
 // In Firefox and WebKit: the extremes and one of each class, so each engine meets small, medium, large and short screens.
 const OTHER_ENGINES = new Set(['320x568', '375x667', '932x430', '568x320', '768x1024', '1024x768', '1280x720', '1920x1080', '3440x1440', '3840x2160'])
 const COVERS: [string, string][] = [['recept', 'Domaća kuhinja'], ['jelo', 'Pizzeria Bašta'], ['proizvod', 'LANA'], ['grad', 'Vremenar'],
-  ['osmosmjerka', 'Slovolov'], ['clanak', 'Dvanaesti igrač'],
+  ['osmosmjerka', 'Slovolov'], ['clanak', 'Dvanaesti igrač'], ['skuhaj', 'Šta Skuhati'], ['sport', 'Arena 387'], ['meni', 'Pizzeria Ćošak'],
+  ['kuhinja', 'Nanina kuhinja'], ['artikal', 'ENA'],
   ['lektira', 'Školska polica'], ['kalendar', 'Kalendarko'], ['sudoku', 'Kockica'], ['kalkulator', 'Računaj'], ['uzorak', 'Petlja po petlja'], ['savjet', 'Kod nas u kući'], ['tekstil', 'Platno'],
   ['usluga', 'Krojačka radnja Mirsada'], ['frizura', 'Salon Zora'], ['torta', 'Torte Aida'], ['buket', 'Zumbul'], ['igracka', 'Vrtuljak'], ['vrt', 'Bašta na terasi'], ['izlet', 'Izlet BiH']]
 const SHOTS = process.env.SWEEP_SHOTS

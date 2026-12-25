@@ -1,0 +1,119 @@
+/* ENA: Hanan's fashion house ("LANA" on her branch). It was drawn over the old boutique, so the old boutique's rules come
+   along, as they were in src/index.css and src/covers/boutique.css, for .c-ena. */
+.c-ena { --bg: #fff; --ink: #151515; --muted: #6b6b6b; --accent: #151515; --soft: #f5f3f0; --line: #e4e1dc; --title: 'Jost', var(--sans); --round: 0px; font-family: 'Jost', var(--sans); }
+.c-ena .cv-badge { border-radius: 0; }
+.c-ena .cv-facts div { border-radius: 0; }
+.c-ena .cv-opts button { border-radius: 0; }
+.c-ena { --foot: #151515; --foot-ink: #fff; --foot-muted: #c4c0ba; --foot-line: #3a3835; }
+.c-ena .cv-bar { position: relative; justify-content: center; }
+.c-ena .cv-brand { font-size: 32px; font-weight: 400; letter-spacing: .32em; margin-inline-end: -.32em; }
+.c-ena .cv-tag { display: none; }
+.c-ena .cv-cart { position: absolute; inset-inline-end: 0; }
+.c-ena .cv-nav a { letter-spacing: .06em; text-transform: uppercase; }
+.c-ena .cv-search { gap: 0; border-bottom: 1px solid var(--ink); }
+.c-ena .cv-search input { padding: 0; border: 0; background: none; }
+.c-ena .cv-search button { background: none; color: var(--ink); }
+.c-ena .cv-hero { gap: 0; background: var(--soft); }
+.c-ena .cv-hero-text { justify-items: center; align-content: center; padding: var(--s6) var(--s4); text-align: center; }
+.c-ena .cv-kicker { font-weight: 400; color: var(--muted); }
+.c-ena :is(.cv-h1, h1) { font-weight: 400; }
+.c-ena .cv-section h2 { font-size: 20px; font-weight: 400; letter-spacing: .14em; text-align: center; text-transform: uppercase; }
+.c-ena .cv-card img { aspect-ratio: 4 / 5; }
+.c-ena .cv-card-name { font-weight: 400; }
+.c-ena .cv-card-desc { display: none; }
+.c-ena .cv-price { font-weight: 500; }
+@media (max-width: 759px) {
+  .c-ena .cv-nav a { letter-spacing: 0; }
+}
+@media (min-width: 760px) {
+  .c-ena .cv-cart { position: static; margin-inline-start: var(--s5); }
+}
+.c-ena .cv-brand { margin-inline-end: 0; padding-inline-start: .32em; }
+
+/* The boutique's long pages: a lookbook. Thin rules, spaced capitals, no boxes. */
+.c-ena .cv-b > p { justify-self: center; align-self: center; text-align: center; } /* align-self: on master a section is a flex column */
+.c-ena .cv-table th, .c-ena .cv-table td { white-space: normal; padding-inline: var(--s1); font-size: 14px; }
+.c-ena .cv-table thead th { font-weight: 400; letter-spacing: .06em; text-transform: uppercase; }
+.c-ena .cv-table tbody th { font-weight: 500; }
+.c-ena .cv-how li::before { font-weight: 300; font-size: 32px; }
+.c-ena .cv-how li b { font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.c-ena .cv-faq summary { font-weight: 400; font-size: 17px; }
+.c-ena .cv-tiles { gap: var(--s6) var(--s4); text-align: center; }
+.c-ena .cv-tiles img { aspect-ratio: 4 / 5; }
+.c-ena .cv-tiles b { font-weight: 400; letter-spacing: .12em; text-transform: uppercase; }
+.c-ena .cv-tiles small { font-size: 14px; }
+.c-ena .cv-gallery { gap: var(--s4) var(--s2); }
+.c-ena .cv-gallery img { aspect-ratio: 4 / 5; }
+.c-ena .cv-gallery figcaption { text-align: center; }
+.c-ena .cv-quotes li { justify-items: center; padding: var(--s5) 0 0; border-inline-start: 0; border-top: 1px solid var(--line); text-align: center; }
+.c-ena .cv-quotes p { font-size: 18px; font-weight: 300; }
+.c-ena .cv-quotes small { font-size: 14px; letter-spacing: .1em; text-transform: uppercase; }
+.c-ena .cv-b-steps { padding-block: var(--s5); border-block: 1px solid var(--ink); }
+
+/* ---------- ENA as a fashion house: black on white, a thin serif in capitals, big photos, lots of air ---------- */
+.cover.c-ena { --ink: #111; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fff; --soft: #f6f5f3; --accent: #111; --lux: 'Didot', 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, serif; background: #fff; }
+.cover.c-ena .cv-strip { background: #111; color: #fff; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; }
+.cover.c-ena .cv-brand { font: 400 34px/1 var(--lux); letter-spacing: .32em; text-transform: uppercase; }
+.cover.c-ena .cv-nav a { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.cover.c-ena .cv-cta { border-radius: 0; background: #111; color: #fff; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; }
+:where(.c-ena) .ln-hero { position: relative; display: grid; min-height: min(86vh, 760px); margin-block-start: calc(-1 * var(--s5)); box-shadow: 0 0 0 100vmax #111; clip-path: inset(0 -100vmax); background: #111; overflow: hidden; }
+:where(.c-ena) .ln-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .82; }
+:where(.c-ena) .ln-hero-text { position: relative; align-self: end; display: grid; gap: var(--s3); justify-items: center; padding: var(--s7) var(--s4); color: #fff; text-align: center; background: linear-gradient(transparent, rgb(0 0 0 / .55)); }
+:where(.c-ena) .ln-hero-text span { font-size: 13px; letter-spacing: .3em; text-transform: uppercase; }
+:where(.c-ena) .ln-hero h2 { font: 400 clamp(40px, 7vw, 96px)/1 var(--lux); letter-spacing: .06em; text-transform: uppercase; }
+.cover:where(.c-ena) .ln-btn { display: inline-block; padding: 14px 34px; border: 1px solid #fff; color: #fff; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; transition: background .25s ease, color .25s ease; }
+.cover:where(.c-ena) .ln-btn:hover { background: #fff; color: #111; }
+.cover:where(.c-ena) .ln-btn.dark { border-color: #111; color: #111; }
+.cover:where(.c-ena) .ln-btn.dark:hover { background: #111; color: #fff; }
+:where(.c-ena) .ln-deps { gap: var(--s5); padding-block-start: var(--s6); }
+.cover:where(.c-ena) .ln-h { font: 400 clamp(24px, 3vw, 34px)/1.2 var(--lux); letter-spacing: .14em; text-transform: uppercase; text-align: center; }
+:where(.c-ena) .ln-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+@media (min-width: 760px) { :where(.c-ena) .ln-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+:where(.c-ena) .ln-tabs button { display: grid; gap: var(--s2); padding: 0; border: 0; background: none; color: #111; cursor: pointer; text-align: center; }
+:where(.c-ena) .ln-tabs img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; filter: grayscale(.15); transition: transform .6s cubic-bezier(.2, .7, .2, 1), filter .3s ease; }
+:where(.c-ena) .ln-tabs button:hover img { transform: scale(1.03); filter: none; }
+:where(.c-ena) .ln-tabs b { justify-self: center; padding-block-end: 4px; font-weight: 400; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; border-bottom: 1px solid transparent; }
+:where(.c-ena) .ln-tabs button.on b { border-bottom-color: #111; font-weight: 600; }
+.cover.c-ena .cv-card { border-radius: 0; background: none; box-shadow: none; text-align: center; }
+.cover.c-ena .cv-card-img, .cover.c-ena .cv-card-img img { border-radius: 0; }
+.cover.c-ena .cv-card-img img { aspect-ratio: 3 / 4; object-fit: cover; }
+.cover.c-ena .cv-card b { font-weight: 400; letter-spacing: .04em; }
+.cover.c-ena .cv-price { color: #111; font-weight: 400; }
+.cover.c-ena .cv-badge { border-radius: 0; background: #fff; color: #111; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+:where(.c-ena) .ln-story { display: grid; gap: var(--s5); align-items: center; margin-block: var(--s6); background: var(--soft); box-shadow: 0 0 0 100vmax var(--soft); clip-path: inset(0 -100vmax); padding-block: var(--s6); }
+:where(.c-ena) .ln-story img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+:where(.c-ena) .ln-story div { display: grid; gap: var(--s3); justify-items: start; max-width: 46ch; }
+:where(.c-ena) .ln-story span { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+.cover:where(.c-ena) .ln-story h2 { font: 400 clamp(30px, 4vw, 48px)/1.1 var(--lux); }
+:where(.c-ena) .ln-story p { color: var(--muted); line-height: 1.7; }
+@media (min-width: 760px) { :where(.c-ena) .ln-story { grid-template-columns: 1fr 1fr; gap: var(--s7); } }
+:where(.c-ena) .ln-hero { overflow: visible; }
+:where(.c-ena) .ln-hero img { left: 50%; right: auto; width: 100vw; max-width: none; transform: translateX(-50%); object-position: center 35%; }
+
+/* Hanan's finish for her covers that are not calm (her polish.css on LANA): a frosted header that stays at the top on a
+   wide screen, pill buttons, photos that zoom a little under the pointer, and the page coming into view as it scrolls. */
+.cover.c-ena { -webkit-font-smoothing: antialiased; }
+.cover.c-ena .cv-main { grid-template-columns: minmax(0, 1fr); }
+.cover.c-ena .cv-head { backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
+.c-ena.cover .cv-head { background: rgb(255 255 255 / .82); }
+@media (min-width: 760px) {
+  .cover.c-ena .cv-head { position: sticky; top: 0; z-index: 20; }
+}
+.cover.c-ena .cv-cta { min-height: 48px; padding-inline: 28px; font-weight: 600; transition: transform .2s ease, filter .2s ease; }
+.cover.c-ena .cv-ask { border: 0; border-radius: 20px; }
+.cover.c-ena .cv-ask .cv-cta { min-height: 44px; padding-inline: var(--s4); }
+/* the photos keep their sharp, fashion-shop corners */
+.c-ena.cover .cv-card-img { overflow: hidden; }
+.cover.c-ena .cv-card img { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.cover.c-ena .cv-card:hover img { transform: scale(1.04); }
+@media (prefers-reduced-motion: no-preference) {
+  .cover.c-ena .cv-hero-text > * { animation: ap-in .9s cubic-bezier(.2, .7, .2, 1) both; }
+  .cover.c-ena .cv-hero-text > :nth-child(2) { animation-delay: .08s; }
+  .cover.c-ena .cv-hero-text > :nth-child(3) { animation-delay: .16s; }
+  .cover.c-ena .cv-hero-text > :nth-child(4) { animation-delay: .24s; }
+  .cover.c-ena .cv-cta:hover { transform: scale(1.03); filter: brightness(1.08); }
+  @supports (animation-timeline: view()) {
+    .cover.c-ena :is(.cv-card, .cv-section > h2, .cv-about, .cv-block, .cv-tip) { animation: ap-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+    .cover.c-ena .cv-hero img { animation: ap-grow linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  }
+}

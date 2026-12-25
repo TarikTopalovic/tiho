@@ -2,8 +2,13 @@ import { useEffect, useState } from 'react'
 import Blocks from './covers/Blocks'
 import { allCredits, type Cover as C, type Item } from './covers'
 // Each cover's own parts and styles. Imported here, not from the data files: the server reads those in plain Node.
+import { view as arenaView } from './covers/arena.view'
 import { view as boutiqueView } from './covers/boutique.view'
+import { view as cosakView } from './covers/cosak.view'
+import { view as enaView } from './covers/ena.view'
 import { view as footballView } from './covers/football.view'
+import { view as kuharView } from './covers/kuhar.view'
+import { view as nanaView } from './covers/nana.view'
 import { view as pizzaView } from './covers/pizza.view'
 import { view as recipeView } from './covers/recipe.view'
 import { view as weatherView } from './covers/weather.view'
@@ -16,7 +21,8 @@ import { CityTag } from './covers/WeatherParts'
 import { link as url, parse, type Route } from './covers/urls'
 import { placeOrder } from './order'
 
-const VIEWS: Record<string, View> = { recipe: recipeView, pizza: pizzaView, boutique: boutiqueView, weather: weatherView, wordsearch: wordsearchView, football: footballView }
+const VIEWS: Record<string, View> = { recipe: recipeView, pizza: pizzaView, boutique: boutiqueView, weather: weatherView, wordsearch: wordsearchView, football: footballView,
+  kuhar: kuharView, arena: arenaView, cosak: cosakView, nana: nanaView, ena: enaView }
 
 // A small, real-looking site: every link goes somewhere and every page has its own address (#/...),
 // title and Back button, the way a normal recipe blog or web shop behaves.
@@ -30,6 +36,7 @@ const saved = (c: C): Line[] => { // the basket survives going from page to page
 // `at` is the address being written out by scripts/prerender.ts; in the browser it is the address bar.
 export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => Promise<'open' | 'search' | 'unchecked'>; at?: string }) {
   const route = parse(at ?? location.pathname, at ? '' : location.search, c.cats)
+  const V = VIEWS[c.id] ?? {}
   const [q, setQ] = useState('')
   const [cart, setCart] = useState<Line[]>(() => (typeof sessionStorage === 'undefined' ? [] : saved(c)))
   useEffect(() => { if (cart.length) sessionStorage.setItem('korpa-' + c.id, JSON.stringify(cart)); else sessionStorage.removeItem('korpa-' + c.id) }, [cart, c])
@@ -39,7 +46,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
   const item = route.p === 'item' ? find(route.v) : undefined
   const info = route.p === 'info' ? c.pages?.find((x) => x.slug === route.v) : undefined
   const page = info ? info.title : route.p === 'cat' ? route.v : item?.name ?? (route.p === 'about' ? c.about.title : route.p === 'cart' ? 'Korpa' : route.p === 'photos' ? 'Fotografije' : route.p === 'search' ? `Pretraga: ${route.v}` : '')
-  useEffect(() => { document.title = page ? `${page} – ${c.brand}` : c.title }, [page, c])
+  useEffect(() => { document.title = page && !V.keepTitle ? `${page} – ${c.brand}` : c.title }, [page, c, V.keepTitle])
   // every photo this cover shows, for the credits page
   const photos = [...new Map([...c.items.flatMap((i) => (i.img ? [[i.img, i.name] as const] : [])),
     ...[...(c.home ?? []), ...(c.pages ?? []).flatMap((p) => p.blocks), ...c.items.flatMap((i) => i.blocks ?? [])]
@@ -85,13 +92,12 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
     </nav>
   )
 
-  const V = VIEWS[c.id] ?? {}
-  const ctx: Ctx = { c, route, link, find, card, grid, crumbs, cart, add }
+  const ctx: Ctx = { c, route, link, find, card, grid, crumbs, cart, add, door: onDoor }
   const Own = info ? V.pages?.[info.slug] : undefined
 
   let body: React.ReactNode
   if (route.p === 'item' && item && V.Item) body = <V.Item key={item.slug} {...ctx} i={item} />
-  else if (route.p === 'item' && item) body = <ItemPage key={item.slug} i={item} c={c} add={add} crumbs={crumbs([[item.cat, link({ p: 'cat', v: item.cat })], [item.name]])}
+  else if (route.p === 'item' && item) body = <ItemPage key={item.slug} i={item} c={c} add={add} brief={V.brief} crumbs={crumbs([[item.cat, link({ p: 'cat', v: item.cat })], [item.name]])}
     related={grid([...c.items.filter((x) => x.cat === item.cat && x !== item), ...c.items.filter((x) => x.cat !== item.cat)].slice(0, 4))} />
   else if (route.p === 'cat' || route.p === 'search') {
     const list = route.p === 'cat' ? c.items.filter((i) => i.cat === route.v) : c.items.filter((i) => words(i).includes(norm(route.v)))
@@ -144,7 +150,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
   )
 
   return (
-    <div className={`cover c-${c.id}`}>
+    <div className={`cover c-${c.id}${V.className ? ' ' + V.className : ''}`}>
       {c.strip && <div className="cv-strip">{c.strip}</div>}
       <header className="cv-head">
         <div className="cv-bar">
@@ -164,12 +170,14 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
             <a href={link({ p: 'about' })} className={route.p === 'about' ? 'on' : ''}>O nama</a>
           </>}
         </nav>
-        <form className="cv-search" role="search" method="dialog" onSubmit={submit}>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={c.search} aria-label={c.search} autoComplete="off" enterKeyHint="search" />
-          <button type="submit" aria-label="Traži">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m20 20-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
-          </button>
-        </form>
+        {!(V.ownSearch && route.p === 'home') && (
+          <form className="cv-search" role="search" method="dialog" onSubmit={submit}>
+            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={c.search} aria-label={c.search} autoComplete="off" enterKeyHint="search" />
+            <button type="submit" aria-label="Traži">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m20 20-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+            </button>
+          </form>
+        )}
       </header>
       {V.Under && <V.Under {...ctx} />}
 
@@ -192,10 +200,12 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
   )
 }
 
-function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item, o?: { name: string; add?: number }) => void; crumbs: React.ReactNode; related: React.ReactNode }) {
+function ItemPage({ i, c, add, crumbs, related, brief }: { i: Item; c: C; add: (i: Item, o?: { name: string; add?: number }) => void; crumbs: React.ReactNode; related: React.ReactNode; brief?: boolean }) {
   const [opt, setOpt] = useState(0)
   const [added, setAdded] = useState(false)
   const o = i.options?.values[opt]
+  const facts = i.facts && <dl className="cv-facts">{i.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+  const tip = i.tip && <aside className="cv-tip"><b>Savjet</b><p>{i.tip}</p></aside>
   return (
     <article className="cv-section">
       {crumbs}
@@ -206,8 +216,8 @@ function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item
           <h1>{i.name}</h1>
           {i.by && <p className="cv-byline">{i.rating != null && `★ ${i.rating.toFixed(1).replace('.', ',')} (${i.reviews} ocjena) · `}{i.by} · {i.date}</p>}
           {i.price != null && <p className="cv-price big">{money(i.price + (o?.add ?? 0))}{i.old && <s>{money(i.old)}</s>}</p>}
-          {i.intro && <p className="cv-lead">{i.intro}</p>}
-          {i.facts && <dl className="cv-facts">{i.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+          {brief ? i.desc && <p className="cv-lead">{i.desc}</p> : i.intro && <p className="cv-lead">{i.intro}</p>}
+          {!brief && facts}
           {i.options && (
             <fieldset className="cv-opts">
               <legend>{i.options.label}</legend>
@@ -226,9 +236,18 @@ function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item
         const L = s.ordered ? 'ol' : 'ul'
         return <section key={s.title} className="cv-block"><h2>{s.title}</h2><L className={s.ordered ? 'cv-steps' : 'cv-bullets'}>{s.items.map((x) => <li key={x}>{x}</li>)}</L></section>
       })}
+      {brief && (i.intro || i.facts || i.blocks?.length || i.tip) && (
+        <details className="pz-more">
+          <summary>Više o jelu<span aria-hidden="true">›</span></summary>
+          {i.intro && <p className="cv-lead">{i.intro}</p>}
+          {facts}
+          <Blocks cover={c.path} blocks={i.blocks} />
+          {tip}
+        </details>
+      )}
       <Share i={i} />
-      <Blocks cover={c.path} blocks={i.blocks} />
-      {i.tip && <aside className="cv-tip"><b>Savjet</b><p>{i.tip}</p></aside>}
+      {!brief && <Blocks cover={c.path} blocks={i.blocks} />}
+      {!brief && tip}
       <section className="cv-section"><h2>{c.shop ? 'Možda vam se svidi' : 'Probajte i ovo'}</h2>{related}</section>
     </article>
   )

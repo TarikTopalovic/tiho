@@ -15,7 +15,8 @@ const help = (page: Page) => page.getByRole('button', { name: 'Već imaš nalog?
 test('an ordinary search stays on the cover', async ({ page }) => {
   await page.goto('/')
   await search(page, 'sir')
-  await expect(page).toHaveURL(/pretraga\/\?q=sir$/)
+  // a page of results, or on the meal helper (Šta Skuhati) an answer on the same page
+  await expect.poll(async () => /pretraga\/\?q=sir$/.test(page.url()) || (await page.locator('#ap-idea').isVisible())).toBe(true)
   await expect(help(page)).toHaveCount(0)
 })
 

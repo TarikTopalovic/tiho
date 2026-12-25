@@ -1,0 +1,47 @@
+/* Pizzeria Ćošak: Hanan's pizzeria ("Pizzeria Bašta" on her branch). It was drawn over the old pizzeria, so the old
+   pizzeria's rules come along, as they were in src/index.css and src/covers/pizza.css, for .c-cosak. Her own style is calm.css. */
+.c-cosak { --bg: #fffaf3; --ink: #1f1714; --muted: #6b5e57; --accent: #c8102e; --soft: #f7ece0; --line: #eddfd0; --round: var(--r1); --head: #1b1412; --head-ink: #fff; --head-line: #1b1412; --title: 'Oswald', 'Arial Narrow', var(--sans); }
+.c-cosak .cv-dot { background: #fff; color: var(--accent); }
+.c-cosak .cv-search button { background: #fff; color: var(--accent); }
+.c-cosak { --foot: var(--head); --foot-ink: #fff; --foot-muted: #cfd4d2; --foot-line: rgb(255 255 255 / .2); }
+.c-cosak .cv-brand { font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.c-cosak .cv-nav a { font: 500 16px/1 var(--title); letter-spacing: .06em; text-transform: uppercase; }
+.c-cosak .cv-main:has(> .cv-hero) { padding-block-start: 0; }
+.c-cosak .cv-hero { gap: var(--s4); justify-items: center; padding-block: var(--s6); background: var(--head); color: #fff; text-align: center; box-shadow: 0 0 0 100vmax var(--head); clip-path: inset(0 -100vmax); }
+.c-cosak .cv-hero img { width: 240px; aspect-ratio: 1; border-radius: 50%; }
+.c-cosak .cv-hero-text { justify-items: center; }
+.c-cosak .cv-hero .cv-kicker { color: #ff7b6e; }
+.c-cosak .cv-hero .cv-lead { color: #d9cdc6; }
+.c-cosak .cv-h1, .c-cosak h1 { font-weight: 600; text-transform: uppercase; }
+.c-cosak .cv-section h2 { padding-block-end: var(--s2); border-bottom: 2px solid var(--ink); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.c-cosak .cv-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 0 var(--s6); }
+.c-cosak .cv-card { flex-direction: row; align-items: center; gap: var(--s3); padding-block: var(--s3); border-bottom: 1px solid var(--line); }
+.c-cosak .cv-card-img { flex: none; }
+.c-cosak .cv-card img { width: 96px; aspect-ratio: 1; }
+.c-cosak .cv-card-name { font-weight: 500; letter-spacing: .03em; text-transform: uppercase; }
+.c-cosak .cv-card-desc { display: none; }
+.c-cosak .cv-badge { position: static; justify-self: start; }
+@media (min-width: 760px) {
+  .c-cosak .cv-hero { grid-template-columns: auto minmax(0, 420px); justify-content: center; text-align: start; }
+  .c-cosak .cv-hero-text { justify-items: start; }
+}
+.c-cosak .cv-card .cv-badge { display: none; }
+
+/* The pizzeria's long pages: a printed menu, dark rules, Oswald heads. */
+.c-cosak .cv-b-steps { padding: var(--s5) var(--s4); background: var(--soft); }
+.c-cosak .cv-how li b { font: 500 18px/1.3 var(--title); text-transform: uppercase; letter-spacing: .03em; }
+.c-cosak .cv-table th, .c-cosak .cv-table td { white-space: normal; padding-inline: var(--s1); font-size: 14px; }
+.c-cosak .cv-table thead th { border-bottom: 2px solid var(--ink); color: var(--ink); text-transform: uppercase; }
+.c-cosak .cv-faq summary { font: 500 17px/1.3 var(--title); }
+.c-cosak .cv-tiles { gap: var(--s6) var(--s5); }
+.c-cosak .cv-tiles img { aspect-ratio: 4 / 3; border-radius: 0; border-bottom: 4px solid var(--accent); }
+.c-cosak .cv-tiles b { text-transform: uppercase; letter-spacing: .03em; }
+.c-cosak .cv-tiles small { font-size: 14px; color: var(--accent); }
+.c-cosak .cv-gallery { grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: var(--s2); }
+.c-cosak .cv-gallery img { border-radius: 0; }
+.c-cosak .cv-quotes { gap: 0 var(--s6); }
+.c-cosak .cv-quotes li { padding: var(--s4) 0; border-inline-start: 0; border-bottom: 1px dashed var(--line); }
+.c-cosak .cv-quotes small { font: 500 14px/1.4 var(--title); letter-spacing: .06em; text-transform: uppercase; }
+.c-cosak .cv-about { justify-items: center; text-align: center; }
+/* One photo's author is written as a long file name: let it break, so the photo credits page fits a 320 px phone. */
+.c-cosak .cv-credits span { overflow-wrap: anywhere; }

@@ -16,6 +16,7 @@ const OFFER: Record<string, string> = {
   knitting: 'Novi uzorci svake sedmice', household: 'Savjeti za dom svake sedmice', textiles: '10% popusta na prvu narudžbu', tailor: '10% popusta na prvu prepravku',
   salon: '10% popusta na prvi termin', cakes: '10% popusta na prvu tortu', florist: '10% popusta na prvi buket', toys: '10% popusta na prvu kupovinu',
   garden: 'Sezonski savjeti za vrt', travel: 'Novi izleti svakog petka',
+  kuhar: 'Nove ideje za obrok svake sedmice', arena: 'Sportske vijesti svakog jutra', cosak: '10% popusta na prvu narudžbu', nana: 'Novi recepti svakog petka', ena: '10% popusta na prvu kupovinu',
 }
 const MAX_PHOTOS = 3, SIDE = 1600, MAX_BYTES = 1_400_000
 

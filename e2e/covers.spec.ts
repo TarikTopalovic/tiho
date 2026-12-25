@@ -1,7 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 
-// The three covers without a recipe, a menu or a shop: weather, word search, football blog.
+// The covers without a spec of their own: weather, word search, football blog, and Hanan's sports portal, pizzeria,
+// recipe site and fashion house. Her meal helper (Šta Skuhati) answers searches on the page: its own test is at the end.
 const { door } = JSON.parse(readFileSync('tenants/tiho.json', 'utf8')) as { door: string }
 const help = (page: Page) => page.getByRole('button', { name: 'Već imaš nalog?' }) // on the first page behind the door (src/tiho/SignUp.tsx)
 async function search(page: Page, q: string) {
@@ -35,6 +36,10 @@ const covers = [
   { name: 'weather', hash: '/grad/sarajevo/', h1: 'Sarajevo', brand: 'Vremenar' },
   { name: 'word search', hash: '/osmosmjerka/voce-1/', h1: 'Voće 1', brand: 'Slovolov' },
   { name: 'football blog', hash: '/clanak/ofsajd/', h1: 'Ofsajd objašnjen jednostavno', brand: 'Dvanaesti igrač' },
+  { name: 'sports portal', hash: '/sport/zmajevi-2026/', h1: 'Zmajevi na Svjetskom prvenstvu 2026.', brand: 'Arena 387' },
+  { name: 'pizzeria with dishes from the world', hash: '/meni/basta/', h1: 'Bašta', brand: 'Pizzeria Ćošak' },
+  { name: 'recipe site with a Ramazan corner', hash: '/kuhinja/zeljanica/', h1: 'Zeljanica', brand: 'Nanina kuhinja' },
+  { name: 'fashion house', hash: '/artikal/kombinezon/', h1: 'Kombinezon', brand: 'ENA' },
 ]
 for (const c of covers) {
   test(`${c.name}: a deep link renders the cover, and its search is still the door`, async ({ page }) => {
@@ -258,11 +263,42 @@ test('word search: the grid fits the screen with no sideways scroll', async ({ p
 test('no cover scrolls sideways on the narrowest phone', async ({ page }) => {
   await withForecast(page)
   await page.setViewportSize({ width: 320, height: 640 })
-  for (const hash of ['/grad/banja-luka/', '/grad/', '/osmosmjerka/zivotinje-3/', '/kategorija/Za djecu/', '/clanak/zmajevi-2014/']) {
+  for (const hash of ['/grad/banja-luka/', '/grad/', '/osmosmjerka/zivotinje-3/', '/kategorija/Za djecu/', '/clanak/zmajevi-2014/',
+    '/skuhaj/', '/skuhaj/shakshuka/', '/sport/', '/sport/kategorija/nba/', '/meni/', '/meni/fotografije/', '/kuhinja/', '/kuhinja/kategorija/ramazan/', '/artikal/', '/artikal/cizme/']) {
     await page.goto('about:blank')
     await page.goto(hash)
     await expect(page.locator('.cv-main')).toBeVisible()
     await page.waitForTimeout(150)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), hash).toBe(true)
   }
+})
+
+test('meal helper: ingredients give a recipe on the same page, and its box is still the door', async ({ page }) => {
+  await page.goto('/skuhaj/')
+  const title = 'Šta Skuhati - Brze ideje za obrok'
+  await expect(page).toHaveTitle(title)
+  const before = await page.evaluate(() => history.length)
+  await search(page, 'piletina i riža')
+  await expect(page.getByRole('heading', { level: 3, name: 'Piletina s rižom i povrćem' })).toBeVisible()
+  await page.getByRole('button', { name: 'Druga ideja ›' }).click()
+  await expect(page.locator('.ap-idea h3')).not.toHaveText('Piletina s rižom i povrćem')
+  await page.getByRole('button', { name: 'Nešto slatko za 10 min' }).click()
+  await expect(page.locator('.ap-idea .cv-kicker')).toContainText('Slatko')
+  await page.getByRole('button', { name: /Brza večera/ }).click()
+  await expect(page.locator('.ap-idea .cv-kicker')).toContainText('Večera')
+  expect(new URL(page.url()).pathname).toBe('/skuhaj/')
+  expect(await page.evaluate(() => history.length)).toBe(before) // an answer on the page, not a new address
+  await page.getByRole('link', { name: 'Otvori recept' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(page).toHaveTitle(title) // the tab title never changes on this cover
+  await expect(page.locator('a.ap-pill')).toHaveAttribute('href', '/skuhaj/kajgana-paradajz-sir/') // as built: the recipe is picked on the click
+  await page.goto('/skuhaj/')
+  const length = await page.evaluate(() => history.length)
+  await search(page, door)
+  await expect(help(page)).toBeVisible()
+  await expect(page).toHaveTitle(title)
+  expect(new URL(page.url()).pathname).toBe('/skuhaj/')
+  expect(await page.evaluate(() => history.length)).toBe(length)
+  await page.keyboard.press('Escape')
+  await expect(help(page)).toHaveCount(0)
 })

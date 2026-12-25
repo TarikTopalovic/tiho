@@ -1,0 +1,174 @@
+/* Arena 387: Hanan's sports portal. It was drawn over the old football blog, so the old blog's rules come along, as they
+   were in src/index.css and src/covers/football.css, for .c-arena. Its about band is calm.css's. */
+.c-arena { --bg: #fff; --ink: #101c14; --muted: #55635a; --accent: #12703a; --soft: #eef2ee; --line: #dde4de; --head: #0f2a1a; --head-ink: #fff; --head-line: #0f2a1a; --title: 'Barlow Condensed', 'Arial Narrow', var(--sans); --round: 0px; }
+.c-arena .cv-card img, .c-arena .cv-item-img, .c-arena .cv-hero img { object-position: center 25%; }
+.c-arena { --foot: var(--head); --foot-ink: #fff; --foot-muted: #cfd4d2; --foot-line: rgb(255 255 255 / .2); }
+.c-arena .cv-brand, .c-arena :is(.cv-h1, h1, .cv-section h2, .cv-about h2) { font-style: italic; text-transform: uppercase; }
+.c-arena .cv-brand { font-size: 28px; }
+.c-arena .cv-tag { display: none; }
+.c-arena .cv-nav a { font: 700 18px/1 var(--title); text-transform: uppercase; }
+.c-arena .cv-search button { background: #fff; color: var(--accent); }
+.c-arena .cv-main:has(> .cv-hero) { padding-block-start: 0; }
+.c-arena .cv-hero { position: relative; display: block; margin-inline: calc(-1 * var(--s4)); color: #fff; }
+.c-arena .cv-hero img { aspect-ratio: 4 / 5; border-radius: 0; }
+.c-arena .cv-hero-text { position: absolute; inset: auto 0 0; padding: var(--s7) var(--s4) var(--s4); background: linear-gradient(transparent, rgb(5 20 10 / .92)); }
+.c-arena .cv-hero :is(.cv-kicker, .cv-lead) { color: #e4f0e6; }
+.c-arena .cv-h1 { font-size: 40px; line-height: 1; }
+.c-arena .cv-section h2 { font-size: 28px; border-inline-start: 8px solid var(--accent); padding-inline-start: var(--s3); }
+.c-arena .cv-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0 var(--s6); }
+.c-arena .cv-card { flex-direction: row; align-items: center; gap: var(--s3); padding-block: var(--s3); border-bottom: 1px solid var(--line); }
+.c-arena .cv-card-img { flex: none; width: 104px; }
+.c-arena .cv-card img { aspect-ratio: 1; }
+.c-arena .cv-card-img .cv-pic { aspect-ratio: 1; }
+.c-arena .cv-card-name { font-size: 22px; line-height: 1.1; }
+.c-arena .cv-card-desc { display: none; }
+.c-arena .cv-card-meta { font-weight: 400; color: var(--muted); }
+@media (min-width: 760px) {
+  .c-arena .cv-hero { margin-inline: 0; }
+  .c-arena .cv-hero img { aspect-ratio: 21 / 9; }
+}
+
+/* The football blog's long pages: a match programme. Condensed italic heads, square corners, a dark green band for pictures. */
+.c-arena .cv-section { grid-template-columns: minmax(0, 1fr); }
+.c-arena .cv-page h1 { padding-block-end: var(--s3); border-bottom: 6px solid var(--head); }
+.c-arena .cv-lead { font-size: 18px; }
+.c-arena .cv-facts dd, .c-arena .cv-rows dd { font: 700 20px/1.2 var(--title); }
+.c-arena .cv-block h2 { font: italic 700 24px/1.2 var(--title); text-transform: uppercase; }
+.c-arena .cv-bullets { list-style: square; }
+.c-arena .cv-bullets li::marker, .c-arena .cv-steps li::marker { color: var(--accent); }
+.c-arena .cv-bullets li, .c-arena .cv-steps li { max-width: 68ch; }
+.c-arena .cv-b-text p:first-of-type::first-line { font-weight: 700; }
+
+.c-arena .cv-list li { align-items: baseline; }
+.c-arena .cv-list b { flex: none; text-align: end; font: 700 20px/1.2 var(--title); color: var(--accent); }
+
+.c-arena .cv-table th, .c-arena .cv-table td { white-space: normal; padding-inline: 6px; font-size: 14px; }
+.c-arena .cv-table thead th { background: var(--head); color: #fff; border-bottom: 0; font: 700 16px/1.2 var(--title); text-transform: uppercase; }
+.c-arena .cv-table tbody tr:nth-child(even) { background: var(--soft); }
+.c-arena .cv-b-table .cv-count { max-width: 68ch; }
+
+.c-arena .cv-b-facts .cv-rows { padding: var(--s2) var(--s4); border: 0; background: var(--soft); border-block-start: 6px solid var(--accent); }
+.c-arena .cv-b-facts .cv-rows div:last-child { border-bottom: 0; }
+
+.c-arena .cv-how { gap: 0; }
+.c-arena .cv-how li { grid-template-columns: 44px minmax(0, 1fr); padding-block: var(--s3); border-bottom: 1px solid var(--line); }
+.c-arena .cv-how li::before { display: grid; place-items: center; width: 44px; height: 44px; background: var(--head); color: #fff; font: italic 700 24px/1 var(--title); }
+.c-arena .cv-how b { font: 700 20px/1.2 var(--title); text-transform: uppercase; }
+
+.c-arena .cv-tiles { gap: var(--s6) var(--s5); }
+.c-arena .cv-tiles img { aspect-ratio: 16 / 9; border-bottom: 5px solid var(--accent); }
+.c-arena .cv-tiles b { font: italic 700 24px/1.1 var(--title); text-transform: uppercase; }
+.c-arena .cv-tiles small { font: 600 16px/1.2 var(--title); color: var(--accent); text-transform: uppercase; }
+
+/* pictures on the dark band, edge to edge */
+.c-arena .cv-b-gallery { padding-block: var(--s5) var(--s6); background: var(--head); color: #fff; box-shadow: 0 0 0 100vmax var(--head); clip-path: inset(0 -100vmax); }
+.c-arena .cv-gallery { grid-template-columns: repeat(auto-fill, minmax(min(100%, 136px), 1fr)); gap: var(--s4) var(--s2); grid-auto-flow: dense; }
+.c-arena .cv-gallery figure:first-child { grid-column: 1 / -1; }
+.c-arena .cv-gallery figure:first-child img { aspect-ratio: 16 / 9; }
+.c-arena .cv-gallery img { aspect-ratio: 4 / 3; }
+.c-arena .cv-gallery figcaption { color: #cfe0d3; }
+
+.c-arena .cv-quotes { gap: var(--s5) var(--s6); }
+.c-arena .cv-quotes li { padding: var(--s3) 0 0; border-inline-start: 0; border-block-start: 3px solid var(--ink); }
+.c-arena .cv-quotes li p::before { content: '„'; }
+.c-arena .cv-quotes li p::after { content: '”'; }
+.c-arena .cv-quotes small { font: 600 16px/1.2 var(--title); text-transform: uppercase; color: var(--accent); }
+
+.c-arena .cv-faq { border-top: 3px solid var(--ink); }
+.c-arena .cv-faq summary { font: 700 19px/1.25 var(--title); }
+.c-arena .cv-faq summary::after { display: grid; place-items: center; width: 28px; height: 28px; background: var(--accent); color: #fff; font: 700 20px/1 var(--sans); }
+
+@media (min-width: 760px) {
+  .c-arena .cv-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .c-arena .cv-gallery figure:first-child { grid-column: span 2; grid-row: span 2; }
+  .c-arena .cv-gallery figure:first-child img { aspect-ratio: 4 / 3; height: 100%; }
+  .c-arena .cv-b-faq .cv-faq, .c-arena .cv-how { max-width: 760px; }
+}
+
+/* ---------- Arena 387: the colours of the flag of Bosnia and Herzegovina, blue, yellow and white stars ---------- */
+.cover.c-arena { --bih: #002395; --bih-2: #0b2f9e; --gold: #fecb00; --head: var(--bih); --accent: var(--bih); --bg: #f5f7fc; --soft: #eaeef9; --line: #dbe1f1; --ink: #0d1530; --muted: #56607a;
+  --foot: #001a6e; --foot-ink: #fff; --foot-muted: #b8c3ea; --foot-line: rgb(255 255 255 / .15); background: var(--bg); }
+.cover.c-arena .cv-strip { background: var(--gold); color: var(--bih); font-weight: 700; }
+.cover.c-arena .cv-head { background: var(--bih); border-bottom: 4px solid var(--gold); }
+.cover.c-arena .cv-head, .cover.c-arena .cv-brand, .cover.c-arena .cv-nav a, .cover.c-arena .cv-tag, .cover.c-arena .cv-cart { color: #fff; }
+.cover.c-arena .cv-brand { font: 800 26px/1 var(--title); letter-spacing: -.02em; text-transform: none; font-style: normal; }
+.cover.c-arena .cv-brand::before { content: ''; display: inline-block; width: 30px; height: 30px; margin-inline-end: 10px; vertical-align: -6px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23fff'/%3E%3Cpath d='M12 6h22v28z' fill='%23fecb00'/%3E%3Cg fill='%23002395'%3E%3Cpath d='m9 8 1 2.6 2.7.1-2.1 1.7.7 2.6L9 13.5 6.7 15l.7-2.6-2.1-1.7 2.7-.1zM14 16l1 2.6 2.7.1-2.1 1.7.7 2.6-2.3-1.5-2.3 1.5.7-2.6-2.1-1.7 2.7-.1zM19 24l1 2.6 2.7.1-2.1 1.7.7 2.6-2.3-1.5-2.3 1.5.7-2.6-2.1-1.7 2.7-.1z'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+.cover.c-arena .cv-search input { background: #fff; border: 0; }
+.cover.c-arena .cv-search button { background: var(--gold); color: var(--bih); }
+.cover.c-arena .cv-cta { background: var(--gold); color: var(--bih); border-radius: 999px; font-weight: 800; text-transform: none; font-style: normal; }
+.cover.c-arena .cv-dot { background: var(--gold); color: var(--bih); }
+
+/* The banner: blue, with the yellow triangle and a diagonal of white stars, and the photo of the lead story */
+:where(.c-arena) .ar-hero { position: relative; display: grid; gap: var(--s5); align-items: center; overflow: hidden; padding: var(--s6) var(--s5); border-radius: 28px; color: #fff; isolation: isolate;
+  background: radial-gradient(600px 400px at 20% 20%, #1c43c4, transparent 70%), var(--bih); }
+:where(.c-arena) .ar-hero::before { content: ''; position: absolute; inset: 0 0 0 auto; z-index: -1; width: 46%; background: var(--gold); clip-path: polygon(18% 0, 100% 0, 100% 100%); }
+:where(.c-arena) .ar-hero::after { content: '★ ★ ★ ★ ★ ★ ★'; position: absolute; z-index: -1; top: 6%; left: 47%; width: 64%; font-size: 26px; letter-spacing: 18px; color: #fff; opacity: .9; transform: rotate(52deg); transform-origin: left top; white-space: nowrap; }
+:where(.c-arena) .ar-hero-text { display: grid; gap: var(--s3); justify-items: start; max-width: 560px; }
+:where(.c-arena) .ar-kicker { padding: 4px 12px; border-radius: 999px; background: var(--gold); color: var(--bih); font-size: 14px; font-weight: 800; }
+:where(.c-arena) .ar-hero h2 { font: 800 clamp(30px, 4.6vw, 54px)/1.04 var(--title); letter-spacing: -.02em; text-transform: none; font-style: normal; text-wrap: balance; }
+:where(.c-arena) .ar-hero p { font-size: 18px; opacity: .9; max-width: 40ch; }
+:where(.c-arena) .ar-hero-art img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; border: 6px solid #fff; box-shadow: 0 30px 60px rgb(0 10 60 / .4); }
+@media (min-width: 860px) { :where(.c-arena) .ar-hero { grid-template-columns: 1.1fr 1fr; padding: var(--s7) 56px; } }
+
+/* The tabs: a photo, the sport, one line under it. The picked one in blue with a yellow edge. */
+:where(.c-arena) .ar-sports { gap: var(--s4); }
+.cover:where(.c-arena) .ar-h { font: 800 clamp(28px, 4vw, 42px)/1.1 var(--title); letter-spacing: -.02em; text-align: center; color: var(--bih); text-transform: none; font-style: normal; border: 0; padding: 0; }
+:where(.c-arena) .ar-tabs { display: flex; gap: var(--s3); overflow-x: auto; padding: var(--s2) var(--s1) var(--s3); scrollbar-width: none; scroll-snap-type: x proximity; }
+:where(.c-arena) .ar-tabs::-webkit-scrollbar { display: none; }
+@media (min-width: 1100px) { :where(.c-arena) .ar-tabs { justify-content: center; } }
+:where(.c-arena) .ar-tabs button { flex: none; scroll-snap-align: start; display: grid; justify-items: center; gap: 2px; width: 138px; padding: var(--s2) var(--s2) var(--s3); border: 2px solid transparent; border-radius: 22px; background: #fff; color: var(--ink); box-shadow: 0 1px 0 var(--line); cursor: pointer; transition: transform .25s ease, box-shadow .25s ease; }
+:where(.c-arena) .ar-tabs img { width: 100%; aspect-ratio: 4 / 3; margin-block-end: var(--s2); border-radius: 16px; object-fit: cover; }
+:where(.c-arena) .ar-tabs b { font-size: 17px; }
+:where(.c-arena) .ar-tabs span { font-size: 12px; color: var(--muted); text-align: center; }
+:where(.c-arena) .ar-tabs button:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgb(0 35 149 / .12); }
+:where(.c-arena) .ar-tabs button.on { background: var(--bih); color: #fff; border-color: var(--gold); box-shadow: 0 12px 28px rgb(0 35 149 / .25); }
+:where(.c-arena) .ar-tabs button.on span { color: #c9d3f5; }
+:where(.c-arena) .ar-panel { display: grid; gap: var(--s5); }
+:where(.c-arena) .ar-clubs { display: grid; gap: var(--s3); padding: var(--s4); border-radius: 22px; background: #fff; box-shadow: 0 1px 0 var(--line); }
+.cover:where(.c-arena) .ar-clubs h2 { font: 800 22px/1.2 var(--title); color: var(--bih); text-transform: none; font-style: normal; }
+:where(.c-arena) .ar-clubs ul { display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); padding: 0; list-style: none; }
+:where(.c-arena) .ar-clubs li { display: grid; gap: 2px; padding: var(--s2) var(--s3); border-inline-start: 4px solid var(--gold); background: var(--soft); border-radius: 8px; }
+:where(.c-arena) .ar-clubs li span { font-size: 13px; color: var(--muted); }
+.cover.c-arena .cv-card { border-radius: 20px; background: #fff; overflow: hidden; box-shadow: 0 1px 0 var(--line); }
+.cover.c-arena .cv-card-img { border-radius: 0; }
+.cover.c-arena .cv-card-img img { border-bottom: 4px solid var(--gold); }
+.cover.c-arena .cv-card-body { padding: 0 var(--s3) var(--s3); }
+.cover.c-arena .cv-card b { text-transform: none; font-style: normal; }
+.cover.c-arena .ar-about { background: var(--bih); color: #fff; border: 0; }
+.cover.c-arena .ar-about p { color: #d6ddf6; }
+.cover.c-arena .ar-about .ap-more { color: var(--gold); }
+.cover.c-arena.c-arena .cv-head { background: var(--bih); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.cover.c-arena .cv-nav a:nth-child(n+5):not(:last-child) { display: none; }
+.cover.c-arena .cv-nav a { text-transform: none; font-style: normal; font-weight: 700; }
+:where(.c-arena) .ar-tabs button { width: 122px; }
+@media (max-width: 1299px) { :where(.c-arena) .ar-tabs { justify-content: flex-start; } }
+
+/* Hanan's finish for her covers that are not calm (her polish.css on Arena 387): a frosted header that stays at the top on a
+   wide screen, pill buttons, photos that zoom a little under the pointer, and the page coming into view as it scrolls. */
+.cover.c-arena { -webkit-font-smoothing: antialiased; }
+.cover.c-arena .cv-main { grid-template-columns: minmax(0, 1fr); }
+.cover.c-arena .cv-head { backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
+.c-arena.cover .cv-head { background: rgb(15 42 26 / .9); }
+@media (min-width: 760px) {
+  .cover.c-arena .cv-head { position: sticky; top: 0; z-index: 20; }
+}
+.cover.c-arena :is(.cv-cta, .cv-ghost, .cv-search input, .cv-search button) { border-radius: 999px; }
+.cover.c-arena .cv-cta { min-height: 48px; padding-inline: 28px; font-weight: 600; transition: transform .2s ease, filter .2s ease; }
+.cover.c-arena .cv-ask { border: 0; border-radius: 20px; }
+.cover.c-arena .cv-ask .cv-cta { min-height: 44px; padding-inline: var(--s4); }
+.cover.c-arena .cv-card-img { overflow: hidden; border-radius: 16px; }
+.cover.c-arena .cv-card img { border-radius: 0; }
+.cover.c-arena .cv-card img { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.cover.c-arena .cv-card:hover img { transform: scale(1.04); }
+.c-arena.cover .cv-card { transition: background .2s ease; }
+.c-arena.cover .cv-card:hover { background: var(--soft); }
+@media (prefers-reduced-motion: no-preference) {
+  .cover.c-arena .cv-hero-text > * { animation: ap-in .9s cubic-bezier(.2, .7, .2, 1) both; }
+  .cover.c-arena .cv-hero-text > :nth-child(2) { animation-delay: .08s; }
+  .cover.c-arena .cv-hero-text > :nth-child(3) { animation-delay: .16s; }
+  .cover.c-arena .cv-hero-text > :nth-child(4) { animation-delay: .24s; }
+  .cover.c-arena .cv-cta:hover { transform: scale(1.03); filter: brightness(1.08); }
+  @supports (animation-timeline: view()) {
+    .cover.c-arena :is(.cv-card, .cv-section > h2, .cv-about, .cv-block, .cv-tip) { animation: ap-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
+}
