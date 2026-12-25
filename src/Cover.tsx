@@ -2,8 +2,13 @@ import { useEffect, useState } from 'react'
 import Blocks from './covers/Blocks'
 import { allCredits, type Cover as C, type Item } from './covers'
 // Each cover's own parts and styles. Imported here, not from the data files: the server reads those in plain Node.
+import { view as arenaView } from './covers/arena.view'
 import { view as boutiqueView } from './covers/boutique.view'
+import { view as cosakView } from './covers/cosak.view'
+import { view as enaView } from './covers/ena.view'
 import { view as footballView } from './covers/football.view'
+import { view as kuharView } from './covers/kuhar.view'
+import { view as nanaView } from './covers/nana.view'
 import { view as pizzaView } from './covers/pizza.view'
 import { view as recipeView } from './covers/recipe.view'
 import { view as weatherView } from './covers/weather.view'
@@ -16,7 +21,8 @@ import { CityTag } from './covers/WeatherParts'
 import { link as url, parse, type Route } from './covers/urls'
 import { placeOrder } from './order'
 
-const VIEWS: Record<string, View> = { recipe: recipeView, pizza: pizzaView, boutique: boutiqueView, weather: weatherView, wordsearch: wordsearchView, football: footballView }
+const VIEWS: Record<string, View> = { recipe: recipeView, pizza: pizzaView, boutique: boutiqueView, weather: weatherView, wordsearch: wordsearchView, football: footballView,
+  kuhar: kuharView, arena: arenaView, cosak: cosakView, nana: nanaView, ena: enaView }
 
 // A small, real-looking site: every link goes somewhere and every page has its own address (#/...),
 // title and Back button, the way a normal recipe blog or web shop behaves.

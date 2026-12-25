@@ -40,7 +40,8 @@ test("a build for another NGO opens with its own word, starts in its country, an
   const help = page.getByRole('heading', { name: 'Ovdje si na sigurnom.' }) // no server in this build, so no sign-up page: nobody would get the report
   await page.goto(url)
   await search(page, DEFAULT_DOOR)
-  await expect(page).toHaveURL(/\/pretraga\/\?q=/) // only an ordinary search here
+  // only an ordinary search here: a page of results, or on the meal helper (Šta Skuhati) an answer on the same page
+  await expect.poll(async () => /\/pretraga\/\?q=/.test(page.url()) || (await page.locator('#ap-idea').isVisible())).toBe(true)
   await expect(help).toHaveCount(0)
   await page.goto(url)
   await search(page, ngo.door)

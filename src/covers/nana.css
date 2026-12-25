@@ -1,0 +1,41 @@
+/* Nanina kuhinja: Hanan's recipe site ("Domaća kuhinja" on her branch). It was drawn over the old recipe blog, so the old
+   blog's rules come along, as they were in src/index.css and src/covers/recipe.css, for .c-nana. Her own style is calm.css. */
+.c-nana .cv-brand { color: var(--accent); }
+.c-nana .cv-brand { color: var(--accent); font-style: normal; }
+.c-nana .cv-search input, .c-nana .cv-search button { border-radius: 999px; }
+.c-nana .cv-hero { position: relative; display: block; overflow: hidden; border-radius: var(--round); color: #fff; }
+.c-nana .cv-hero img { height: 100%; aspect-ratio: 4 / 5; border-radius: 0; }
+.c-nana .cv-hero-text { position: absolute; inset: auto 0 0; padding: var(--s7) var(--s4) var(--s4); background: linear-gradient(transparent, rgb(20 12 8 / .9)); }
+.c-nana .cv-hero :is(.cv-kicker, .cv-lead) { color: #f6e6d2; }
+.c-nana .cv-section h2 { font-size: 26px; }
+@media (min-width: 760px) {
+  .c-nana .cv-hero img { aspect-ratio: 21 / 9; }
+}
+
+.c-nana .cv-b h2 { padding-block-end: var(--s2); border-bottom: 1px solid var(--line); }
+.c-nana .cv-b-text p { max-width: 62ch; }
+.c-nana .cv-b-text p:first-of-type::first-letter { float: left; margin-inline-end: var(--s2); font: 700 46px/.95 var(--title); color: var(--accent); }
+.c-nana .cv-table { font-size: 14px; }
+.c-nana .cv-table td { white-space: normal; }
+.c-nana .cv-table thead th { white-space: normal; }
+.c-nana .cv-table th, .c-nana .cv-table td { vertical-align: top; overflow-wrap: anywhere; }
+.c-nana .cv-scroll .cv-table th, .c-nana .cv-scroll .cv-table td { overflow-wrap: break-word; }
+.c-nana .cv-tiles img { aspect-ratio: 1; width: 128px; border-radius: 50%; justify-self: center; }
+.c-nana .cv-tiles > * { justify-items: center; text-align: center; }
+.c-nana .cv-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.c-nana .cv-gallery figure:first-child { grid-column: span 2; }
+.c-nana .cv-gallery figure:first-child img { aspect-ratio: 16 / 9; }
+.c-nana .cv-gallery figcaption { font-style: italic; }
+.c-nana .cv-quotes { grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 680px; }
+.c-nana .cv-quotes li { padding: var(--s4) 0; border-inline-start: 0; border-bottom: 1px solid var(--line); }
+.c-nana .cv-quotes li p::before { content: '„'; color: var(--accent); }
+.c-nana .cv-quotes li p::after { content: '“'; color: var(--accent); }
+.c-nana .cv-quotes small { font-weight: 700; }
+.c-nana .cv-faq summary { font: 700 17px/1.3 var(--title); }
+.c-nana .cv-b-facts { padding: var(--s4); background: var(--soft); }
+.c-nana .cv-b-steps .cv-how li::before { font-style: italic; }
+@media (min-width: 760px) {
+  .c-nana .cv-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .c-nana .cv-gallery figure:first-child { grid-row: span 2; }
+  .c-nana .cv-gallery figure:first-child img { aspect-ratio: auto; height: 100%; }
+}

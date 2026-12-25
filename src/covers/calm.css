@@ -1,0 +1,402 @@
+/* The food covers (recipes, pizzeria) in a calm, simple style: a white page, one quiet hero band across the width, big
+   type, pill buttons, large rounded photos and soft motion. Scoped to .cover.c-calm so the other covers keep their own look.
+   Each of the two keeps its own colour and heading face, so they still read as two unrelated sites.
+   On master: Šta Skuhati, Pizzeria Ćošak and Nanina kuhinja wear .c-calm (src/covers/<id>.view.tsx). A rule without a cover
+   class is kept to them and to Arena 387, which borrows the about band, so Tarik's covers never see these rules. */
+.cover.c-calm { --bg: #fff; --card: #fff; --line: #e8e8ed; --soft: #f5f5f7; --muted: #6e6e73; --round: 18px; --hero-bg: #f5f5f7; --hero-ink: var(--ink); --hero-muted: var(--muted); -webkit-font-smoothing: antialiased; }
+.cover.c-calm.c-nana { --ink: #1d1d1f; --accent: #b4441c; }
+.cover.c-calm.c-cosak { --ink: #1d1d1f; --accent: #d70f2b; --title: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --hero-bg: #000; --hero-ink: #f5f5f7; --hero-muted: #a1a1a6; }
+.cover.c-calm.c-cosak .cv-brand { font-family: 'Oswald', 'Arial Narrow', var(--sans); letter-spacing: .02em; text-transform: uppercase; }
+
+/* Header: frosted glass. On a wide screen it stays at the top while the page scrolls under it. */
+.cover.c-calm .cv-head { border-bottom: 1px solid rgb(0 0 0 / .08); background: rgb(255 255 255 / .8); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
+.cover.c-calm.c-cosak .cv-head { border-bottom-color: rgb(255 255 255 / .08); background: rgb(22 22 23 / .86); }
+.cover.c-calm .cv-nav a { font-size: 14px; opacity: .85; }
+.cover.c-calm .cv-nav a.on, .cover.c-calm .cv-nav a:hover { opacity: 1; }
+.cover.c-calm .cv-search input { border-color: transparent; border-radius: 999px; background: rgb(0 0 0 / .05); }
+.cover.c-calm.c-cosak .cv-search input { background: rgb(255 255 255 / .12); color: #fff; }
+.cover.c-calm.c-cosak .cv-search input::placeholder { color: rgb(255 255 255 / .6); }
+.cover.c-calm .cv-search button { border-radius: 999px; }
+.cover.c-calm .cv-strip { padding-block: 10px; background: #1d1d1f; font-weight: 500; }
+@media (min-width: 760px) {
+  .cover.c-calm .cv-head { position: sticky; top: 0; z-index: 20; }
+}
+
+/* Buttons: pills. The one thing to press is filled; the other way on is a plain link with an arrow. */
+.cover.c-calm .cv-cta { min-height: 48px; padding: 0 28px; border-radius: 999px; font-size: 17px; font-weight: 600; text-decoration: none; transition: transform .2s ease, filter .2s ease; }
+.cover.c-calm .cv-ghost { border-radius: 999px; }
+:where(.c-calm, .c-arena) .ap-more { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--s2); border: 0; background: none; color: var(--accent); font-size: 17px; font-weight: 500; text-decoration: none; }
+:where(.c-calm, .c-arena) .ap-more:hover { text-decoration: underline; }
+
+/* The page */
+.cover.c-calm .cv-main { gap: var(--s7); padding-block: 0 var(--s7); }
+.cover.c-calm .cv-ask { margin-block-start: var(--s4); border: 0; border-radius: 999px; background: var(--soft); font-size: 14px; }
+@media (max-width: 759px) { .cover.c-calm .cv-ask { border-radius: var(--round); } }
+
+/* Hero: one band across the whole width (the shadow paints it to the edges without widening the page) */
+:where(.c-calm, .c-arena) .ap-hero { display: grid; justify-items: center; gap: var(--s3); padding-block: 56px 0; background: var(--hero-bg); box-shadow: 0 0 0 100vmax var(--hero-bg); clip-path: inset(0 -100vmax); color: var(--hero-ink); text-align: center; }
+:where(.c-calm, .c-arena) .ap-hero .cv-kicker { font-size: 17px; font-weight: 600; }
+:where(.c-calm, .c-arena) .ap-h1 { max-width: 16ch; font: 700 clamp(40px, 7vw, 80px)/1.05 var(--title); letter-spacing: -.025em; text-wrap: balance; }
+.c-cosak .ap-h1 { letter-spacing: -.035em; }
+:where(.c-calm, .c-arena) .ap-lead { max-width: 34ch; font-size: clamp(19px, 2.2vw, 24px); line-height: 1.35; color: var(--hero-muted); text-wrap: balance; }
+:where(.c-calm, .c-arena) .ap-ctas { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s2) var(--s5); margin-block: var(--s3) var(--s5); }
+:where(.c-calm, .c-arena) .ap-hero-img { display: block; width: min(100%, 980px); }
+:where(.c-calm, .c-arena) .ap-hero-img img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 28px 28px 0 0; }
+.c-cosak .ap-hero-img { width: min(100%, 560px); padding-block-end: var(--s6); }
+.c-cosak .ap-hero-img img { aspect-ratio: 1; border-radius: 50%; box-shadow: 0 30px 80px rgb(215 15 43 / .35); }
+
+/* Sections: a big centred heading, the categories as pills, then the dishes */
+:where(.c-calm, .c-arena) .ap-section { justify-items: stretch; }
+:where(.c-calm, .c-arena) .ap-section > h2 { font: 700 clamp(30px, 4.5vw, 48px)/1.1 var(--title); letter-spacing: -.02em; text-align: center; }
+:where(.c-calm, .c-arena) .ap-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); }
+:where(.c-calm, .c-arena) .ap-chips a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; background: var(--soft); font-size: 15px; font-weight: 500; text-decoration: none; transition: background .2s ease, color .2s ease; }
+:where(.c-calm, .c-arena) .ap-chips a:hover { background: var(--ink); color: #fff; }
+
+/* Cards: no frames, a large rounded photo, the name and one quiet line */
+.cover.c-calm .cv-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: var(--s6) var(--s5); }
+.cover.c-calm .cv-card { flex-direction: column; align-items: stretch; gap: var(--s3); padding: 0; border: 0; }
+.cover.c-calm .cv-card-img { overflow: hidden; border-radius: var(--round); background: var(--soft); }
+.cover.c-calm .cv-card img { width: 100%; aspect-ratio: 4 / 3; border-radius: 0; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.cover.c-calm .cv-card:hover img { transform: scale(1.04); }
+.cover.c-calm .cv-card-name { font-size: 19px; font-weight: 600; letter-spacing: -.01em; text-transform: none; }
+.cover.c-calm .cv-card-meta { font-weight: 500; color: var(--muted); }
+.cover.c-calm .cv-card-desc { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.cover.c-calm.c-cosak .cv-card { text-align: center; }
+.cover.c-calm.c-cosak .cv-card img { aspect-ratio: 1; }
+.cover.c-calm.c-cosak .cv-card-desc { display: none; }
+.cover.c-calm.c-cosak .cv-price { justify-content: center; font-weight: 600; color: var(--ink); }
+.cover.c-calm .cv-list { max-width: 640px; justify-self: center; align-self: center; width: 100%; } /* align-self: on master a section is a flex column */
+
+/* About: a short centred paragraph and one link */
+:where(.c-calm, .c-arena) .ap-about { display: grid; justify-items: center; gap: var(--s3); padding: var(--s7) var(--s4); border-radius: 28px; background: var(--soft); text-align: center; }
+:where(.c-calm, .c-arena) .ap-about h2 { font: 700 clamp(26px, 3.5vw, 36px)/1.15 var(--title); letter-spacing: -.02em; }
+:where(.c-calm, .c-arena) .ap-about p { max-width: 60ch; color: var(--muted); }
+
+/* Footer: small and grey */
+.cover.c-calm .cv-foot { font-size: 13px; }
+
+/* Motion, only for people who have not asked their device for less: the hero comes in once, and the dishes rise as
+   they scroll into view (where the browser can tie an animation to scrolling; elsewhere they simply stand there). */
+@media (prefers-reduced-motion: no-preference) {
+  :where(.c-calm, .c-arena) .ap-hero > * { animation: ap-in .9s cubic-bezier(.2, .7, .2, 1) both; }
+  :where(.c-calm, .c-arena) .ap-hero > :nth-child(2) { animation-delay: .08s; }
+  :where(.c-calm, .c-arena) .ap-hero > :nth-child(3) { animation-delay: .16s; }
+  :where(.c-calm, .c-arena) .ap-hero > :nth-child(4) { animation-delay: .24s; }
+  :where(.c-calm, .c-arena) .ap-hero > :nth-child(5) { animation-delay: .32s; }
+  .cover.c-calm .cv-cta:hover { transform: scale(1.03); filter: brightness(1.08); }
+  @supports (animation-timeline: view()) {
+    .cover.c-calm .cv-card, :where(.c-calm, .c-arena) .ap-about, :where(.c-calm, .c-arena) .ap-section > h2 { animation: ap-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
+}
+@keyframes ap-in { from { opacity: 0; transform: translateY(24px); } }
+@keyframes ap-rise { from { opacity: 0; transform: translateY(32px) scale(.98); } }
+.cover.c-calm .cv-ask .cv-cta { min-height: 44px; padding: 0 var(--s4); font-size: 15px; }
+
+/* What the older, louder styles of these covers set and the calm style takes back */
+.cover:where(.c-calm, .c-arena) .ap-h1 { font: 700 clamp(40px, 7vw, 80px)/1.05 var(--title); letter-spacing: -.025em; }
+.cover:where(.c-calm, .c-arena) .ap-more { color: var(--accent); }
+.cover.c-calm.c-cosak :is(h1, .ap-h1) { font-weight: 700; letter-spacing: -.03em; text-transform: none; }
+.cover.c-calm.c-cosak .cv-section h2 { padding-block-end: 0; border-bottom: 0; font-weight: 700; letter-spacing: -.02em; text-transform: none; }
+.cover.c-calm.c-cosak .cv-nav a { font: 500 14px/1 var(--sans); letter-spacing: 0; text-transform: none; }
+.cover.c-calm .ap-section > h2 { font-size: clamp(30px, 4.5vw, 48px); }
+.cover.c-calm .cv-cta { color: #fff; }
+
+/* The front page's first band: one question, one big search box, a line of numbers, the categories as icons */
+:where(.c-calm, .c-arena) .ap-find { display: grid; justify-items: center; gap: var(--s4); padding-block: 64px 48px; background: var(--soft); box-shadow: 0 0 0 100vmax var(--soft); clip-path: inset(0 -100vmax); text-align: center; }
+:where(.c-calm, .c-arena) .ap-search { width: min(100%, 640px); }
+.cover.c-calm .ap-search input { height: 60px; padding: 0 24px; border: 1px solid var(--line); background: #fff; font-size: 18px; box-shadow: 0 8px 30px rgb(0 0 0 / .06); }
+.cover.c-calm .ap-search button { width: 60px; height: 60px; flex: none; }
+.cover.c-calm.c-cosak .ap-search input { background: #fff; color: var(--ink); }
+.cover.c-calm.c-cosak .ap-search input::placeholder { color: var(--muted); }
+.cover.c-calm.c-cosak .ap-search button { background: var(--accent); color: #fff; }
+:where(.c-calm, .c-arena) .ap-stats { font-size: 15px; color: var(--muted); }
+:where(.c-calm, .c-arena) .ap-cats { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); margin-block-start: var(--s3); }
+.cover:where(.c-calm, .c-arena) .ap-cats a { display: grid; justify-items: center; gap: 2px; width: 112px; padding: var(--s4) var(--s2) var(--s3); border-radius: var(--round); background: #fff; color: var(--ink); text-decoration: none; transition: transform .25s ease, box-shadow .25s ease, color .25s ease; }
+:where(.c-calm, .c-arena) .ap-cats svg { margin-block-end: var(--s2); color: var(--accent); }
+:where(.c-calm, .c-arena) .ap-cats b { font-size: 15px; font-weight: 600; }
+:where(.c-calm, .c-arena) .ap-cats span { font-size: 13px; color: var(--muted); }
+.cover:where(.c-calm, .c-arena) .ap-cats a:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgb(0 0 0 / .08); }
+@media (max-width: 420px) { .cover:where(.c-calm, .c-arena) .ap-cats a { width: calc(50% - var(--s3)); } }
+
+/* The dish of the week: its own band under the search */
+:where(.c-calm, .c-arena) .ap-h2 { max-width: 16ch; font: 700 clamp(36px, 6vw, 72px)/1.05 var(--title); letter-spacing: -.025em; text-wrap: balance; }
+.c-nana .ap-hero { --hero-bg: #fff; }
+.cover:where(.c-calm, .c-arena) .ap-chips a { color: var(--ink); }
+:where(.c-calm, .c-arena) .ap-section .ap-chips { margin-block-start: var(--s3); }
+
+/* Scrolling as motion, for people who have not asked their device for less and in browsers that tie animation to
+   scrolling: the dish of the week grows into place, the pizza turns as it comes up, the dishes rise one by one. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(.c-calm, .c-arena) .ap-find > * { animation: ap-in .9s cubic-bezier(.2, .7, .2, 1) both; }
+  :where(.c-calm, .c-arena) .ap-find > :nth-child(2) { animation-delay: .08s; }
+  :where(.c-calm, .c-arena) .ap-find > :nth-child(3) { animation-delay: .16s; }
+  :where(.c-calm, .c-arena) .ap-find > :nth-child(4) { animation-delay: .24s; }
+  @supports (animation-timeline: view()) {
+    :where(.c-calm, .c-arena) .ap-hero > * { animation: ap-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    :where(.c-calm, .c-arena) .ap-hero-img img { animation: ap-grow linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .c-cosak .ap-hero-img img { animation-name: ap-spin; }
+    :where(.c-calm, .c-arena) .ap-cats a { animation: ap-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+  }
+}
+@keyframes ap-grow { from { transform: scale(.82); border-radius: 48px; filter: saturate(.6); } }
+@keyframes ap-spin { from { transform: rotate(-70deg) scale(.7); filter: saturate(.6); } }
+
+/* The pizzeria's black band starts right where the search band ends */
+.c-cosak .ap-find + .ap-hero { margin-block-start: calc(-1 * var(--s7)); }
+/* On a phone the dishes go two to a row, so the page stays short */
+@media (max-width: 559px) {
+  .cover.c-calm .cv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5) var(--s3); }
+  .cover.c-calm .cv-card-name { font-size: 16px; }
+  .cover.c-calm .cv-card-desc { display: none; }
+  .cover.c-calm .cv-card-img { border-radius: 14px; }
+}
+/* the page column never grows wider than the window, whatever is inside it */
+.cover.c-calm .cv-main { grid-template-columns: minmax(0, 1fr); }
+:where(.c-calm, .c-arena) .ap-h1, :where(.c-calm, .c-arena) .ap-h2 { overflow-wrap: break-word; }
+:where(.c-calm, .c-arena) .ap-find, :where(.c-calm, .c-arena) .ap-hero, :where(.c-calm, .c-arena) .ap-about { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- Šta Skuhati, the meal-idea helper: neutral greys, black pills, Bento cards ---------- */
+.cover.c-calm.c-kuhar { --ink: #1d1d1f; --accent: #1d1d1f; --title: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+.c-kuhar .cv-nav, .c-kuhar .cv-tag { display: none; }
+.c-kuhar .cv-bar { justify-content: space-between; }
+.c-kuhar .cv-brand { font-weight: 600; font-size: 21px; letter-spacing: -.02em; }
+.c-kuhar .cv-brand { gap: 10px; }
+.c-kuhar .cv-brand::before { content: ''; width: 30px; height: 30px; border-radius: 9px; background: #1d1d1f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 11h14v4.5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM3 11h18M9.5 7.5c0-1 1-1 1-2M13.5 7.5c0-1 1-1 1-2'/%3E%3C/svg%3E") center / 20px no-repeat; }
+.cover:where(.c-calm, .c-arena) .ap-pill { display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--s4); border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
+.cover.c-kuhar .cv-cta { background: var(--ink); }
+.c-kuhar .ap-find { padding-block: 72px 56px; }
+.c-kuhar .ap-find .ap-lead { color: var(--muted); }
+.cover.c-kuhar .ap-search button { background: var(--ink); }
+.c-kuhar .ap-find .ap-chips button { min-height: 40px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font-size: 15px; transition: background .2s ease, border-color .2s ease; }
+.c-kuhar .ap-find .ap-chips button:hover { border-color: var(--ink); }
+
+/* The answer: one card, the dish's picture, what it needs and how it goes */
+:where(.c-calm, .c-arena) .ap-idea { display: grid; gap: var(--s3); }
+:where(.c-calm, .c-arena) .ap-idea-note { font-size: 15px; color: var(--muted); text-align: center; }
+:where(.c-calm, .c-arena) .ap-idea-card { display: grid; gap: var(--s5); padding: var(--s5); border: 1px solid var(--line); border-radius: 28px; background: #fff; box-shadow: 0 20px 60px rgb(0 0 0 / .07); }
+:where(.c-calm, .c-arena) .ap-idea-art { display: block; width: 100%; max-width: 220px; justify-self: center; overflow: hidden; border-radius: 24px; }
+:where(.c-calm, .c-arena) .ap-idea-art .cv-pic { aspect-ratio: 1; }
+:where(.c-calm, .c-arena) .ap-idea-body { display: grid; gap: var(--s3); align-content: start; }
+:where(.c-calm, .c-arena) .ap-idea-body h3 { font-size: clamp(26px, 3.5vw, 36px); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+:where(.c-calm, .c-arena) .ap-idea-cols { display: grid; gap: var(--s4); margin-block-start: var(--s2); }
+:where(.c-calm, .c-arena) .ap-idea-cols b { display: block; margin-block-end: var(--s2); font-size: 15px; }
+:where(.c-calm, .c-arena) .ap-idea-cols ul, :where(.c-calm, .c-arena) .ap-idea-cols ol { display: grid; gap: 6px; margin: 0; padding-inline-start: 20px; font-size: 15px; color: #3a3a3c; }
+:where(.c-calm, .c-arena) .ap-idea-cols ul { list-style: disc; }
+:where(.c-calm, .c-arena) .ap-idea .ap-ctas { justify-content: flex-start; margin-block: var(--s2) 0; }
+@media (min-width: 760px) {
+  :where(.c-calm, .c-arena) .ap-idea-card { grid-template-columns: 220px minmax(0, 1fr); padding: var(--s6); }
+  :where(.c-calm, .c-arena) .ap-idea-art { align-self: start; }
+  :where(.c-calm, .c-arena) .ap-idea-cols { grid-template-columns: 1fr 1.4fr; }
+}
+
+/* Bento: three rounded cards, each gives a recipe at once */
+:where(.c-calm, .c-arena) .ap-bento { display: grid; gap: var(--s4); }
+:where(.c-calm, .c-arena) .ap-bento button { display: grid; justify-items: start; gap: 4px; min-height: 200px; padding: var(--s5); border: 1px solid var(--line); border-radius: 28px; background: #fff; color: var(--ink); text-align: start; transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease; }
+:where(.c-calm, .c-arena) .ap-bento button:first-child { border-color: #1d1d1f; background: linear-gradient(160deg, #2c2c2e, #1d1d1f); color: #f5f5f7; }
+:where(.c-calm, .c-arena) .ap-bento button:first-child span:last-child { color: #a1a1a6; }
+:where(.c-calm, .c-arena) .ap-bento button:nth-child(2) { background: linear-gradient(160deg, #f5f5f7, #e8e8ed); }
+:where(.c-calm, .c-arena) .ap-bento-icon { margin-block-end: auto; opacity: .9; }
+:where(.c-calm, .c-arena) .ap-bento-icon svg { stroke-width: 1.2; }
+:where(.c-calm, .c-arena) .ap-bento b { font-size: 21px; letter-spacing: -.01em; }
+:where(.c-calm, .c-arena) .ap-bento span:last-child { font-size: 15px; color: var(--muted); }
+:where(.c-calm, .c-arena) .ap-bento button:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgb(0 0 0 / .08); }
+@media (min-width: 560px) { :where(.c-calm, .c-arena) .ap-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { :where(.c-calm, .c-arena) .ap-bento { grid-template-columns: repeat(6, minmax(0, 1fr)); } :where(.c-calm, .c-arena) .ap-bento button { grid-column: span 2; } :where(.c-calm, .c-arena) .ap-bento button:nth-child(n+4) { grid-column: span 3; } }
+
+/* A line drawing in place of a photo: the card picture, the answer, the recipe page. Thin strokes on a soft grey. */
+.c-kuhar .cv-pic { display: grid; place-items: center; width: 100%; background: linear-gradient(160deg, #f5f5f7, #e3e3e8); color: #1d1d1f; }
+.c-kuhar .cv-card-img .cv-pic { aspect-ratio: 4 / 3; }
+.c-kuhar .cv-pic svg { stroke-width: 1.05; }
+.c-kuhar .cv-card-meta { color: var(--muted); }
+.cover.c-calm .cv-item-art.cv-item-img { border-radius: 28px; overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  :where(.c-calm, .c-arena) .ap-idea-card { animation: ap-in .6s cubic-bezier(.2, .7, .2, 1) both; }
+}
+.c-kuhar .ap-pill { margin-inline-start: auto; }
+
+/* ---------- Pizzeria Ćošak: its own badge, and a warm paper background instead of plain white ---------- */
+.c-calm.c-cosak .cv-brand { gap: 10px; }
+.c-calm.c-cosak .cv-brand::before { content: ''; flex: none; width: 36px; height: 36px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23d70f2b'/%3E%3Ccircle cx='20' cy='20' r='15.5' fill='none' stroke='%23fff' stroke-opacity='.45' stroke-width='1'/%3E%3Cpath d='M20 9.5 30 28a22 22 0 0 1-20 0z' fill='%23f6c453' stroke='%23fff' stroke-width='1.8' stroke-linejoin='round'/%3E%3Ccircle cx='17.5' cy='22.5' r='1.9' fill='%23b30d24'/%3E%3Ccircle cx='23' cy='24.5' r='1.9' fill='%23b30d24'/%3E%3Ccircle cx='20.5' cy='17' r='1.5' fill='%23b30d24'/%3E%3Cpath d='M22.5 19.5q1.6-1.8 3 0' fill='none' stroke='%232f7d32' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.cover.c-calm.c-cosak { --bg: #f6efe4; --soft: #efe5d6; --line: #e3d6c3; --card: #fffaf2;
+  background: radial-gradient(1200px 600px at 85% -10%, rgb(215 15 43 / .07), transparent 60%), radial-gradient(900px 500px at -10% 40%, rgb(246 196 83 / .12), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), #f6efe4; }
+.c-calm.c-cosak .ap-find { background: transparent; box-shadow: none; }
+.c-calm.c-cosak .ap-hero { --hero-bg: #120d0b; background: radial-gradient(700px 420px at 50% 85%, rgb(215 80 20 / .35), transparent 70%), #120d0b; box-shadow: 0 0 0 100vmax #120d0b; }
+.c-calm.c-cosak .ap-cats a { background: var(--card); box-shadow: 0 1px 0 var(--line); }
+.c-calm.c-cosak .cv-card-img { background: var(--soft); box-shadow: 0 10px 30px rgb(80 40 10 / .12); }
+.c-calm.c-cosak .ap-about { background: var(--card); border: 1px solid var(--line); }
+.c-calm.c-cosak .cv-ask { background: var(--card); }
+.c-kuhar .cv-head .cv-bar { flex: 1; width: 100%; }
+@media (min-width: 760px) {
+  .cover.c-kuhar .cv-head { grid-template-columns: minmax(0, 1fr) auto; }
+  .c-kuhar .cv-head .cv-search { width: 300px; }
+}
+
+/* ---------- Pizzeria Ćošak, front page in the manner of a big fast-food site, in its own colours:
+   basil green, clay (terracotta) and warm cream; no red-and-yellow. ---------- */
+.cover.c-calm.c-cosak { --basil: #0f4d36; --basil-2: #16654a; --clay: #c4572f; --cream: #fbf5ea; --accent: #c4572f; --ink: #1f1a16;
+  --bg: var(--cream); --soft: #f3eadb; --line: #e8dcc8; --card: #fff; background: var(--cream); }
+.cover.c-calm.c-cosak .cv-strip { background: var(--basil); }
+.cover.c-calm.c-cosak .cv-head { background: rgb(251 245 234 / .86); border-bottom-color: var(--line); }
+.cover.c-calm.c-cosak .cv-brand, .cover.c-calm.c-cosak .cv-nav a, .cover.c-calm.c-cosak .cv-cart { color: var(--basil); }
+.cover.c-calm.c-cosak .cv-nav a { font-weight: 600; }
+.cover.c-calm.c-cosak .cv-search input { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.cover.c-calm.c-cosak .cv-search input::placeholder { color: #8a7d70; }
+.cover.c-calm.c-cosak .cv-search button { background: var(--basil); color: #fff; }
+.cover.c-calm.c-cosak .cv-dot { background: var(--clay); color: #fff; }
+.c-calm.c-cosak .cv-brand::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%230f4d36'/%3E%3Ccircle cx='20' cy='20' r='15.5' fill='none' stroke='%23fbf5ea' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M20 9.5 30 28a22 22 0 0 1-20 0z' fill='%23f1c98b' stroke='%23fbf5ea' stroke-width='1.8' stroke-linejoin='round'/%3E%3Ccircle cx='17.5' cy='22.5' r='1.9' fill='%23c4572f'/%3E%3Ccircle cx='23' cy='24.5' r='1.9' fill='%23c4572f'/%3E%3Ccircle cx='20.5' cy='17' r='1.5' fill='%23c4572f'/%3E%3Cpath d='M22.5 19.5q1.6-1.8 3 0' fill='none' stroke='%237fbf8a' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.cover.c-calm.c-cosak .cv-cta { background: var(--clay); color: #fff; }
+.cover.c-calm.c-cosak .cv-main { padding-block-start: var(--s4); }
+
+/* The banner: three rounded slides side by side, swiped or picked with the dots */
+:where(.c-calm, .c-arena) .pz-slides { display: grid; gap: var(--s3); }
+:where(.c-calm, .c-arena) .pz-track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 32px; scrollbar-width: none; overscroll-behavior-x: contain; }
+:where(.c-calm, .c-arena) .pz-track::-webkit-scrollbar { display: none; }
+:where(.c-calm, .c-arena) .pz-slide { scroll-snap-align: start; display: grid; align-items: center; gap: var(--s4); min-height: 420px; padding: var(--s6) var(--s5) 0; overflow: hidden; color: #fff; }
+:where(.c-calm, .c-arena) .pz-slide.basil { background: radial-gradient(600px 400px at 80% 60%, #1f7a58, transparent 70%), var(--basil); }
+:where(.c-calm, .c-arena) .pz-slide.clay { background: radial-gradient(600px 400px at 80% 60%, #dc7a4f, transparent 70%), var(--clay); }
+:where(.c-calm, .c-arena) .pz-slide.night { background: radial-gradient(600px 400px at 80% 60%, #3b3a52, transparent 70%), #1f1e2e; }
+:where(.c-calm, .c-arena) .pz-slide-text { display: grid; gap: var(--s3); justify-items: start; }
+:where(.c-calm, .c-arena) .pz-kicker { padding: 4px 12px; border-radius: 999px; background: rgb(255 255 255 / .16); font-size: 14px; font-weight: 600; }
+:where(.c-calm, .c-arena) .pz-slide h2 { font: 800 clamp(34px, 5.5vw, 64px)/1.02 var(--title); letter-spacing: -.03em; text-wrap: balance; }
+:where(.c-calm, .c-arena) .pz-slide p { max-width: 36ch; font-size: 18px; opacity: .9; }
+.cover.c-calm.c-cosak .pz-slide .cv-cta { margin-block-start: var(--s2); background: #fff; color: var(--ink); }
+:where(.c-calm, .c-arena) .pz-slide img { justify-self: center; width: min(100%, 420px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; margin-block-end: -60px; box-shadow: 0 30px 60px rgb(0 0 0 / .35); }
+:where(.c-calm, .c-arena) .pz-dots { display: flex; justify-content: center; gap: var(--s2); }
+:where(.c-calm, .c-arena) .pz-dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 999px; background: var(--line); }
+:where(.c-calm, .c-arena) .pz-dots button:hover, :where(.c-calm, .c-arena) .pz-dots button:focus-visible { background: var(--basil); }
+@media (min-width: 760px) {
+  :where(.c-calm, .c-arena) .pz-slide { grid-template-columns: 1.1fr 1fr; padding: var(--s7) 64px; }
+  :where(.c-calm, .c-arena) .pz-slide img { margin-block: 0; }
+}
+
+/* The menu: big round category pictures, the picked one marked, its dishes right under */
+:where(.c-calm, .c-arena) .pz-menu { gap: var(--s5); }
+.cover:where(.c-calm, .c-arena) .pz-h { font: 800 clamp(30px, 4.5vw, 48px)/1.1 var(--title); letter-spacing: -.025em; text-align: center; color: var(--basil); }
+:where(.c-calm, .c-arena) .pz-cats { display: flex; justify-content: center; gap: var(--s3); overflow-x: auto; padding: var(--s2) var(--s1) var(--s3); scrollbar-width: none; }
+:where(.c-calm, .c-arena) .pz-cats::-webkit-scrollbar { display: none; }
+:where(.c-calm, .c-arena) .pz-cats button { flex: none; display: grid; justify-items: center; gap: 2px; width: 132px; padding: var(--s3) var(--s2); border: 2px solid transparent; border-radius: 24px; background: #fff; color: var(--ink); box-shadow: 0 1px 0 var(--line); transition: transform .25s ease, border-color .2s ease, box-shadow .25s ease; }
+:where(.c-calm, .c-arena) .pz-cats img { width: 92px; height: 92px; margin-block-end: var(--s2); border-radius: 50%; object-fit: cover; }
+:where(.c-calm, .c-arena) .pz-cats b { font-size: 16px; }
+:where(.c-calm, .c-arena) .pz-cats span { font-size: 13px; color: var(--muted); }
+:where(.c-calm, .c-arena) .pz-cats button:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgb(60 40 20 / .12); }
+:where(.c-calm, .c-arena) .pz-cats button.on { border-color: var(--basil); box-shadow: 0 12px 30px rgb(15 77 54 / .18); }
+:where(.c-calm, .c-arena) .pz-cats button.on b { color: var(--basil); }
+:where(.c-calm, .c-arena) .pz-cat-text { max-width: 70ch; justify-self: center; margin-inline: auto; margin-block-end: var(--s4); color: var(--muted); text-align: center; }
+.cover.c-calm.c-cosak .cv-card { padding-block-end: var(--s4); border-radius: 24px; background: #fff; box-shadow: 0 1px 0 var(--line); transition: transform .25s ease, box-shadow .25s ease; }
+.cover.c-calm.c-cosak .cv-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgb(60 40 20 / .12); }
+.cover.c-calm.c-cosak .cv-card-img { border-radius: 24px 24px 0 0; box-shadow: none; }
+.cover.c-calm.c-cosak .cv-card-body { padding-inline: var(--s3); }
+.cover.c-calm.c-cosak .cv-price { color: var(--clay); font-size: 17px; }
+.cover.c-calm.c-cosak .cv-badge { border-radius: 999px; background: var(--basil); }
+.cover.c-calm.c-cosak .ap-section > h2 { color: var(--basil); }
+.cover.c-calm.c-cosak .ap-about { background: var(--basil); color: #fff; border: 0; }
+.cover.c-calm.c-cosak .ap-about p { color: rgb(255 255 255 / .8); }
+.cover.c-calm.c-cosak .ap-about .ap-more { color: #f1c98b; }
+.cover.c-calm.c-cosak .cv-foot { --foot: #0b3a29; }
+@media (prefers-reduced-motion: no-preference) {
+  :where(.c-calm, .c-arena) .pz-slide-text > * { animation: ap-in .8s cubic-bezier(.2, .7, .2, 1) both; }
+  :where(.c-calm, .c-arena) .pz-slide-text > :nth-child(2) { animation-delay: .08s; }
+  :where(.c-calm, .c-arena) .pz-slide-text > :nth-child(3) { animation-delay: .16s; }
+  :where(.c-calm, .c-arena) .pz-slide-text > :nth-child(4) { animation-delay: .24s; }
+}
+.cover.c-calm.c-cosak .cv-foot { --foot: #0b3a29; --foot-ink: #fff; --foot-muted: #b9cfc4; --foot-line: rgb(255 255 255 / .14); }
+.cover.c-calm.c-cosak { --head-ink: var(--ink); --head-line: var(--line); }
+.cover.c-calm.c-cosak .cv-tag { color: var(--muted); opacity: 1; }
+:where(.c-calm, .c-arena) .pz-cats { justify-content: flex-start; }
+@media (min-width: 640px) { :where(.c-calm, .c-arena) .pz-cats { justify-content: center; } }
+:where(.c-calm, .c-arena) .pz-slides { position: relative; }
+:where(.c-calm, .c-arena) .pz-arrow { position: absolute; top: calc(50% - 40px); z-index: 1; display: grid; place-items: center; width: 52px; height: 52px; padding: 0 0 4px; border: 0; border-radius: 50%; background: #fff; color: var(--basil); font-size: 34px; line-height: 1; box-shadow: 0 8px 24px rgb(0 0 0 / .25); cursor: pointer; transition: transform .2s ease; }
+:where(.c-calm, .c-arena) .pz-arrow:hover { transform: scale(1.08); }
+:where(.c-calm, .c-arena) .pz-arrow.next { right: 14px; }
+:where(.c-calm, .c-arena) .pz-arrow.prev { left: 14px; }
+:where(.c-calm, .c-arena) .pz-more { margin-block: var(--s4); border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+:where(.c-calm, .c-arena) .pz-more > summary { display: flex; justify-content: space-between; align-items: center; padding: var(--s3) var(--s4); font-weight: 700; color: var(--basil); cursor: pointer; list-style: none; }
+:where(.c-calm, .c-arena) .pz-more > summary::-webkit-details-marker { display: none; }
+:where(.c-calm, .c-arena) .pz-more > summary span { font-size: 26px; line-height: 1; transition: transform .25s ease; }
+:where(.c-calm, .c-arena) .pz-more[open] > summary span { transform: rotate(90deg); }
+:where(.c-calm, .c-arena) .pz-more > :not(summary) { margin-inline: var(--s4); }
+:where(.c-calm, .c-arena) .pz-more[open] { padding-block-end: var(--s4); }
+@media (min-width: 760px) { .cover.c-calm.c-cosak .cv-list { display: block; columns: 2; column-gap: var(--s6); max-width: 900px; } .cover.c-calm.c-cosak .cv-list li { break-inside: avoid; } }
+:where(.c-calm, .c-arena) .pz-arrow { top: auto; bottom: 60px; }
+:where(.c-calm, .c-arena) .pz-arrow.next { right: 20px; }
+:where(.c-calm, .c-arena) .pz-arrow.prev { left: auto; right: 82px; }
+@media (max-width: 759px) { :where(.c-calm, .c-arena) .pz-arrow { bottom: auto; top: 16px; width: 44px; height: 44px; font-size: 28px; } :where(.c-calm, .c-arena) .pz-arrow.next { right: 14px; } :where(.c-calm, .c-arena) .pz-arrow.prev { right: 66px; } }
+
+/* Šta Skuhati with photos: a row of plates under the question, photo category cards, photos in the idea and the grid */
+:where(.c-calm, .c-arena) .ap-plates { display: flex; justify-content: center; gap: clamp(8px, 2vw, 22px); margin-block-start: var(--s5); max-width: 100%; overflow: hidden; padding-block: 6px 10px; }
+:where(.c-calm, .c-arena) .ap-plates img { flex: none; width: clamp(64px, 11vw, 132px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 14px 34px rgb(0 0 0 / .16); }
+:where(.c-calm, .c-arena) .ap-plates img:nth-child(even) { transform: translateY(14px); }
+@media (max-width: 559px) { :where(.c-calm, .c-arena) .ap-plates img:nth-child(n+5) { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  :where(.c-calm, .c-arena) .ap-plates img { animation: ap-float 6s ease-in-out infinite; }
+  :where(.c-calm, .c-arena) .ap-plates img:nth-child(2n) { animation-delay: -2s; }
+  :where(.c-calm, .c-arena) .ap-plates img:nth-child(3n) { animation-delay: -4s; }
+}
+@keyframes ap-float { 50% { translate: 0 -8px; } }
+.c-kuhar .ap-bento button.has-photo { position: relative; overflow: hidden; align-content: end; min-height: 240px; border: 0; background: #1d1d1f; color: #fff; isolation: isolate; }
+.c-kuhar .ap-bento button.has-photo::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 30%, rgb(0 0 0 / .78)); }
+:where(.c-calm, .c-arena) .ap-bento-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.c-kuhar .ap-bento button.has-photo:hover .ap-bento-photo { transform: scale(1.06); }
+.c-kuhar .ap-bento button.has-photo b { font-size: 24px; }
+.c-kuhar .ap-bento button.has-photo span:last-child { color: rgb(255 255 255 / .82); }
+:where(.c-calm, .c-arena) .ap-idea-art img { display: block; width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; border-radius: inherit; }
+.c-kuhar .ap-idea-art:has(img) { padding: 0; overflow: hidden; }
+
+
+/* ---------- Nanina kuhinja: the same front page as the pizzeria, in its own colours: ćilim red, copper and cream ---------- */
+.cover.c-calm.c-nana { --basil: #6e1f22; --basil-2: #8a2a2c; --clay: #b8692e; --cream: #fbf4ea; --accent: #b8692e; --ink: #1f1a16;
+  --bg: var(--cream); --soft: #f3e8da; --line: #e8d8c4; --card: #fff; background: var(--cream); }
+.cover.c-calm.c-nana .cv-strip { background: var(--basil); }
+.cover.c-calm.c-nana .cv-head { background: rgb(251 245 234 / .86); border-bottom-color: var(--line); }
+.cover.c-calm.c-nana .cv-brand, .cover.c-calm.c-nana .cv-nav a, .cover.c-calm.c-nana .cv-cart { color: var(--basil); }
+.cover.c-calm.c-nana .cv-nav a { font-weight: 600; }
+.cover.c-calm.c-nana .cv-search input { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.cover.c-calm.c-nana .cv-search input::placeholder { color: #8a7d70; }
+.cover.c-calm.c-nana .cv-search button { background: var(--basil); color: #fff; }
+.cover.c-calm.c-nana .cv-dot { background: var(--clay); color: #fff; }
+.cover.c-calm.c-nana .cv-cta { background: var(--clay); color: #fff; }
+.cover.c-calm.c-nana .cv-main { padding-block-start: var(--s4); }
+.cover.c-calm.c-nana .pz-slide .cv-cta { margin-block-start: var(--s2); background: #fff; color: var(--ink); }
+.cover.c-calm.c-nana .cv-card { padding-block-end: var(--s4); border-radius: 24px; background: #fff; box-shadow: 0 1px 0 var(--line); transition: transform .25s ease, box-shadow .25s ease; }
+.cover.c-calm.c-nana .cv-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgb(60 40 20 / .12); }
+.cover.c-calm.c-nana .cv-card-img { border-radius: 24px 24px 0 0; box-shadow: none; }
+.cover.c-calm.c-nana .cv-card-body { padding-inline: var(--s3); }
+.cover.c-calm.c-nana .cv-price { color: var(--clay); font-size: 17px; }
+.cover.c-calm.c-nana .cv-badge { border-radius: 999px; background: var(--basil); }
+.cover.c-calm.c-nana .ap-section > h2 { color: var(--basil); }
+.cover.c-calm.c-nana .ap-about { background: var(--basil); color: #fff; border: 0; }
+.cover.c-calm.c-nana .ap-about p { color: rgb(255 255 255 / .8); }
+.cover.c-calm.c-nana .ap-about .ap-more { color: #f1c98b; }
+.cover.c-calm.c-nana .cv-foot { --foot: #4a1416; }
+.cover.c-calm.c-nana .cv-foot { --foot: #4a1416; --foot-ink: #fff; --foot-muted: #e6c9bd; --foot-line: rgb(255 255 255 / .14); }
+.cover.c-calm.c-nana { --head-ink: var(--ink); --head-line: var(--line); }
+@media (min-width: 760px) { .cover.c-calm.c-nana .cv-list { display: block; columns: 2; column-gap: var(--s6); max-width: 900px; } .cover.c-calm.c-nana .cv-list li { break-inside: avoid; } }
+.c-calm.c-nana .cv-brand::before { content: ''; display: inline-block; width: 34px; height: 34px; margin-inline-end: 10px; vertical-align: -9px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%236e1f22'/%3E%3Cpath d='M12 15h13v3a6.5 6.5 0 0 1-13 0z' fill='%23d9904f'/%3E%3Cpath d='M25 16.5h3.5M13 27h11' stroke='%23fbf4ea' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M17 9q-1.5 2 0 3.5M21 9q-1.5 2 0 3.5' fill='none' stroke='%23fbf4ea' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.cover.c-calm.c-nana .cv-tag { color: var(--muted); opacity: 1; }
+.c-nana .pz-slide.basil { background: radial-gradient(600px 400px at 80% 60%, #96383a, transparent 70%), #6e1f22; }
+.c-nana .pz-slide.clay { background: radial-gradient(600px 400px at 80% 60%, #d9904f, transparent 70%), #b8692e; }
+.c-nana .pz-slide.night { background: radial-gradient(600px 400px at 80% 60%, #5a3a2a, transparent 70%), #2a1a14; }
+.c-nana .pz-arrow, .c-nana .pz-dots button:hover { color: #6e1f22; }
+
+/* Nanina kuhinja's own details: a ćilim band under the header and above the footer, copper lines, and the Ramazan corner */
+.cover.c-calm.c-nana .cv-head { border-bottom: 0; box-shadow: none; }
+.cover.c-calm.c-nana .cv-head::after, .cover.c-calm.c-nana .cv-foot::before { content: ''; position: absolute; inset: auto 0 -10px; height: 10px;
+  background: repeating-linear-gradient(90deg, #6e1f22 0 18px, #b8692e 18px 24px, #fbf4ea 24px 28px, #2f4a3a 28px 40px, #fbf4ea 40px 44px, #b8692e 44px 50px);
+  -webkit-mask: linear-gradient(#000 0 0); }
+.cover.c-calm.c-nana .cv-head { position: sticky; }
+.cover.c-calm.c-nana .cv-foot { position: relative; }
+.cover.c-calm.c-nana .cv-foot::before { inset: 0 0 auto; }
+.cover.c-calm.c-nana .pz-h { font-family: var(--title); }
+.cover.c-calm.c-nana .pz-h::after { content: ''; display: block; width: 90px; height: 6px; margin: 14px auto 0; background: repeating-linear-gradient(90deg, #b8692e 0 10px, transparent 10px 15px); }
+:where(.c-calm, .c-arena) .rc-ramazan { display: grid; gap: var(--s5); margin-block: var(--s6); padding: var(--s6) var(--s5); border-radius: 28px; color: #fbf4ea; background: radial-gradient(500px 300px at 85% 0%, rgb(217 144 79 / .35), transparent 70%), #1f2a3a; }
+:where(.c-calm, .c-arena) .rc-ramazan-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s4); align-items: center; }
+:where(.c-calm, .c-arena) .rc-moon { font-size: 64px; line-height: 1; color: #e9b872; }
+.cover:where(.c-calm, .c-arena) .rc-ramazan h2 { font: 700 clamp(28px, 4vw, 44px)/1.1 var(--title); color: #fff; }
+:where(.c-calm, .c-arena) .rc-ramazan p { max-width: 62ch; color: #d9cfc0; }
+.cover.c-calm.c-nana .rc-ramazan .pz-kicker { background: rgb(233 184 114 / .2); color: #e9b872; }
+.cover.c-calm.c-nana .rc-ramazan .cv-card { background: #fbf4ea; }
+.cover.c-calm.c-nana .rc-ramazan .cv-cta { justify-self: start; background: #e9b872; color: #1f2a3a; }
+.c-nana .pz-slide.night { background: radial-gradient(600px 400px at 80% 40%, rgb(233 184 114 / .35), transparent 70%), #1f2a3a; }
+:where(.c-calm, .c-arena) .rc-home { display: grid; gap: var(--s6); margin-block: var(--s6); }
+.cover.c-calm.c-nana .rc-ramazan .cv-card { color: var(--ink); }
