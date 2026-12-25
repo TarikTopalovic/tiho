@@ -398,5 +398,5 @@
 .cover.c-calm.c-nana .rc-ramazan .cv-card { background: #fbf4ea; }
 .cover.c-calm.c-nana .rc-ramazan .cv-cta { justify-self: start; background: #e9b872; color: #1f2a3a; }
 .c-nana .pz-slide.night { background: radial-gradient(600px 400px at 80% 40%, rgb(233 184 114 / .35), transparent 70%), #1f2a3a; }
-:where(.c-calm, .c-arena) .rc-home { display: grid; gap: var(--s6); margin-block: var(--s6); }
+:where(.c-calm, .c-arena) .rc-home { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); margin-block: var(--s6); } /* minmax: a long word must not widen the page */
 .cover.c-calm.c-nana .rc-ramazan .cv-card { color: var(--ink); }
