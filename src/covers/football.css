@@ -150,7 +150,7 @@
 .c-football .fb-photo .cv-item-img { width: 100%; aspect-ratio: 3 / 2; }
 .c-football .fb-photo.tall { max-width: 380px; }
 .c-football .fb-photo.tall .cv-item-img { aspect-ratio: 1; }
-.c-football .fb-photo .cv-item-art { display: grid; place-items: center; aspect-ratio: 16 / 5; background: var(--soft); color: var(--accent); }
+.c-football .fb-photo .cv-item-art { display: grid; place-items: center; aspect-ratio: 16 / 5; min-width: 0; background: var(--soft); color: var(--accent); } /* min-width: else the 96px icon, through the ratio, makes it 307px wide */
 .c-football .fb-photo figcaption { display: grid; gap: 2px; font-size: 14px; color: var(--muted); }
 .c-football .fb-over { margin-block-start: var(--s2); font: 700 17px/1.2 var(--title); letter-spacing: .05em; text-transform: uppercase; color: var(--accent); }
 .c-football .fb-main h1 { font-size: 34px; line-height: 1.05; }
