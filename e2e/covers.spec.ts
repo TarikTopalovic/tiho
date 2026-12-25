@@ -261,13 +261,14 @@ test('word search: the grid fits the screen with no sideways scroll', async ({ p
 })
 
 test('no cover scrolls sideways on the narrowest phone', async ({ page }) => {
+  test.setTimeout(90_000) // fifteen pages, one after another
   await withForecast(page)
   await page.setViewportSize({ width: 320, height: 640 })
   for (const hash of ['/grad/banja-luka/', '/grad/', '/osmosmjerka/zivotinje-3/', '/kategorija/Za djecu/', '/clanak/zmajevi-2014/',
     '/skuhaj/', '/skuhaj/shakshuka/', '/sport/', '/sport/kategorija/nba/', '/meni/', '/meni/fotografije/', '/kuhinja/', '/kuhinja/kategorija/ramazan/', '/artikal/', '/artikal/cizme/']) {
     await page.goto('about:blank')
     await page.goto(hash)
-    await expect(page.locator('.cv-main')).toBeVisible()
+    await expect(page.locator('main')).toBeVisible() // a page without a cover in its address gets any cover, a shell's too
     await page.waitForTimeout(150)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), hash).toBe(true)
   }

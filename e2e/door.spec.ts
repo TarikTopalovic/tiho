@@ -41,7 +41,7 @@ const ways: [string, (p: Page) => Promise<unknown>][] = [
 for (const [name, act] of ways) {
   test(`${name} hides the help and brings back a cover`, async ({ page }) => {
     await page.goto('/')
-    await page.getByRole('link', { name: 'O nama', exact: true }).first().click() // a history entry for Back
+    await page.locator('a[href$="/o-nama/"]:visible').first().click() // a history entry for Back (each cover names its about page in its own words)
     await page.waitForURL('**/o-nama/')
     await search(page, door)
     await expect(help(page)).toBeVisible()
