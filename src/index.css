@@ -346,3 +346,23 @@ ul { padding: 0; list-style: none; }
 .cv-quotes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--s5); }
 .cv-quotes li { display: grid; gap: var(--s2); align-content: start; padding-inline-start: var(--s4); border-inline-start: 3px solid var(--accent); }
 .cv-quotes small { color: var(--muted); }
+
+/* ---------- the shells' covers (covers/shells): each its own colours and type, mostly the system faces small sites use ---------- */
+.c-knitting { --bg: #fffdf8; --ink: #2b2622; --muted: #6e645d; --accent: #a63d5a; --soft: #f7ecef; --line: #eadfe2; --title: Georgia, 'Times New Roman', serif; --round: 3px; font-family: Georgia, 'Times New Roman', serif; }
+.c-household { --bg: #ffffff; --ink: #1f2a30; --muted: #56656d; --accent: #0e7479; --soft: #e8f3f3; --line: #d6e4e5; --title: 'Trebuchet MS', 'Segoe UI', sans-serif; --round: 6px; font-family: 'Trebuchet MS', 'Segoe UI', sans-serif; }
+.c-garden { --bg: #f7f9f2; --ink: #23301f; --muted: #5b6754; --accent: #3f7322; --soft: #e8efdc; --line: #d8e2cb; --title: 'Jost', var(--sans); --round: 10px; }
+.c-travel { --bg: #ffffff; --ink: #14212b; --muted: #55626c; --accent: #0b6e93; --soft: #eef4f7; --line: #dbe5ea; --head: #0c2b3d; --head-ink: #ffffff; --head-line: #1e4459; --title: Arial, Helvetica, sans-serif; --round: 2px; font-family: Arial, Helvetica, sans-serif; }
+.c-reading { --bg: #fdfcf7; --ink: #1d1d1b; --muted: #5d5c55; --accent: #234a7c; --soft: #eef1f6; --line: #dddcd3; --title: Georgia, 'Times New Roman', serif; --round: 2px; }
+.c-florist { --bg: #ffffff; --ink: #2c2a28; --muted: #6d6964; --accent: #2e6a4e; --soft: #f0f5f1; --line: #e2e6e2; --title: 'Playfair Display', var(--serif); --round: 0px; font-family: 'Jost', var(--sans); }
+.c-toys { --bg: #fffaf0; --ink: #24283b; --muted: #5d6176; --accent: #2b64cf; --soft: #fff0c2; --line: #efe3c4; --title: 'Trebuchet MS', 'Segoe UI', sans-serif; --round: 14px; font-family: 'Trebuchet MS', 'Segoe UI', sans-serif; }
+.c-textiles { --bg: #f7f4ef; --card: #fffdf9; --ink: #2d2a26; --muted: #6a645c; --accent: #3c4e7a; --soft: #ece6dc; --line: #ddd5c8; --title: 'IBM Plex Sans', var(--sans); --round: 2px; font-family: 'IBM Plex Sans', var(--sans); }
+.c-tailor { --bg: #fbfaf7; --ink: #26221f; --muted: #6a625b; --accent: #9c6b16; --soft: #f2ece1; --line: #e3dccf; --head: #2f2a33; --head-ink: #ffffff; --head-line: #2f2a33; --title: Georgia, 'Times New Roman', serif; --round: 4px; }
+.c-salon { --bg: #ffffff; --ink: #161616; --muted: #666160; --accent: #a8695a; --soft: #f6efec; --line: #e9e1de; --head: #111111; --head-ink: #ffffff; --head-line: #111111; --title: 'Jost', var(--sans); --round: 0px; font-family: 'Jost', var(--sans); }
+.c-cakes { --bg: #fff8f4; --ink: #2f1f18; --muted: #6f5c53; --accent: #c4475d; --soft: #fbe9e6; --line: #f0dcd6; --head: #3c2219; --head-ink: #fff4ee; --head-line: #3c2219; --title: 'Playfair Display', var(--serif); --round: 12px; }
+.c-sudoku { --bg: #ffffff; --ink: #1a2733; --muted: #586674; --accent: #1f5f8b; --soft: #eaf1f7; --line: #d6dfe7; --title: system-ui, var(--sans); --round: 4px; }
+.c-calculator { --bg: #f4f6f5; --card: #ffffff; --ink: #1c2622; --muted: #55625c; --accent: #17694c; --soft: #e3ece8; --line: #d3ddd8; --head: #17694c; --head-ink: #ffffff; --head-line: #17694c; --title: Verdana, Tahoma, sans-serif; --round: 3px; font: 15px/1.55 Verdana, Tahoma, sans-serif; }
+.c-calendar { --bg: #ffffff; --ink: #1e1e1e; --muted: #5f5f5f; --accent: #b3261e; --soft: #fbeceb; --line: #e6dcdb; --head: #b3261e; --head-ink: #ffffff; --head-line: #b3261e; --title: 'Oswald', 'Arial Narrow', var(--sans); --round: 0px; font-family: Arial, Helvetica, sans-serif; }
+.c-salon :is(.lc-logo, .lc-intro h1) { font-weight: 400; letter-spacing: .08em; }
+.c-toys .sp-logo { color: var(--accent); }
+.c-calculator .tl-logo, .c-calendar .tl-logo { font-weight: 700; }
+.c-travel .pt-logo, .c-knitting .bl-title { font-weight: 700; }

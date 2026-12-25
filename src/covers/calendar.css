@@ -1,0 +1,17 @@
+.cal-wrap { max-width: 640px; }
+.cal-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.cal-table caption { padding-block-end: 8px; text-align: start; font-weight: 700; font-size: 20px; }
+.cal-table th, .cal-table td { padding: 10px 4px; border: 1px solid var(--line); text-align: center; }
+.cal-table thead th { background: var(--soft); color: var(--muted); font-weight: 600; font-size: 14px; }
+.cal-day { position: relative; }
+.cal-sun { color: var(--accent); }
+.cal-holiday { font-weight: 700; color: var(--accent); background: var(--soft); }
+.cal-today { outline: 2px solid var(--accent); outline-offset: -2px; font-weight: 700; }
+.cal-empty { background: var(--soft); opacity: .5; }
+.cal-small th, .cal-small td { text-align: start; padding-inline: 10px; }
+.cal-h { margin: 28px 0 8px; font-size: 18px; }
+.cal-list { margin: 0; padding-inline-start: 20px; line-height: 1.7; }
+.cal-list small, .cal-note { color: var(--muted); }
+.cal-note { margin: 8px 0 0; font-size: 14px; }
+.cal-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 480px) { .cal-table th, .cal-table td { padding-block: 8px; font-size: 14px; } }

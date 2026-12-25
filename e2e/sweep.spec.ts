@@ -5,7 +5,7 @@ import { door } from './tenant.ts'
 
 // The size sweep. Every listed size runs in Chromium; a spread of them also in Firefox and WebKit (the mobile device
 // projects are skipped here, they have their own sizes and the sweep sets the viewport itself). For each size: the
-// home page of all 7 covers, then the help (home, danger, menu, every topic, the diary with its create form, list,
+// home page of every cover, then the help (home, danger, menu, every topic, the diary with its create form, list,
 // new-entry form, statement and settings, contacts). Every stop asserts: no sideways scrolling, the Exit button in
 // view without scrolling, and no console error anywhere. SWEEP_SHOTS=<dir> also saves a screenshot of every stop.
 
@@ -23,7 +23,9 @@ const SIZES: [number, number][] = [
 // In Firefox and WebKit: the extremes and one of each class, so each engine meets small, medium, large and short screens.
 const OTHER_ENGINES = new Set(['320x568', '375x667', '932x430', '568x320', '768x1024', '1024x768', '1280x720', '1920x1080', '3440x1440', '3840x2160'])
 const COVERS: [string, string][] = [['recept', 'Domaća kuhinja'], ['jelo', 'Pizzeria Bašta'], ['proizvod', 'LANA'], ['grad', 'Vremenar'],
-  ['osmosmjerka', 'Slovolov'], ['clanak', 'Dvanaesti igrač']]
+  ['osmosmjerka', 'Slovolov'], ['clanak', 'Dvanaesti igrač'],
+  ['lektira', 'Školska polica'], ['kalendar', 'Kalendarko'], ['sudoku', 'Kockica'], ['kalkulator', 'Računaj'], ['uzorak', 'Petlja po petlja'], ['savjet', 'Kod nas u kući'], ['tekstil', 'Platno'],
+  ['usluga', 'Krojačka radnja Mirsada'], ['frizura', 'Salon Zora'], ['torta', 'Torte Aida'], ['buket', 'Zumbul'], ['igracka', 'Vrtuljak'], ['vrt', 'Bašta na terasi'], ['izlet', 'Izlet BiH']]
 const SHOTS = process.env.SWEEP_SHOTS
 test.use({ serviceWorkers: 'block' }) // page.route cannot see what a service worker fetches (WebKit), and no test may reach the real weather service
 
@@ -74,7 +76,7 @@ for (const [w, h] of SIZES) {
     for (const [c, brand] of COVERS) {
       await page.goto('about:blank') // a new page load: the cover is chosen at load, a hash change alone keeps the old one
       await page.goto('/' + c + '/')
-      await expect(page.locator('.cv-brand')).toHaveText(brand)
+      await expect(page.locator('.cv-brand, [data-dress=brand]')).toHaveText(brand) // the name, where the help reads it (src/tiho/dress.ts)
       await expect(page.getByRole('searchbox')).toBeVisible()
       await stop('cover-' + c, false)
     }

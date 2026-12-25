@@ -1,0 +1,13 @@
+.sdk { display: grid; gap: var(--s4); justify-items: start; }
+.sdk-grid { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); width: 100%; max-width: 450px; outline: 2px solid var(--ink); margin: 2px; user-select: none; -webkit-user-select: none; }
+.sdk-cell { min-width: 32px; aspect-ratio: 1; padding: 0; border: 0; border-inline-end: 1px solid var(--line); border-block-end: 1px solid var(--line); border-radius: 0; background: var(--card); color: var(--accent); font-weight: 400; font-size: clamp(16px, 5vw, 24px); touch-action: manipulation; }
+.sdk-cell.rb { border-inline-end: 2px solid var(--ink); }
+.sdk-cell.bb { border-block-end: 2px solid var(--ink); }
+.sdk-cell.given { color: var(--ink); background: var(--soft); font-weight: 700; }
+.sdk-cell.sel { outline: 3px solid var(--accent); outline-offset: -3px; }
+.sdk-cell.bad { color: var(--ink); text-decoration: underline wavy var(--accent) 2px; text-underline-offset: 4px; }
+.sdk-pad { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s2); width: 100%; max-width: 450px; }
+.sdk-key { min-height: var(--tap); padding: 0; border: 1px solid var(--ink); border-radius: var(--round); background: var(--card); font-weight: 700; font-size: 18px; touch-action: manipulation; }
+.sdk-erase { grid-column: span 2; font-size: 16px; }
+.sdk-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.sdk-ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }

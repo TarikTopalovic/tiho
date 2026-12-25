@@ -2,11 +2,14 @@
 // so a glance at the screen sees the same site as before. The cover stays in the page, hidden, while the help is open.
 const cover = () => document.querySelector<HTMLElement>('#root .cover')
 const DROP = 'script, dialog, form:not(.cv-search)'
+// src/Cover.tsx marks the parts with its cv- classes; the shells' covers (covers/shells) mark theirs with data-dress.
 
-export const brand = () => cover()?.querySelector('.cv-brand')?.textContent ?? ''
+export const brand = () => cover()?.querySelector('.cv-brand, [data-dress=brand]')?.textContent ?? ''
 /** 'pizza', 'boutique', … or '' */
 export const coverId = () => cover()?.className.match(/\bc-(\w+)/)?.[1] ?? ''
-export const photo = () => cover()?.querySelector<HTMLImageElement>('.cv-main img')?.getAttribute('src') ?? null
+/** All of the cover's classes: its id and, for a shell cover, the kind of site its styles hang on. */
+export const coverClass = () => cover()?.className ?? 'cover'
+export const photo = () => cover()?.querySelector<HTMLImageElement>('.cv-main img, [data-dress=main] img')?.getAttribute('src') ?? null
 export const colours = () => {
   const c = cover()
   if (!c) return {}

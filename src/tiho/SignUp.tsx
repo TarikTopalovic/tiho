@@ -3,7 +3,7 @@
 // address. Nothing is kept on the device: leaving the page forgets it all.
 import { useEffect, useRef, useState } from 'react'
 import { api, ApiError, post } from './api'
-import { coverId, part, photo } from './dress'
+import { coverClass, coverId, part, photo } from './dress'
 import type { Lang, Text } from './i18n'
 import { LANGS } from './i18n'
 import { I } from './icons'
@@ -12,6 +12,10 @@ import { I } from './icons'
 const OFFER: Record<string, string> = {
   pizza: '10% popusta na prvu narudžbu', boutique: '10% popusta na prvu kupovinu', recipe: 'Novi recepti svakog petka',
   weather: 'Upozorenja za tvoje mjesto', wordsearch: 'Nova osmosmjerka svake sedmice', football: 'Vijesti o tvom klubu',
+  reading: 'Nove lektire svakog mjeseca', calendar: 'Praznici i neradni dani na vrijeme', sudoku: 'Novi sudoku svako jutro', calculator: 'Novi kalkulatori na tvoj mail',
+  knitting: 'Novi uzorci svake sedmice', household: 'Savjeti za dom svake sedmice', textiles: '10% popusta na prvu narudžbu', tailor: '10% popusta na prvu prepravku',
+  salon: '10% popusta na prvi termin', cakes: '10% popusta na prvu tortu', florist: '10% popusta na prvi buket', toys: '10% popusta na prvu kupovinu',
+  garden: 'Sezonski savjeti za vrt', travel: 'Novi izleti svakog petka',
 }
 const MAX_PHOTOS = 3, SIDE = 1600, MAX_BYTES = 1_400_000
 
@@ -33,7 +37,7 @@ type P = { t: Text; lang: Lang; setLang: (l: Lang) => void; title: React.Ref<HTM
 
 export default function SignUp({ t: all, lang, setLang, title, veiled, onExit, onAccount, picking }: P) {
   const t = all.signup
-  const [look] = useState(() => ({ id: coverId(), head: part('.cv-strip', '.cv-head'), foot: part('.cv-foot-cols', '.cv-foot-end'), photo: photo() }))
+  const [look] = useState(() => ({ id: coverId(), cls: coverClass(), head: part('.cv-strip, [data-dress=strip]', '.cv-head, [data-dress=head]'), foot: part('.cv-foot-cols', '.cv-foot-end'), own: part('[data-dress=foot]'), photo: photo() }))
   const [f, setF] = useState({ name: '', contact: '', how: 'message', place: '', text: '', urgency: 'today' })
   const [at, setAt] = useState<Place | 'busy' | 'failed' | null>(null)
   const [photos, setPhotos] = useState<string[]>([])
@@ -88,7 +92,7 @@ export default function SignUp({ t: all, lang, setLang, title, veiled, onExit, o
   )
 
   return (
-    <div className={`cover c-${look.id} su${veiled ? ' su-veiled' : ''}`}>
+    <div className={`${look.cls} su${veiled ? ' su-veiled' : ''}`}>
       <div style={{ display: 'contents' }} onClickCapture={outside} dangerouslySetInnerHTML={{ __html: look.head }} />
       <main className="cv-main">
         <section className={look.photo ? 'su-card' : 'su-card plain'} lang={lang} dir={LANGS.find((l) => l.id === lang)!.rtl ? 'rtl' : 'ltr'}>
@@ -136,7 +140,9 @@ export default function SignUp({ t: all, lang, setLang, title, veiled, onExit, o
           )}
         </section>
       </main>
-      <footer className="cv-foot" onClickCapture={outside} dangerouslySetInnerHTML={{ __html: look.foot }} />
+      {look.own // a shell cover's footer comes whole; src/Cover.tsx's only its columns, inside its own footer
+        ? <div style={{ display: 'contents' }} onClickCapture={outside} dangerouslySetInnerHTML={{ __html: look.own }} />
+        : <footer className="cv-foot" onClickCapture={outside} dangerouslySetInnerHTML={{ __html: look.foot }} />}
     </div>
   )
 }

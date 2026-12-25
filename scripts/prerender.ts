@@ -10,11 +10,10 @@ const shell = readFileSync(`${OUT}/index.html`, 'utf8')
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
 const list: { at: string; title: string; icon: string; html: string }[] = pages()
 for (const p of list) {
-  const icon = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><text y="52" font-size="52">${p.icon}</text></svg>`)
   mkdirSync(OUT + p.at, { recursive: true })
   writeFileSync(OUT + p.at + 'index.html', shell
     .replace(/<title>.*<\/title>/, () => `<title>${esc(p.title)}</title>`)
-    .replace('href="data:,"', () => `href="${icon}"`)
+    .replace('href="data:,"', () => `href="${p.icon}"`)
     .replace('<div id="root"></div>', () => `<div id="root">${p.html}</div>`))
 }
 // With this file the host answers 404 for a file it does not have (it shows the same start page). Without it Cloudflare answers

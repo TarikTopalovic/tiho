@@ -1,16 +1,14 @@
 import { useCallback, useEffect, useState } from 'react'
 import Cover from './Cover'
-import { pickCover } from './covers'
+import { favicon, isShell, pickCover } from './covers'
+import Site from './covers/shells/Site'
 import { openTiho, prefetch, takePartnerWord, tellParent, tryDoor } from './door'
 
 export default function App() {
   const [cover, setCover] = useState(() => pickCover(location.pathname))
 
   // The tab icon always belongs to the cover (the cover sets the title), also while the help is open.
-  useEffect(() => {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><text y="52" font-size="52">${cover.icon}</text></svg>`
-    document.querySelector<HTMLLinkElement>('link[rel=icon]')!.href = 'data:image/svg+xml,' + encodeURIComponent(svg)
-  }, [cover])
+  useEffect(() => { document.querySelector<HTMLLinkElement>('link[rel=icon]')!.href = favicon(cover) }, [cover])
 
   // Load the encrypted help file a moment after the page, like any other asset, so that typing the word later
   // sends no network request of its own.
@@ -37,5 +35,5 @@ export default function App() {
     })
   }, [onDoor])
 
-  return <Cover key={cover.id} c={cover} onDoor={onDoor} />
+  return isShell(cover) ? <Site key={cover.id} c={cover} onDoor={onDoor} /> : <Cover key={cover.id} c={cover} onDoor={onDoor} />
 }

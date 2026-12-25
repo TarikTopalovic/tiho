@@ -1,0 +1,18 @@
+.calc { display: grid; gap: var(--s4); max-width: 480px; padding: var(--s5); border: 1px solid var(--line); border-radius: var(--r2); background: var(--card); color: var(--ink); }
+.calc-field { display: grid; gap: var(--s1); }
+.calc-field label { font-size: 14px; font-weight: 700; }
+.calc-field input, .calc-field select { width: 100%; min-width: 0; min-height: var(--tap); padding: 0 var(--s3); border: 1px solid var(--line); border-radius: var(--r1); background: var(--card); color: var(--ink); font: inherit; font-size: 16px; }
+.calc-field input:focus-visible, .calc-field select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.calc-out { display: grid; gap: var(--s2); margin: 0; padding: var(--s4); border-inline-start: 4px solid var(--accent); background: var(--card); }
+.calc-out div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s1) var(--s3); }
+.calc-out dt { margin: 0; }
+.calc-out dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.calc-main dd { font-size: 24px; color: var(--accent); }
+.calc-hint, .calc-note { margin: 0; font-size: 14px; }
+.calc-scroll { overflow-x: auto; }
+@media (max-width: 400px) { .calc { padding: var(--s4); } }
+.calc-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.calc-table caption { padding-block-end: var(--s2); text-align: start; font-weight: 700; }
+.calc-table th, .calc-table td { padding: var(--s2); border-bottom: 1px solid var(--line); text-align: end; }
+.calc-table thead th { border-bottom: 2px solid var(--ink); }
+.calc-table th:first-child { text-align: start; }

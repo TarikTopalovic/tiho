@@ -236,7 +236,7 @@ function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item
 
 type Door = (q: string) => Promise<'open' | 'search' | 'unchecked'>
 
-function CartPage({ c, cart, setCart, crumbs, onDoor, top }: { c: C; cart: Line[]; setCart: React.Dispatch<React.SetStateAction<Line[]>>; crumbs: React.ReactNode; onDoor: Door; top?: React.ReactNode }) {
+export function CartPage({ c, cart, setCart, crumbs, onDoor, top }: { c: Pick<C, 'path' | 'shop'>; cart: Line[]; setCart: React.Dispatch<React.SetStateAction<Line[]>>; crumbs: React.ReactNode; onDoor: Door; top?: React.ReactNode }) {
   const home = url(c.path, { p: 'home' })
   const [tried, setTried] = useState<'closed' | 'done' | null>(null)
   const [busy, setBusy] = useState(false)
