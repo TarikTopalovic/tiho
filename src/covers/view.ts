@@ -19,6 +19,9 @@ export type Ctx = {
   cart: Line[]
   /** Into the basket. `opt.name` describes the choice ("32 cm, + sir"), `opt.add` is what it adds to the price. */
   add: (i: Item, opt?: { name: string; add?: number }, qty?: number) => void
+  /** The door (src/door.ts), for a view's own search box: try it first. 'open': the help is showing, clear the box.
+   *  Anything else: the view may answer on the page, but never with the word in the address, the title or the history. */
+  door: (q: string) => Promise<'open' | 'search' | 'unchecked'>
 }
 
 export type View = {
@@ -31,4 +34,8 @@ export type View = {
   pages?: Record<string, (p: Ctx) => ReactNode> // the working part of /<cover>/stranica/<slug>/; list the slug in cover.pages too
   CartTop?: (p: Ctx & { total: number }) => ReactNode // in the basket, above the discount code
   Foot?: (p: Ctx) => ReactNode   // above the footer columns (newsletter, apps)
+  ownSearch?: boolean  // the home page draws its own big search box (it asks ctx.door first), so the header's is left out there
+  brief?: boolean      // the plain item page is short: the description, and the rest under "Više o jelu"
+  className?: string   // one more class on the cover's root (a style several covers share, such as 'c-calm')
+  keepTitle?: boolean  // the tab keeps the cover's title on every page
 }

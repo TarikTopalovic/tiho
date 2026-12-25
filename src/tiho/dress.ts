@@ -6,6 +6,8 @@ const DROP = 'script, dialog, form:not(.cv-search)'
 export const brand = () => cover()?.querySelector('.cv-brand')?.textContent ?? ''
 /** 'pizza', 'boutique', … or '' */
 export const coverId = () => cover()?.className.match(/\bc-(\w+)/)?.[1] ?? ''
+/** All of the cover's classes ('cover c-pizza', or with a shared style 'cover c-kuhar c-calm'), for a page that wears its parts. */
+export const coverClass = () => cover()?.className ?? 'cover'
 export const photo = () => cover()?.querySelector<HTMLImageElement>('.cv-main img')?.getAttribute('src') ?? null
 export const colours = () => {
   const c = cover()
