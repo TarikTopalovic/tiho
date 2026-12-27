@@ -1,5 +1,5 @@
-/* Nanina kuhinja: Hanan's recipe site ("Domaća kuhinja" on her branch). It was drawn over the old recipe blog, so the old
-   blog's rules come along, as they were in src/index.css and src/covers/recipe.css, for .c-nana. Her own style is calm.css. */
+/* Nanina kuhinja: Hanan's recipe site. It was drawn over the old recipe blog, so the old
+   blog's rules come along, as they were in src/index.css and src/covers/recipe.css, for .c-nana. His own style is calm.css. */
 .c-nana .cv-brand { color: var(--accent); }
 .c-nana .cv-brand { color: var(--accent); font-style: normal; }
 .c-nana .cv-search input, .c-nana .cv-search button { border-radius: 999px; }

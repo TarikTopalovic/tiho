@@ -1,4 +1,4 @@
-// Nanina kuhinja, Hanan's recipe site: her sliding front page (calm-parts.tsx), with a Ramazan corner and the long
+// Nanina kuhinja, Hanan's recipe site: his sliding front page (calm-parts.tsx), with a Ramazan corner and the long
 // guides of the home page under the recipes.
 /* oxlint-disable react/only-export-components -- a view hands its parts over as one object (view.ts), like every cover's */
 import Blocks from './Blocks'

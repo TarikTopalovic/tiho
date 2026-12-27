@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 
 // The covers without a spec of their own: weather, word search, football blog, and Hanan's sports portal, pizzeria,
-// recipe site and fashion house. Her meal helper (Šta Skuhati) answers searches on the page: its own test is at the end.
+// recipe site and fashion house. His meal helper (Šta Skuhati) answers searches on the page: its own test is at the end.
 const { door } = JSON.parse(readFileSync('tenants/tiho.json', 'utf8')) as { door: string }
 const help = (page: Page) => page.getByRole('button', { name: 'Već imaš nalog?' }) // on the first page behind the door (src/tiho/SignUp.tsx)
 async function search(page: Page, q: string) {

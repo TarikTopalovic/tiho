@@ -1,4 +1,4 @@
-/* ENA: Hanan's fashion house ("LANA" on her branch). It was drawn over the old boutique, so the old boutique's rules come
+/* ENA: Hanan's fashion house. It was drawn over the old boutique, so the old boutique's rules come
    along, as they were in src/index.css and src/covers/boutique.css, for .c-ena. */
 .c-ena { --bg: #fff; --ink: #151515; --muted: #6b6b6b; --accent: #151515; --soft: #f5f3f0; --line: #e4e1dc; --title: 'Jost', var(--sans); --round: 0px; font-family: 'Jost', var(--sans); }
 .c-ena .cv-badge { border-radius: 0; }
@@ -31,7 +31,7 @@
 .c-ena .cv-brand { margin-inline-end: 0; padding-inline-start: .32em; }
 
 /* The boutique's long pages: a lookbook. Thin rules, spaced capitals, no boxes. */
-.c-ena .cv-b > p { justify-self: center; align-self: center; text-align: center; } /* align-self: on master a section is a flex column */
+.c-ena .cv-b > p { justify-self: center; align-self: center; text-align: center; } /* align-self: a section is a flex column */
 .c-ena .cv-table th, .c-ena .cv-table td { white-space: normal; padding-inline: var(--s1); font-size: 14px; }
 .c-ena .cv-table thead th { font-weight: 400; letter-spacing: .06em; text-transform: uppercase; }
 .c-ena .cv-table tbody th { font-weight: 500; }
@@ -90,7 +90,7 @@
 :where(.c-ena) .ln-hero { overflow: visible; }
 :where(.c-ena) .ln-hero img { left: 50%; right: auto; width: 100vw; max-width: none; transform: translateX(-50%); object-position: center 35%; }
 
-/* Hanan's finish for her covers that are not calm (her polish.css on LANA): a frosted header that stays at the top on a
+/* Hanan's finish for his covers that are not calm (his polish.css on LANA): a frosted header that stays at the top on a
    wide screen, pill buttons, photos that zoom a little under the pointer, and the page coming into view as it scrolls. */
 .cover.c-ena { -webkit-font-smoothing: antialiased; }
 .cover.c-ena .cv-main { grid-template-columns: minmax(0, 1fr); }

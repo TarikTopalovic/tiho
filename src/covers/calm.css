@@ -1,7 +1,7 @@
 /* The food covers (recipes, pizzeria) in a calm, simple style: a white page, one quiet hero band across the width, big
    type, pill buttons, large rounded photos and soft motion. Scoped to .cover.c-calm so the other covers keep their own look.
    Each of the two keeps its own colour and heading face, so they still read as two unrelated sites.
-   On master: Šta Skuhati, Pizzeria Ćošak and Nanina kuhinja wear .c-calm (src/covers/<id>.view.tsx). A rule without a cover
+   Šta Skuhati, Pizzeria Ćošak and Nanina kuhinja wear .c-calm (src/covers/<id>.view.tsx). A rule without a cover
    class is kept to them and to Arena 387, which borrows the about band, so Tarik's covers never see these rules. */
 .cover.c-calm { --bg: #fff; --card: #fff; --line: #e8e8ed; --soft: #f5f5f7; --muted: #6e6e73; --round: 18px; --hero-bg: #f5f5f7; --hero-ink: var(--ink); --hero-muted: var(--muted); -webkit-font-smoothing: antialiased; }
 .cover.c-calm.c-nana { --ink: #1d1d1f; --accent: #b4441c; }
@@ -65,7 +65,7 @@
 .cover.c-calm.c-cosak .cv-card img { aspect-ratio: 1; }
 .cover.c-calm.c-cosak .cv-card-desc { display: none; }
 .cover.c-calm.c-cosak .cv-price { justify-content: center; font-weight: 600; color: var(--ink); }
-.cover.c-calm .cv-list { max-width: 640px; justify-self: center; align-self: center; width: 100%; } /* align-self: on master a section is a flex column */
+.cover.c-calm .cv-list { max-width: 640px; justify-self: center; align-self: center; width: 100%; } /* align-self: a section is a flex column */
 
 /* About: a short centred paragraph and one link */
 :where(.c-calm, .c-arena) .ap-about { display: grid; justify-items: center; gap: var(--s3); padding: var(--s7) var(--s4); border-radius: 28px; background: var(--soft); text-align: center; }

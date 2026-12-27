@@ -1,4 +1,4 @@
-// The front page Hanan drew for her pizzeria and her recipe site (Pizzeria Ćošak, Nanina kuhinja), in the manner of a big
+// The front page Hanan drew for his pizzeria and his recipe site (Pizzeria Ćošak, Nanina kuhinja), in the manner of a big
 // fast-food site: a rounded banner of offers that slides, the menu's categories as big round pictures, and the picked
 // category's dishes right under them, with photos. Each cover gives its own slides and words (cosak.view.tsx, nana.view.tsx).
 import { useRef, useState, type ReactNode } from 'react'

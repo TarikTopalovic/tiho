@@ -1,4 +1,4 @@
-// Pizzeria Ćošak, Hanan's pizzeria: her sliding front page (calm-parts.tsx) and a short dish page, the rest of it under
+// Pizzeria Ćošak, Hanan's pizzeria: his sliding front page (calm-parts.tsx) and a short dish page, the rest of it under
 // "Više o jelu".
 /* oxlint-disable react/only-export-components -- a view hands its parts over as one object (view.ts), like every cover's */
 import { Front, type Slide } from './calm-parts'

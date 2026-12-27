@@ -1,5 +1,5 @@
-/* Pizzeria Ćošak: Hanan's pizzeria ("Pizzeria Bašta" on her branch). It was drawn over the old pizzeria, so the old
-   pizzeria's rules come along, as they were in src/index.css and src/covers/pizza.css, for .c-cosak. Her own style is calm.css. */
+/* Pizzeria Ćošak: Hanan's pizzeria. It was drawn over the old pizzeria, so the old
+   pizzeria's rules come along, as they were in src/index.css and src/covers/pizza.css, for .c-cosak. His own style is calm.css. */
 .c-cosak { --bg: #fffaf3; --ink: #1f1714; --muted: #6b5e57; --accent: #c8102e; --soft: #f7ece0; --line: #eddfd0; --round: var(--r1); --head: #1b1412; --head-ink: #fff; --head-line: #1b1412; --title: 'Oswald', 'Arial Narrow', var(--sans); }
 .c-cosak .cv-dot { background: #fff; color: var(--accent); }
 .c-cosak .cv-search button { background: #fff; color: var(--accent); }

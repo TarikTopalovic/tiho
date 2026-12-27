@@ -143,7 +143,7 @@
 :where(.c-arena) .ar-tabs button { width: 122px; }
 @media (max-width: 1299px) { :where(.c-arena) .ar-tabs { justify-content: flex-start; } }
 
-/* Hanan's finish for her covers that are not calm (her polish.css on Arena 387): a frosted header that stays at the top on a
+/* Hanan's finish for his covers that are not calm (his polish.css on Arena 387): a frosted header that stays at the top on a
    wide screen, pill buttons, photos that zoom a little under the pointer, and the page coming into view as it scrolls. */
 .cover.c-arena { -webkit-font-smoothing: antialiased; }
 .cover.c-arena .cv-main { grid-template-columns: minmax(0, 1fr); }
