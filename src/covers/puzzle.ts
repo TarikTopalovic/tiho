@@ -57,11 +57,12 @@ export function line([r1, c1]: Cell, [r2, c2]: Cell): Cell[] | null {
   return Array.from({ length: n + 1 }, (_, k) => [r1 + (dr / n) * k, c1 + (dc / n) * k] as Cell)
 }
 
-/** Which listed word the marked cells spell (forwards or backwards), or -1. */
-export function wordAt(p: Puzzle, cells: Cell[]): number {
+/** Which word not yet found the marked cells spell (forwards first, then backwards: SIR and RIS), or -1. */
+export function wordAt(p: Puzzle, cells: Cell[], found: number[] = []): number {
   const s = cells.map(([r, c]) => p.grid[r][c]).join('')
-  const back = [...s].reverse().join('')
-  return p.placed.findIndex(({ word }) => { const w = letters(word).join(''); return w === s || w === back })
+  const open = (t: string) => p.placed.findIndex(({ word }, k) => !found.includes(k) && letters(word).join('') === t)
+  const k = open(s)
+  return k >= 0 ? k : open([...s].reverse().join(''))
 }
 
 /** Every cell of a placed word, first letter to last. */

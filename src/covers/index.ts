@@ -54,6 +54,7 @@ export type Item = {
   slug: string; img?: string; name: string; cat: string; desc: string
   meta?: string                                     // recipe: "75 min · Srednje"
   price?: number; old?: number; badge?: string      // shops
+  tags?: string[]                                   // extra words the search finds it by
   options?: { label: string; values: { name: string; add?: number }[] }
   facts?: [string, string][]; intro?: string; sections?: Section[]; tip?: string
   blocks?: Block[]                                  // more about the item, under its sections (covers/Blocks.tsx)
@@ -114,10 +115,11 @@ export const COVERS: AnyCover[] = [recipe, pizza, boutique, weather, wordsearch,
  *  index is stored, nothing that hints at Tiho. */
 export function pickCover(pathname = ''): AnyCover {
   const a = pathname.split('/')[1]
-  const last = Number(localStorage.getItem('kc') ?? -1)
+  let last = -1
+  try { last = Number(localStorage.getItem('kc') ?? -1) } catch { /* storage is off: the site must still open */ }
   let i = COVERS.findIndex((c) => c.path === a)
   if (i < 0) i = (last + 1 + Math.floor(Math.random() * (COVERS.length - 1))) % COVERS.length
-  localStorage.setItem('kc', String(i))
+  try { localStorage.setItem('kc', String(i)) } catch { /* storage is off */ }
   return COVERS[i]
 }
 

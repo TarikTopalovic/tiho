@@ -1,7 +1,30 @@
 // Small things the covers share.
-import { useMemo, useState, useSyncExternalStore } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import type { Item } from '.'
 import { placeOrder } from '../order'
+import { fold } from './urls'
+import type { Line } from './view'
+
+/** The search every site has: the items whose texts hold the query, with or without diacritics. */
+export const searchItems = (items: Item[], q: string) => items.filter((i) =>
+  fold([i.name, i.desc, i.cat, i.intro, ...(i.tags ?? []), ...(i.puzzle?.words ?? []), ...(i.sections ?? []).flatMap((s) => s.items)].join(' ')).includes(fold(q.trim())))
+
+/** The basket: it survives going from page to page and the Back button, and works (without memory) with storage off. */
+export function useBasket(c: { id: string; items: Item[] }) {
+  const saved = (): Line[] => {
+    try { return (JSON.parse(sessionStorage.getItem('korpa-' + c.id) ?? '[]') as Line[]).flatMap((l) => { const item = c.items.find((i) => i.slug === l.item.slug); return item ? [{ ...l, item }] : [] }) } catch { return [] }
+  }
+  const [cart, setCart] = useState<Line[]>(saved)
+  useEffect(() => {
+    try { if (cart.length) sessionStorage.setItem('korpa-' + c.id, JSON.stringify(cart)); else sessionStorage.removeItem('korpa-' + c.id) } catch { /* storage is off or full */ }
+  }, [cart, c])
+  useEffect(() => { // a page brought back by Back still holds its old basket
+    const back = (e: PageTransitionEvent) => { if (e.persisted) setCart(saved()) }
+    addEventListener('pageshow', back)
+    return () => removeEventListener('pageshow', back)
+  }, [c]) // eslint-disable-line react-hooks/exhaustive-deps
+  return [cart, setCart] as const
+}
 
 export const money = (n: number) => n.toFixed(2).replace('.', ',') + ' KM'
 export const stars = (n: number) => n.toFixed(1).replace('.', ',')

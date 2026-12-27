@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import type { Item as I } from '.'
 import Blocks from './Blocks'
 import { Card, ChartTable, Gallery, Heart, HeartIcon, Rail, Section, SizeChart, Stars, useToday, useWish } from './boutique-parts'
-import { FREE_FROM, addWork, brands, extra, isNew, long, looks, lowest, orderDay, percent, shoeFor, short, stockOf, tiles, top10, wearFor, winter } from './boutique-more'
+import { FREE_FROM, addWork, brands, extra, isNew, long, looks, lowest, orderDay, percent, room, shoeFor, short, stockOf, tiles, top10, wearFor, winter } from './boutique-more'
 import { money, plural, Share, stars, useStored } from './ui'
 import type { Ctx, View } from './view'
 import './boutique.css'
@@ -157,7 +157,7 @@ const fitText = (f?: [number, number, number]) => !f ? '' : f[2] > 20 ? 'Kroj je
 const fastDay = (d: Date) => addWork(d.getHours() >= 12 || d.getDay() % 6 === 0 ? addWork(d, 1) : d, 1)
 
 function ItemPage(ctx: Ctx & { i: I }) {
-  const { c, i, link, crumbs, add } = ctx
+  const { c, i, link, crumbs, add, cart } = ctx
   const x = extra[i.slug]
   const today = useToday()
   const [size, setSize] = useState('')
@@ -171,9 +171,10 @@ function ItemPage(ctx: Ctx & { i: I }) {
 
   const sizeWord = i.options?.label === 'Dužina' ? 'dužinu' : 'veličinu'
   const left = size ? stockOf(i.slug, size) : 9
-  const low = lowest(i)
-  const note = left <= 3 ? ` Samo još ${left} ${komad(left)} u veličini ${size}` : low ? ` Samo još ${low} ${komad(low)}${i.options ? ' u nekim veličinama' : ''}` : ''
   const choice = [x.colours.length > 1 ? x.colours[col][0] : '', size].filter(Boolean).join(', ')
+  const low = lowest(i)
+  const full = !!size && room(cart, c.id, i.slug, choice) <= 0
+  const note = full ? ` Svi komadi u veličini ${size} koje imamo već su u korpi.` : left <= 3 ? ` Samo još ${left} ${komad(left)} u veličini ${size}` : low ? ` Samo još ${low} ${komad(low)}${i.options ? ' u nekim veličinama' : ''}` : ''
   const off = percent(i)
   const chartPage = link({ p: 'info', v: 'tablica-velicina' })
   const deliveryPage = link({ p: 'info', v: 'dostava-i-povrat' })
@@ -188,8 +189,10 @@ function ItemPage(ctx: Ctx & { i: I }) {
 
   function go() {
     if (i.options && !size) { setAsk(true); sizesBox.current?.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus(); return }
+    setAsk(false)
+    if (full) return setAdded(false)
     add(i, choice ? { name: choice } : undefined)
-    setAsk(false); setAdded(true)
+    setAdded(true)
   }
 
   return (

@@ -16,6 +16,7 @@ All pages were read on **20 Dec 2026** unless a row says otherwise. "Unconfirmed
 | 066 810 800 | Fondacija Lara, Bijeljina | carried over from the first release (checked 9 Nov 2026 on fondacijalara.com) |
 | 033 789 105 | Vaša prava BiH (free legal aid) | https://vasaprava.org/ |
 | 033 275 660 | Free legal aid institute, Sarajevo Canton (victims of domestic violence qualify by status) | https://zbpp.ks.gov.ba/ |
+| 033 570 560 | FLD Centre for women, Sarajevo (free legal and psychological support) | https://fld.ba/bs/servisi/centar-za-zene (checked 27 Dec 2026) |
 | 051 233 570 | Free legal aid centre, Republika Srpska | https://mpr-centar.org/lat/pocetna-lat/ |
 | 080 05 03 05 | Plavi telefon, children and young people (Nova generacija). Note: 116 111 is **not** a BiH number. | https://plavitelefon.ba ; https://www.unicef.org/bih/en/stories/its-ok-seek-help-blue-phone-mental-health-protection |
 | 033 551 000 / 062 123 561 | Sarajevski otvoreni centar (LGBTI): office (weekdays 10–15) / legal help | https://soc.ba/en/contact/ ; https://lgbti.ba/pravno-savjetovanje-i-zastupanje/ |

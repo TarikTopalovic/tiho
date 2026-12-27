@@ -79,7 +79,7 @@ function Popust() {
   const labels = { cijena: ['Cijena (KM)', 'Popust (%)'], dio: ['Postotak (%)', 'Od iznosa'], udio: ['Dio', 'Cjelina'] }[mode]
   let out: [string, string][] | null = null
   if (ok(x, y)) {
-    if (mode === 'cijena') { const d = discount(x, y); out = [['Za platiti', fmt(d.final) + ' KM'], ['Ušteda', fmt(d.saving) + ' KM']] }
+    if (mode === 'cijena') { if (y <= 100) { const d = discount(x, y); out = [['Za platiti', fmt(d.final) + ' KM'], ['Ušteda', fmt(d.saving) + ' KM']] } }
     else if (mode === 'dio') out = [[fmt(x) + ' % od ' + fmt(y) + ' je', fmt(percentOf(x, y))]]
     else if (y > 0) out = [[fmt(x) + ' je', fmt(share(x, y)) + ' % od ' + fmt(y)]]
   }
@@ -88,10 +88,12 @@ function Popust() {
       <Pick label="Šta računamo" value={mode} set={setMode} options={[['cijena', 'Cijena sa popustom'], ['dio', 'Koliko je postotak od iznosa'], ['udio', 'Koliko posto je dio od cjeline']]} />
       <Num label={labels[0]} value={a} set={setA} />
       <Num label={labels[1]} value={b} set={setB} />
-      {out ? <Out rows={out} /> : <Hint>Upišite dva broja (cjelina ne može biti nula).</Hint>}
+      {out ? <Out rows={out} /> : <Hint>{mode === 'cijena' ? 'Upišite cijenu i popust od 0 do 100 %.' : 'Upišite dva broja (cjelina ne može biti nula).'}</Hint>}
     </>
   )
 }
+
+const first = (n: number) => (n === 1 ? 'Prvi mjesec' : n < 5 ? `Prva ${n} mjeseca` : `Prvih ${n} mjeseci`)
 
 function Kredit() {
   const [amount, setAmount] = useState('10.000')
@@ -108,9 +110,9 @@ function Kredit() {
       {l ? (
         <>
           <Out rows={[['Mjesečna rata', fmt(l.pay) + ' KM'], ['Ukupno vraćate', fmt(l.total) + ' KM'], ['Od toga kamata', fmt(l.interest) + ' KM']]} />
-          <div className="calc-scroll" role="region" tabIndex={0} aria-label="Prvih šest mjeseci">
+          <div className="calc-scroll" role="region" tabIndex={0} aria-label={first(l.rows.length)}>
             <table className="calc-table">
-              <caption>Prvih {l.rows.length} mjeseci</caption>
+              <caption>{first(l.rows.length)}</caption>
               <thead><tr><th scope="col">Mjesec</th><th scope="col">Kamata</th><th scope="col">Glavnica</th><th scope="col">Ostaje</th></tr></thead>
               <tbody>
                 {l.rows.map((x) => <tr key={x.month}><th scope="row">{x.month}</th><td>{fmt(x.interest)}</td><td>{fmt(x.principal)}</td><td>{fmt(x.balance)}</td></tr>)}

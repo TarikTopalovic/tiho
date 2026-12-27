@@ -3,7 +3,9 @@
 export type Route = { p: 'home' | 'about' | 'photos' | 'cart' } | { p: 'cat' | 'item' | 'search' | 'info'; v: string }
 const PATH = { cat: 'kategorija', info: 'stranica', search: 'pretraga', about: 'o-nama', photos: 'fotografije', cart: 'korpa' }
 
-export const slug = (s: string) => s.toLowerCase().replace(/đ/g, 'dj').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+/** Lower case without diacritics, so "cevap" finds ćevap however it was typed. */
+export const fold = (s: string) => s.toLowerCase().replace(/đ/g, 'dj').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+export const slug = (s: string) => fold(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 export function link(cover: string, r: Route): string {
   const base = '/' + cover + '/'
@@ -17,7 +19,11 @@ export function link(cover: string, r: Route): string {
 export function parse(pathname: string, search: string, cats: string[]): Route {
   const [, , a = '', v = ''] = pathname.split('/')
   if (!a) return { p: 'home' }
-  if (a === PATH.cat) return { p: 'cat', v: cats.find((c) => slug(c) === v) ?? v }
+  if (a === PATH.cat) {
+    let name = v
+    try { name = decodeURIComponent(v) } catch { /* a mangled address stays as typed */ }
+    return { p: 'cat', v: cats.find((c) => slug(c) === slug(name)) ?? name }
+  }
   if (a === PATH.info) return { p: 'info', v }
   if (a === PATH.search) return { p: 'search', v: new URLSearchParams(search).get('q') ?? '' }
   if (a === PATH.about) return { p: 'about' }

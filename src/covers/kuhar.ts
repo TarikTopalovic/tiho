@@ -162,7 +162,8 @@ const plain = (s: string) => s.toLowerCase().replace(/đ/g, 'dj').normalize('NFD
  *  that matches nothing is never "the answer": `found` says whether anything matched at all. */
 export function ideas(query: string): { list: Item[]; found: boolean; have: string[] } {
   const words = plain(query).split(/[^a-z]+/).filter((w) => w.length > 2)
-  const score = (x: Recipe) => x.keys.filter((k) => words.some((w) => w.startsWith(plain(k)) || plain(k).startsWith(w))).length
+  // vinegar and syrup are not cheese (sir)
+  const score = (x: Recipe) => x.keys.filter((k) => words.some((w) => !/^sir(ce|up)/.test(w) && (w.startsWith(plain(k)) || plain(k).startsWith(w)))).length
   const scored = RECIPES.map((x) => ({ x, s: score(x) })).filter((y) => y.s > 0).sort((a, b) => b.s - a.s || parseInt(a.x.meta!) - parseInt(b.x.meta!))
   if (scored.length) return { list: scored.map((y) => y.x), found: true, have: words }
   return { list: [...RECIPES].sort(() => Math.random() - .5), found: false, have: words }

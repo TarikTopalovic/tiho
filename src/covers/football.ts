@@ -1,5 +1,5 @@
 import type { Cover } from '.'
-import { NEW_CAT_TEXT, NEW_ITEMS, NEW_PAGES } from './football-more.ts'
+import { META, NEW_CAT_TEXT, NEW_ITEMS, NEW_PAGES } from './football-more.ts'
 
 export const football: Cover = {
   id: 'football', path: 'clanak', title: 'Dvanaesti igrač – blog o fudbalu iz BiH', icon: '⚽', brand: 'Dvanaesti igrač', tagline: 'Blog o fudbalu iz Bosne i Hercegovine',
@@ -1244,3 +1244,5 @@ export const football: Cover = {
 /*PAGES*/
   ],
 }
+
+football.items = football.items.map((i) => ({ ...i, tags: META[i.slug]?.tags })) // an article's tags lead to a search

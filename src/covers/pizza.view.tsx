@@ -258,7 +258,7 @@ function List({ title, items, ...ctx }: Ctx & { title: string; items: Item[] }) 
         <nav className="pz-cats" aria-label="Sve kategorije">{c.cats.map((n) => <a key={n} href={link({ p: 'cat', v: n })} aria-current={route.p === 'cat' && route.v === n ? 'page' : undefined}>{n}</a>)}</nav>
         {items.length
           ? <div className="pz-rows">{items.map((i) => <Row key={i.slug} ctx={ctx} i={i} />)}</div>
-          : <p className="cv-none">Nema rezultata. Probaj drugu riječ ili pogledaj <a href={link({ p: 'home' })}>sve {c.unit[2]}</a>.</p>}
+          : <p className="cv-none">Nema rezultata. Probaj drugu riječ ili se vrati na <a href={link({ p: 'home' })}>početnu stranicu</a>.</p>}
       </section>
       <Side {...ctx} />
     </div>

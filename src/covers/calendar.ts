@@ -32,7 +32,7 @@ const m: M[] = [
     holidays: '1. i 2. maj; moguće Uskrs ili bajram',
     list: ['1. i 2. maj su Praznik rada, neradni dani u cijeloj zemlji.', 'Mnogi taj vikend idu na roštilj u prirodu.', 'Kurban-bajram i Uskrs ponekad padnu u maj.', 'Noći u višim krajevima i dalje mogu biti hladne.'],
     rows: [['Paradajz i paprika napolje', 'kad prođu hladne noći, obično poslije sredine mjeseca'], ['Košenje', 'prva košnja trave kad naraste do koljena'], ['Sezona kupanja', 'rijeke su još hladne, jezera i bazeni se tek otvaraju']] },
-  { intro: 'Juni ima najduže dane u godini. Sunce izlazi prije pet, a zalazi poslije osam navečer. Trešnje i jagode su na pijaci, a u školama kreće ljetni raspust.',
+  { intro: 'Juni ima najduže dane u godini. Sunce izlazi oko pet, a zalazi poslije osam navečer. Trešnje i jagode su na pijaci, a u školama kreće ljetni raspust.',
     holidays: 'nema državnih praznika',
     list: ['Oko 21. juna je ljetni solsticij, najduži dan u godini.', 'Većina škola završava nastavu sredinom mjeseca.', 'Pljuskovi s grmljavinom su česti popodne, pogotovo u brdima.'],
     rows: [['Zalijevanje', 'ujutro ili uvečer, ne u podne'], ['Trešnje i jagode', 'sezona je kratka, kupuj sedmično'], ['Zaštita od sunca', 'šešir i voda, naročito djeci']],

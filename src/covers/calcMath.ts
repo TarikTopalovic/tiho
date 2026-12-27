@@ -7,12 +7,16 @@ export const PDV_RATE = 0.17
 /** Reads what a person types: "1.234,5", "1234,5" and "1234.5" are all 1234.5. Not a number gives NaN.
  *  A lone dot with three digits after it ("10.000") is a thousands dot, as people here write it; "0.125" stays a decimal. */
 export function parseNum(input: string): number {
+  const n = read(input)
+  return n <= 1e12 ? n : NaN // past this the digits stop being real
+}
+function read(input: string): number {
   const s = input.replace(/[\s\u00a0]/g, '')
   if (!/^[\d.,]+$/.test(s) || !/\d/.test(s)) return NaN
   const at = Math.max(s.lastIndexOf(','), s.lastIndexOf('.'))
   if (at < 0) return Number(s)
   const sep = s[at]
-  if (s.split(sep).length > 2) return Number(s.replace(/[.,]/g, '')) // 1.234.567: only thousands
+  if (s.split(sep).length > 2) return new RegExp(`^\\d{1,3}(\\${sep}\\d{3})+$`).test(s) ? Number(s.replace(/[.,]/g, '')) : NaN // 1.234.567: only thousands
   const frac = s.slice(at + 1)
   const int = s.slice(0, at).replace(/[.,]/g, '')
   if (/[.,]/.test(frac)) return NaN
@@ -49,7 +53,7 @@ export type Row = { month: number; interest: number; principal: number; balance:
 /** Annuity loan: the same instalment every month. yearlyPct is the nominal yearly interest. */
 export function loan(amount: number, yearlyPct: number, months: number, show = 6) {
   const r = yearlyPct / 1200
-  const pay = r === 0 ? amount / months : (amount * r) / (1 - (1 + r) ** -months)
+  const pay = r === 0 ? amount / months : (amount * r) / -Math.expm1(-months * Math.log1p(r))
   const rows: Row[] = []
   let balance = amount
   for (let month = 1; month <= Math.min(show, months); month++) {

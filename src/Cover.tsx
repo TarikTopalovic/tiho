@@ -13,7 +13,8 @@ import { view as pizzaView } from './covers/pizza.view'
 import { view as recipeView } from './covers/recipe.view'
 import { view as weatherView } from './covers/weather.view'
 import { view as wordsearchView } from './covers/wordsearch.view'
-import { money, plural, Share } from './covers/ui'
+import { money, plural, searchItems, Share, useBasket } from './covers/ui'
+import { room } from './covers/boutique-more'
 import type { Ctx, Line, View } from './covers/view'
 import AskPlace from './covers/AskPlace'
 import { Pic } from './covers/Special'
@@ -26,20 +27,12 @@ const VIEWS: Record<string, View> = { recipe: recipeView, pizza: pizzaView, bout
 
 // A small, real-looking site: every link goes somewhere and every page has its own address (#/...),
 // title and Back button, the way a normal recipe blog or web shop behaves.
-const norm = (s: string) => s.trim().toLowerCase()
-const words = (i: Item) => [i.name, i.desc, i.cat, i.intro, ...(i.puzzle?.words ?? []), ...(i.sections ?? []).flatMap((s) => s.items)].join(' ').toLowerCase()
-
-const saved = (c: C): Line[] => { // the basket survives going from page to page, like any shop's
-  try { return (JSON.parse(sessionStorage.getItem('korpa-' + c.id) ?? '[]') as Line[]).flatMap((l) => { const item = c.items.find((i) => i.slug === l.item.slug); return item ? [{ ...l, item }] : [] }) } catch { return [] }
-}
-
 // `at` is the address being written out by scripts/prerender.ts; in the browser it is the address bar.
 export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => Promise<'open' | 'search' | 'unchecked'>; at?: string }) {
   const route = parse(at ?? location.pathname, at ? '' : location.search, c.cats)
   const V = VIEWS[c.id] ?? {}
   const [q, setQ] = useState('')
-  const [cart, setCart] = useState<Line[]>(() => (typeof sessionStorage === 'undefined' ? [] : saved(c)))
-  useEffect(() => { if (cart.length) sessionStorage.setItem('korpa-' + c.id, JSON.stringify(cart)); else sessionStorage.removeItem('korpa-' + c.id) }, [cart, c])
+  const [cart, setCart] = useBasket(c)
   const link = (r: Route) => url(c.path, r)
   const find = (slug: string) => c.items.find((i) => i.slug === slug)
 
@@ -65,9 +58,13 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
 
   function add(i: Item, opt?: { name: string; add?: number }, qty = 1) {
     const key = i.slug + '|' + (opt?.name ?? '')
-    setCart((cs) => cs.some((l) => l.key === key)
-      ? cs.map((l) => (l.key === key ? { ...l, qty: l.qty + qty } : l))
-      : [...cs, { key, item: i, opt: opt?.name, unit: (i.price ?? 0) + (opt?.add ?? 0), qty }])
+    setCart((cs) => {
+      const n = Math.min(qty, room(cs, c.id, i.slug, opt?.name))
+      if (n <= 0) return cs
+      return cs.some((l) => l.key === key)
+        ? cs.map((l) => (l.key === key ? { ...l, qty: l.qty + n } : l))
+        : [...cs, { key, item: i, opt: opt?.name, unit: (i.price ?? 0) + (opt?.add ?? 0), qty: n }]
+    })
   }
   const count = cart.reduce((n, l) => n + l.qty, 0)
 
@@ -100,7 +97,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
   else if (route.p === 'item' && item) body = <ItemPage key={item.slug} i={item} c={c} add={add} brief={V.brief} crumbs={crumbs([[item.cat, link({ p: 'cat', v: item.cat })], [item.name]])}
     related={grid([...c.items.filter((x) => x.cat === item.cat && x !== item), ...c.items.filter((x) => x.cat !== item.cat)].slice(0, 4))} />
   else if (route.p === 'cat' || route.p === 'search') {
-    const list = route.p === 'cat' ? c.items.filter((i) => i.cat === route.v) : c.items.filter((i) => words(i).includes(norm(route.v)))
+    const list = route.p === 'cat' ? c.items.filter((i) => i.cat === route.v) : searchItems(c.items, route.v)
     body = V.List ? <V.List {...ctx} title={route.p === 'cat' ? route.v : `Rezultati za „${route.v}”`} items={list} /> : (
       <section className="cv-section">
         {crumbs([[route.p === 'cat' ? route.v : 'Pretraga']])}
@@ -109,7 +106,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
           <span className="cv-count">{plural(list.length, c.unit)}</span>
         </div>
         {route.p === 'cat' && c.catText?.[route.v] && <p className="cv-prose">{c.catText[route.v]}</p>}
-        {list.length ? grid(list) : <p className="cv-none">Nema rezultata. Probaj drugu riječ ili pogledaj <a href={link({ p: 'home' })}>sve {c.unit[2]}</a>.</p>}
+        {list.length ? grid(list) : <p className="cv-none">Nema rezultata. Probaj drugu riječ ili se vrati na <a href={link({ p: 'home' })}>početnu stranicu</a>.</p>}
       </section>
     )
   } else if (route.p === 'about') body = (
@@ -255,7 +252,7 @@ function ItemPage({ i, c, add, crumbs, related, brief }: { i: Item; c: C; add: (
 
 type Door = (q: string) => Promise<'open' | 'search' | 'unchecked'>
 
-export function CartPage({ c, cart, setCart, crumbs, onDoor, top }: { c: Pick<C, 'path' | 'shop'>; cart: Line[]; setCart: React.Dispatch<React.SetStateAction<Line[]>>; crumbs: React.ReactNode; onDoor: Door; top?: React.ReactNode }) {
+export function CartPage({ c, cart, setCart, crumbs, onDoor, top }: { c: Pick<C, 'id' | 'path' | 'shop'>; cart: Line[]; setCart: React.Dispatch<React.SetStateAction<Line[]>>; crumbs: React.ReactNode; onDoor: Door; top?: React.ReactNode }) {
   const home = url(c.path, { p: 'home' })
   const [tried, setTried] = useState<'closed' | 'done' | null>(null)
   const [busy, setBusy] = useState(false)
@@ -277,7 +274,7 @@ export function CartPage({ c, cart, setCart, crumbs, onDoor, top }: { c: Pick<C,
     setTried(sent ? 'done' : 'closed')
     setBusy(false)
   }
-  const qty = (key: string, d: number) => setCart((cs) => cs.map((l) => (l.key === key ? { ...l, qty: l.qty + d } : l)).filter((l) => l.qty > 0))
+  const qty = (key: string, d: number) => setCart((cs) => cs.map((l) => (l.key === key ? { ...l, qty: l.qty + Math.min(d, room(cs, c.id, l.item.slug, l.opt)) } : l)).filter((l) => l.qty > 0))
   const total = cart.reduce((s, l) => s + l.unit * l.qty, 0)
   const codeForm = (
     <form className="cv-code" method="dialog" onSubmit={apply}>
@@ -304,7 +301,7 @@ export function CartPage({ c, cart, setCart, crumbs, onDoor, top }: { c: Pick<C,
                 <span className="cv-qty">
                   <button type="button" aria-label="Manje" onClick={() => qty(l.key, -1)}>−</button>
                   <span>{l.qty}</span>
-                  <button type="button" aria-label="Više" onClick={() => qty(l.key, 1)}>+</button>
+                  <button type="button" aria-label="Više" disabled={room(cart, c.id, l.item.slug, l.opt) <= 0} onClick={() => qty(l.key, 1)}>+</button>
                 </span>
               </li>
             ))}

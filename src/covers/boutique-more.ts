@@ -3,6 +3,7 @@
 // this in Node, so no CSS, no JSX, no browser APIs.
 import type { Cover } from '.'
 import type { Block } from './types'
+import type { Line } from './view'
 
 type Item = Cover['items'][number]
 const text = (title: string, ...p: string[]): Block => ({ type: 'text', title, text: p })
@@ -63,6 +64,10 @@ export const brands: Record<string, { place: string; text: string }> = {
 
 /** Each item seen from the shop: how many are left of a size (9 means plenty). */
 export const stockOf = (slug: string, size: string) => extra[slug]?.stock?.[size] ?? 9
+const sizeOf = (opt?: string) => opt?.split(', ').pop() ?? '' // an option reads "colour, size"
+/** How many more of this can go into the basket: only the boutique has a stock per size. */
+export const room = (cart: Line[], cover: string, slug: string, opt?: string) => cover !== 'boutique' ? Infinity
+  : stockOf(slug, sizeOf(opt)) - cart.reduce((n, l) => n + (l.item.slug === slug && sizeOf(l.opt) === sizeOf(opt) ? l.qty : 0), 0)
 /** The lowest number of pieces left (1 to 3), or 0 when there is plenty. */
 export const lowest = (i: Item) => {
   const x = extra[i.slug]; if (!x) return 0
@@ -197,8 +202,8 @@ export const gloveChart: string[][] = [['6,5', '16,5–17 cm'], ['7', '18–18,5
 export const beltChart: string[][] = [['70–80 cm', '85 cm'], ['80–90 cm', '95 cm'], ['90–100 cm', '105 cm'], ['100–110 cm', '115 cm']]
 export const sockChart: string[][] = [['35–38', 'do ' + cm(footMax(38))], ['39–42', 'do ' + cm(footMax(42))], ['43–46', 'do ' + cm(footMax(46))]]
 /** The shoe size for a foot length in cm (the first number whose longest foot is at least this long), or '' when out of range. */
-export const shoeFor = (foot: number) => { for (let n = 36; n <= 44; n++) if (foot <= footMax(n)) return String(n); return '' }
-export const wearFor = (chest: number) => wearChart.find((r) => chest <= Number(r[1].split('–')[1]))?.[0] ?? ''
+export const shoeFor = (foot: number) => { if (foot <= footMax(35)) return ''; for (let n = 36; n <= 44; n++) if (foot <= footMax(n)) return String(n); return '' }
+export const wearFor = (chest: number) => (chest < parseInt(wearChart[0][1]) ? '' : wearChart.find((r) => chest <= Number(r[1].split('–')[1]))?.[0] ?? '')
 
 // ---- dates: written out here, Bosnian names, no toLocaleDateString ----
 const DAY = ['ned', 'pon', 'uto', 'sri', 'čet', 'pet', 'sub']

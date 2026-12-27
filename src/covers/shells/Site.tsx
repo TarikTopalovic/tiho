@@ -5,9 +5,8 @@ import { CartPage } from '../../Cover'
 import { allCredits, type Item, type ShellCover as C } from '..'
 import AskPlace from '../AskPlace'
 import Blocks from '../Blocks'
-import { money, plural, Share } from '../ui'
+import { money, plural, searchItems, Share, useBasket } from '../ui'
 import { link as url, parse } from '../urls'
-import type { Line } from '../view'
 import { SHELLS } from '.'
 import { Crumbs, ItemExtra, Pic, type Kit } from './kit'
 import '../calc.css'
@@ -19,19 +18,11 @@ import './shells.css'
 // This file is what every shell cover shares (the address, the basket, the search that is also the door, and the
 // pages every site has); how a page is laid out is up to the cover's shell: a blog, a shop, a local business, a
 // portal or a tool.
-const norm = (s: string) => s.trim().toLowerCase()
-const words = (i: Item) => [i.name, i.desc, i.cat, i.intro, ...(i.puzzle?.words ?? []), ...(i.sections ?? []).flatMap((s) => s.items)].join(' ').toLowerCase()
-
-const saved = (c: C): Line[] => { // the basket survives going from page to page, like any shop's
-  try { return (JSON.parse(sessionStorage.getItem('korpa-' + c.id) ?? '[]') as Line[]).flatMap((l) => { const item = c.items.find((i) => i.slug === l.item.slug); return item ? [{ ...l, item }] : [] }) } catch { return [] }
-}
-
 // `at` is the address being written out by scripts/prerender.ts; in the browser it is the address bar.
 export default function Site({ c, onDoor, at }: { c: C; onDoor: (q: string) => Promise<'open' | 'search' | 'unchecked'>; at?: string }) {
   const route = parse(at ?? location.pathname, at ? '' : location.search, c.cats)
   const [q, setQ] = useState('')
-  const [cart, setCart] = useState<Line[]>(() => (typeof sessionStorage === 'undefined' ? [] : saved(c)))
-  useEffect(() => { if (cart.length) sessionStorage.setItem('korpa-' + c.id, JSON.stringify(cart)); else sessionStorage.removeItem('korpa-' + c.id) }, [cart, c])
+  const [cart, setCart] = useBasket(c)
   const find = (slug: string) => c.items.find((i) => i.slug === slug)
   const S = SHELLS[c.shell]
 
@@ -64,7 +55,7 @@ export default function Site({ c, onDoor, at }: { c: C; onDoor: (q: string) => P
 
   // The pieces every page shares; `body` (this address's page) is added once it is known, below.
   const k: Kit = {
-    c, route, find, link: (r) => url(c.path, r), count: cart.reduce((n, l) => n + l.qty, 0), add: (i) => add(i), body: null, credits: photos.length > 0,
+    c, route, find, link: (r) => url(c.path, r), count: cart.reduce((n, l) => n + l.qty, 0), add: (i) => add(i, i.options?.values[0]), body: null, credits: photos.length > 0,
     ask: c.place ? <AskPlace text={c.place} /> : null,
     search: (
       <form className="cv-search" role="search" method="dialog" onSubmit={submit}>
@@ -81,7 +72,7 @@ export default function Site({ c, onDoor, at }: { c: C; onDoor: (q: string) => P
   let body: React.ReactNode = null
   if (item) body = <ItemPage key={item.slug} i={item} c={c} add={add} crumbs={crumbs([[item.cat, k.link({ p: 'cat', v: item.cat })], [item.name]])} related={<S.List k={k} items={related(item)} />} />
   else if (route.p === 'cat' || route.p === 'search') {
-    const list = route.p === 'cat' ? c.items.filter((i) => i.cat === route.v) : c.items.filter((i) => words(i).includes(norm(route.v)))
+    const list = route.p === 'cat' ? c.items.filter((i) => i.cat === route.v) : searchItems(c.items, route.v)
     body = (
       <section className="cv-section">
         {crumbs([[route.p === 'cat' ? route.v : 'Pretraga']])}
@@ -90,7 +81,7 @@ export default function Site({ c, onDoor, at }: { c: C; onDoor: (q: string) => P
           <span className="cv-count">{plural(list.length, c.unit)}</span>
         </div>
         {route.p === 'cat' && c.catText?.[route.v] && <p className="cv-prose">{c.catText[route.v]}</p>}
-        {list.length ? <S.List k={k} items={list} /> : <p className="cv-none">Nema rezultata. Probaj drugu riječ ili pogledaj <a href={k.link({ p: 'home' })}>sve {c.unit[2]}</a>.</p>}
+        {list.length ? <S.List k={k} items={list} /> : <p className="cv-none">Nema rezultata. Probaj drugu riječ ili se vrati na <a href={k.link({ p: 'home' })}>početnu stranicu</a>.</p>}
       </section>
     )
   } else if (route.p === 'about') body = (

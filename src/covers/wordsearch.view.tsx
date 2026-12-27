@@ -42,6 +42,7 @@ export function Game({ id, words, size, seed, next }: { id: string; words: strin
   const [easy, setEasy] = useStored('sl-lako', false)
   const g = useMemo(() => build(words, size, seed, easy), [words, size, seed, easy])
   const [found, setFound] = useState<number[]>([])
+  const [marked, setMarked] = useState<Record<number, Cell[]>>({}) // where each word was marked: it can also sit elsewhere by chance
   const [start, setStart] = useState<Cell | null>(null) // the first letter, waiting for the last one
   const [drag, setDrag] = useState<{ from: Cell; to: Cell } | null>(null)
   const [cur, setCur] = useState<Cell>([0, 0]) // the one grid cell in the tab order (arrow keys move it)
@@ -55,13 +56,13 @@ export function Game({ id, words, size, seed, next }: { id: string; words: strin
   const at = (r: number, c: number) => r * g.size + c
   const colour = useMemo(() => {
     const m = new Map<number, number>()
-    found.forEach((k) => cellsOf(g.placed[k]).forEach(([r, c]) => m.set(r * g.size + c, k % 6)))
+    found.forEach((k) => (marked[k] ?? cellsOf(g.placed[k])).forEach(([r, c]) => m.set(r * g.size + c, k % 6)))
     return m
-  }, [found, g])
+  }, [found, marked, g])
   const preview = drag ? line(drag.from, drag.to) : null
   const lit = new Set((preview ?? []).map(([r, c]) => at(r, c)))
 
-  function reset() { setFound([]); setStart(null); setSaid(''); setBegan(0); setSecs(0) }
+  function reset() { setFound([]); setMarked({}); setStart(null); setSaid(''); setBegan(0); setSecs(0) }
   useEffect(() => {
     if (!began || done) return
     const t = setInterval(() => setSecs(Math.floor((Date.now() - began) / 1000)), 500)
@@ -70,8 +71,9 @@ export function Game({ id, words, size, seed, next }: { id: string; words: strin
 
   function mark(a: Cell, b: Cell) {
     const cells = line(a, b)
-    const k = cells ? wordAt(g, cells) : -1
-    if (k < 0 || found.includes(k)) return false
+    const k = cells ? wordAt(g, cells, found) : -1
+    if (!cells || k < 0) return false
+    setMarked((m) => ({ ...m, [k]: cells }))
     const all = [...found, k]
     setFound(all); setStart(null); setSaid(`Pronađeno: ${words[k]}`)
     if (all.length === words.length) {
@@ -301,7 +303,7 @@ function Maker() {
   const [error, setError] = useState('')
   function make(e: React.FormEvent) {
     e.preventDefault()
-    const words = [...new Set(text.toUpperCase().split(/[\s,;]+/).filter((w) => /^[A-ZČĆĐŠŽ]{3,14}$/.test(w)))]
+    const words = [...new Set(text.normalize('NFC').toUpperCase().split(/[\s,;.!?:()"'„“”]+/).filter((w) => /^[A-ZČĆĐŠŽ]{3,14}$/.test(w)))]
     if (words.length < 3) return setError('Upiši bar tri riječi od 3 do 14 slova, bez brojeva i znakova.')
     const size = Math.min(15, Math.max(10, ...words.map((w) => letters(w).length + 1)))
     const chosen = words.slice(0, 12), seed = Math.floor(Math.random() * 1e9)
@@ -316,7 +318,7 @@ function Maker() {
         <button type="submit" className="cv-cta">Složi mrežu</button>
         {error && <p className="cv-notice" role="status">{error}</p>}
       </form>
-      {made && <Game key={made.seed} id="vlastita" words={made.words} size={made.size} seed={made.seed} />}
+      {made && <Game key={made.seed} id={'vlastita-' + made.seed} words={made.words} size={made.size} seed={made.seed} />}
     </>
   )
 }

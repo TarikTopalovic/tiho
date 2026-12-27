@@ -153,8 +153,9 @@ function AirCard({ air, more }: { air?: Air; more?: string }) {
 function SunMoon({ f, more }: { f: Forecast; more?: string }) {
   const { sunrise, sunset } = f.days[0]
   const m = moon(new Date())
+  const there = Date.parse(new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Sarajevo' }).replace(' ', 'T')) // sunrise and sunset are Bosnian clock times
   const minutes = sunrise && sunset ? Math.round((Date.parse(sunset) - Date.parse(sunrise)) / 6e4) : 0
-  const done = sunrise && sunset ? Math.min(1, Math.max(0, (Date.now() - Date.parse(sunrise)) / (Date.parse(sunset) - Date.parse(sunrise)))) : 0
+  const done = sunrise && sunset ? Math.min(1, Math.max(0, (there - Date.parse(sunrise)) / (Date.parse(sunset) - Date.parse(sunrise)))) : 0
   const angle = Math.PI * (1 - done)
   return (
     <section className="wx-card" aria-label="Sunce i mjesec">
