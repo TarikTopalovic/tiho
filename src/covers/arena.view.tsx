@@ -19,6 +19,7 @@ function Home({ c, find, grid, link }: Ctx) {
   const hero = find(c.heroSlug)!
   return (
     <>
+      <h1 className="sr-only">{c.brand}</h1>
       <section className="ar-hero">
         <div className="ar-hero-text">
           <span className="ar-kicker">{c.kicker}</span>

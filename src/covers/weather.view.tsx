@@ -252,6 +252,7 @@ const Home = (p: Ctx) => {
   const w = useChosen()
   return (
     <>
+      <h1 className="sr-only">{c.brand}</h1>
       <WeatherHero link={(v) => link({ p: 'item', v })} />
       {w.f && (
         <div className="wx-cols">

@@ -53,7 +53,7 @@ test('the whole door and journey works with the keyboard alone', async ({ page }
   expect(home.map((f) => f.text.slice(0, 7))).toEqual(['Da, tre', 'Ne, ne ', 'Svi bro', 'Dnevnik'])
   expect(home.map((f) => f.top)).toEqual([...home.map((f) => f.top)].sort((a, b) => a - b))
   // and the way out is a few Shift+Tab away: Exit is the last of the header's three controls
-  await page.locator('h1').focus()
+  await page.locator('h1:visible').focus()
   expect((await tabs(page, 1, 'Shift+Tab'))[0].text).toBe('Izlaz')
   expect((await tabs(page, 1, 'Shift+Tab'))[0].tag).toBe('select')
   expect((await tabs(page, 1, 'Shift+Tab'))[0].text).toBe('Domaća kuhinja') // the cover's own name
@@ -74,7 +74,7 @@ test('the whole door and journey works with the keyboard alone', async ({ page }
   await tabs(page, 1)
   await page.keyboard.press('Space')
   await expect(page.getByText('Ovo što si označila je nasilje.')).toBeVisible()
-  await page.locator('h1').focus()
+  await page.locator('h1:visible').focus()
   await page.keyboard.press('Shift+Tab')
   expect((await focused(page)).text).toBe('Nazad')
   await page.keyboard.press('Enter')

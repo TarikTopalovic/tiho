@@ -130,7 +130,7 @@ export const arena: Cover = {
         ] },
         { type: 'quotes', title: 'Juni 2014. po vašim porukama', items: [
           ['Almir S.', 'Radio sam treću smjenu i Argentinu slušao na telefonu u džepu. Kad je Ibišević dao gol, poslovođa je ugasio traku na minut i niko nije pitao zašto.', 'Zenica'],
-          ['Nejra K.', 'Imala sam osam godina. Sjećam se da mi je amidža nacrtao zastavu na obrazu i da sam zaspala prije poluvremena. Obraz je ujutro bio na jastuku.', 'Cazin'],
+          ['Nejra K.', 'Imala sam osam godina. Sjećam se da mi je amidža nacrtao zastavu na obrazu i da sam zaspala prije poluvremena. Zastava je ujutro bila na jastuku.', 'Cazin'],
           ['Damir L.', 'Poništeni gol protiv Nigerije još me nervira. Vratio sam snimak možda dvadeset puta, kao da će se ovaj put priznati.', 'Sarajevo'],
           ['Hatidža M.', 'Nisam pratila fudbal ni prije ni poslije, ali taj mjesec sam znala sva imena. Komšiluk je bio kao jedna kuća.', 'Gradačac'],
         ] },
@@ -1030,7 +1030,7 @@ export const arena: Cover = {
       ] },
       { type: 'text', title: 'Roditelji uz ogradu', text: [
         'Najčešće vičete ono što trener upravo pokušava odučiti: „Puci!” kad dijete treba dodati, „Izbij!” kad treba pokušati primiti. Dijete tada sluša vas, jer ste glasniji i jer ide s vama kući.',
-        'Na putu kući nemojte odmah analizirati. Pitajte je li bilo zabavno i šta je naučilo. Ako hoće pričati o promašaju, pričaće samo. Ako ne, pustite ga da pojede nešto i gleda kroz prozor.',
+        'Na putu kući nemojte odmah analizirati. Pitajte je li bilo zabavno i šta je naučilo. Ako hoće pričati o promašaju, pričat će samo. Ako ne, pustite ga da pojede nešto i gleda kroz prozor.',
         'Pohvalite trud koji ste vidjeli, sasvim određeno. „Vratio si se po loptu kad si je izgubio” vrijedi više od „bravo”.',
       ] },
       { type: 'faq', title: 'Pitanja roditelja', items: [
@@ -1066,7 +1066,7 @@ export const arena: Cover = {
       { type: 'text', title: 'Greške i ispravke', text: [
         'Griješimo. Najčešće u godinama i u tome ko je kome dodao. Kad nam javite i kad provjerimo, ispravimo tekst i na dnu kratko napišemo šta je bilo pogrešno, bez skrivanja.',
         'Ako mislite da je neki tekst nepravedan prema vama ili nekome koga poznajete, pišite nam s objašnjenjem. Takve poruke čitamo prve i odgovaramo na njih i kad se na kraju ne složimo.',
-        'Fotografije skinute s Wikimedia Commonsa imaju navedenog autora i licencu. Ako ste autor i smatrate da je nešto navedeno pogrešno, ispravićemo isti dan kad to vidimo.',
+        'Fotografije skinute s Wikimedia Commonsa imaju navedenog autora i licencu. Ako ste autor i smatrate da je nešto navedeno pogrešno, ispravit ćemo isti dan kad to vidimo.',
       ] },
       { type: 'faq', title: 'O našim tekstovima', items: [
         ['Koristite li tuđe tekstove?', 'Ne prenosimo ih. Kad se na nečiji rad oslanjamo, to i kažemo.'],
@@ -1140,7 +1140,6 @@ export const arena: Cover = {
       ] },
       { type: 'faq', title: 'O korištenju stranice', items: [
         ['Kako da nađem tekst o nekom igraču?', 'Upišite prezime u polje za pretragu na vrhu. Pretraga gleda naslove i sadržaj tekstova.'],
-        ['Zašto neki članci imaju crtež umjesto slike?', 'Kad nemamo fotografiju pod slobodnom licencom koja stvarno odgovara temi, radije stavimo crtež nego tuđu sliku.'],
         ['Radi li stranica na starom telefonu?', 'Trebala bi na svakom pregledniku iz posljednjih nekoliko godina. Tekstovi su lagani i brzo se učitaju i na slabijoj mreži.'],
         ['Mogu li odštampati članak za trening?', 'Naravno. Vježbe i tabele su baš zato napisane kratko.'],
         ['Kako da znam da je izašao novi tekst?', 'Najnoviji su uvijek na vrhu početne stranice. Nemamo bilten, ne želimo vam puniti sanduče.'],

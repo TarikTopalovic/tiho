@@ -79,7 +79,7 @@
 .cover.c-ena .cv-card-img img { aspect-ratio: 3 / 4; object-fit: cover; }
 .cover.c-ena .cv-card b { font-weight: 400; letter-spacing: .04em; }
 .cover.c-ena .cv-price { color: #111; font-weight: 400; }
-.cover.c-ena .cv-badge { border-radius: 0; background: #fff; color: #111; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.cover.c-ena .cv-badge { border-radius: 0; background: #fff; color: #111; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
 :where(.c-ena) .ln-story { display: grid; gap: var(--s5); align-items: center; margin-block: var(--s6); background: var(--soft); box-shadow: 0 0 0 100vmax var(--soft); clip-path: inset(0 -100vmax); padding-block: var(--s6); }
 :where(.c-ena) .ln-story img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 :where(.c-ena) .ln-story div { display: grid; gap: var(--s3); justify-items: start; max-width: 46ch; }

@@ -340,7 +340,7 @@ const pages: NonNullable<Cover['pages']> = [
     text('Brašno tip 00',
       'Oznaka 00 u Italiji govori koliko je brašno fino mljeveno i koliko ima mineralnih ostataka, to jest koliko je bijelo. Ne govori sama po sebi koliko je jako. Za dugo odmaranje treba brašno s dovoljno proteina, pa na vreći gledamo i taj broj, oko trinaest grama na sto.',
       'Udruženje prave napuljske pizze propisuje peć na drva zagrijanu do 485 °C i pečenje od 60 do 90 sekundi. Mi nismo članovi i ne tvrdimo da smo napuljska pizzeria. Naša pizza je nešto hrskavija, jer gosti u Tuzli ne vole da im parče visi.'),
-    gallery('Oko peći', [['pizza-drva', 'Bukva, sušena najmanje godinu i po.'], ['pizza-brasno', 'Zamjes u velikoj zdjeli, kao prve godine.'], ['margherita', 'Ispit svake ture: Margherita.']]),
+    gallery('Oko peći', [['pizza-drva', 'Bukva, sušena najmanje godinu i po.'], ['pizza-brasno', 'Loptice tijesta odmaraju u kutiji, kao prve godine.'], ['margherita', 'Ispit svake ture: Margherita.']]),
     faq('Pitaju nas', [['Mogu li kupiti lopticu tijesta?', 'Možete, 2 KM komad, ako naručite do podne.'], ['Kako ga ispeći u kućnoj pećnici?', 'Na najjačoj temperaturi, na vrelom kamenu ili okrenutom plehu, gornji grijač uključen. Oko sedam minuta.'], ['Koristite li gluten ili poboljšivače?', 'Ne dodajemo ništa osim onoga u tabeli.'], ['Šta radite s viškom?', 'Pretvorimo ga u hljepčiće za supu i osoblje.']]),
   ] },
   { slug: 'alergeni', title: 'Alergeni i sastojci', blocks: [
@@ -361,7 +361,7 @@ const pages: NonNullable<Cover['pages']> = [
       'U Tuzli smo, pet minuta pješke od Trga slobode, u prizemlju s drvenim sandučićima začina uz zid. Prepoznat ćete nas po mirisu bukve. Gradskim autobusom siđite na stajalištu u centru i krenite prema trgu. Autom je najlakše parkirati na javnom parkingu i prošetati, jer ispred lokala ima mjesta samo za kratko preuzimanje.',
       'Ulaz je u ravni s trotoarom, pa se s dječijim kolicima ulazi bez dizanja. Toalet je u prizemlju. Imamo dvije stolice za bebe, a treću smo obećali nabaviti još ljetos i eto, nismo.'),
     faq('Rezervacije i grupe', [['Rezervišete li stolove?', 'Za šest i više osoba, do petka za vikend.'], ['Može li pas na terasu?', 'Može, na uzici. Unutra ne.'], ['Primate li studentske kartice?', 'Ponedjeljkom i srijedom od 12 do 16 h studenti imaju 10 posto popusta na pizze.']]),
-    gallery('Da nas lakše nađete', [['pizza-trg', 'Trg slobode, odakle se najčešće kreće prema nama.'], ['pizza-jezero', 'Panonska jezera, ljetna ruta naših gostiju.']]),
+    gallery('Da nas lakše nađete', [['pizza-trg', 'Trg slobode, odakle se najčešće kreće prema nama.'], ['pizza-jezero', 'Tuzlanska brda iznad Panonskih jezera, ljetna ruta naših gostiju.'], ['pizza-pec', 'Krušna peć iz koje izlazi svaka naša pizza.']]),
   ] },
   { slug: 'pitanja', title: 'Česta pitanja', blocks: [
     faq('Narudžbe i plaćanje', [

@@ -82,7 +82,7 @@ const items: Item[] = [
     ] },
 
   { slug: 'krpljenje', img: 'tailor-krpljenje', name: 'Krpljenje', cat: 'Popravke', price: 5, desc: 'Rupe na džemperu, čarapama, laktovima.',
-    intro: 'Kad se rupa pojavi na vunenom džemperu ili čarapi, nije kraj. Krpim ručno, na drvenom jajetu, tako da zakrpa ima istu strukturu kao pletivo oko nje. Ako imate ostatak vune, donesite je. Ako nemate, tražim najbližu boju.',
+    intro: 'Kad se rupa pojavi na vunenom džemperu ili čarapi, nije kraj. Krpim ručno, na drvenoj gljivi za krpljenje, tako da zakrpa ima istu strukturu kao pletivo oko nje. Ako imate ostatak vune, donesite je. Ako nemate, tražim najbližu boju.',
     facts: [['Cijena', 'od 5 do 15 KM'], ['Rok', 'isti dan do tri dana'], ['Ponesite', 'komad i ostatak vune ili tkanine'], ['Čarapa', '5 KM'], ['Džemper, lakat', '10 do 15 KM']],
     sections: [bring('komad s rupom, opran', 'ostatak vune ili konca, ako imate', 'za džemper recite sastav: vuna, pamuk ili akril')],
     blocks: [

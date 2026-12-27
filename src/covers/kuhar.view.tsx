@@ -35,6 +35,7 @@ function Home({ c, find, grid, link, door }: Ctx) {
   const photo = (slug: string) => { const it = find(slug); return it?.img ? `/img/${it.img}.jpg` : undefined }
   return (
     <>
+      <h1 className="sr-only">{c.brand}</h1>
       <section className="ap-find">
         <h2 className="ap-h1">{c.hero}</h2>
         <p className="ap-lead">{c.heroText}</p>

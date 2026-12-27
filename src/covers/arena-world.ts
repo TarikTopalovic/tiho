@@ -70,7 +70,7 @@ export const worldItems: Item[] = [
     [['Država', 'Italija'], ['Klubova', '20'], ['Kola', '38'], ['Najveći derbi', 'Derby della Madonnina']],
     [['Naši u Italiji', ['Edin Džeko igrao je za Romu i Inter.', 'Miralem Pjanić igrao je za Romu i Juventus.', 'San Siro dijele Milan i Inter.']]]),
   g('Evropske lige', 'ligue-1', 'sport-ligue1', 'ball', 'Ligue 1: Francuska', '18 klubova, mladi igrači i liga iz koje se ide dalje.',
-    'Francuska liga je škola za mlade igrače. Mnogi zvijezde su tu počeli pa otišli u Englesku ili Španiju. Safet Sušić je legenda Paris Saint-Germaina.',
+    'Francuska liga je škola za mlade igrače. Mnoge zvijezde su tu počele pa otišle u Englesku ili Španiju. Safet Sušić je legenda Paris Saint-Germaina.',
     [['Država', 'Francuska'], ['Klubova', '18'], ['Kola', '34'], ['Naša legenda', 'Safet Sušić, PSG']],
     [['Šta pratiti', ['Le Classique: PSG i Marseille.', 'Derbi Rone: Lyon i Saint-Étienne.']]]),
   g('Evropske lige', 'liga-prvaka', 'arena-ucl', 'trophy', 'Liga prvaka: kako se igra', '36 klubova u jednoj tabeli, pa nokaut faza do finala.',
@@ -98,7 +98,7 @@ export const worldItems: Item[] = [
     [['Timova', '32'], ['Utakmica', '82 po timu'], ['Trofej', 'Stanley Cup'], ['Trećine', '3 × 20 min']],
     [['Osnovna pravila', ['Na ledu je po pet igrača i golman.', 'Za prekršaj se ide na klupu za kazne, obično dvije minute.', 'Ako je neriješeno, igra se produžetak pa penali.']]]),
   g('NHL', 'zetra', 'arena-zetra', 'trophy', 'Zetra: dvorana iz 1984.', 'Olimpijska dvorana u Sarajevu, gdje se klizalo i igrao hokej.',
-    'Zetra je izgrađena za Zimske olimpijske igre 1984. Uništena je u ratu i obnovljena 1999. Danas nosi ime Juan Antonio Samaranch.',
+    'Zetra je izgrađena za Zimske olimpijske igre 1984. Uništena je u ratu i obnovljena 1999. Danas nosi ime Juana Antonija Samarancha.',
     [['Grad', 'Sarajevo'], ['Otvorena', '1982.'], ['Obnovljena', '1999.']],
     [['Danas', ['U Zetri se održavaju koncerti, utakmice i klizanje za građane.']]]),
 

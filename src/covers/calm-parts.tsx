@@ -16,6 +16,7 @@ export function Front({ c, link, grid, slides, menu, count, children }: Ctx & { 
   const step = (d: number) => { const el = track.current; if (!el) return; const n = Math.round(el.scrollLeft / el.clientWidth) + d; go((n + slides.length) % slides.length) }
   return (
     <>
+      <h1 className="sr-only">{c.brand}</h1>
       <section className="pz-slides" aria-label="Ponude">
         <div className="pz-track" ref={track}>
           {slides.map((x) => (

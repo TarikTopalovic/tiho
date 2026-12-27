@@ -75,7 +75,7 @@ function Home({ c, link, find, grid }: Ctx) {
   const info = (v: string) => link({ p: 'info', v })
   const tiles: [string, string, string, string][] = [
     [link({ p: 'item', v: 'sarma' }), 'sarma', 'Recept', 'Sarma iz velikog lonca'],
-    [info('jufka'), 'recipe-jufka', 'Iz kuhinje', 'Jufka od nule, na stolnjaku'],
+    [info('jufka'), 'recipe-jufka', 'Iz kuhinje', 'Jufka od nule, korak po korak'],
     [info('pita-nedoumice'), 'burek', 'Članak', 'Devet nedoumica oko pite'],
     [link({ p: 'item', v: 'tufahije' }), 'tufahije', 'Recept', 'Tufahije za goste'],
     [info('zimska-spajza'), 'recipe-kupus', 'Članak', 'Špajz za zimu'],
@@ -86,6 +86,7 @@ function Home({ c, link, find, grid }: Ctx) {
   const now = weekday()
   return (
     <>
+      <h1 className="sr-only">{c.brand}</h1>
       <div className="rc-mosaic">
         <a className="rc-feature rc-lead" href={link({ p: 'item', v: lead.slug })}>
           <img src={src(lead.img)} alt="" />

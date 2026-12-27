@@ -100,7 +100,7 @@ export default function Site({ c, onDoor, at }: { c: C; onDoor: (q: string) => P
   else if (route.p === 'photos') body = (
     <section className="cv-section cv-prose">
       {crumbs([['Fotografije']])}<h1>Fotografije</h1>
-      <p>Fotografije su s Wikimedia Commons, pod slobodnim licencama.</p>
+      <p>{photos.length ? 'Fotografije su s Wikimedia Commons, pod slobodnim licencama. Neke su izrezane ili zamućene.' : 'Ova stranica ne koristi fotografije.'}</p>
       <ul className="cv-credits">{photos.map(([img, name]) => { const f = allCredits[img]; return f && <li key={img}><a href={f.url} rel="noreferrer noopener" target="_blank">{name}</a><span>{f.author}, {f.license}</span></li> })}</ul>
     </section>
   )
@@ -114,11 +114,12 @@ function ItemPage({ i, c, add, crumbs, related }: { i: Item; c: C; add: (i: Item
   const [added, setAdded] = useState(false)
   const o = i.options?.values[opt]
   const play = !!(i.puzzle || i.sudoku || i.calc || i.month !== undefined) // a page that is a game or a tool shows that, not a picture
+  const bare = !i.img && (play || c.shell === 'tool') // no picture box: a tool site's articles are just text
   return (
     <article className="cv-section">
       {crumbs}
-      <div className={`cv-item${play && !i.img ? ' solo' : ''}`}>
-        {i.img ? <img className="cv-item-img" src={`/img/${i.img}.jpg`} alt={i.name} /> : !play && <span className="cv-item-img cv-item-art"><Pic i={i} /></span>}
+      <div className={`cv-item${bare ? ' solo' : ''}`}>
+        {i.img ? <img className="cv-item-img" src={`/img/${i.img}.jpg`} alt={i.name} /> : !bare && <span className="cv-item-img cv-item-art"><Pic i={i} /></span>}
         <div className="cv-item-info">
           {i.badge && <span className="cv-chip">{i.badge}</span>}
           <h1>{i.name}</h1>

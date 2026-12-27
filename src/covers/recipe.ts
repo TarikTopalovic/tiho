@@ -618,8 +618,8 @@ const napici: Item[] = [
         ['Sušenje', 'Rasporedite u jednom sloju na papiru, u hladu, oko sedmicu dana.'],
         ['Spremanje', 'U staklenku s poklopcem, na tamno mjesto. Traje godinu dana, do sljedećeg branja.'],
       ] },
-      { type: 'table', title: 'Kamilica i njene susjede', head: ['Biljka', 'Okus', 'Koliko stoji'], rows: [
-        ['Kamilica', 'blaga, slatkasta', '7 do 10 min'],
+      { type: 'table', title: 'Od kamilice do šipka', head: ['Biljka', 'Okus', 'Koliko stoji'], rows: [
+        ['Cvijet kamilice', 'blaga, slatkasta', '7 do 10 min'],
         ['Metvica', 'svježa', '5 do 7 min'],
         ['Matičnjak', 'limunast', '8 min'],
         ['Lipa', 'medna', '10 min'],
@@ -627,7 +627,7 @@ const napici: Item[] = [
       ] },
       { type: 'text', title: 'Mali savjeti uz šolju', text: [
         'Nemoj kamilicu kuhati na vatri. Od kuhanja gubi miris i postane tamna i gorka. Zato je dovoljno preliti vrućom vodom i poklopiti, jer poklopac čuva ono što bi inače otišlo s parom.',
-        'Ko je osjetljiv na ambroziju i slične biljke, neka prvi put popije pola šolje i vidi kako mu odgovara. Kamilica je iz iste porodice.',
+        'Ko je osjetljiv na ambroziju i slične biljke, neka prvi put popije pola šolje i vidi kako mu odgovara. Cvijet kamilice je iz iste porodice.',
         'Za djecu je kod nas uvijek slabija, pola kašičice na šolju, i bez meda za najmanje.',
       ] },
       { type: 'quotes', title: 'Komentari', items: [
@@ -778,7 +778,7 @@ const pages: NonNullable<Cover['pages']> = [
   { slug: 'recepti', title: 'Svi recepti', blocks: [] },
   { slug: 'jela', title: 'Jela', blocks: [] },
   { slug: 'namirnice', title: 'Namirnice od A do Ž', blocks: [
-    { type: 'gallery', title: 'Namirnice izbliza', items: [['recipe-jufka', 'Razvlačenje jufke oklagijom'], ['recipe-luk', 'Crveni luk, sjeckan nožem'], ['recipe-meso', 'Mljevena junetina'], ['recipe-riza', 'Riža za fil'], ['recipe-bamija', 'Suha bamija na pijaci'], ['recipe-cvat', 'Kamilica u punom cvatu']] },
+    { type: 'gallery', title: 'Namirnice izbliza', items: [['recipe-jufka', 'Tanka jufka na saču iznad vatre'], ['recipe-luk', 'Crveni luk, sjeckan nožem'], ['recipe-meso', 'Mljevena junetina'], ['recipe-riza', 'Riža za fil'], ['recipe-bamija', 'Suha bamija na pijaci'], ['recipe-cvat', 'Cvijet kamilice u punom cvatu']] },
   ] },
   { slug: 'inspiracija', title: 'Inspiracija', blocks: [
     { type: 'gallery', title: 'Sa naše sofre', items: [['recipe-tepsija', 'Baklava izrezana na komade'], ['recipe-med', 'Uštipak i med'], ['recipe-ustipci', 'Priganice s kajmakom'], ['recipe-kahva', 'Kahva u fildžanu']] },

@@ -12,7 +12,7 @@ possibly with the abuser nearby.
 keep evidence safe (encrypted diary, photos, voice notes, a statement for police or lawyers); never leave a trace a
 suspicious partner could find (no history, nothing readable in the page, quick exit).
 
-**Tone:** calm, plain, warm, never alarmist. Short sentences, no jargon, "you" addressed directly. No stock imagery and no
+**Tone:** calm, plain, warm, never alarmist. Short sentences, no jargon, "you" addressed directly. No stock imagery in the help and no
 decoration that slows a frightened reader down.
 
 **Constraints:** the cover must stay believable; the help must stay invisible in the cover's code and the browser history;

@@ -7,6 +7,9 @@
 .cv-pic-box > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--round); }
 .cv-pic-box > .cv-pic { aspect-ratio: 4 / 3; border-radius: var(--round); background: var(--soft); }
 .sh h2 a, .sh h1 a { text-decoration: none; }
+/* a name in the header or above a list is a link: at least 40px to tap, without moving anything around it */
+.sh :is(.sp-logo, .lc-logo, .pt-logo, .tl-logo) { display: inline-flex; align-items: center; min-height: 40px; }
+.sh :is(.pt-next h2, .pt-sec h2, .bl-h) a { display: inline-block; padding-block: 10px; margin-block: -10px; }
 .sh :is(h1, h2) a:hover { text-decoration: underline; }
 
 /* blog: masthead over a row of categories; posts and a sidebar */

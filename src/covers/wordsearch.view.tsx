@@ -255,6 +255,7 @@ const Home = (p: Ctx) => {
   const { c, link } = p
   return (
     <>
+      <h1 className="sr-only">{c.brand}</h1>
       <Daily {...p} />
       <section className="cv-section"><h2>Teme</h2><Themes {...p} /></section>
       <section className="cv-section"><h2>Najigranije ove sedmice</h2><Cards items={c.items.filter((_, n) => n % 3 === 0).slice(0, 4)} link={link} /></section>

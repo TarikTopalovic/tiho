@@ -13,6 +13,7 @@ function Home({ c, find, grid, link }: Ctx) {
   const heroSlug = find('crvena-haljina') ? 'crvena-haljina' : c.heroSlug
   return (
     <>
+      <h1 className="sr-only">{c.brand}</h1>
       <section className="ln-hero">
         <img src={pic(heroSlug)} alt="" />
         <div className="ln-hero-text">

@@ -34,7 +34,7 @@ export const extra: Record<string, Extra> = {
   'torbica-rame': { brand: 'Sedlar', type: 'Torbe', colours: [C('konjak', '#9a4f24', 'smeđa')], rating: 4.9, votes: 24, left: 2 },
   'ruksak-platno': { brand: 'Sedlar', type: 'Ruksaci', colours: [C('oker', '#b8892b', 'smeđa')], rating: 4.5, votes: 11, left: 3, fresh: true },
   'kaput-prugica': { brand: 'Nit', type: 'Kaputi', colours: [C('crveno-bijela', '#b3262e', 'crvena')], rating: 4.6, votes: 17, chart: 'wear', fit: [14, 76, 10], stock: { XS: 0, XL: 1 }, fresh: true },
-  'baloner-bez': { brand: 'LANA', type: 'Kaputi', colours: [C('bež', '#d3b89a')], rating: 4.7, votes: 20, chart: 'wear', fit: [7, 81, 12], stock: { S: 2, XL: 0 }, fresh: true },
+  'baloner-teget': { brand: 'LANA', type: 'Kaputi', colours: [C('teget', '#1f2a44', 'plava')], rating: 4.7, votes: 20, chart: 'wear', fit: [7, 81, 12], stock: { S: 2, XL: 0 }, fresh: true },
   dzemper: { brand: 'Konac', type: 'Džemperi', colours: [C('trešnja', '#8e1f3e', 'crvena')], rating: 4.7, votes: 36, chart: 'wear', fit: [5, 72, 23], stock: { XS: 2 } },
   'bluza-krem': { brand: 'Nit', type: 'Bluze', colours: [C('krem', '#e9dfcf', 'bež')], rating: 4.5, votes: 18, chart: 'wear', fit: [9, 81, 10], stock: { S: 1, XL: 0 }, fresh: true },
   'kimono-plavi': { brand: 'LANA', type: 'Jakne', colours: [C('indigo', '#4a63b8', 'plava')], rating: 4.6, votes: 12, chart: 'wear', fit: [6, 60, 34], stock: { XS: 0, M: 2 }, fresh: true },
@@ -118,14 +118,14 @@ export const more: Item[] = [
       quotes('Šta kupci kažu', [['Zerina A.', 'Šara na rubu je prava mala umjetnina, i ne puštam je na pranje bez ruku.', 'septembar 2026.'], ['Dženana L.', 'Mislila sam da će plisé biti teško održavati, a nije.', 'novembar 2026.'], ['Sara P.', 'Uzela sam je na sniženju i nisam se pokajala.', 'decembar 2026.']]),
       faq('Pitanja', [['Hoće li se nabori izravnati?', 'Poslije mokrog pranja malo omekšaju. Vraćaju se parom iz lonca ili peglom kroz papir.'], ['Idu li čizme uz nju?', 'Da, čizme do pola lista, ili gležnjače s debljim čarapama.'], ['Je li providna?', 'Nije, ali pri jakom svjetlu preporučujemo podsuknju.']]),
     ] }),
-  item({ slug: 'baloner-bez', img: 'boutique-baloner', name: 'Baloner Bež', cat: 'Odjeća', price: 189, desc: 'Dvoredni gabardin, pojas.', options: wear,
-    intro: 'Dvoredni baloner od pamučnog gabardina boje pijeska, s pojasom i naramenicama na ramenima. Dužina je do koljena, a kroj dovoljno prostran da se ispod stavi džemper. Gabardin je gusto tkan, pa grije više nego što izgleda i izdrži sitnu kišu.',
+  item({ slug: 'baloner-teget', img: 'boutique-baloner', name: 'Baloner Teget', cat: 'Odjeća', price: 189, desc: 'Dvoredni gabardin, pojas.', options: wear,
+    intro: 'Dvoredni baloner od pamučnog gabardina teget boje, s pojasom i naramenicama na ramenima. Dužina je iznad koljena, a kroj dovoljno prostran da se ispod stavi džemper. Gabardin je gusto tkan, pa grije više nego što izgleda i izdrži sitnu kišu.',
     facts: [['Materijal', 'pamučni gabardin'], ['Postava', 'poliester'], ['Dužina', '98 cm u veličini M'], ['Dugmad', 'dvoredna, šest komada'], ['Šifra', 'LN-1342']],
     blocks: [
       text('Gabardin i kiša', 'Gabardin je gusto tkana tkanina s ukošenim rebrom, razvijena krajem devetnaestog stoljeća za odjeću koja treba da zadrži kišu napolju, a da ostane prozračna. Voda u početku klizi po površini, a poslije dužeg pljuska ipak prodire. Zato je naš baloner za kišu, a ne za potop.', 'Pojas se može vezati u čvor ili samo provući kroz omče i pustiti da visi. Naramenice na ramenima su ukras. Uz njega najbolje stoje tamne hlače ili duga suknja i čizme, a u hladnije dane deblji džemper ispod.'),
       table('Mjere balonera', ['Veličina', 'Grudi', 'Dužina', 'Rukav'], [['XS', '98 cm', '94 cm', '60 cm'], ['S', '104 cm', '96 cm', '61 cm'], ['M', '110 cm', '98 cm', '62 cm'], ['L', '116 cm', '100 cm', '63 cm'], ['XL', '124 cm', '102 cm', '64 cm']], 'Mjere samog balonera, ne tijela.'),
       steps('Njega', [['Četkanje', 'Mekom četkom poslije kiše, kad se osuši.'], ['Mrlje', 'Vlažna krpa bez sapuna.'], ['Čišćenje', 'Hemijsko, jednom godišnje.'], ['Čuvanje', 'Na vješalici, u platnenoj navlaci.']]),
-      quotes('Utisci', [['Lejla D.', 'Dobro stoji i uz haljinu i uz hlače, a pojas se uvijek može zavezati drugačije.', 'novembar 2026.'], ['Amina Z.', 'Džepovi su duboki, stane i rukavice i ključevi.', 'decembar 2026.'], ['Ivana K.', 'Boja je topla i ne žuti uz lice.', 'oktobar 2026.']]),
+      quotes('Utisci', [['Lejla D.', 'Dobro stoji i uz haljinu i uz hlače, a pojas se uvijek može zavezati drugačije.', 'novembar 2026.'], ['Amina Z.', 'Džepovi su duboki, stane i rukavice i ključevi.', 'decembar 2026.'], ['Ivana K.', 'Teget ide uz sve i ne vidi se svaka mrlja.', 'oktobar 2026.']]),
       faq('Prije kupovine', [['Je li dovoljno topao za zimu?', 'Sam ne. Uz debeli džemper i šal do nule, a ispod toga treba nešto toplije.'], ['Ima li kapuljaču?', 'Nema, ali uz šešir ili maramu sasvim dobro ide.'], ['Hoće li se gužvati?', 'Gabardin se gužva manje od pamučnog platna, a pregibi se brzo poravnaju na vješalici.']]),
     ] }),
   item({ slug: 'carape-vunene', img: 'boutique-carape', name: 'Duge vunene čarape', cat: 'Dodaci', price: 12, desc: 'Rebrasta pletenina, do ispod koljena.', options: { label: 'Veličina', values: ['35–38', '39–42', '43–46'].map((name) => ({ name })) },
@@ -176,13 +176,13 @@ export const patch: Record<string, (i: Item) => Item> = {
 
 /** "Cijeli izgled": a few items that go together. */
 export const looks = [
-  { slug: 'gradska-zima', name: 'Gradska zima', text: 'Baloner boje pijeska, džemper boje trešnje, crne čizme i kestenjaste rukavice.', items: ['baloner-bez', 'dzemper', 'cizme', 'rukavice'] },
+  { slug: 'gradska-zima', name: 'Gradska zima', text: 'Teget baloner, džemper boje trešnje, crne čizme i kestenjaste rukavice.', items: ['baloner-teget', 'dzemper', 'cizme', 'rukavice'] },
   { slug: 'kancelarija', name: 'Kancelarija', text: 'Bluza utkanog uzorka, plisirana suknja, mokasine i mala torbica u boji konjaka.', items: ['bluza-krem', 'suknja-plise', 'mokasine', 'torbica-rame'] },
   { slug: 'svecani-dan', name: 'Svečani dan', text: 'Duga haljina, gležnjače, svileni šal i torbica preko ramena.', items: ['haljina-snijeg', 'gleznjace', 'svileni-sal', 'torbica-rame'] },
   { slug: 'vikend', name: 'Vikend', text: 'Kimono jakna, bijele patike, platneni ruksak i duge vunene čarape.', items: ['kimono-plavi', 'patike-bijele', 'ruksak-platno', 'carape-vunene'] },
 ]
-export const top10 = ['cizme', 'mokasine', 'kaput-prugica', 'torbica-rame', 'dzemper', 'patike-bijele', 'baloner-bez', 'rukavice', 'haljina-snijeg', 'carape-vunene']
-export const winter = ['kaput-prugica', 'baloner-bez', 'dzemper', 'cizme', 'rukavice', 'sesir', 'carape-vunene', 'svileni-sal']
+export const top10 = ['cizme', 'mokasine', 'kaput-prugica', 'torbica-rame', 'dzemper', 'patike-bijele', 'baloner-teget', 'rukavice', 'haljina-snijeg', 'carape-vunene']
+export const winter = ['kaput-prugica', 'baloner-teget', 'dzemper', 'cizme', 'rukavice', 'sesir', 'carape-vunene', 'svileni-sal']
 /** Where a category belongs in the main nav; the bags are accessories there. */
 export const tiles: [name: string, img: string][] = [['Novo', 'boutique-haljina'], ['Odjeća', 'boutique-baloner'], ['Obuća', 'boots'], ['Torbe', 'boutique-shopper'], ['Dodaci', 'hat'], ['Sniženje', 'boutique-suknja']]
 

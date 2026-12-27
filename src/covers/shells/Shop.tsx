@@ -41,6 +41,7 @@ function Home({ k }: { k: Kit }) {
   const { c } = k
   const h = c.lead, top = h && k.find(h.slug)
   return <>
+    <h1 className="sr-only">{k.c.brand}</h1>
     {h && top && (
       <a className="sp-banner" href={k.link({ p: 'item', v: h.slug })}>
         <Pic i={top} lazy={false} />

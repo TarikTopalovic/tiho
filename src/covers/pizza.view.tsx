@@ -176,7 +176,7 @@ function Home(ctx: Ctx) {
   return (
     <>
       <header className="pz-hero">
-        <img src="/img/pizza-pec.jpg" alt="Pizza u krušnoj peći" />
+        <img src="/img/pizza-pec.jpg" alt="Vatra u krušnoj peći" />
         <div>
           <h1>{c.brand}</h1>
           <p><span className="pz-stars">★ 4,7</span> <a className="pz-link" href="#ocjene" onClick={jump('ocjene')}>1.240 ocjena</a> · pizza i tjestenina · Tuzla, kod Trga slobode</p>

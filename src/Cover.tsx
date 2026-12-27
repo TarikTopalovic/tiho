@@ -119,7 +119,7 @@ export default function Cover({ c, onDoor, at }: { c: C; onDoor: (q: string) => 
   else if (route.p === 'photos') body = (
     <section className="cv-section cv-prose">
       {crumbs([['Fotografije']])}<h1>Fotografije</h1>
-      <p>Fotografije su s Wikimedia Commons, pod slobodnim licencama.</p>
+      <p>Fotografije su s Wikimedia Commons, pod slobodnim licencama. Neke su izrezane ili zamućene.</p>
       <ul className="cv-credits">{photos.map(([img, name]) => { const k = allCredits[img]; return k && <li key={img}><a href={k.url} rel="noreferrer noopener" target="_blank">{name}</a><span>{k.author} · {k.license}</span></li> })}</ul>
     </section>
   )

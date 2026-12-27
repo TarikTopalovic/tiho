@@ -176,5 +176,5 @@ test('landscape notch: the cover and the help stay clear of the side insets', as
   expect((await page.locator('.t-logo').boundingBox())!.x).toBeGreaterThanOrEqual(59)
   const exit = (await page.locator('.exit').boundingBox())!
   expect(exit.x + exit.width).toBeLessThanOrEqual(844 - 59)
-  expect((await page.locator('h1').boundingBox())!.x).toBeGreaterThanOrEqual(59)
+  expect((await page.locator('h1:visible').boundingBox())!.x).toBeGreaterThanOrEqual(59)
 })

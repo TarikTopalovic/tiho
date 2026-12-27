@@ -38,6 +38,7 @@ function Home({ k }: { k: Kit }) {
   const first = (k.c.lead && k.find(k.c.lead.slug)) || posts[0]
   const rest = posts.filter((i) => i !== first)
   return <>
+    <h1 className="sr-only">{k.c.brand}</h1>
     {post(k, first, true)}
     <div className="bl-list">{rest.slice(0, 6).map((i) => post(k, i))}</div>
     {rest.length > 6 && (

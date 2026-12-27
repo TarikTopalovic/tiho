@@ -38,7 +38,7 @@ export const reading: ShellCover = {
           'Tema je prijateljstvo i odgovornost prema onima do kojih nam je stalo. Pisac poručuje da odrasli često zaborave ono što je djeci jasno: da je najvažnije ono što se ne može izmjeriti ni izbrojati.',
         ] },
         { type: 'text', title: 'Bilješka o piscu', text: [
-          'Antoine de Saint-Exupéry rođen je 1900. u Lyonu u Francuskoj. Bio je pilot i letio je poštu preko Afrike i Južne Amerike, pa o pustinji piše iz iskustva. Napisao je i knjige Noćni let i Zemlja ljudi. Nestao je 1944. kad je izvidničkim avionom letio iznad Sredozemnog mora.',
+          'Antoine de Saint-Exupéry rođen je 1900. u Lyonu u Francuskoj. Bio je pilot i avionom je prevozio poštu preko Afrike i Južne Amerike, pa o pustinji piše iz iskustva. Napisao je i knjige Noćni let i Zemlja ljudi. Nestao je 1944. kad je izvidničkim avionom letio iznad Sredozemnog mora.',
         ] },
         { type: 'quotes', title: 'Komentari', items: [
           ['Amra', 'Moja kćerka je dobila ovu lektiru i pita da li se smije nacrtati ovca u bilježnici. Smije li?', '19. 12. 2026.'],
@@ -49,27 +49,28 @@ export const reading: ShellCover = {
     },
     {
       slug: 'jezeva-kucica', img: 'reading-jezeva-kucica', name: 'Ježeva kućica', cat: '1–4. razred', meta: '4 min čitanja', by: 'Safeta H.', date: '9. 12. 2026.',
-      desc: 'Branko Ćopić o ježu koji gradi svoju kućicu.',
+      desc: 'Branko Ćopić o ježu kome je njegova kućica draža od svega.',
       intro: 'Ježeva kućica je jedna od prvih lektira koje djeca čitaju. Priča je kratka, pa kraj namjerno ne otkrivam: bolje je da ga dijete samo dočita. Ovdje je sve što treba za sat ili dva rada.',
-      facts: [['Pisac', 'Branko Ćopić'], ['Prvo izdanje', '1949.'], ['Mjesto radnje', 'šuma'], ['Vrijeme radnje', 'jesen i zima'], ['Preporuka', '2. ili 3. razred']],
+      facts: [['Pisac', 'Branko Ćopić'], ['Prvo izdanje', '1949.'], ['Mjesto radnje', 'šuma'], ['Vrijeme radnje', 'jedan dan i noć'], ['Preporuka', '2. ili 3. razred']],
       sections: [
         { title: 'Kratki sadržaj', items: [
-          'Glavni lik je Ježurka Ježić, jež koji u šumi gradi svoju kućicu. Kućica mu je važna, ne samo kao krov nad glavom.',
-          'U priči se pojavljuju i druge šumske životinje, a godišnje doba se mijenja dok se radnja odvija.',
+          'Ježurka Ježić, čuveni lovac, dobije pismo od lisice Mice, koja ga zove na gozbu. Jež ode, održi zdravicu i lijepo ruča.',
+          'Kad padne mrak, lisica ga nagovara da prenoći, ali on žuri svojoj kućici. Radoznala lisica krene za njim, a usput joj se pridruže vuk, medvjed i divlja svinja.',
+          'Kad stignu, ugledaju skromnu kućicu i čude se što je Ježurka toliko voli.',
         ] },
         { title: 'Likovi', items: [
-          'Ježurka Ježić: jež, glavni lik, vrijedan i brižan prema svom domu.',
-          'Šumske životinje: komšije ježeve kućice, svaka s vlastitom navikom.',
+          'Ježurka Ježić: jež lovac, glavni lik, ponosan na svoj dom i spreman da ga brani.',
+          'Lisica Mica, vuk, medvjed i divlja svinja: ne razumiju zašto mu je skromna kućica tako draga.',
         ] },
         { title: 'Pitanja za razgovor', ordered: true, items: [
           'Kakvu bi kućicu ti sagradio da si jež?',
           'Zašto je dom važan i životinjama i ljudima?',
-          'Koje godišnje doba je u priči i po čemu to znaš?',
+          'Zašto se životinje čude Ježurkinoj kućici?',
         ] },
       ],
       blocks: [
         { type: 'text', title: 'Tema i ideja', text: [
-          'Priča govori o domu, o radu i o životu u zajednici, i to na način koji razumije i dijete od osam godina. Ideja je da se do doma dolazi trudom i da dom ima smisla kad se u njemu ima s kim podijeliti.',
+          'Priča govori o domu, slobodi i ljubavi prema onome što je tvoje, i to na način koji razumije i dijete od osam godina. Ideja je da je vlastiti dom, koliko god skroman bio, najdraži i da ga vrijedi braniti.',
         ] },
         { type: 'text', title: 'Bilješka o piscu', text: [
           'Branko Ćopić rođen je 1915. u selu Hašani kraj Bosanske Krupe, a umro je 1984. u Beogradu. Djetinjstvo je proveo u Bosanskoj krajini i to se osjeti u njegovim knjigama. Pisao je za djecu i za odrasle. Najpoznatiji su mu romani Orlovi rano lete i Prolom.',
@@ -123,7 +124,7 @@ export const reading: ShellCover = {
           'Hajdi je siroče i živi kod tetke Dete. Tetka je odvede na planinu kod djeda, kojeg ljudi iz sela zovu Alm-djed i koji živi sam i rijetko silazi u selo.',
           'Hajdi se sprijatelji s kozarom Petrom i s njegovom slijepom bakom. Zavoli planinu i djeda, a djed zavoli nju.',
           'Tetka se vrati i odvede Hajdi u Frankfurt kao družicu Klari, bolesnoj djevojčici koja ne može hodati. Strogoj domaćici gospođici Rottenmeier Hajdi nije po volji, ali Klara i njena baka su dobri prema njoj. U gradu Hajdi počne čeznuti za planinom i razboli se od tuge.',
-          'Pošalju je kući. Poslije dolazi i Klara u posjetu, pa uz planinski zrak i kozje mlijeko poslije nekog vremena prohoda.',
+          'Pošalju je kući. Kasnije dolazi i Klara u posjetu, pa uz planinski zrak i kozje mlijeko poslije nekog vremena prohoda.',
         ] },
         { title: 'Likovi', items: [
           'Hajdi: siroče, vedra i otvorena, svakoga primi onakvog kakav jest.',
@@ -148,7 +149,7 @@ export const reading: ShellCover = {
         { type: 'quotes', title: 'Komentari', items: [
           ['Sabina', 'Kćerka kaže da joj je Klara draža od Hajdi. Da li je to normalno za peti razred?', '4. 11. 2026.'],
           ['Školska polica', 'Jeste. Neka to upiše u lektiru, ako može obrazložiti zašto.', 'odgovor'],
-          ['Dino', 'U mojoj školi se tražilo da se nacrta kućica na planini. Dva sata smo gnjavili sa krovom.', '8. 11. 2026.'],
+          ['Dino', 'U mojoj školi se tražilo da se nacrta kućica na planini. Dva sata smo se mučili s krovom.', '8. 11. 2026.'],
         ] },
       ],
     },
@@ -200,7 +201,7 @@ export const reading: ShellCover = {
           'Robinzon je mladić iz engleskog grada Yorka. Roditelji ga odgovaraju da ne ide na more, ali on ne sluša i otisne se na brod.',
           'Nakon jedne oluje brod potone. Robinzon je jedini koji preživi i dospije na pusto ostrvo.',
           'Sa broda donese što može spasiti. Gradi sklonište, lovi koze, sije ječam i vodi računa o danima. Na ostrvu provede duže od dvadeset godina.',
-          'Kasnije mu se pridruži mladić kojeg nazove Petak. Robinzon ga nauči engleski i postanu prijatelji. Na kraju ih spase engleski brod i Robinzon se vrati u Englesku.',
+          'Kasnije mu se pridruži mladić kojeg nazove Petak. Robinzon ga nauči engleski i postanu prijatelji. Na kraju ih spasi engleski brod i Robinzon se vrati u Englesku.',
         ] },
         { title: 'Likovi', items: [
           'Robinzon Kruso: glavni lik i pripovjedač, uporan i snalažljiv.',
@@ -278,7 +279,7 @@ export const reading: ShellCover = {
           'Labudovi: primaju ga među sebe.',
         ] },
         { title: 'Pitanja za razgovor', ordered: true, items: [
-          'Zašto se ostali ruže pačetu, iako ne znaju ništa o njemu?',
+          'Zašto se ostali rugaju pačetu, iako ne znaju ništa o njemu?',
           'Jesi li ikad bio nov u društvu i kako si se osjećao?',
           'Šta bi poručio pačetu na početku, a šta na kraju priče?',
         ] },
@@ -307,7 +308,7 @@ export const reading: ShellCover = {
         { title: 'Likovi', items: [
           'Tom Sojer: dječak, vođa društva, domišljat i nestašan.',
           'Huckleberry Finn (Hak): Tomov najbolji drug, slobodan i bez kuće.',
-          'Tetka Polly: strogo, ali brižno stara se o Tomu i Sidu.',
+          'Tetka Polly: stroga, ali brižna, stara se o Tomu i Sidu.',
           'Becky Thatcher: djevojčica koja se Tomu sviđa.',
           'Sid: Tomov mlađi brat, pedantan i voli da dostavlja.',
         ] },

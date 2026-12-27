@@ -27,7 +27,7 @@ function Home(ctx: Ctx) {
   return (
     <>
       <section className="bq-hero">
-        <img src="/img/boutique-zima.jpg" alt="Žena u zimskoj kapi i jakni s krznenim ovratnikom gleda prema snijegom prekrivenim planinama" />
+        <img src="/img/boutique-zima.jpg" alt="Složeni šareni tkani šalovi i deke poredani na štandu" />
         <div className="bq-hero-text">
           <span className="cv-kicker">{c.kicker}</span>
           <h1 className="cv-h1">{c.hero}</h1>

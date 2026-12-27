@@ -41,7 +41,7 @@ const items: Item[] = [
       text('Zašto se ne slaže po narudžbi', 'Poljsko cvijeće ne možemo naručiti iz veleprodaje, pa ga dobijemo kad ga dobijemo. Ako vam treba tačno određena boja, recite dan ranije, pa ćemo vidjeti šta se može. Za vjenčanja i veće proslave radije vas upućujemo na ruže ili suncokrete.'),
       faq('Pitanja', [['Je li alergija problem?', 'U buketima ima polenskog cvijeća. Ako ste osjetljivi, uzmite ruže ili orhideju.'], ['Može li bez zelenila?', 'Može, samo zamolite da ga ne dodajemo.']]),
     ] }),
-  item({ slug: 'buket-tulipana', img: 'florist-tulipani', name: 'Buket tulipana', cat: 'Buketi', price: 40, desc: 'Bijeli i žuti tulipani, od januara do aprila.',
+  item({ slug: 'buket-tulipana', img: 'florist-tulipani', name: 'Buket tulipana', cat: 'Buketi', price: 40, desc: 'Bijeli, žuti ili ružičasti tulipani, od januara do aprila.',
     options: size(['10 tulipana'], ['20 tulipana', 25], ['30 tulipana', 45]),
     intro: 'Tulipani su cvijeće za zimu koja se predugo vuče. Stižu nam u januaru iz Holandije i drže se do kraja aprila, a poslije toga ih nema. Vežemo ih tijesno, jer se u vazi sami rašire i padnu na sve strane, a to im je i draž.',
     facts: [['Boje', 'bijela, žuta, ružičasta'], ['Dužina stabljike', '35–40 cm'], ['Sezona', 'januar–april'], ['Trajanje u vazi', '5–7 dana'], ['Pakovanje', 'papir, bez celofana']],

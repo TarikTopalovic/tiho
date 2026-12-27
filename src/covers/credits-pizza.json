@@ -10,7 +10,7 @@
     "url": "https://commons.wikimedia.org/wiki/File:Pizza_with_cherry_tomatoes,_mushrooms_and_arugula.jpg"
   },
   "pizza-tagliatelle": {
-    "author": "https://www.flickr.com/photos/wordridden/",
+    "author": "wordridden (Flickr)",
     "license": "CC BY 2.0",
     "url": "https://commons.wikimedia.org/wiki/File:Tagliatelle_rag%C3%B9_bolognese_01.jpg"
   },
@@ -30,9 +30,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Mozzarella_fior_di_latte.jpg"
   },
   "pizza-brasno": {
-    "author": "Man vyi",
-    "license": "Public domain",
-    "url": "https://commons.wikimedia.org/wiki/File:Kneading_bread_dough.jpg"
+    "author": "Hitze-und-teig",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pizza_dough_balls_in_a_proofing_box.jpg"
   },
   "pizza-kafa": {
     "author": "Mostarac au",
@@ -115,9 +115,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:202408261703_IMG_2954.jpg"
   },
   "pizza-limunada": {
-    "author": "Sadiikul",
-    "license": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Mint_lemonade_(Homemade).jpg"
+    "author": "freestocks.org",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Fruit_lemonades_(43522180855).jpg"
   },
   "pizza-kisela": {
     "author": "Tony Webster",
@@ -255,7 +255,7 @@
     "url": "https://commons.wikimedia.org/wiki/File:Espaguetis_carbonara.jpg"
   },
   "tj-aglio": {
-    "author": "Spaghetti_aglio_olio_e_peperoncino_by_matsuyuki_retouched.jpg\nderivative work: Jbarta (talk)",
+    "author": "matsuyuki, Jbarta",
     "license": "CC BY-SA 2.0",
     "url": "https://commons.wikimedia.org/wiki/File:Aglio_e_olio.jpg"
   },
@@ -265,7 +265,7 @@
     "url": "https://commons.wikimedia.org/wiki/File:Penne_Arrabbiata.jpg"
   },
   "tj-vodka": {
-    "author": "Joseph O'Connell - https://www.flickr.com/photos/joconnell/",
+    "author": "Joseph O'Connell",
     "license": "CC BY-SA 2.0",
     "url": "https://commons.wikimedia.org/wiki/File:PenneAllaVodka.jpg"
   },
