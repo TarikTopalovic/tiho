@@ -252,6 +252,8 @@ const rom: Partial2<Text> = {
     imOk: 'Sa si mišto, ukloni',
     cancelled: 'Ukonjino. Khanči ni bičhado.',
     timerFail: 'E provera ni počindja. Probin pale.',
+    okFail: 'O ukonjiba na uspisajlo. E poruka ipak ka bičhadol. Dik i veza thaj pritisnin pale.',
+    alreadySent: 'O vreme nakhlo, adalese e poruka šaj već bičhadi.',
     needSaved: 'Anglal sačuv o numero thaj e poruka.',
   },
   chat: {

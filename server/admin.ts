@@ -10,8 +10,9 @@ import { LINES } from '../src/tiho/directory.ts'
 
 // The bundled numbers (police, the SOS lines, safe houses...) can be replaced only by an admin: one NGO login, or a stolen
 // one, must never change the emergency numbers everybody sees, because the help puts a server line over the bundled
-// line with the same key (src/tiho/directory.ts mergeLines).
+// line with the same key (src/tiho/directory.ts mergeLines). The same holds for adding to the "urgent" list.
 const PROTECTED = new Set(Object.values(LINES).flat().map((l) => l.key))
+const adminOnly = 'only an admin can change a bundled or urgent number'
 /** A key belongs to one organisation, so two organisations' lines never compete for the same place in the help. */
 function oneOwner(c: Ctx, key: string, org: string, id = -1) {
   if (c.db.prepare('SELECT 1 FROM lines WHERE key = ? AND org != ? AND id != ?').get(key, org, id)) throw new HttpError(403, 'that key belongs to another organisation')
@@ -206,12 +207,14 @@ function cleanLine(b: Record<string, unknown>, u: User) {
   // An NGO account can only write its own organisation's lines; an admin names the organisation.
   const org = u.role === 'admin' && typeof b.org === 'string' && b.org.trim() ? b.org.trim().slice(0, 80) : u.org
   const k = (key as string) || 'n' + randomBytes(4).toString('hex')
-  if (u.role !== 'admin' && PROTECTED.has(k)) throw new HttpError(403, 'only an admin can change a bundled number')
+  if (u.role !== 'admin' && (PROTECTED.has(k) || cat === 'urgent')) throw new HttpError(403, adminOnly)
   return { country, cat, key: k, num, name: texts(b.name, 100, true), note: texts(b.note, 300, false), checked_on: day, org }
 }
 const mine = (c: Ctx, u: User, id: string) => {
   const r = c.db.prepare('SELECT * FROM lines WHERE id = ?').get(Number(id)) as Row | undefined
   if (!r || (u.role !== 'admin' && r.org !== u.org)) throw new HttpError(404, 'not found')
+  // an admin's override of a bundled number, or an urgent line, is not an organisation's to move or delete
+  if (u.role !== 'admin' && (PROTECTED.has(r.key) || r.cat === 'urgent')) throw new HttpError(403, adminOnly)
   return r
 }
 

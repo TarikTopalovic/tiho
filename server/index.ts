@@ -22,7 +22,8 @@ async function readBytes(req: IncomingMessage, max: number) {
   return Buffer.concat(chunks)
 }
 async function readJson(req: IncomingMessage, max: number) {
-  try { return JSON.parse((await readBytes(req, max)).toString('utf8') || 'null') } catch (e) {
+  // a body of nothing or of `null` reads as {}, so every handler's own checks answer it with 400, never a crash
+  try { return JSON.parse((await readBytes(req, max)).toString('utf8') || 'null') ?? {} } catch (e) {
     if (e instanceof HttpError) throw e
     throw new HttpError(400, 'invalid JSON')
   }
@@ -65,12 +66,13 @@ export function start({
     res.setHeader('X-Content-Type-Options', 'nosniff')
     res.setHeader('Referrer-Policy', 'no-referrer')
     if (req.method === 'OPTIONS') { res.writeHead(204).end(); return }
-    const url = new URL(req.url ?? '/', 'http://localhost')
     // Behind a reverse proxy the client's address is in X-Forwarded-For. It is trusted only when TRUST_PROXY=1,
     // because anyone can send that header to a server that is reached directly, and the rate limits key on it.
     const fwd = process.env.TRUST_PROXY === '1' ? String(req.headers['x-forwarded-for'] ?? '').split(',').pop()!.trim() : ''
     const ip = fwd || req.socket.remoteAddress || ''
     try {
+      const url = URL.parse(req.url ?? '/', 'http://localhost') // inside the try: `//` throws, which would end the process
+      if (!url) throw new HttpError(400, 'bad address')
       for (const r of routes) {
         const m = req.method === r.method && r.re.exec(url.pathname)
         if (!m) continue
@@ -83,9 +85,9 @@ export function start({
       }
       throw new HttpError(404, 'not found')
     } catch (e) {
-      const status = e instanceof HttpError ? e.status : 500
+      const status = e instanceof HttpError ? e.status : e instanceof URIError ? 400 : 500 // URIError: a broken % in the address
       if (status === 500) console.error('server error', (e as Error).name) // never the request content
-      if (!res.headersSent) res.writeHead(status, { 'content-type': 'application/json' }).end(JSON.stringify({ error: e instanceof HttpError ? e.message : 'server error' }))
+      if (!res.headersSent) res.writeHead(status, { 'content-type': 'application/json' }).end(JSON.stringify({ error: e instanceof HttpError ? e.message : status === 400 ? 'bad address' : 'server error' }))
     }
   })
   server.on('close', () => timers.forEach(clearInterval))

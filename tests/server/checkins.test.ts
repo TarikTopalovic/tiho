@@ -56,6 +56,15 @@ it('sends what is due and deletes it, leaves the rest, purges anything older tha
   expect(rows()).toBe(0)
 })
 
+it('a seven-day check-in is sent, not purged, even when the job runs a little late', async () => {
+  srv = await boot()
+  const due = Date.now() + 7 * 86_400_000 - 1000
+  await srv.call('POST', '/api/checkins', mk({ dueAt: new Date(due).toISOString(), text: 'sedam dana' }))
+  await sendDue(srv.db, due + 30_000)
+  expect(((await srv.call('GET', '/api/test/last-sms')).body as { text: string }).text).toBe('sedam dana')
+  expect(rows()).toBe(0)
+})
+
 it('check-ins draw on the same daily budget as SOS texts', async () => {
   srv = await boot({ SOS_DAILY_CAP: '2' })
   const h = (n: number) => ({ 'x-forwarded-for': `7.7.7.${n}` })

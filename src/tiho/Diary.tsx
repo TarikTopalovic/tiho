@@ -41,7 +41,9 @@ function Recorder({ t, onDone }: { t: Text['d']; onDone: (b: Blob) => void }) {
   useEffect(() => {
     if (!rec) return
     const started = Date.now()
-    const id = setInterval(() => setSecs(Math.floor((Date.now() - started) / 1000)), 500)
+    // Speaking is not leaving: each tick also restarts the idle timer (Tiho.tsx), which would throw the recording away.
+    // ponytail: no longest recording; add one if a forgotten recording holding the help open becomes a problem.
+    const id = setInterval(() => { setSecs(Math.floor((Date.now() - started) / 1000)); dispatchEvent(new Event('busy')) }, 500)
     return () => { clearInterval(id); if (rec.state === 'recording') rec.stop() } // leaving the form stops the microphone
   }, [rec])
   async function start() {
@@ -165,6 +167,7 @@ export default function Diary({ lang, k, setK, picking, go }: Props) {
       // With a server, the entry's hash gets an independent time-stamp (the real diary only; a failure just means no stamp).
       if (!decoy && hasApi) { await stampEntry(en); if (en.stamp) await vault.save(k, en) }
       setForm(null)
+      setOut(null) // an open export holds the list from before this entry
       setEntries(await vault.list(k))
     } catch (x) { setErr(String(x)) } finally { setBusy('') }
   }

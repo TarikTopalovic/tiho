@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api, apiUrl, hasSms, post } from './api'
+import { api, ApiError, apiUrl, hasSms, post } from './api'
 import { I } from './icons'
 import type { Text } from './i18n'
 import { readPrefs, updatePrefs } from './prefs'
@@ -20,6 +20,7 @@ export default function Sos({ t }: { t: Text }) {
   const [timer, setTimer] = useState<Timer | null>(null)
   const [minutes, setMinutes] = useState(30)
   const [busy, setBusy] = useState(false)
+  const [notOk, setNotOk] = useState('') // why "I'm OK" did not cancel, shown at that button
 
   useEffect(() => {
     readPrefs().then((p) => {
@@ -52,7 +53,7 @@ export default function Sos({ t }: { t: Text }) {
   async function test() {
     setBusy(true)
     try {
-      if (hasSms) { await api('/api/sos', post({ to: clean(form.to), text: form.text.trim() })); say(true, s.testSent) }
+      if (hasSms) { await api('/api/sos?test', post({ to: clean(form.to), text: form.text.trim() })); say(true, s.testSent) }
       else location.href = `sms:${clean(form.to)}?&body=${encodeURIComponent(form.text.trim())}`
     } catch { say(false, s.testFail) } finally { setBusy(false) }
   }
@@ -73,14 +74,21 @@ export default function Sos({ t }: { t: Text }) {
       await updatePrefs((p) => ({ ...p, checkin: c }))
       setTimer(c)
       setMsg(null)
+      setNotOk('')
     } catch { say(false, s.timerFail) } finally { setBusy(false) }
   }
 
   async function ok() {
     if (!timer) return
-    try { await api(`/api/checkins/${timer.id}/ok`, post({ token: timer.token })) } catch { /* already sent or gone: nothing left to cancel */ }
+    let gone = false // 404: the server no longer has it, so there is nothing left to cancel
+    try { await api(`/api/checkins/${timer.id}/ok`, post({ token: timer.token })) } catch (e) {
+      if (!(e instanceof ApiError && e.status === 404)) return setNotOk(s.okFail) // still armed: it will be sent
+      gone = true
+    }
     await updatePrefs((p) => { const { checkin: _, ...rest } = p; return rest })
     setTimer(null)
+    if (gone && Date.now() >= Date.parse(timer.dueAt)) { setMsg(null); return setNotOk(s.alreadySent) }
+    setNotOk('')
     say(true, s.cancelled)
   }
 
@@ -125,6 +133,7 @@ export default function Sos({ t }: { t: Text }) {
               <button type="button" className="btn primary" disabled={busy} onClick={arm}>{s.arm}</button>
             </>
           ) : <p className="muted">{s.needSaved}</p>}
+          {notOk && <p className="err" role="alert">{notOk}</p>}
         </section>
       )}
     </>

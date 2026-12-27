@@ -27,7 +27,7 @@ export default function Lines({ me, lines, reload }: { me: Me; lines: Line[]; re
     } catch { setErr('Nije sačuvano. Provjerite broj (cifre, razmaci i +), naziv i ključ (samo slova i cifre).') }
   }
   const checked = (l: Line) => call('PUT', `/api/admin/lines/${l.id}`, { ...l, checked_on: today() }).then(reload)
-  const del = (l: Line) => confirm(`Obrisati ${l.num}?`) && call('DELETE', `/api/admin/lines/${l.id}`).then(reload)
+  const del = (l: Line) => confirm(`Obrisati ${l.num}?`) && call('DELETE', `/api/admin/lines/${l.id}`).then(reload, () => alert('Nije obrisano. Ugrađene i hitne brojeve mijenja samo administrator.'))
   const set = (k: 'name' | 'note', lang: string, v: string) => setForm((f) => f && { ...f, [k]: { ...f[k], [lang]: v } })
 
   return (
@@ -58,7 +58,7 @@ export default function Lines({ me, lines, reload }: { me: Me; lines: Line[]; re
           <form className="fields" onSubmit={save} aria-label="Broj telefona">
             <label>Naziv (bosanski)<input value={form.name.bs ?? ''} onChange={(e) => set('name', 'bs', e.target.value)} /></label>
             <label className="half">Broj<input inputMode="tel" value={form.num} onChange={(e) => setForm({ ...form, num: e.target.value })} required /></label>
-            <label className="half">Vrsta<select value={form.cat} onChange={(e) => setForm({ ...form, cat: e.target.value })}>{Object.entries(CATS).map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></label>
+            <label className="half">Vrsta<select value={form.cat} onChange={(e) => setForm({ ...form, cat: e.target.value })}>{Object.entries(CATS).filter(([k]) => k !== 'urgent' || me.role === 'admin').map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></label>
             <label className="half">Država<select value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value })}>{Object.entries(COUNTRIES).map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></label>
             <label className="half">Provjeren dana<input type="date" value={form.checked_on} onChange={(e) => setForm({ ...form, checked_on: e.target.value })} /></label>
             {me.role === 'admin' && <label className="half">Organizacija<input value={form.org} onChange={(e) => setForm({ ...form, org: e.target.value })} /></label>}

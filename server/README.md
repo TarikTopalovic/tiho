@@ -47,7 +47,7 @@ served under `/admin/`; `ADMIN_DIR` changes the folder).
 | --- | --- | --- |
 | Report `POST /api/signup` (the form that looks like a newsletter) | What the person wrote, their contact, address and position, up to 3 photos, and the team's notes, all sealed with AES-256-GCM. In the clear: when, how urgent, its status, who took it. | `REPORTS_TTL_DAYS` after it is finished, or when the team deletes it. An open report stays until someone closes it. |
 | Silent SOS `POST /api/sos` | Nothing. The text goes to the SMS provider and is forgotten. | Never stored. |
-| Check-in `/api/checkins` | The recipient's number, the text, the due time, SHA-256 of the cancel token, and an HMAC of the address (random secret that lives only in memory) to count 5 active per address. | When sent (a failed send is retried at the next 30 s run), when cancelled, or after 7 days. |
+| Check-in `/api/checkins` | The recipient's number, the text, the due time, SHA-256 of the cancel token, and an HMAC of the address (random secret that lives only in memory) to count 5 active per address. | When sent (a failed send is retried at the next 30 s run), when cancelled, or after 7 days (plus an hour for retries). |
 | Admin accounts, sessions | E-mail, name, organisation, role, scrypt hash with a salt per user; the SHA-256 of each session id. | Sessions after 12 h. Accounts stay until removed in the database. |
 | Audit log | Who signed in, opened or changed a report, or changed a number, what, when. A chat claim records only that someone helped, not which chat. | After 365 days. |
 | Phone numbers (`lines`) | The organisation's numbers, names and notes per language, and when each was checked. Public via `GET /api/directory`. | When an NGO deletes them. |

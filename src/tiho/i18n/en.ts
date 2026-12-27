@@ -252,6 +252,8 @@ const en: Text = {
     imOk: 'I am fine, cancel',
     cancelled: 'Cancelled. Nothing was sent.',
     timerFail: 'The check-in did not start. Try again.',
+    okFail: 'Cancelling did not work. The message will still be sent. Check your connection and press again.',
+    alreadySent: 'The time had run out, so the message has probably been sent.',
     needSaved: 'Save the number and message first.',
   },
   chat: {

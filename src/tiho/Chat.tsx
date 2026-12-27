@@ -24,6 +24,7 @@ export default function Chat({ t }: { t: Text }) {
   const chan = useRef<Channel | null>(null)
   const broken = useRef(false) // a message did not open: the conversation may have been tampered with, so it stops here
   const last = useRef(0)
+  const reading = useRef<Promise<void> | null>(null) // one read at a time: two would open the same message twice
 
   useEffect(() => { readPrefs().then((p) => setMine((p.chat as Mine | undefined) ?? null)) }, [])
 
@@ -33,7 +34,9 @@ export default function Chat({ t }: { t: Text }) {
     setMine(null); setCpub(null); setMsgs([]); setCode(''); setReady(false)
   }
 
-  async function poll(m: Mine) {
+  const poll = (m: Mine) => (reading.current ??= read(m).finally(() => { reading.current = null }))
+
+  async function read(m: Mine) {
     if (broken.current) return
     try {
       const r = await api<Poll>(`/api/chats/${m.id}/messages?after=${last.current}`, auth(m))
@@ -80,13 +83,16 @@ export default function Chat({ t }: { t: Text }) {
 
   async function send(e: React.FormEvent) {
     e.preventDefault()
-    if (!mine || !chan.current || !ready || broken.current || !text.trim()) return
+    if (!mine || !chan.current || !ready || busy || broken.current || !text.trim()) return
     const body = text.trim()
     setText('')
+    setBusy(true) // one message on its way at a time: the server numbers them as they arrive
     try {
-      await api(`/api/chats/${mine.id}/messages`, { ...post({ ...(await chan.current.seal(body)), from: 'v' }), ...auth(mine) })
+      const sealed = await chan.current.seal(body)
+      try { await api(`/api/chats/${mine.id}/messages`, { ...post({ ...sealed, from: 'v' }), ...auth(mine) }) } catch (x) { chan.current?.unsent(); throw x }
+      await reading.current // a read already on its way may have left before this message arrived
       await poll(mine)
-    } catch { setText(body); setNote(c.error) }
+    } catch { setText(body); setNote(c.error) } finally { setBusy(false) }
   }
 
   async function del() {
@@ -118,7 +124,7 @@ export default function Chat({ t }: { t: Text }) {
       {cpub && ready && !broken.current && (
         <form className="row" onSubmit={send}>
           <label className="field grow"><span className="sr">{c.placeholder}</span><textarea rows={2} maxLength={2000} value={text} placeholder={c.placeholder} onChange={(e) => setText(e.target.value)} /></label>
-          <button className="btn primary" disabled={!text.trim()}>{c.send}</button>
+          <button className="btn primary" disabled={busy || !text.trim()}>{c.send}</button>
         </form>
       )}
       <button type="button" className="danger-text" onClick={del}>{c.del}</button>

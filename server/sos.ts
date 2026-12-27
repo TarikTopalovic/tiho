@@ -36,7 +36,8 @@ export function checkMessage(b: Body) {
 }
 
 route('POST', '/api/sos', async (c) => {
-  limit('sos:' + c.ip, 3, 3_600_000)
+  // The "send a test" button has its own count: three tries must never use up the real SOS of that hour.
+  limit((c.url.searchParams.has('test') ? 'sos-test:' : 'sos:') + c.ip, 3, 3_600_000)
   const b = await c.json<Body>()
   const { to, text } = checkMessage(b)
   const full = withPlace(text, b.lat, b.lon, b.accuracy)

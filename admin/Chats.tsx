@@ -26,6 +26,7 @@ function Conversation({ id, vpub, wide, onClose }: { id: string; vpub: string; w
   const [text, setText] = useState('')
   const [note, setNote] = useState('')
   const [ready, setReady] = useState(false)
+  const [sending, setSending] = useState(false)
   const [stopped, setStopped] = useState(false) // mirrors `broken` for the screen
   const chan = useRef<Channel | null>(null)
   const last = useRef(0)
@@ -33,7 +34,8 @@ function Conversation({ id, vpub, wide, onClose }: { id: string; vpub: string; w
 
   useEffect(() => {
     let live = true
-    async function poll() {
+    let reading = false // one read at a time: two would open the same message twice
+    async function read() {
       if (broken.current) return
       try {
         if (!chan.current) {
@@ -54,6 +56,7 @@ function Conversation({ id, vpub, wide, onClose }: { id: string; vpub: string; w
         if (live) setReady(true)
       } catch { if (live) setNote('Razgovor je završen ili obrisan.') }
     }
+    const poll = async () => { if (reading) return; reading = true; await read(); reading = false }
     poll()
     const t = setInterval(poll, 3000)
     return () => { live = false; clearInterval(t) }
@@ -61,10 +64,15 @@ function Conversation({ id, vpub, wide, onClose }: { id: string; vpub: string; w
 
   async function send(e: React.FormEvent) {
     e.preventDefault()
-    if (!chan.current || !text.trim() || broken.current) return
+    if (!chan.current || sending || !text.trim() || broken.current) return
     const body = text.trim()
     setText('')
-    await call('POST', `/api/admin/chats/${id}/messages`, { ...(await chan.current.seal(body)), from: 'c' })
+    setSending(true) // one message on its way at a time: the server numbers them as they arrive
+    try {
+      const sealed = await chan.current.seal(body)
+      try { await call('POST', `/api/admin/chats/${id}/messages`, { ...sealed, from: 'c' }) } catch (x) { chan.current.unsent(); throw x }
+      setNote('')
+    } catch { setText(body); setNote('Poruka nije poslana. Pokušajte ponovo.') } finally { setSending(false) }
   }
   async function del() { if (confirm('Obrisati ovaj razgovor na obje strane?')) { await call('DELETE', `/api/admin/chats/${id}`).catch(() => {}); onClose() } }
 
@@ -76,7 +84,7 @@ function Conversation({ id, vpub, wide, onClose }: { id: string; vpub: string; w
       <ul className="msgs" aria-live="polite">{msgs.map((m) => <li key={m.n} className={m.from === 'c' ? 'me' : ''}>{m.text}</li>)}</ul>
       {note && <p className="err" role="alert">{note}</p>}
       {ready && !stopped && (
-        <form className="comment" onSubmit={send}><label>Poruka<textarea rows={2} value={text} onChange={(e) => setText(e.target.value)} /></label><button className="primary" disabled={!text.trim()}>Pošalji</button></form>
+        <form className="comment" onSubmit={send}><label>Poruka<textarea rows={2} value={text} onChange={(e) => setText(e.target.value)} /></label><button className="primary" disabled={sending || !text.trim()}>Pošalji</button></form>
       )}
     </>
   )

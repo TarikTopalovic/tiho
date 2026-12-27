@@ -52,7 +52,13 @@ export default function SignUp({ t: all, lang, setLang, title, veiled, onExit, o
   function locate() {
     if (!navigator.geolocation) return setAt('failed')
     setAt('busy')
-    picking(true) // the browser's own question takes the focus: that is not someone leaving
+    // The browser's own question takes the focus: that is not someone leaving. Once allowed there is no question, and the
+    // search (up to 15 s) must not keep the page open when someone switches away.
+    picking(true)
+    navigator.permissions?.query({ name: 'geolocation' }).then((s) => {
+      const allowed = () => { if (s.state === 'granted') picking(false) }
+      s.onchange = allowed; allowed()
+    }, () => {})
     const done = (v: Place | 'failed') => { picking(false); if (live.current) setAt(v) }
     navigator.geolocation.getCurrentPosition((p) => done({ lat: p.coords.latitude, lon: p.coords.longitude, accuracy: p.coords.accuracy }), () => done('failed'), { enableHighAccuracy: true, timeout: 15_000, maximumAge: 60_000 })
   }

@@ -43,11 +43,11 @@ export default function Tiho({ onExit }: { onExit: () => void }) {
     addEventListener('blur', onBlur)
     addEventListener('popstate', onExit) // the browser's Back button also hides everything
     addEventListener('pagehide', onExit) // and so does leaving the page, so Forward never restores an open help
-    addEventListener('keydown', onKey); addEventListener('pointerdown', poke)
+    addEventListener('keydown', onKey); addEventListener('pointerdown', poke); addEventListener('busy', poke) // busy: a voice recording
     document.addEventListener('visibilitychange', onHide); addEventListener('focus', onFocus)
     return () => {
       removeEventListener('focus', onFocus); removeEventListener('blur', onBlur); removeEventListener('popstate', onExit); removeEventListener('pagehide', onExit)
-      clearTimeout(idle); removeEventListener('keydown', onKey); removeEventListener('pointerdown', poke)
+      clearTimeout(idle); removeEventListener('keydown', onKey); removeEventListener('pointerdown', poke); removeEventListener('busy', poke)
       document.removeEventListener('visibilitychange', onHide)
     }
   }, [onExit])

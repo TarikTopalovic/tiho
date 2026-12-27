@@ -46,6 +46,14 @@ it('a reordered message fails, and the right order still works afterwards', asyn
   expect(await counselor.open('v', m2.iv, m2.data)).toBe('druga')
 })
 
+it('a message that was never delivered gives its number back, so the next one still opens', async () => {
+  const { person, counselor } = await pair()
+  await person.seal('izgubljena') // the request failed
+  person.unsent()
+  const m = await person.seal('ponovo')
+  expect(await counselor.open('v', m.iv, m.data)).toBe('ponovo')
+})
+
 it('a third party, another chat and an altered message all fail', async () => {
   const { v, c, person, counselor } = await pair()
   const eve = await newPair()

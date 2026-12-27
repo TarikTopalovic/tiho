@@ -147,6 +147,18 @@ it('serves the admin pages as static files, and nothing outside the folder', asy
   expect((await srv.call('GET', '/admin/')).headers.get('content-security-policy')).toContain("default-src 'self'")
 })
 
+it('an NGO account cannot add an urgent line, or move or delete an override of a bundled number', async () => {
+  const s = await setup()
+  const a = (await login(s, 'ana@ngo.example')).h, root = (await login(s, 'root@tiho.example')).h
+  expect((await s.call('POST', '/api/admin/lines', line({ cat: 'urgent' }), a)).status).toBe(403)
+  for (const over of [{ key: 'sosFbih' }, { key: 'x1', cat: 'urgent' }]) {
+    const { id } = (await s.call('POST', '/api/admin/lines', line({ ...over, org: 'Ngo A' }), root)).body as { id: number }
+    expect((await s.call('PUT', `/api/admin/lines/${id}`, line({ key: 'mine' }), a)).status).toBe(403)
+    expect((await s.call('DELETE', `/api/admin/lines/${id}`, undefined, a)).status).toBe(403)
+    expect((await s.call('DELETE', `/api/admin/lines/${id}`, undefined, root)).status).toBe(204)
+  }
+})
+
 it('an NGO account cannot replace a bundled number or take another organisation\'s key; only an admin changes bundled ones', async () => {
   const s = await setup()
   const a = (await login(s, 'ana@ngo.example')).h, b = (await login(s, 'bojan@ngo2.example')).h, root = (await login(s, 'root@tiho.example')).h

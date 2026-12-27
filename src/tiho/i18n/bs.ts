@@ -252,6 +252,8 @@ const bs: Text = {
     imOk: 'Sve je u redu, otkaži',
     cancelled: 'Otkazano. Ništa nije poslano.',
     timerFail: 'Provjera nije pokrenuta. Pokušaj ponovo.',
+    okFail: 'Otkazivanje nije uspjelo. Poruka će se ipak poslati. Provjeri vezu i pritisni ponovo.',
+    alreadySent: 'Vrijeme je isteklo, pa je poruka vjerovatno već poslana.',
     needSaved: 'Prvo sačuvaj broj i poruku.',
   },
   chat: {

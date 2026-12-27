@@ -66,7 +66,7 @@ export type Text = {
     lead: string; how: string; name: string; number: string; numberHint: string; message: string; messageDefault: string
     location: string; locationHint: string; save: string; saved: string; test: string; testSent: string; testFail: string; bad: string
     smsNote: string; remove: string; removed: string; timerTitle: string; timerLead: string; timerMessage: string; minutes: string; arm: string
-    armed: string; imOk: string; cancelled: string; timerFail: string; needSaved: string
+    armed: string; imOk: string; cancelled: string; timerFail: string; needSaved: string; okFail: string; alreadySent: string
   }
   chat: {
     lead: string; e2e: string; start: string; working: string; waiting: string; waitingHint: string; safety: string; safetyHint: string

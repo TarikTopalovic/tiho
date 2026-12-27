@@ -40,6 +40,21 @@ it('SOS allows 3 per hour per address, and has a daily cap', async () => {
   expect((await srv.call('POST', '/api/sos', ok, { 'x-forwarded-for': '9.9.9.3' })).status).toBe(429)
 })
 
+it('three test messages do not use up the real SOS of that hour', async () => {
+  srv = await boot()
+  const ok = { to: '+38761234545', text: 'x' }
+  for (let i = 0; i < 3; i++) expect((await srv.call('POST', '/api/sos?test', ok)).status).toBe(200)
+  expect((await srv.call('POST', '/api/sos?test', ok)).status).toBe(429)
+  expect((await srv.call('POST', '/api/sos', ok)).status).toBe(200)
+})
+
+it('an empty body, `null` or a broken address is refused, never a crash', async () => {
+  srv = await boot()
+  for (const path of ['/api/chats', '/api/checkins', '/api/checkins/abc/ok', '/api/sos']) expect((await srv.call('POST', path, null)).status, path).toBeLessThan(500)
+  expect((await srv.call('GET', '/api/chats/%/messages')).status).toBe(400)
+  expect((await srv.call('GET', '//')).status).toBe(400)
+})
+
 it('the test endpoint exists only in test mode', async () => {
   srv = await boot()
   process.env.TEST_MODE = ''

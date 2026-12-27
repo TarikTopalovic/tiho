@@ -52,6 +52,9 @@ export class Channel {
     return { iv: b64u(iv), data: b64u(data) }
   }
 
+  /** A sealed message the server never took gives its number back, or every later message would fail to open. */
+  unsent() { if (this.sentCount > this.seen[this.me]) this.sentCount-- } // unless it was already seen coming back
+
   /** The text of the next message from `from`, or null when it is not exactly the one expected (wrong key, wrong place,
    *  replayed, altered). A null does not move the count, so the expected message can still arrive afterwards. */
   async open(from: Side, iv: string, data: string): Promise<string | null> {

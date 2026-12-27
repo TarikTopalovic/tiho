@@ -21,9 +21,8 @@ const MAX_ACTIVE = 5
 const SECRET = randomBytes(32)
 const who = (ip: string) => createHmac('sha256', SECRET).update(ip).digest('hex')
 
-/** Sends every check-in that is due and deletes it; deletes anything older than 7 days. Runs every 30 seconds. */
+/** Sends every check-in that is due and deletes it; then deletes anything older than 7 days. Runs every 30 seconds. */
 export async function sendDue(db: DatabaseSync, now = Date.now()) {
-  db.prepare('DELETE FROM checkins WHERE created < ?').run(now - 7 * DAY)
   // Claim the due rows in one statement (node:sqlite is synchronous), so two overlapping runs can never both hold the same
   // row and text it twice. A row whose send fails is put back: an SOS must not be lost because the provider blinked ...
   // ponytail: ... and a cancel that arrives while the row is claimed answers 404 ("already sent"); if that send then
@@ -34,6 +33,8 @@ export async function sendDue(db: DatabaseSync, now = Date.now()) {
       db.prepare('INSERT OR REPLACE INTO checkins (id, token_hash, to_num, text, due, who, created) VALUES (?, ?, ?, ?, ?, ?, ?)').run(c.id, c.token_hash, c.to_num, c.text, c.due, c.who, c.created)
     }
   }
+  // After sending, never before: a seven-day check-in comes due just as it turns seven days old. The extra hour is for retries.
+  db.prepare('DELETE FROM checkins WHERE created < ?').run(now - 7 * DAY - 3_600_000)
 }
 every(30_000, (db) => sendDue(db))
 
