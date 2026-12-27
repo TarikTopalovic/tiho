@@ -8,7 +8,7 @@ export const reading: ShellCover = {
   section: 'Najnovije lektire', search: 'Traži lektiru ili pisca…',
   items: [
     {
-      slug: 'mali-princ', name: 'Mali princ', cat: '6. razred', meta: '6 min čitanja', by: 'Safeta H.', date: '18. 12. 2026.',
+      slug: 'mali-princ', img: 'reading-mali-princ', name: 'Mali princ', cat: '6. razred', meta: '6 min čitanja', by: 'Safeta H.', date: '18. 12. 2026.',
       desc: 'Pilot u pustinji i dječak s male planete koji zna šta je važno.',
       intro: 'Mali princ je kratka knjiga, ali je odrasli čitaju drugačije nego djeca. Pripovjedač je pilot, a priča je o njegovom susretu u pustinji s dječakom koji je došao s druge planete. Učenici je obično pročitaju u dva popodneva.',
       facts: [['Pisac', 'Antoine de Saint-Exupéry'], ['Prvo izdanje', '1943.'], ['Mjesto radnje', 'pustinja Sahara i male planete'], ['Vrijeme radnje', 'nije određeno, pilot se prisjeća susreta'], ['Preporuka', '6. razred']],
@@ -48,7 +48,7 @@ export const reading: ShellCover = {
       ],
     },
     {
-      slug: 'jezeva-kucica', name: 'Ježeva kućica', cat: '1–4. razred', meta: '4 min čitanja', by: 'Safeta H.', date: '9. 12. 2026.',
+      slug: 'jezeva-kucica', img: 'reading-jezeva-kucica', name: 'Ježeva kućica', cat: '1–4. razred', meta: '4 min čitanja', by: 'Safeta H.', date: '9. 12. 2026.',
       desc: 'Branko Ćopić o ježu koji gradi svoju kućicu.',
       intro: 'Ježeva kućica je jedna od prvih lektira koje djeca čitaju. Priča je kratka, pa kraj namjerno ne otkrivam: bolje je da ga dijete samo dočita. Ovdje je sve što treba za sat ili dva rada.',
       facts: [['Pisac', 'Branko Ćopić'], ['Prvo izdanje', '1949.'], ['Mjesto radnje', 'šuma'], ['Vrijeme radnje', 'jesen i zima'], ['Preporuka', '2. ili 3. razred']],
@@ -81,7 +81,7 @@ export const reading: ShellCover = {
       ],
     },
     {
-      slug: 'vlak-u-snijegu', name: 'Vlak u snijegu', cat: '6. razred', meta: '5 min čitanja', by: 'Safeta H.', date: '27. 11. 2026.',
+      slug: 'vlak-u-snijegu', img: 'reading-vlak-u-snijegu', name: 'Vlak u snijegu', cat: '6. razred', meta: '5 min čitanja', by: 'Safeta H.', date: '27. 11. 2026.',
       desc: 'Mato Lovrak o đacima i vlaku koji je stao u snijegu.',
       intro: 'Vlak u snijegu je roman o djeci iz jednog sela i njihovom povratku s izleta. Napisan je prije skoro stotinu godina, a čita se lako. Film iz 1976. mnogi su gledali prije nego što su otvorili knjigu.',
       facts: [['Pisac', 'Mato Lovrak'], ['Napisano', '1931.'], ['Mjesto radnje', 'Veliko Selo (Jabukovac) i grad'], ['Vrijeme radnje', 'zima, tridesete godine 20. stoljeća'], ['Preporuka', '5. ili 6. razred']],
@@ -114,7 +114,7 @@ export const reading: ShellCover = {
       ],
     },
     {
-      slug: 'hajdi', name: 'Hajdi', cat: '5. razred', meta: '6 min čitanja', by: 'Safeta H.', date: '2. 11. 2026.',
+      slug: 'hajdi', img: 'reading-hajdi', name: 'Hajdi', cat: '5. razred', meta: '6 min čitanja', by: 'Safeta H.', date: '2. 11. 2026.',
       desc: 'Djevojčica iz planina i njen put do Frankfurta i nazad.',
       intro: 'Hajdi je siroče koje odrasta kod djeda u planinama. Knjiga je malo duža nego ostale lektire za peti razred, ali se čita brzo. Najviše se pamte planine i koze.',
       facts: [['Pisac', 'Johanna Spyri'], ['Prvo izdanje', '1880.'], ['Mjesto radnje', 'švicarske planine i Frankfurt'], ['Vrijeme radnje', '19. stoljeće'], ['Preporuka', '5. razred']],
@@ -153,7 +153,7 @@ export const reading: ShellCover = {
       ],
     },
     {
-      slug: 'pipi-duga-carapa', name: 'Pipi Duga Čarapa', cat: '1–4. razred', meta: '5 min čitanja', by: 'Safeta H.', date: '14. 9. 2026.',
+      slug: 'pipi-duga-carapa', img: 'reading-pipi-duga-carapa', name: 'Pipi Duga Čarapa', cat: '1–4. razred', meta: '5 min čitanja', by: 'Safeta H.', date: '14. 9. 2026.',
       desc: 'Astrid Lindgren o djevojčici koja živi sama i radi šta joj padne na pamet.',
       intro: 'Pipi Duga Čarapa je djevojčica koja ima crvene pletenice i konja na verandi. Knjiga se sastoji od zasebnih zgoda, pa se može čitati i odjednom i po poglavlje. Djeca je vole, a roditelji se često nasmiju više od njih.',
       facts: [['Pisac', 'Astrid Lindgren'], ['Prvo izdanje', '1945.'], ['Mjesto radnje', 'mali grad i kuća Villa Villekulla'], ['Vrijeme radnje', 'sredina 20. stoljeća'], ['Preporuka', '3. ili 4. razred']],
@@ -191,7 +191,7 @@ export const reading: ShellCover = {
       ],
     },
     {
-      slug: 'robinzon-kruso', name: 'Robinzon Kruso', cat: '7–9. razred', meta: '6 min čitanja', by: 'Dragan P.', date: '3. 5. 2026.',
+      slug: 'robinzon-kruso', img: 'reading-robinzon-kruso', name: 'Robinzon Kruso', cat: '7–9. razred', meta: '6 min čitanja', by: 'Dragan P.', date: '3. 5. 2026.',
       desc: 'Daniel Defoe o čovjeku koji je godinama živio sam na ostrvu.',
       intro: 'Robinzon Kruso je roman o preživljavanju i o tome kako čovjek može sam izaći na kraj sa svakodnevnim poslovima. Knjiga je napisana davno pa se ponegdje razvlači. Meni se najviše sviđaju dijelovi gdje Robinzon sam pravi stvari.',
       facts: [['Pisac', 'Daniel Defoe'], ['Prvo izdanje', '1719.'], ['Mjesto radnje', 'pusto ostrvo u blizini južnoameričke obale'], ['Vrijeme radnje', '17. stoljeće'], ['Preporuka', '7. razred']],
@@ -227,7 +227,7 @@ export const reading: ShellCover = {
       ],
     },
     {
-      slug: 'pinokio', name: 'Pinokio', cat: '5. razred', meta: '6 min čitanja', by: 'Safeta H.', date: '19. 3. 2026.',
+      slug: 'pinokio', img: 'reading-pinokio', name: 'Pinokio', cat: '5. razred', meta: '6 min čitanja', by: 'Safeta H.', date: '19. 3. 2026.',
       desc: 'Carlo Collodi o drvenoj lutki koja želi postati dječak.',
       intro: 'Pinokio je drvena lutka koju Gepeto izreže iz komada drveta. Knjiga ima mnogo zgoda, ali su sve povezane istom željom: lutka hoće biti pravo dijete. Zgodno je čitati je naglas, po jedno poglavlje.',
       facts: [['Pisac', 'Carlo Collodi'], ['Prvo izdanje', '1883.'], ['Mjesto radnje', 'Italija'], ['Vrijeme radnje', '19. stoljeće'], ['Preporuka', '4. ili 5. razred']],
@@ -261,7 +261,7 @@ export const reading: ShellCover = {
       ],
     },
     {
-      slug: 'ruzno-pace', name: 'Ružno pače', cat: '1–4. razred', meta: '3 min čitanja', by: 'Safeta H.', date: '6. 11. 2025.',
+      slug: 'ruzno-pace', img: 'reading-ruzno-pace', name: 'Ružno pače', cat: '1–4. razred', meta: '3 min čitanja', by: 'Safeta H.', date: '6. 11. 2025.',
       desc: 'Andersenova bajka o pačetu koje nije bilo kao ostala.',
       intro: 'Ružno pače je najkraća lektira na ovoj stranici i čita se za desetak minuta. Preporučujem da je učenici prvo čuju, a tek onda napišu svojim riječima.',
       facts: [['Pisac', 'Hans Christian Andersen'], ['Prvo izdanje', '1843.'], ['Mjesto radnje', 'seosko imanje, jezero i močvara'], ['Vrijeme radnje', 'od ljeta do proljeća'], ['Preporuka', '2. razred']],
@@ -293,7 +293,7 @@ export const reading: ShellCover = {
       ],
     },
     {
-      slug: 'tom-sojer', name: 'Doživljaji Toma Sojera', cat: '6. razred', meta: '6 min čitanja', by: 'Safeta H.', date: '21. 9. 2025.',
+      slug: 'tom-sojer', img: 'reading-tom-sojer', name: 'Doživljaji Toma Sojera', cat: '6. razred', meta: '6 min čitanja', by: 'Safeta H.', date: '21. 9. 2025.',
       desc: 'Mark Twain o dječaku s obale Mississippija.',
       intro: 'Tom Sojer je nestašan dječak koji ne voli školu, ali voli avanturu. Roman je dug, pa učenicima preporučujem da ga počnu čitati na vrijeme, a ne večer prije časa. Zgode su kratke i čita se po poglavlje.',
       facts: [['Pisac', 'Mark Twain'], ['Prvo izdanje', '1876.'], ['Mjesto radnje', 'gradić St. Petersburg na obali Mississippija'], ['Vrijeme radnje', 'sredina 19. stoljeća'], ['Preporuka', '6. razred']],
@@ -331,7 +331,7 @@ export const reading: ShellCover = {
       ],
     },
     {
-      slug: 'orlovi-rano-lete', name: 'Orlovi rano lete', cat: '7–9. razred', meta: '5 min čitanja', by: 'Dragan P.', date: '12. 2. 2025.',
+      slug: 'orlovi-rano-lete', img: 'reading-orlovi-rano-lete', name: 'Orlovi rano lete', cat: '7–9. razred', meta: '5 min čitanja', by: 'Dragan P.', date: '12. 2. 2025.',
       desc: 'Branko Ćopić o dječacima jednog malog grada u Bosanskoj krajini.',
       intro: 'Orlovi rano lete je roman o dječacima iz malog grada u Bosanskoj krajini. Počinje kao priča o dječačkim igrama, a mijenja se kad dječaci moraju brzo odrasti. Pišem samo glavne crte, jer roman ima mnogo likova i epizoda.',
       facts: [['Pisac', 'Branko Ćopić'], ['Prvo izdanje', '1957.'], ['Mjesto radnje', 'mali grad u Bosanskoj krajini'], ['Vrijeme radnje', '1941. godina'], ['Preporuka', '7. razred']],
@@ -361,7 +361,7 @@ export const reading: ShellCover = {
       ],
     },
     {
-      slug: 'alisa-u-zemlji-cuda', name: 'Alisa u zemlji čuda', cat: '5. razred', meta: '5 min čitanja', by: 'Safeta H.', date: '4. 10. 2024.',
+      slug: 'alisa-u-zemlji-cuda', img: 'reading-alisa-u-zemlji-cuda', name: 'Alisa u zemlji čuda', cat: '5. razred', meta: '5 min čitanja', by: 'Safeta H.', date: '4. 10. 2024.',
       desc: 'Lewis Carroll o djevojčici koja pada u zečju rupu.',
       intro: 'Alisa u zemlji čuda je priča u kojoj ništa nije kako bi trebalo biti. Najbolje je čitati je polako i uživati u neobičnim rečenicama. Ne tražite ovdje mnogo logike: pisac je namjerno ne ostavlja.',
       facts: [['Pisac', 'Lewis Carroll'], ['Prvo izdanje', '1865.'], ['Mjesto radnje', 'obala rijeke u Engleskoj i podzemni svijet iz sna'], ['Vrijeme radnje', '19. stoljeće'], ['Preporuka', '5. razred']],
@@ -395,7 +395,7 @@ export const reading: ShellCover = {
       ],
     },
     {
-      slug: 'hlapic', name: 'Čudnovate zgode šegrta Hlapića', cat: '1–4. razred', meta: '5 min čitanja', by: 'Safeta H.', date: '15. 4. 2023.',
+      slug: 'hlapic', img: 'reading-hlapic', name: 'Čudnovate zgode šegrta Hlapića', cat: '1–4. razred', meta: '5 min čitanja', by: 'Safeta H.', date: '15. 4. 2023.',
       desc: 'Ivana Brlić-Mažuranić o malom šegrtu koji kreće u svijet.',
       intro: 'Hlapić je šegrt, dječak koji kod postolara uči zanat, a u ovoj knjizi mu nije nimalo lako. Knjiga ima više zgoda, pa je zgodna za čitanje u etapama.',
       facts: [['Pisac', 'Ivana Brlić-Mažuranić'], ['Prvo izdanje', '1913.'], ['Mjesto radnje', 'majstorova radionica i putevi kojima Hlapić luta'], ['Vrijeme radnje', 'početak 20. stoljeća'], ['Preporuka', '4. razred']],

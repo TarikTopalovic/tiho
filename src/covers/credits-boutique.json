@@ -95,14 +95,14 @@
   "url": "https://commons.wikimedia.org/wiki/File:Till_boken_-_utst%C3%A4llningen_Kunglig_Vintage_-_Livrustkammaren_-_87543.tif"
  },
  "boutique-zima": {
-  "author": "Evan Kirby",
+  "author": "Roger Canals",
   "license": "CC0",
-  "url": "https://commons.wikimedia.org/wiki/File:Woman_in_winter_(Unsplash).jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:500px_photo_(226227335).jpeg"
  },
  "boutique-baloner": {
-  "author": "Bartholomewjuniper",
+  "author": "KoeppiK",
   "license": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Woman_wearing_trench_coat.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Man_wearing_trenchcoat.jpg"
  },
  "boutique-bluza": {
   "author": "Punker1999",
@@ -115,14 +115,14 @@
   "url": "https://commons.wikimedia.org/wiki/File:Anneke_Gr%C3%B6nloh_1964_Eurovision_dress.jpg"
  },
  "lana-vecernja": {
-  "author": "nicolas genin from Paris, France",
+  "author": "Laura Blanchard",
   "license": "CC BY-SA 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Maria_Grazia_Cucinotta_-_nicogenin_-_66%C3%A8me_Festival_de_Venise_(Mostra)_2.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:%22Mercury%22_evening_dress,_Geoffrey_Beene,_Fall-Winter_1994-5.jpg"
  },
  "lana-bluza": {
-  "author": "Jamie",
-  "license": "CC BY-SA 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Striped_Bow_Neck_Blouse_and_a_Navy_Blue_Mini_Skirt_(18966025833).jpg"
+  "author": "Chris Booms",
+  "license": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Blouse,_lange_mouw,_parachutezijde_-_Vrijheidsmuseum_Groesbeek_3.2.255a.jpg"
  },
  "lana-kosulja": {
   "author": "Incal",
@@ -135,14 +135,14 @@
   "url": "https://commons.wikimedia.org/wiki/File:Blazer.JPG"
  },
  "lana-pufer": {
-  "author": "Adenosine Triphosphate",
+  "author": "Matti Blume",
   "license": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Adidas_Helionic_Down_Jacket.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:OutDoor_2018,_Friedrichshafen_(1X7A0285).jpg"
  },
  "lana-koza-jakna": {
-  "author": "Fouquier ॐ from Berendrecht, Belgium",
-  "license": "CC0",
-  "url": "https://commons.wikimedia.org/wiki/File:Woman_in_leather_jacket_on_Vespa,_Antwerp_Belgium.jpg"
+  "author": "Eduardo Otubo",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:London_Film_Museum_(5094926228).jpg"
  },
  "lana-farmerke": {
   "author": "uploaded by Juanmak",
@@ -154,20 +154,15 @@
   "license": "CC BY 4.0",
   "url": "https://commons.wikimedia.org/wiki/File:NMA.0038588,_Fashion_Photo_by_Erik_Holm%C3%A9n_1947.jpg"
  },
- "lana-kombinezon": {
-  "author": "Toglenn",
-  "license": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Red_Jumpsuit_2017.jpg"
- },
  "lana-odijelo": {
   "author": "Cliff Donaldson from Belfast, Northern Ireland",
   "license": "CC BY-SA 2.0",
   "url": "https://commons.wikimedia.org/wiki/File:Matt_Smith_on_%22Christopher_And_His_Kind%22_set.jpg"
  },
  "lana-majica": {
-  "author": "Spreadshirt",
-  "license": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Woman_in_a_V-Neck_T-Shirt.jpg"
+  "author": "Le grand Cricri",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Red_T_shirt_%22Gaillard,_fabriqu%C3%A9_%C3%A0_Brive%22.JPG"
  },
  "lana-salonke": {
   "author": "N509FZ",
@@ -180,9 +175,9 @@
   "url": "https://commons.wikimedia.org/wiki/File:Table_full_of_ballerina_shoes.jpg"
  },
  "lana-loaferi": {
-  "author": "Goodreg3",
-  "license": "CC0",
-  "url": "https://commons.wikimedia.org/wiki/File:Loafers_being_worn.jpg"
+  "author": "N509FZ",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Brown_JK_loafers_with_5cm_heel_(20200202020202).jpg"
  },
  "lana-visoke-cizme": {
   "author": "Rimlogger",
@@ -215,8 +210,13 @@
   "url": "https://commons.wikimedia.org/wiki/File:School_plimsolls.jpg"
  },
  "lana-polo": {
-  "author": "Tradlands",
+  "author": "Lisa Dusseault from USA",
   "license": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Sawyer_Henley_shirt.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Aran_cardigan.jpg"
+ },
+ "lana-crvena-haljina": {
+  "author": "Peachyeung316",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:A_two_dresses_in_dresses_shop_at_western_market.jpg"
  }
 }

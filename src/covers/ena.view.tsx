@@ -10,7 +10,7 @@ function Home({ c, find, grid, link }: Ctx) {
   const [ltab, setLtab] = useState('Odjeća')
   const pic = (slug: string) => `/img/${find(slug)!.img}.jpg`
   const dep = c.items.filter((i) => i.cat === ltab)
-  const heroSlug = find('kombinezon') ? 'kombinezon' : c.heroSlug
+  const heroSlug = find('crvena-haljina') ? 'crvena-haljina' : c.heroSlug
   return (
     <>
       <section className="ln-hero">

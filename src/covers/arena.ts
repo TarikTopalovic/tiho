@@ -241,7 +241,7 @@ export const arena: Cover = {
       tip: 'Godine osnivanja uvijek provjeri na stranici samog kluba. Neki klubovi imaju više datuma zbog preimenovanja i prekida rada.',
     },
 {
-      slug: 'zagrijavanje', icon: 'cone', name: 'Zagrijavanje prije treninga: vodič za roditelje', cat: 'Za djecu', meta: '5 min čitanja', by: 'Amela S.', date: '14. 11. 2026.',
+      slug: 'zagrijavanje', img: 'sport-zagrijavanje', icon: 'cone', name: 'Zagrijavanje prije treninga: vodič za roditelje', cat: 'Za djecu', meta: '5 min čitanja', by: 'Amela S.', date: '14. 11. 2026.',
       desc: 'Petnaest minuta koje čuvaju mišiće i dobro raspoloženje.',
       intro: 'Djeca često žele odmah da igraju. Razumijemo ih, i mi smo takvi bili, ali dijete koje iz auta pravo potrči za loptom lakše istegne nogu. Kratko zagrijavanje koje liči na igru rješava i to i onu početnu nervozu kod najmlađih.',
       facts: [['Trajanje', '10–15 minuta'], ['Uzrast', '6–12 godina'], ['Potrebno', 'lopta, 8 čunjeva']],
@@ -332,7 +332,7 @@ export const arena: Cover = {
       tip: 'Mladi napadači od Džeke mogu naučiti jednu stvar koju je lako reći, a teško uraditi: kad ne ide, i dalje dolazi na lopte u šesnaestercu.',
     },
     {
-      slug: 'osnovna-pravila', icon: 'whistle', name: 'Osnovna pravila fudbala', cat: 'Pravila', meta: '5 min čitanja', by: 'Redakcija', date: '5. 11. 2026.',
+      slug: 'osnovna-pravila', img: 'sport-pravila', icon: 'whistle', name: 'Osnovna pravila fudbala', cat: 'Pravila', meta: '5 min čitanja', by: 'Redakcija', date: '5. 11. 2026.',
       desc: 'Teren, igrači, trajanje i bodovanje: sve što početnik treba znati.',
       intro: 'Fudbal ima malo osnovnih pravila, pa ga je lako početi igrati. Teže je s detaljima oko kojih se svi svađamo na kahvi poslije utakmice. Ovdje su osnove, onako kako ih objašnjavamo djeci na treningu, i nekoliko novijih izmjena koje stariji navijači često ne znaju.',
       facts: [['Igrača', '11 po timu, najmanje 7'], ['Trajanje', '2 × 45 min'], ['Penal', '11 metara'], ['Gol', '7,32 × 2,44 m']],
@@ -378,7 +378,7 @@ export const arena: Cover = {
       tip: 'Najbolji način da dijete nauči pravila je da gleda utakmicu s nekim ko ih zna objasniti bez vikanja na sudiju.',
     },
     {
-      slug: 'kontrola-lopte', icon: 'ball', name: 'Pet vježbi za kontrolu lopte kod kuće', cat: 'Za djecu', meta: '5 min čitanja', by: 'Amela S.', date: '2. 11. 2026.',
+      slug: 'kontrola-lopte', img: 'sport-kontrola', icon: 'ball', name: 'Pet vježbi za kontrolu lopte kod kuće', cat: 'Za djecu', meta: '5 min čitanja', by: 'Amela S.', date: '2. 11. 2026.',
       desc: 'Za vježbu je dovoljna lopta i malo prostora u dvorištu.',
       intro: 'Kontrola lopte se uči ponavljanjem, a ne objašnjavanjem. Pet vježbi ispod radimo s djecom od šest godina pa naviše, i sve se mogu raditi u dvorištu, garaži ili na parkingu ispred zgrade dok nema auta. Trebaju vam lopta, zid i nekoliko plastičnih boca.',
       facts: [['Potrebno', 'lopta, zid, 5 boca'], ['Trajanje', '15–20 minuta'], ['Uzrast', 'od 6 godina']],
@@ -527,7 +527,7 @@ export const arena: Cover = {
       tip: 'Ako vodite dijete na derbi, birajte tribinu s porodicama i dođite ranije. Ulazak pred samu utakmicu s malim djetetom nije ugodan.',
     },
     {
-      slug: 'ofsajd', icon: 'whistle', name: 'Ofsajd objašnjen jednostavno', cat: 'Pravila', meta: '4 min čitanja', by: 'Redakcija', date: '26. 10. 2026.',
+      slug: 'ofsajd', img: 'sport-ofsajd', icon: 'whistle', name: 'Ofsajd objašnjen jednostavno', cat: 'Pravila', meta: '4 min čitanja', by: 'Redakcija', date: '26. 10. 2026.',
       desc: 'Najčešće pitanje na tribinama, objašnjeno u tri koraka.',
       intro: 'Ofsajd je pravilo koje najviše zbunjuje početnike, a često i nas koji gledamo trideset godina. Zapravo je jednostavno kad ga se razloži na korake. Ispod su koraci, izuzeci i nekoliko situacija zbog kojih se najviše viče.',
       facts: [['Pravilo', 'broj 11'], ['Zadužen', 'asistent sa zastavicom'], ['Kazna', 'indirektni udarac']],
@@ -674,7 +674,7 @@ export const arena: Cover = {
       tip: 'Ako imate u porodici nekoga ko je bio na stadionu te večeri, snimite mu priču. Ta generacija polako odlazi, a detalji se gube.',
     },
     {
-      slug: 'ivica-osim', icon: 'trophy', name: 'Ivica Osim: trener kojeg su slušali od Grbavice do Japana', cat: 'Igrači', meta: '6 min čitanja', by: 'Emir H.', date: '2. 10. 2026.',
+      slug: 'ivica-osim', img: 'sport-osim', icon: 'trophy', name: 'Ivica Osim: trener kojeg su slušali od Grbavice do Japana', cat: 'Igrači', meta: '6 min čitanja', by: 'Emir H.', date: '2. 10. 2026.',
       desc: 'Od matematike i driblinga do selektora Jugoslavije i Japana.',
       intro: 'Ivica Osim, Švabo, rođen je u Sarajevu 6. maja 1941, a umro 1. maja 2022. Bio je odličan igrač, ali ga većina nas pamti kao trenera i kao čovjeka koji je u dvije rečenice mogao reći više nego drugi u satu.',
       facts: [['Rođen', '6. 5. 1941.'], ['Umro', '1. 5. 2022.'], ['Za Jugoslaviju', '16 nastupa, 8 golova'], ['Studirao', 'matematiku']],
@@ -722,7 +722,7 @@ export const arena: Cover = {
       tip: 'Trenerima početnicima preporučujemo jednu njegovu naviku: poslije treninga pitati igrače šta su razumjeli, a ne samo šta su uradili.',
     },
     {
-      slug: 'penal', icon: 'whistle', name: 'Penal: šta smije golman, a šta izvođač', cat: 'Pravila', meta: '5 min čitanja', by: 'Redakcija', date: '22. 9. 2026.',
+      slug: 'penal', img: 'sport-penal', icon: 'whistle', name: 'Penal: šta smije golman, a šta izvođač', cat: 'Pravila', meta: '5 min čitanja', by: 'Redakcija', date: '22. 9. 2026.',
       desc: 'Jedanaesterac od prekršaja do serije poslije produžetaka.',
       intro: 'Poslije marta 2026. kod nas svi znaju šta znači serija penala. Ipak, na pitanje smije li golman krenuti s linije ili šta biva kad izvođač poskoči i dva puta zakači loptu, na tribini dobijete tri različita odgovora.',
       facts: [['Udaljenost', '11 m'], ['Ostali igrači', 'najmanje 9,15 m od tačke'], ['Serija', 'po 5 udaraca']],

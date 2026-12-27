@@ -39,7 +39,7 @@ const covers = [
   { name: 'sports portal', hash: '/sport/zmajevi-2026/', h1: 'Zmajevi na Svjetskom prvenstvu 2026.', brand: 'Arena 387' },
   { name: 'pizzeria with dishes from the world', hash: '/meni/basta/', h1: 'Bašta', brand: 'Pizzeria Ćošak' },
   { name: 'recipe site with a Ramazan corner', hash: '/kuhinja/zeljanica/', h1: 'Zeljanica', brand: 'Nanina kuhinja' },
-  { name: 'fashion house', hash: '/artikal/kombinezon/', h1: 'Kombinezon', brand: 'ENA' },
+  { name: 'fashion house', hash: '/artikal/crvena-haljina/', h1: 'Duga crvena haljina', brand: 'ENA' },
 ]
 for (const c of covers) {
   test(`${c.name}: a deep link renders the cover, and its search is still the door`, async ({ page }) => {

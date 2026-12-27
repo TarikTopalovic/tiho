@@ -9,7 +9,7 @@ const p = (cat: string, slug: string, name: string, price: number, desc: string,
   facts: [['Materijal', made], ['Kroj', fit], ['Dostava', '2–4 radna dana']],
 })
 
-const HAVE = new Set(["baletanke", "blejzer", "bluza", "farmerke", "haljina", "kapa", "kardigan", "kombinezon", "kosulja", "koza-jakna", "kravata", "loaferi", "majica", "odijelo", "ogrlica", "patike", "polo", "pufer", "salonke", "tote", "vecernja", "visoke-cizme"])
+const HAVE = new Set(["baletanke", "blejzer", "bluza", "farmerke", "haljina", "kapa", "kardigan", "crvena-haljina", "kosulja", "koza-jakna", "kravata", "loaferi", "majica", "odijelo", "ogrlica", "patike", "polo", "pufer", "salonke", "tote", "vecernja", "visoke-cizme"])
 const all: Item[] = [
   p('Odjeća', 'haljina', 'Mala crna haljina', 209, 'Krep, ravni kroj do koljena.', 'krep od viskoze', 'ravni, do koljena', wear, 'Novo'),
   p('Odjeća', 'vecernja', 'Večernja haljina', 399, 'Duga, satenska, s otvorenim leđima.', 'saten', 'dugi, struk naglašen', wear),
@@ -22,7 +22,7 @@ const all: Item[] = [
   p('Odjeća', 'farmerke', 'Farmerke ravnog kroja', 139, 'Tamni denim, visok struk.', '98% pamuk, 2% elastin', 'ravni, visok struk', wear),
   p('Odjeća', 'suknja', 'Plisirana suknja', 149, 'Midi dužina, lagana i pokretna.', 'poliester', 'midi', wear),
   p('Odjeća', 'kardigan', 'Kardigan od kašmira', 329, 'Mekani kašmir, sedefna dugmad.', '100% kašmir', 'ravni', wear),
-  p('Odjeća', 'kombinezon', 'Kombinezon', 239, 'Široke nogavice, pojas u struku.', 'lan i viskoza', 'široki', wear),
+  p('Odjeća', 'crvena-haljina', 'Duga crvena haljina', 239, 'Ravan kroj do gležnja.', 'lan i viskoza', 'ravni', wear),
   p('Odjeća', 'odijelo', 'Muško odijelo', 629, 'Tamnoplava vuna, sako i pantalone.', 'vuna Super 110', 'moderni', wear),
   p('Odjeća', 'majica', 'Osnovna majica', 49, 'Debeli pamuk, ne izgubi oblik.', '100% organski pamuk', 'ravni', wear),
   p('Odjeća', 'hoodie', 'Hoodie', 119, 'Mekani unutra, kapuljača i džep.', 'pamuk i poliester', 'opušteni', wear),
